@@ -34,10 +34,10 @@ def _to_serializable(obj: Any) -> Any:
     explicitly as strings rather than allowing serializers to emit non-standard
     tokens or silently turning them into null.
     """
-    if hasattr(obj, 'item'):  # numpy scalar
-        return _to_serializable(obj.item())
-    if hasattr(obj, 'tolist'):  # numpy array
+    if isinstance(obj, np.ndarray):
         return _to_serializable(obj.tolist())
+    if isinstance(obj, np.generic):
+        return _to_serializable(obj.item())
     if isinstance(obj, dict):
         return {k: _to_serializable(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
@@ -54,6 +54,7 @@ def _to_serializable(obj: Any) -> Any:
 
 
 # Create an MCP server
+
 mcp = FastMCP("PyPSA-MCP")
 
 
