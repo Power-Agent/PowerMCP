@@ -1,6 +1,7 @@
 import sys
 import os
 import inspect
+import math
 import tempfile
 from mcp.server.mcpserver import MCPServer as FastMCP
 from pypsa import Network
@@ -27,15 +28,24 @@ del _repo_root, _repo_root_added
 
 
 def _to_serializable(obj: Any) -> Any:
-    """Convert numpy/pandas types to JSON-serializable Python types."""
+    """Convert numpy/pandas values to strict JSON-compatible Python values.
+
+    JSON has no representation for NaN or infinities. Preserve their meaning
+    explicitly as strings rather than allowing serializers to emit non-standard
+    tokens or silently turning them into null.
+    """
     if hasattr(obj, 'item'):  # numpy scalar
-        return obj.item()
+        return _to_serializable(obj.item())
     if hasattr(obj, 'tolist'):  # numpy array
-        return obj.tolist()
+        return _to_serializable(obj.tolist())
     if isinstance(obj, dict):
         return {k: _to_serializable(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
         return [_to_serializable(x) for x in obj]
+    if isinstance(obj, float) and not math.isfinite(obj):
+        if math.isnan(obj):
+            return "NaN"
+        return "Infinity" if obj > 0 else "-Infinity"
     if hasattr(obj, 'strftime'):  # datetime-like
         return str(obj)
     if hasattr(obj, '__str__') and not isinstance(obj, (str, int, float, bool, type(None))):
