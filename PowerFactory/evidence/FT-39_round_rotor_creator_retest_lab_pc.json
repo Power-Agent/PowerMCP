@@ -1,0 +1,550 @@
+{
+  "verification_summary": {
+    "created_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Generator Types.IntPrjfolder\\MCP RR Retest Type 20261201.TypSym",
+    "destination_before": {
+      "grid_full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet",
+      "bus_uknom_kv": 10.5,
+      "bus_full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet\\MCP Round Rotor Bus 10.5 20261011.ElmTerm",
+      "grid_frequency_hz": 50,
+      "bus_outserv": 1
+    },
+    "type_readback_full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Generator Types.IntPrjfolder\\MCP RR Retest Type 20261201.TypSym",
+    "new_machine_out_of_service": true,
+    "created_machine": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet\\MCP RR Retest Gen 20261201.ElmSym",
+    "creation_flags": {
+      "machine_created": true,
+      "applied": true,
+      "type_created": true,
+      "success": true
+    },
+    "baseline_before_after": "Unchanged; existing baseline values and full paths match",
+    "machine_readback": {
+      "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Generator Types.IntPrjfolder\\MCP RR Retest Type 20261201.TypSym",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet\\MCP RR Retest Gen 20261201.ElmSym",
+      "qgini_mvar": 5,
+      "bus1": "MCP Round Rotor Bus 10.5 20261011 via MCP RR Retest Gen 20261201 Cubicle.StaCubic",
+      "outserv": 1,
+      "pgini_mw": 60
+    },
+    "destination_after": {
+      "bus_outserv": 1,
+      "bus_uknom_kv": 10.5,
+      "grid_frequency_hz": 50
+    }
+  },
+  "scope": "Fresh creator preview and confirmed creation/readback only; no PowerFactory calculations or simulations.",
+  "generated_at": "2026-12-01T15:11:05.8712061+01:00",
+  "raw_saved_tool_outputs": {
+    "preview": {
+      "source_path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796133799555-copilot-tool-output-04d4c83a2e774550ab9a4b90fc922b50.txt",
+      "original_decoded_bytes_sha256": "b6e227017b8c3349b571b0954b44d006840c432717c738a06751968edc43d0f2",
+      "decoded_utf8": "{\n  \"success\": true,\n  \"applied\": false,\n  \"type_created\": false,\n  \"machine_created\": false,\n  \"machine_type\": \"round_rotor\",\n  \"seed\": 42,\n  \"catalog_id\": \"evemtbench-synchronous-machines-table-13-v1\",\n  \"source\": {\n    \"title\": \"A simulation based dataset of faults and events for machine learning in power systems\",\n    \"authors\": [\n      \"Georg Kordowich\",\n      \"Jonathan Loebel\",\n      \"Julian Oelhaf\",\n      \"Andreas Maier\",\n      \"Siming Bayer\",\n      \"Christian Bergler\",\n      \"Johann Jaeger\"\n    ],\n    \"arxiv\": \"2608.19777\",\n    \"year\": 2026,\n    \"tables\": [\n      13\n    ]\n  },\n  \"affiliation\": \"Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)\",\n  \"target\": {\n    \"grid\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Round Rotor Grid 20261011.ElmNet\",\n    \"machine_name\": \"MCP RR Retest Gen 20261201\",\n    \"type_name\": \"MCP RR Retest Type 20261201\",\n    \"bus\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Round Rotor Grid 20261011.ElmNet\\\\MCP Round Rotor Bus 10.5 20261011.ElmTerm\",\n    \"active_power_mw\": 60.0,\n    \"reactive_power_mvar\": 5.0,\n    \"out_of_service\": true\n  },\n  \"equipment_folder\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Generator Types.IntPrjfolder\",\n  \"item\": {\n    \"name\": \"MCP RR Retest Type 20261201\",\n    \"catalog_id\": \"evemtbench-synchronous-machines-table-13-v1\",\n    \"source_tables\": [\n      13\n    ],\n    \"machine_type\": \"round_rotor\",\n    \"seed\": 42,\n    \"parameters\": {\n      \"rated_apparent_power_mva\": 100.0,\n      \"rated_voltage_kv\": 10.5,\n      \"rated_power_factor\": 0.838262,\n      \"stator_resistance_pu\": 0.003318,\n      \"leakage_reactance_pu\": 0.113511,\n      \"xd_synchronous_pu\": 2.578354,\n      \"xq_synchronous_pu\": 2.494996,\n      \"xd_transient_pu\": 0.223343,\n      \"xq_transient_pu\": 0.205994,\n      \"xd_subtransient_pu\": 0.173125,\n      \"xq_subtransient_pu\": 0.173558,\n      \"td_transient_s\": 0.818575,\n      \"tq_transient_s\": 0.389068,\n      \"td_subtransient_s\": 0.039497,\n      \"tq_subtransient_s\": 0.023624,\n      \"zero_sequence_reactance_pu\": 0.045431,\n      \"zero_sequence_resistance_pu\": 0.0,\n      \"negative_sequence_reactance_pu\": 0.156844,\n      \"negative_sequence_resistance_pu\": 0.019142,\n      \"acceleration_time_constant_s\": 9.047152,\n      \"saturation_mode\": 3,\n      \"saturation_factor_1_0_pu\": 0.310888,\n      \"saturation_factor_1_2_pu\": 0.381231,\n      \"reactive_power_max_pu\": 0.48,\n      \"reactive_power_min_pu\": -0.41\n    },\n    \"powerfactory_attributes\": {\n      \"iturbo\": 1,\n      \"sgn\": 100.0,\n      \"ugn\": 10.5,\n      \"cosn\": 0.838262,\n      \"rstr\": 0.003318,\n      \"xl\": 0.113511,\n      \"xd\": 2.578354,\n      \"xq\": 2.494996,\n      \"xds\": 0.223343,\n      \"xqs\": 0.205994,\n      \"xdss\": 0.173125,\n      \"xqss\": 0.173558,\n      \"tds0\": 9.449931833771375,\n      \"tqs0\": 4.712385330291173,\n      \"tdss0\": 0.05095381066281589,\n      \"tqss0\": 0.028039054702174493,\n      \"x0sy\": 0.045431,\n      \"r0sy\": 0.0,\n      \"x2sy\": 0.156844,\n      \"r2sy\": 0.019142,\n      \"tag\": 9.047152,\n      \"isat\": 3,\n      \"sg10\": 0.310888,\n      \"sg12\": 0.381231,\n      \"q_max\": 0.48,\n      \"q_min\": -0.41\n    },\n    \"powerfactory_derived_attributes\": {\n      \"tds\": 0.818575,\n      \"tqs\": 0.389068,\n      \"tdss\": 0.039497,\n      \"tqss\": 0.023624\n    }\n  },\n  \"confirmation_required\": \"CREATE MCP RR Retest Gen 20261201 WITH MCP RR Retest Type 20261201 round_rotor 100MVA 10.5kV seed=42 grid=MCP Round Rotor Grid 20261011 bus=MCP Round Rotor Bus 10.5 20261011 p=60MW q=5Mvar out_of_service=1 plan=480d6fe201d7692baf6fc1861b7dda6f3728cf2f2df997d44782cc3c082e8785\",\n  \"message\": \"Preview only; no synchronous-machine type, grid element, cubicle, or switch was created. Table 13 ranges were sampled reproducibly.\",\n  \"component_type\": \"synchronous_machine\"\n}\n\n{\"result\":\"{\\n  \\\"success\\\": true,\\n  \\\"applied\\\": false,\\n  \\\"type_created\\\": false,\\n  \\\"machine_created\\\": false,\\n  \\\"machine_type\\\": \\\"round_rotor\\\",\\n  \\\"seed\\\": 42,\\n  \\\"catalog_id\\\": \\\"evemtbench-synchronous-machines-table-13-v1\\\",\\n  \\\"source\\\": {\\n    \\\"title\\\": \\\"A simulation based dataset of faults and events for machine learning in power systems\\\",\\n    \\\"authors\\\": [\\n      \\\"Georg Kordowich\\\",\\n      \\\"Jonathan Loebel\\\",\\n      \\\"Julian Oelhaf\\\",\\n      \\\"Andreas Maier\\\",\\n      \\\"Siming Bayer\\\",\\n      \\\"Christian Bergler\\\",\\n      \\\"Johann Jaeger\\\"\\n    ],\\n    \\\"arxiv\\\": \\\"2608.19777\\\",\\n    \\\"year\\\": 2026,\\n    \\\"tables\\\": [\\n      13\\n    ]\\n  },\\n  \\\"affiliation\\\": \\\"Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)\\\",\\n  \\\"target\\\": {\\n    \\\"grid\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Network Model.IntPrjfolder\\\\\\\\Network Data.IntPrjfolder\\\\\\\\MCP Round Rotor Grid 20261011.ElmNet\\\",\\n    \\\"machine_name\\\": \\\"MCP RR Retest Gen 20261201\\\",\\n    \\\"type_name\\\": \\\"MCP RR Retest Type 20261201\\\",\\n    \\\"bus\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Network Model.IntPrjfolder\\\\\\\\Network Data.IntPrjfolder\\\\\\\\MCP Round Rotor Grid 20261011.ElmNet\\\\\\\\MCP Round Rotor Bus 10.5 20261011.ElmTerm\\\",\\n    \\\"active_power_mw\\\": 60.0,\\n    \\\"reactive_power_mvar\\\": 5.0,\\n    \\\"out_of_service\\\": true\\n  },\\n  \\\"equipment_folder\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Library.IntPrjfolder\\\\\\\\Equipment Type Library.IntPrjfolder\\\\\\\\Generator Types.IntPrjfolder\\\",\\n  \\\"item\\\": {\\n    \\\"name\\\": \\\"MCP RR Retest Type 20261201\\\",\\n    \\\"catalog_id\\\": \\\"evemtbench-synchronous-machines-table-13-v1\\\",\\n    \\\"source_tables\\\": [\\n      13\\n    ],\\n    \\\"machine_type\\\": \\\"round_rotor\\\",\\n    \\\"seed\\\": 42,\\n    \\\"parameters\\\": {\\n      \\\"rated_apparent_power_mva\\\": 100.0,\\n      \\\"rated_voltage_kv\\\": 10.5,\\n      \\\"rated_power_factor\\\": 0.838262,\\n      \\\"stator_resistance_pu\\\": 0.003318,\\n      \\\"leakage_reactance_pu\\\": 0.113511,\\n      \\\"xd_synchronous_pu\\\": 2.578354,\\n      \\\"xq_synchronous_pu\\\": 2.494996,\\n      \\\"xd_transient_pu\\\": 0.223343,\\n      \\\"xq_transient_pu\\\": 0.205994,\\n      \\\"xd_subtransient_pu\\\": 0.173125,\\n      \\\"xq_subtransient_pu\\\": 0.173558,\\n      \\\"td_transient_s\\\": 0.818575,\\n      \\\"tq_transient_s\\\": 0.389068,\\n      \\\"td_subtransient_s\\\": 0.039497,\\n      \\\"tq_subtransient_s\\\": 0.023624,\\n      \\\"zero_sequence_reactance_pu\\\": 0.045431,\\n      \\\"zero_sequence_resistance_pu\\\": 0.0,\\n      \\\"negative_sequence_reactance_pu\\\": 0.156844,\\n      \\\"negative_sequence_resistance_pu\\\": 0.019142,\\n      \\\"acceleration_time_constant_s\\\": 9.047152,\\n      \\\"saturation_mode\\\": 3,\\n      \\\"saturation_factor_1_0_pu\\\": 0.310888,\\n      \\\"saturation_factor_1_2_pu\\\": 0.381231,\\n      \\\"reactive_power_max_pu\\\": 0.48,\\n      \\\"reactive_power_min_pu\\\": -0.41\\n    },\\n    \\\"powerfactory_attributes\\\": {\\n      \\\"iturbo\\\": 1,\\n      \\\"sgn\\\": 100.0,\\n      \\\"ugn\\\": 10.5,\\n      \\\"cosn\\\": 0.838262,\\n      \\\"rstr\\\": 0.003318,\\n      \\\"xl\\\": 0.113511,\\n      \\\"xd\\\": 2.578354,\\n      \\\"xq\\\": 2.494996,\\n      \\\"xds\\\": 0.223343,\\n      \\\"xqs\\\": 0.205994,\\n      \\\"xdss\\\": 0.173125,\\n      \\\"xqss\\\": 0.173558,\\n      \\\"tds0\\\": 9.449931833771375,\\n      \\\"tqs0\\\": 4.712385330291173,\\n      \\\"tdss0\\\": 0.05095381066281589,\\n      \\\"tqss0\\\": 0.028039054702174493,\\n      \\\"x0sy\\\": 0.045431,\\n      \\\"r0sy\\\": 0.0,\\n      \\\"x2sy\\\": 0.156844,\\n      \\\"r2sy\\\": 0.019142,\\n      \\\"tag\\\": 9.047152,\\n      \\\"isat\\\": 3,\\n      \\\"sg10\\\": 0.310888,\\n      \\\"sg12\\\": 0.381231,\\n      \\\"q_max\\\": 0.48,\\n      \\\"q_min\\\": -0.41\\n    },\\n    \\\"powerfactory_derived_attributes\\\": {\\n      \\\"tds\\\": 0.818575,\\n      \\\"tqs\\\": 0.389068,\\n      \\\"tdss\\\": 0.039497,\\n      \\\"tqss\\\": 0.023624\\n    }\\n  },\\n  \\\"confirmation_required\\\": \\\"CREATE MCP RR Retest Gen 20261201 WITH MCP RR Retest Type 20261201 round_rotor 100MVA 10.5kV seed=42 grid=MCP Round Rotor Grid 20261011 bus=MCP Round Rotor Bus 10.5 20261011 p=60MW q=5Mvar out_of_service=1 plan=480d6fe201d7692baf6fc1861b7dda6f3728cf2f2df997d44782cc3c082e8785\\\",\\n  \\\"message\\\": \\\"Preview only; no synchronous-machine type, grid element, cubicle, or switch was created. Table 13 ranges were sampled reproducibly.\\\",\\n  \\\"component_type\\\": \\\"synchronous_machine\\\"\\n}\"}",
+      "response": {
+        "success": true,
+        "applied": false,
+        "type_created": false,
+        "machine_created": false,
+        "machine_type": "round_rotor",
+        "seed": 42,
+        "catalog_id": "evemtbench-synchronous-machines-table-13-v1",
+        "source": {
+          "title": "A simulation based dataset of faults and events for machine learning in power systems",
+          "authors": [
+            "Georg Kordowich",
+            "Jonathan Loebel",
+            "Julian Oelhaf",
+            "Andreas Maier",
+            "Siming Bayer",
+            "Christian Bergler",
+            "Johann Jaeger"
+          ],
+          "arxiv": "2608.19777",
+          "year": 2026,
+          "tables": [
+            13
+          ]
+        },
+        "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
+        "target": {
+          "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet",
+          "machine_name": "MCP RR Retest Gen 20261201",
+          "type_name": "MCP RR Retest Type 20261201",
+          "bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet\\MCP Round Rotor Bus 10.5 20261011.ElmTerm",
+          "active_power_mw": 60.0,
+          "reactive_power_mvar": 5.0,
+          "out_of_service": true
+        },
+        "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Generator Types.IntPrjfolder",
+        "item": {
+          "name": "MCP RR Retest Type 20261201",
+          "catalog_id": "evemtbench-synchronous-machines-table-13-v1",
+          "source_tables": [
+            13
+          ],
+          "machine_type": "round_rotor",
+          "seed": 42,
+          "parameters": {
+            "rated_apparent_power_mva": 100.0,
+            "rated_voltage_kv": 10.5,
+            "rated_power_factor": 0.838262,
+            "stator_resistance_pu": 0.003318,
+            "leakage_reactance_pu": 0.113511,
+            "xd_synchronous_pu": 2.578354,
+            "xq_synchronous_pu": 2.494996,
+            "xd_transient_pu": 0.223343,
+            "xq_transient_pu": 0.205994,
+            "xd_subtransient_pu": 0.173125,
+            "xq_subtransient_pu": 0.173558,
+            "td_transient_s": 0.818575,
+            "tq_transient_s": 0.389068,
+            "td_subtransient_s": 0.039497,
+            "tq_subtransient_s": 0.023624,
+            "zero_sequence_reactance_pu": 0.045431,
+            "zero_sequence_resistance_pu": 0.0,
+            "negative_sequence_reactance_pu": 0.156844,
+            "negative_sequence_resistance_pu": 0.019142,
+            "acceleration_time_constant_s": 9.047152,
+            "saturation_mode": 3,
+            "saturation_factor_1_0_pu": 0.310888,
+            "saturation_factor_1_2_pu": 0.381231,
+            "reactive_power_max_pu": 0.48,
+            "reactive_power_min_pu": -0.41
+          },
+          "powerfactory_attributes": {
+            "iturbo": 1,
+            "sgn": 100.0,
+            "ugn": 10.5,
+            "cosn": 0.838262,
+            "rstr": 0.003318,
+            "xl": 0.113511,
+            "xd": 2.578354,
+            "xq": 2.494996,
+            "xds": 0.223343,
+            "xqs": 0.205994,
+            "xdss": 0.173125,
+            "xqss": 0.173558,
+            "tds0": 9.449931833771375,
+            "tqs0": 4.712385330291173,
+            "tdss0": 0.05095381066281589,
+            "tqss0": 0.028039054702174493,
+            "x0sy": 0.045431,
+            "r0sy": 0.0,
+            "x2sy": 0.156844,
+            "r2sy": 0.019142,
+            "tag": 9.047152,
+            "isat": 3,
+            "sg10": 0.310888,
+            "sg12": 0.381231,
+            "q_max": 0.48,
+            "q_min": -0.41
+          },
+          "powerfactory_derived_attributes": {
+            "tds": 0.818575,
+            "tqs": 0.389068,
+            "tdss": 0.039497,
+            "tqss": 0.023624
+          }
+        },
+        "confirmation_required": "CREATE MCP RR Retest Gen 20261201 WITH MCP RR Retest Type 20261201 round_rotor 100MVA 10.5kV seed=42 grid=MCP Round Rotor Grid 20261011 bus=MCP Round Rotor Bus 10.5 20261011 p=60MW q=5Mvar out_of_service=1 plan=480d6fe201d7692baf6fc1861b7dda6f3728cf2f2df997d44782cc3c082e8785",
+        "message": "Preview only; no synchronous-machine type, grid element, cubicle, or switch was created. Table 13 ranges were sampled reproducibly.",
+        "component_type": "synchronous_machine"
+      }
+    },
+    "creation": {
+      "source_path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796133814920-copilot-tool-output-db0b608ba57c425bbe6d4d98cf9a0eb7.txt",
+      "original_decoded_bytes_sha256": "661a1d032edccc193b6205817c598dd69ba0961033984c615344bcfc782142d0",
+      "decoded_utf8": "{\n  \"success\": true,\n  \"applied\": true,\n  \"type_created\": true,\n  \"machine_created\": true,\n  \"machine_type\": \"round_rotor\",\n  \"seed\": 42,\n  \"catalog_id\": \"evemtbench-synchronous-machines-table-13-v1\",\n  \"source\": {\n    \"title\": \"A simulation based dataset of faults and events for machine learning in power systems\",\n    \"authors\": [\n      \"Georg Kordowich\",\n      \"Jonathan Loebel\",\n      \"Julian Oelhaf\",\n      \"Andreas Maier\",\n      \"Siming Bayer\",\n      \"Christian Bergler\",\n      \"Johann Jaeger\"\n    ],\n    \"arxiv\": \"2608.19777\",\n    \"year\": 2026,\n    \"tables\": [\n      13\n    ]\n  },\n  \"affiliation\": \"Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)\",\n  \"target\": {\n    \"grid\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Round Rotor Grid 20261011.ElmNet\",\n    \"machine_name\": \"MCP RR Retest Gen 20261201\",\n    \"type_name\": \"MCP RR Retest Type 20261201\",\n    \"bus\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Round Rotor Grid 20261011.ElmNet\\\\MCP Round Rotor Bus 10.5 20261011.ElmTerm\",\n    \"active_power_mw\": 60.0,\n    \"reactive_power_mvar\": 5.0,\n    \"out_of_service\": true\n  },\n  \"equipment_folder\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Generator Types.IntPrjfolder\",\n  \"item\": {\n    \"name\": \"MCP RR Retest Type 20261201\",\n    \"catalog_id\": \"evemtbench-synchronous-machines-table-13-v1\",\n    \"source_tables\": [\n      13\n    ],\n    \"machine_type\": \"round_rotor\",\n    \"seed\": 42,\n    \"parameters\": {\n      \"rated_apparent_power_mva\": 100.0,\n      \"rated_voltage_kv\": 10.5,\n      \"rated_power_factor\": 0.838262,\n      \"stator_resistance_pu\": 0.003318,\n      \"leakage_reactance_pu\": 0.113511,\n      \"xd_synchronous_pu\": 2.578354,\n      \"xq_synchronous_pu\": 2.494996,\n      \"xd_transient_pu\": 0.223343,\n      \"xq_transient_pu\": 0.205994,\n      \"xd_subtransient_pu\": 0.173125,\n      \"xq_subtransient_pu\": 0.173558,\n      \"td_transient_s\": 0.818575,\n      \"tq_transient_s\": 0.389068,\n      \"td_subtransient_s\": 0.039497,\n      \"tq_subtransient_s\": 0.023624,\n      \"zero_sequence_reactance_pu\": 0.045431,\n      \"zero_sequence_resistance_pu\": 0.0,\n      \"negative_sequence_reactance_pu\": 0.156844,\n      \"negative_sequence_resistance_pu\": 0.019142,\n      \"acceleration_time_constant_s\": 9.047152,\n      \"saturation_mode\": 3,\n      \"saturation_factor_1_0_pu\": 0.310888,\n      \"saturation_factor_1_2_pu\": 0.381231,\n      \"reactive_power_max_pu\": 0.48,\n      \"reactive_power_min_pu\": -0.41\n    },\n    \"powerfactory_attributes\": {\n      \"iturbo\": 1,\n      \"sgn\": 100.0,\n      \"ugn\": 10.5,\n      \"cosn\": 0.838262,\n      \"rstr\": 0.003318,\n      \"xl\": 0.113511,\n      \"xd\": 2.578354,\n      \"xq\": 2.494996,\n      \"xds\": 0.223343,\n      \"xqs\": 0.205994,\n      \"xdss\": 0.173125,\n      \"xqss\": 0.173558,\n      \"tds0\": 9.449931833771375,\n      \"tqs0\": 4.712385330291173,\n      \"tdss0\": 0.05095381066281589,\n      \"tqss0\": 0.028039054702174493,\n      \"x0sy\": 0.045431,\n      \"r0sy\": 0.0,\n      \"x2sy\": 0.156844,\n      \"r2sy\": 0.019142,\n      \"tag\": 9.047152,\n      \"isat\": 3,\n      \"sg10\": 0.310888,\n      \"sg12\": 0.381231,\n      \"q_max\": 0.48,\n      \"q_min\": -0.41\n    },\n    \"powerfactory_derived_attributes\": {\n      \"tds\": 0.818575,\n      \"tqs\": 0.389068,\n      \"tdss\": 0.039497,\n      \"tqss\": 0.023624\n    },\n    \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Generator Types.IntPrjfolder\\\\MCP RR Retest Type 20261201.TypSym\"\n  },\n  \"confirmation_required\": \"CREATE MCP RR Retest Gen 20261201 WITH MCP RR Retest Type 20261201 round_rotor 100MVA 10.5kV seed=42 grid=MCP Round Rotor Grid 20261011 bus=MCP Round Rotor Bus 10.5 20261011 p=60MW q=5Mvar out_of_service=1 plan=480d6fe201d7692baf6fc1861b7dda6f3728cf2f2df997d44782cc3c082e8785\",\n  \"message\": \"Created TypSym 'MCP RR Retest Type 20261201' and connected ElmSym 'MCP RR Retest Gen 20261201'\",\n  \"created_type\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Generator Types.IntPrjfolder\\\\MCP RR Retest Type 20261201.TypSym\",\n  \"created_machine\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Round Rotor Grid 20261011.ElmNet\\\\MCP RR Retest Gen 20261201.ElmSym\",\n  \"retained_type_attributes\": {\n    \"iturbo\": 1,\n    \"sgn\": 100.0,\n    \"ugn\": 10.5,\n    \"cosn\": 0.8382620215415955,\n    \"rstr\": 0.0033179998863488436,\n    \"xl\": 0.113511,\n    \"xd\": 2.5783538818359375,\n    \"xq\": 2.4949960708618164,\n    \"xds\": 0.22334299981594086,\n    \"xqs\": 0.20599399507045746,\n    \"xdss\": 0.1731249988079071,\n    \"xqss\": 0.17355799674987793,\n    \"tds0\": 9.449932098388672,\n    \"tqs0\": 4.712385177612305,\n    \"tdss0\": 0.050953809171915054,\n    \"tqss0\": 0.028039054945111275,\n    \"x0sy\": 0.045430999249219894,\n    \"r0sy\": 0.0,\n    \"x2sy\": 0.15684400498867035,\n    \"r2sy\": 0.019142000004649162,\n    \"tag\": 9.047151565551758,\n    \"isat\": 3,\n    \"sg10\": 0.31088799238204956,\n    \"sg12\": 0.38123100996017456,\n    \"q_max\": 0.47999998927116394,\n    \"q_min\": -0.4099999964237213\n  },\n  \"retained_derived_attributes\": {\n    \"tds\": 0.8185750246047974,\n    \"tqs\": 0.38906797766685486,\n    \"tdss\": 0.03949699550867081,\n    \"tqss\": 0.023624001070857048\n  },\n  \"retained_element_attributes\": {\n    \"typ_id\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Generator Types.IntPrjfolder\\\\MCP RR Retest Type 20261201.TypSym\",\n    \"pgini\": 60.0,\n    \"qgini\": 5.0,\n    \"outserv\": 1\n  },\n  \"component_type\": \"synchronous_machine\"\n}\n\n{\"result\":\"{\\n  \\\"success\\\": true,\\n  \\\"applied\\\": true,\\n  \\\"type_created\\\": true,\\n  \\\"machine_created\\\": true,\\n  \\\"machine_type\\\": \\\"round_rotor\\\",\\n  \\\"seed\\\": 42,\\n  \\\"catalog_id\\\": \\\"evemtbench-synchronous-machines-table-13-v1\\\",\\n  \\\"source\\\": {\\n    \\\"title\\\": \\\"A simulation based dataset of faults and events for machine learning in power systems\\\",\\n    \\\"authors\\\": [\\n      \\\"Georg Kordowich\\\",\\n      \\\"Jonathan Loebel\\\",\\n      \\\"Julian Oelhaf\\\",\\n      \\\"Andreas Maier\\\",\\n      \\\"Siming Bayer\\\",\\n      \\\"Christian Bergler\\\",\\n      \\\"Johann Jaeger\\\"\\n    ],\\n    \\\"arxiv\\\": \\\"2608.19777\\\",\\n    \\\"year\\\": 2026,\\n    \\\"tables\\\": [\\n      13\\n    ]\\n  },\\n  \\\"affiliation\\\": \\\"Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)\\\",\\n  \\\"target\\\": {\\n    \\\"grid\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Network Model.IntPrjfolder\\\\\\\\Network Data.IntPrjfolder\\\\\\\\MCP Round Rotor Grid 20261011.ElmNet\\\",\\n    \\\"machine_name\\\": \\\"MCP RR Retest Gen 20261201\\\",\\n    \\\"type_name\\\": \\\"MCP RR Retest Type 20261201\\\",\\n    \\\"bus\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Network Model.IntPrjfolder\\\\\\\\Network Data.IntPrjfolder\\\\\\\\MCP Round Rotor Grid 20261011.ElmNet\\\\\\\\MCP Round Rotor Bus 10.5 20261011.ElmTerm\\\",\\n    \\\"active_power_mw\\\": 60.0,\\n    \\\"reactive_power_mvar\\\": 5.0,\\n    \\\"out_of_service\\\": true\\n  },\\n  \\\"equipment_folder\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Library.IntPrjfolder\\\\\\\\Equipment Type Library.IntPrjfolder\\\\\\\\Generator Types.IntPrjfolder\\\",\\n  \\\"item\\\": {\\n    \\\"name\\\": \\\"MCP RR Retest Type 20261201\\\",\\n    \\\"catalog_id\\\": \\\"evemtbench-synchronous-machines-table-13-v1\\\",\\n    \\\"source_tables\\\": [\\n      13\\n    ],\\n    \\\"machine_type\\\": \\\"round_rotor\\\",\\n    \\\"seed\\\": 42,\\n    \\\"parameters\\\": {\\n      \\\"rated_apparent_power_mva\\\": 100.0,\\n      \\\"rated_voltage_kv\\\": 10.5,\\n      \\\"rated_power_factor\\\": 0.838262,\\n      \\\"stator_resistance_pu\\\": 0.003318,\\n      \\\"leakage_reactance_pu\\\": 0.113511,\\n      \\\"xd_synchronous_pu\\\": 2.578354,\\n      \\\"xq_synchronous_pu\\\": 2.494996,\\n      \\\"xd_transient_pu\\\": 0.223343,\\n      \\\"xq_transient_pu\\\": 0.205994,\\n      \\\"xd_subtransient_pu\\\": 0.173125,\\n      \\\"xq_subtransient_pu\\\": 0.173558,\\n      \\\"td_transient_s\\\": 0.818575,\\n      \\\"tq_transient_s\\\": 0.389068,\\n      \\\"td_subtransient_s\\\": 0.039497,\\n      \\\"tq_subtransient_s\\\": 0.023624,\\n      \\\"zero_sequence_reactance_pu\\\": 0.045431,\\n      \\\"zero_sequence_resistance_pu\\\": 0.0,\\n      \\\"negative_sequence_reactance_pu\\\": 0.156844,\\n      \\\"negative_sequence_resistance_pu\\\": 0.019142,\\n      \\\"acceleration_time_constant_s\\\": 9.047152,\\n      \\\"saturation_mode\\\": 3,\\n      \\\"saturation_factor_1_0_pu\\\": 0.310888,\\n      \\\"saturation_factor_1_2_pu\\\": 0.381231,\\n      \\\"reactive_power_max_pu\\\": 0.48,\\n      \\\"reactive_power_min_pu\\\": -0.41\\n    },\\n    \\\"powerfactory_attributes\\\": {\\n      \\\"iturbo\\\": 1,\\n      \\\"sgn\\\": 100.0,\\n      \\\"ugn\\\": 10.5,\\n      \\\"cosn\\\": 0.838262,\\n      \\\"rstr\\\": 0.003318,\\n      \\\"xl\\\": 0.113511,\\n      \\\"xd\\\": 2.578354,\\n      \\\"xq\\\": 2.494996,\\n      \\\"xds\\\": 0.223343,\\n      \\\"xqs\\\": 0.205994,\\n      \\\"xdss\\\": 0.173125,\\n      \\\"xqss\\\": 0.173558,\\n      \\\"tds0\\\": 9.449931833771375,\\n      \\\"tqs0\\\": 4.712385330291173,\\n      \\\"tdss0\\\": 0.05095381066281589,\\n      \\\"tqss0\\\": 0.028039054702174493,\\n      \\\"x0sy\\\": 0.045431,\\n      \\\"r0sy\\\": 0.0,\\n      \\\"x2sy\\\": 0.156844,\\n      \\\"r2sy\\\": 0.019142,\\n      \\\"tag\\\": 9.047152,\\n      \\\"isat\\\": 3,\\n      \\\"sg10\\\": 0.310888,\\n      \\\"sg12\\\": 0.381231,\\n      \\\"q_max\\\": 0.48,\\n      \\\"q_min\\\": -0.41\\n    },\\n    \\\"powerfactory_derived_attributes\\\": {\\n      \\\"tds\\\": 0.818575,\\n      \\\"tqs\\\": 0.389068,\\n      \\\"tdss\\\": 0.039497,\\n      \\\"tqss\\\": 0.023624\\n    },\\n    \\\"full_name\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Library.IntPrjfolder\\\\\\\\Equipment Type Library.IntPrjfolder\\\\\\\\Generator Types.IntPrjfolder\\\\\\\\MCP RR Retest Type 20261201.TypSym\\\"\\n  },\\n  \\\"confirmation_required\\\": \\\"CREATE MCP RR Retest Gen 20261201 WITH MCP RR Retest Type 20261201 round_rotor 100MVA 10.5kV seed=42 grid=MCP Round Rotor Grid 20261011 bus=MCP Round Rotor Bus 10.5 20261011 p=60MW q=5Mvar out_of_service=1 plan=480d6fe201d7692baf6fc1861b7dda6f3728cf2f2df997d44782cc3c082e8785\\\",\\n  \\\"message\\\": \\\"Created TypSym 'MCP RR Retest Type 20261201' and connected ElmSym 'MCP RR Retest Gen 20261201'\\\",\\n  \\\"created_type\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Library.IntPrjfolder\\\\\\\\Equipment Type Library.IntPrjfolder\\\\\\\\Generator Types.IntPrjfolder\\\\\\\\MCP RR Retest Type 20261201.TypSym\\\",\\n  \\\"created_machine\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Network Model.IntPrjfolder\\\\\\\\Network Data.IntPrjfolder\\\\\\\\MCP Round Rotor Grid 20261011.ElmNet\\\\\\\\MCP RR Retest Gen 20261201.ElmSym\\\",\\n  \\\"retained_type_attributes\\\": {\\n    \\\"iturbo\\\": 1,\\n    \\\"sgn\\\": 100.0,\\n    \\\"ugn\\\": 10.5,\\n    \\\"cosn\\\": 0.8382620215415955,\\n    \\\"rstr\\\": 0.0033179998863488436,\\n    \\\"xl\\\": 0.113511,\\n    \\\"xd\\\": 2.5783538818359375,\\n    \\\"xq\\\": 2.4949960708618164,\\n    \\\"xds\\\": 0.22334299981594086,\\n    \\\"xqs\\\": 0.20599399507045746,\\n    \\\"xdss\\\": 0.1731249988079071,\\n    \\\"xqss\\\": 0.17355799674987793,\\n    \\\"tds0\\\": 9.449932098388672,\\n    \\\"tqs0\\\": 4.712385177612305,\\n    \\\"tdss0\\\": 0.050953809171915054,\\n    \\\"tqss0\\\": 0.028039054945111275,\\n    \\\"x0sy\\\": 0.045430999249219894,\\n    \\\"r0sy\\\": 0.0,\\n    \\\"x2sy\\\": 0.15684400498867035,\\n    \\\"r2sy\\\": 0.019142000004649162,\\n    \\\"tag\\\": 9.047151565551758,\\n    \\\"isat\\\": 3,\\n    \\\"sg10\\\": 0.31088799238204956,\\n    \\\"sg12\\\": 0.38123100996017456,\\n    \\\"q_max\\\": 0.47999998927116394,\\n    \\\"q_min\\\": -0.4099999964237213\\n  },\\n  \\\"retained_derived_attributes\\\": {\\n    \\\"tds\\\": 0.8185750246047974,\\n    \\\"tqs\\\": 0.38906797766685486,\\n    \\\"tdss\\\": 0.03949699550867081,\\n    \\\"tqss\\\": 0.023624001070857048\\n  },\\n  \\\"retained_element_attributes\\\": {\\n    \\\"typ_id\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Library.IntPrjfolder\\\\\\\\Equipment Type Library.IntPrjfolder\\\\\\\\Generator Types.IntPrjfolder\\\\\\\\MCP RR Retest Type 20261201.TypSym\\\",\\n    \\\"pgini\\\": 60.0,\\n    \\\"qgini\\\": 5.0,\\n    \\\"outserv\\\": 1\\n  },\\n  \\\"component_type\\\": \\\"synchronous_machine\\\"\\n}\"}",
+      "response": {
+        "success": true,
+        "applied": true,
+        "type_created": true,
+        "machine_created": true,
+        "machine_type": "round_rotor",
+        "seed": 42,
+        "catalog_id": "evemtbench-synchronous-machines-table-13-v1",
+        "source": {
+          "title": "A simulation based dataset of faults and events for machine learning in power systems",
+          "authors": [
+            "Georg Kordowich",
+            "Jonathan Loebel",
+            "Julian Oelhaf",
+            "Andreas Maier",
+            "Siming Bayer",
+            "Christian Bergler",
+            "Johann Jaeger"
+          ],
+          "arxiv": "2608.19777",
+          "year": 2026,
+          "tables": [
+            13
+          ]
+        },
+        "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
+        "target": {
+          "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet",
+          "machine_name": "MCP RR Retest Gen 20261201",
+          "type_name": "MCP RR Retest Type 20261201",
+          "bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet\\MCP Round Rotor Bus 10.5 20261011.ElmTerm",
+          "active_power_mw": 60.0,
+          "reactive_power_mvar": 5.0,
+          "out_of_service": true
+        },
+        "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Generator Types.IntPrjfolder",
+        "item": {
+          "name": "MCP RR Retest Type 20261201",
+          "catalog_id": "evemtbench-synchronous-machines-table-13-v1",
+          "source_tables": [
+            13
+          ],
+          "machine_type": "round_rotor",
+          "seed": 42,
+          "parameters": {
+            "rated_apparent_power_mva": 100.0,
+            "rated_voltage_kv": 10.5,
+            "rated_power_factor": 0.838262,
+            "stator_resistance_pu": 0.003318,
+            "leakage_reactance_pu": 0.113511,
+            "xd_synchronous_pu": 2.578354,
+            "xq_synchronous_pu": 2.494996,
+            "xd_transient_pu": 0.223343,
+            "xq_transient_pu": 0.205994,
+            "xd_subtransient_pu": 0.173125,
+            "xq_subtransient_pu": 0.173558,
+            "td_transient_s": 0.818575,
+            "tq_transient_s": 0.389068,
+            "td_subtransient_s": 0.039497,
+            "tq_subtransient_s": 0.023624,
+            "zero_sequence_reactance_pu": 0.045431,
+            "zero_sequence_resistance_pu": 0.0,
+            "negative_sequence_reactance_pu": 0.156844,
+            "negative_sequence_resistance_pu": 0.019142,
+            "acceleration_time_constant_s": 9.047152,
+            "saturation_mode": 3,
+            "saturation_factor_1_0_pu": 0.310888,
+            "saturation_factor_1_2_pu": 0.381231,
+            "reactive_power_max_pu": 0.48,
+            "reactive_power_min_pu": -0.41
+          },
+          "powerfactory_attributes": {
+            "iturbo": 1,
+            "sgn": 100.0,
+            "ugn": 10.5,
+            "cosn": 0.838262,
+            "rstr": 0.003318,
+            "xl": 0.113511,
+            "xd": 2.578354,
+            "xq": 2.494996,
+            "xds": 0.223343,
+            "xqs": 0.205994,
+            "xdss": 0.173125,
+            "xqss": 0.173558,
+            "tds0": 9.449931833771375,
+            "tqs0": 4.712385330291173,
+            "tdss0": 0.05095381066281589,
+            "tqss0": 0.028039054702174493,
+            "x0sy": 0.045431,
+            "r0sy": 0.0,
+            "x2sy": 0.156844,
+            "r2sy": 0.019142,
+            "tag": 9.047152,
+            "isat": 3,
+            "sg10": 0.310888,
+            "sg12": 0.381231,
+            "q_max": 0.48,
+            "q_min": -0.41
+          },
+          "powerfactory_derived_attributes": {
+            "tds": 0.818575,
+            "tqs": 0.389068,
+            "tdss": 0.039497,
+            "tqss": 0.023624
+          },
+          "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Generator Types.IntPrjfolder\\MCP RR Retest Type 20261201.TypSym"
+        },
+        "confirmation_required": "CREATE MCP RR Retest Gen 20261201 WITH MCP RR Retest Type 20261201 round_rotor 100MVA 10.5kV seed=42 grid=MCP Round Rotor Grid 20261011 bus=MCP Round Rotor Bus 10.5 20261011 p=60MW q=5Mvar out_of_service=1 plan=480d6fe201d7692baf6fc1861b7dda6f3728cf2f2df997d44782cc3c082e8785",
+        "message": "Created TypSym 'MCP RR Retest Type 20261201' and connected ElmSym 'MCP RR Retest Gen 20261201'",
+        "created_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Generator Types.IntPrjfolder\\MCP RR Retest Type 20261201.TypSym",
+        "created_machine": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet\\MCP RR Retest Gen 20261201.ElmSym",
+        "retained_type_attributes": {
+          "iturbo": 1,
+          "sgn": 100.0,
+          "ugn": 10.5,
+          "cosn": 0.8382620215415955,
+          "rstr": 0.0033179998863488436,
+          "xl": 0.113511,
+          "xd": 2.5783538818359375,
+          "xq": 2.4949960708618164,
+          "xds": 0.22334299981594086,
+          "xqs": 0.20599399507045746,
+          "xdss": 0.1731249988079071,
+          "xqss": 0.17355799674987793,
+          "tds0": 9.449932098388672,
+          "tqs0": 4.712385177612305,
+          "tdss0": 0.050953809171915054,
+          "tqss0": 0.028039054945111275,
+          "x0sy": 0.045430999249219894,
+          "r0sy": 0.0,
+          "x2sy": 0.15684400498867035,
+          "r2sy": 0.019142000004649162,
+          "tag": 9.047151565551758,
+          "isat": 3,
+          "sg10": 0.31088799238204956,
+          "sg12": 0.38123100996017456,
+          "q_max": 0.47999998927116394,
+          "q_min": -0.4099999964237213
+        },
+        "retained_derived_attributes": {
+          "tds": 0.8185750246047974,
+          "tqs": 0.38906797766685486,
+          "tdss": 0.03949699550867081,
+          "tqss": 0.023624001070857048
+        },
+        "retained_element_attributes": {
+          "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Generator Types.IntPrjfolder\\MCP RR Retest Type 20261201.TypSym",
+          "pgini": 60.0,
+          "qgini": 5.0,
+          "outserv": 1
+        },
+        "component_type": "synchronous_machine"
+      }
+    },
+    "new_type_readback": {
+      "source_path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796133833362-copilot-tool-output-5edbbc0d880848089fb3b98eece60919.txt",
+      "original_decoded_bytes_sha256": "6f51dc93f16b484c2fd6fd37597b39e539ea7a9e8208f6989c14b62ad6e6e165",
+      "decoded_utf8": "{\n  \"success\": true,\n  \"query\": \"MCP RR Retest Type 20261201.TypSym\",\n  \"variables\": [\n    \"loc_name\",\n    \"iturbo\",\n    \"sgn\",\n    \"ugn\",\n    \"cosn\",\n    \"xd\",\n    \"xq\",\n    \"xds\",\n    \"xqs\",\n    \"xdss\",\n    \"xqss\",\n    \"xl\",\n    \"tds0\",\n    \"tqs0\",\n    \"tdss0\",\n    \"tqss0\",\n    \"tds\",\n    \"tqs\",\n    \"tdss\",\n    \"tqss\"\n  ],\n  \"total_count\": 1,\n  \"returned_count\": 1,\n  \"results\": [\n    {\n      \"name\": \"MCP RR Retest Type 20261201\",\n      \"class_name\": \"TypSym\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Generator Types.IntPrjfolder\\\\MCP RR Retest Type 20261201.TypSym\",\n      \"values\": {\n        \"loc_name\": \"MCP RR Retest Type 20261201\",\n        \"iturbo\": 1,\n        \"sgn\": 100.0,\n        \"ugn\": 10.5,\n        \"cosn\": 0.8382620215415955,\n        \"xd\": 2.5783538818359375,\n        \"xq\": 2.4949960708618164,\n        \"xds\": 0.22334299981594086,\n        \"xqs\": 0.20599399507045746,\n        \"xdss\": 0.1731249988079071,\n        \"xqss\": 0.17355799674987793,\n        \"xl\": 0.113511,\n        \"tds0\": 9.449932098388672,\n        \"tqs0\": 4.712385177612305,\n        \"tdss0\": 0.050953809171915054,\n        \"tqss0\": 0.028039054945111275,\n        \"tds\": 0.8185750246047974,\n        \"tqs\": 0.38906797766685486,\n        \"tdss\": 0.03949699550867081,\n        \"tqss\": 0.023624001070857048\n      },\n      \"metadata\": {\n        \"loc_name\": {\n          \"type\": 7,\n          \"unit\": \" \",\n          \"description\": \"Name\"\n        },\n        \"iturbo\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Rotor type\"\n        },\n        \"sgn\": {\n          \"type\": 2,\n          \"unit\": \"MVA\",\n          \"description\": \"Rated apparent power\"\n        },\n        \"ugn\": {\n          \"type\": 2,\n          \"unit\": \"kV\",\n          \"description\": \"Rated voltage\"\n        },\n        \"cosn\": {\n          \"type\": 2,\n          \"unit\": \" \",\n          \"description\": \"Rated power factor\"\n        },\n        \"xd\": {\n          \"type\": 2,\n          \"unit\": \"p.u.\",\n          \"description\": \"Synchronous reactances: xd\"\n        },\n        \"xq\": {\n          \"type\": 2,\n          \"unit\": \"p.u.\",\n          \"description\": \"Synchronous reactances: xq\"\n        },\n        \"xds\": {\n          \"type\": 2,\n          \"unit\": \"p.u.\",\n          \"description\": \"Transient reactances: xd'\"\n        },\n        \"xqs\": {\n          \"type\": 2,\n          \"unit\": \"p.u.\",\n          \"description\": \"Transient reactances: xq'\"\n        },\n        \"xdss\": {\n          \"type\": 2,\n          \"unit\": \"p.u.\",\n          \"description\": \"Subtransient reactances: xd''\"\n        },\n        \"xqss\": {\n          \"type\": 2,\n          \"unit\": \"p.u.\",\n          \"description\": \"Subtransient reactances: xq''\"\n        },\n        \"xl\": {\n          \"type\": 2,\n          \"unit\": \"p.u.\",\n          \"description\": \"Stator parameters: xl\"\n        },\n        \"tds0\": {\n          \"type\": 2,\n          \"unit\": \"s\",\n          \"description\": \"Transient time constants: Td0'\"\n        },\n        \"tqs0\": {\n          \"type\": 2,\n          \"unit\": \"s\",\n          \"description\": \"Transient time constants: Tq0'\"\n        },\n        \"tdss0\": {\n          \"type\": 2,\n          \"unit\": \"s\",\n          \"description\": \"Subtransient time constants: Td0''\"\n        },\n        \"tqss0\": {\n          \"type\": 2,\n          \"unit\": \"s\",\n          \"description\": \"Subtransient time constants: Tq0''\"\n        },\n        \"tds\": {\n          \"type\": 2,\n          \"unit\": \"s\",\n          \"description\": \"Transient time constants: Td'\"\n        },\n        \"tqs\": {\n          \"type\": 2,\n          \"unit\": \"s\",\n          \"description\": \"Transient time constants: Tq'\"\n        },\n        \"tdss\": {\n          \"type\": 2,\n          \"unit\": \"s\",\n          \"description\": \"Subtransient time constants: Td''\"\n        },\n        \"tqss\": {\n          \"type\": 2,\n          \"unit\": \"s\",\n          \"description\": \"Subtransient time constants: Tq''\"\n        }\n      }\n    }\n  ]\n}\n\n{\"result\":\"{\\n  \\\"success\\\": true,\\n  \\\"query\\\": \\\"MCP RR Retest Type 20261201.TypSym\\\",\\n  \\\"variables\\\": [\\n    \\\"loc_name\\\",\\n    \\\"iturbo\\\",\\n    \\\"sgn\\\",\\n    \\\"ugn\\\",\\n    \\\"cosn\\\",\\n    \\\"xd\\\",\\n    \\\"xq\\\",\\n    \\\"xds\\\",\\n    \\\"xqs\\\",\\n    \\\"xdss\\\",\\n    \\\"xqss\\\",\\n    \\\"xl\\\",\\n    \\\"tds0\\\",\\n    \\\"tqs0\\\",\\n    \\\"tdss0\\\",\\n    \\\"tqss0\\\",\\n    \\\"tds\\\",\\n    \\\"tqs\\\",\\n    \\\"tdss\\\",\\n    \\\"tqss\\\"\\n  ],\\n  \\\"total_count\\\": 1,\\n  \\\"returned_count\\\": 1,\\n  \\\"results\\\": [\\n    {\\n      \\\"name\\\": \\\"MCP RR Retest Type 20261201\\\",\\n      \\\"class_name\\\": \\\"TypSym\\\",\\n      \\\"full_name\\\": \\\"\\\\\\\\<user>.IntUser\\\\\\\\test.IntPrj\\\\\\\\Library.IntPrjfolder\\\\\\\\Equipment Type Library.IntPrjfolder\\\\\\\\Generator Types.IntPrjfolder\\\\\\\\MCP RR Retest Type 20261201.TypSym\\\",\\n      \\\"values\\\": {\\n        \\\"loc_name\\\": \\\"MCP RR Retest Type 20261201\\\",\\n        \\\"iturbo\\\": 1,\\n        \\\"sgn\\\": 100.0,\\n        \\\"ugn\\\": 10.5,\\n        \\\"cosn\\\": 0.8382620215415955,\\n        \\\"xd\\\": 2.5783538818359375,\\n        \\\"xq\\\": 2.4949960708618164,\\n        \\\"xds\\\": 0.22334299981594086,\\n        \\\"xqs\\\": 0.20599399507045746,\\n        \\\"xdss\\\": 0.1731249988079071,\\n        \\\"xqss\\\": 0.17355799674987793,\\n        \\\"xl\\\": 0.113511,\\n        \\\"tds0\\\": 9.449932098388672,\\n        \\\"tqs0\\\": 4.712385177612305,\\n        \\\"tdss0\\\": 0.050953809171915054,\\n        \\\"tqss0\\\": 0.028039054945111275,\\n        \\\"tds\\\": 0.8185750246047974,\\n        \\\"tqs\\\": 0.38906797766685486,\\n        \\\"tdss\\\": 0.03949699550867081,\\n        \\\"tqss\\\": 0.023624001070857048\\n      },\\n      \\\"metadata\\\": {\\n        \\\"loc_name\\\": {\\n          \\\"type\\\": 7,\\n          \\\"unit\\\": \\\" \\\",\\n          \\\"description\\\": \\\"Name\\\"\\n        },\\n        \\\"iturbo\\\": {\\n          \\\"type\\\": 0,\\n          \\\"unit\\\": \\\" \\\",\\n          \\\"description\\\": \\\"Rotor type\\\"\\n        },\\n        \\\"sgn\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"MVA\\\",\\n          \\\"description\\\": \\\"Rated apparent power\\\"\\n        },\\n        \\\"ugn\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"kV\\\",\\n          \\\"description\\\": \\\"Rated voltage\\\"\\n        },\\n        \\\"cosn\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\" \\\",\\n          \\\"description\\\": \\\"Rated power factor\\\"\\n        },\\n        \\\"xd\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"p.u.\\\",\\n          \\\"description\\\": \\\"Synchronous reactances: xd\\\"\\n        },\\n        \\\"xq\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"p.u.\\\",\\n          \\\"description\\\": \\\"Synchronous reactances: xq\\\"\\n        },\\n        \\\"xds\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"p.u.\\\",\\n          \\\"description\\\": \\\"Transient reactances: xd'\\\"\\n        },\\n        \\\"xqs\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"p.u.\\\",\\n          \\\"description\\\": \\\"Transient reactances: xq'\\\"\\n        },\\n        \\\"xdss\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"p.u.\\\",\\n          \\\"description\\\": \\\"Subtransient reactances: xd''\\\"\\n        },\\n        \\\"xqss\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"p.u.\\\",\\n          \\\"description\\\": \\\"Subtransient reactances: xq''\\\"\\n        },\\n        \\\"xl\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"p.u.\\\",\\n          \\\"description\\\": \\\"Stator parameters: xl\\\"\\n        },\\n        \\\"tds0\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"s\\\",\\n          \\\"description\\\": \\\"Transient time constants: Td0'\\\"\\n        },\\n        \\\"tqs0\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"s\\\",\\n          \\\"description\\\": \\\"Transient time constants: Tq0'\\\"\\n        },\\n        \\\"tdss0\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"s\\\",\\n          \\\"description\\\": \\\"Subtransient time constants: Td0''\\\"\\n        },\\n        \\\"tqss0\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"s\\\",\\n          \\\"description\\\": \\\"Subtransient time constants: Tq0''\\\"\\n        },\\n        \\\"tds\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"s\\\",\\n          \\\"description\\\": \\\"Transient time constants: Td'\\\"\\n        },\\n        \\\"tqs\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"s\\\",\\n          \\\"description\\\": \\\"Transient time constants: Tq'\\\"\\n        },\\n        \\\"tdss\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"s\\\",\\n          \\\"description\\\": \\\"Subtransient time constants: Td''\\\"\\n        },\\n        \\\"tqss\\\": {\\n          \\\"type\\\": 2,\\n          \\\"unit\\\": \\\"s\\\",\\n          \\\"description\\\": \\\"Subtransient time constants: Tq''\\\"\\n        }\\n      }\\n    }\\n  ]\\n}\"}",
+      "response": {
+        "success": true,
+        "query": "MCP RR Retest Type 20261201.TypSym",
+        "variables": [
+          "loc_name",
+          "iturbo",
+          "sgn",
+          "ugn",
+          "cosn",
+          "xd",
+          "xq",
+          "xds",
+          "xqs",
+          "xdss",
+          "xqss",
+          "xl",
+          "tds0",
+          "tqs0",
+          "tdss0",
+          "tqss0",
+          "tds",
+          "tqs",
+          "tdss",
+          "tqss"
+        ],
+        "total_count": 1,
+        "returned_count": 1,
+        "results": [
+          {
+            "name": "MCP RR Retest Type 20261201",
+            "class_name": "TypSym",
+            "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Generator Types.IntPrjfolder\\MCP RR Retest Type 20261201.TypSym",
+            "values": {
+              "loc_name": "MCP RR Retest Type 20261201",
+              "iturbo": 1,
+              "sgn": 100.0,
+              "ugn": 10.5,
+              "cosn": 0.8382620215415955,
+              "xd": 2.5783538818359375,
+              "xq": 2.4949960708618164,
+              "xds": 0.22334299981594086,
+              "xqs": 0.20599399507045746,
+              "xdss": 0.1731249988079071,
+              "xqss": 0.17355799674987793,
+              "xl": 0.113511,
+              "tds0": 9.449932098388672,
+              "tqs0": 4.712385177612305,
+              "tdss0": 0.050953809171915054,
+              "tqss0": 0.028039054945111275,
+              "tds": 0.8185750246047974,
+              "tqs": 0.38906797766685486,
+              "tdss": 0.03949699550867081,
+              "tqss": 0.023624001070857048
+            },
+            "metadata": {
+              "loc_name": {
+                "type": 7,
+                "unit": " ",
+                "description": "Name"
+              },
+              "iturbo": {
+                "type": 0,
+                "unit": " ",
+                "description": "Rotor type"
+              },
+              "sgn": {
+                "type": 2,
+                "unit": "MVA",
+                "description": "Rated apparent power"
+              },
+              "ugn": {
+                "type": 2,
+                "unit": "kV",
+                "description": "Rated voltage"
+              },
+              "cosn": {
+                "type": 2,
+                "unit": " ",
+                "description": "Rated power factor"
+              },
+              "xd": {
+                "type": 2,
+                "unit": "p.u.",
+                "description": "Synchronous reactances: xd"
+              },
+              "xq": {
+                "type": 2,
+                "unit": "p.u.",
+                "description": "Synchronous reactances: xq"
+              },
+              "xds": {
+                "type": 2,
+                "unit": "p.u.",
+                "description": "Transient reactances: xd'"
+              },
+              "xqs": {
+                "type": 2,
+                "unit": "p.u.",
+                "description": "Transient reactances: xq'"
+              },
+              "xdss": {
+                "type": 2,
+                "unit": "p.u.",
+                "description": "Subtransient reactances: xd''"
+              },
+              "xqss": {
+                "type": 2,
+                "unit": "p.u.",
+                "description": "Subtransient reactances: xq''"
+              },
+              "xl": {
+                "type": 2,
+                "unit": "p.u.",
+                "description": "Stator parameters: xl"
+              },
+              "tds0": {
+                "type": 2,
+                "unit": "s",
+                "description": "Transient time constants: Td0'"
+              },
+              "tqs0": {
+                "type": 2,
+                "unit": "s",
+                "description": "Transient time constants: Tq0'"
+              },
+              "tdss0": {
+                "type": 2,
+                "unit": "s",
+                "description": "Subtransient time constants: Td0''"
+              },
+              "tqss0": {
+                "type": 2,
+                "unit": "s",
+                "description": "Subtransient time constants: Tq0''"
+              },
+              "tds": {
+                "type": 2,
+                "unit": "s",
+                "description": "Transient time constants: Td'"
+              },
+              "tqs": {
+                "type": 2,
+                "unit": "s",
+                "description": "Transient time constants: Tq'"
+              },
+              "tdss": {
+                "type": 2,
+                "unit": "s",
+                "description": "Subtransient time constants: Td''"
+              },
+              "tqss": {
+                "type": 2,
+                "unit": "s",
+                "description": "Subtransient time constants: Tq''"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "capture_gaps": [
+    "Activation/project/case responses, destination grid/bus queries and values, unused-name checks, baseline before/after type/generator responses, new-machine readback, and final destination rereads were returned inline but not saved by the tools to local output files. Not reconstructed here; see conversation for complete inline outputs."
+  ],
+  "locally_calculated_comparisons": {
+    "checks": [
+      {
+        "retained_vs_preview_difference": 2.4604797310701088e-08,
+        "retained_vs_preview": "PASS",
+        "writable_attribute": "tds0",
+        "prediction_difference": 3.515706226142612e-08,
+        "prediction_vs_retained": "PASS",
+        "writable_vs_preview": "PASS",
+        "writable_difference": 2.646172951870085e-07,
+        "retained": 0.8185750246047974,
+        "derived_attribute": "tds",
+        "formula": "tds0 * xds / xd",
+        "predicted": 0.8185750597618596,
+        "writable_retained": 9.449932098388672,
+        "preview_expected": 0.818575,
+        "writable_preview_expected": 9.449931833771377
+      },
+      {
+        "retained_vs_preview_difference": 2.2333145166530954e-08,
+        "retained_vs_preview": "PASS",
+        "writable_attribute": "tqs0",
+        "prediction_difference": 1.0633199098997181e-08,
+        "prediction_vs_retained": "PASS",
+        "writable_vs_preview": "PASS",
+        "writable_difference": 1.5267886865899527e-07,
+        "retained": 0.38906797766685486,
+        "derived_attribute": "tqs",
+        "formula": "tqs0 * xqs / xq",
+        "predicted": 0.38906796703365576,
+        "writable_retained": 4.712385177612305,
+        "preview_expected": 0.389068,
+        "writable_preview_expected": 4.712385330291173
+      },
+      {
+        "retained_vs_preview_difference": 4.491329190503546e-09,
+        "retained_vs_preview": "PASS",
+        "writable_attribute": "tdss0",
+        "prediction_difference": 3.0962368988141087e-09,
+        "prediction_vs_retained": "PASS",
+        "writable_vs_preview": "PASS",
+        "writable_difference": 1.4909008333452434e-09,
+        "retained": 0.03949699550867081,
+        "derived_attribute": "tdss",
+        "formula": "tdss0 * xdss / xds",
+        "predicted": 0.039496998604907706,
+        "writable_retained": 0.050953809171915054,
+        "preview_expected": 0.039497,
+        "writable_preview_expected": 0.05095381066281589
+      },
+      {
+        "retained_vs_preview_difference": 1.0708570488682234e-09,
+        "retained_vs_preview": "PASS",
+        "writable_attribute": "tqss0",
+        "prediction_difference": 7.432320384137547e-10,
+        "prediction_vs_retained": "PASS",
+        "writable_vs_preview": "PASS",
+        "writable_difference": 2.429367818024275e-10,
+        "retained": 0.023624001070857048,
+        "derived_attribute": "tqss",
+        "formula": "tqss0 * xqss / xqs",
+        "predicted": 0.02362400032762501,
+        "writable_retained": 0.028039054945111275,
+        "preview_expected": 0.023624,
+        "writable_preview_expected": 0.028039054702174493
+      }
+    ],
+    "tolerance": "abs(a-b) <= max(1e-6, 1e-4*max(abs(a),abs(b)))"
+  },
+  "supplied_json_sha256": "bbb6ff0d1e875baf2b6a298afd4b4a35c3b4502837f99a75344d65d5cee92c5e",
+  "archive_transformation": "Base64 decoded to readable sanitized UTF-8 and parsed responses; user/share/host paths replaced with placeholders. Original hashes are historical, not sanitized-byte hashes. Verification summaries are compiled claims; capture gaps remain disclosed."
+}

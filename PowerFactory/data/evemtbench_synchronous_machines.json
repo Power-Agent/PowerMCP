@@ -90,7 +90,7 @@
   "powerfactory": {
     "type_class": "TypSym",
     "element_class": "ElmSym",
-    "status": "round-rotor attributes inspected on PowerFactory 2026 SP1; corrected open-circuit time-input mapping awaits creation retest; salient-pole creation remains disabled because Table 13 omits xq transient data",
+    "status": "round-rotor corrected open-circuit inputs and derived short-circuit time constants passed unified-creator creation/readback in FT-39 for 100 MVA, 10.5 kV, seed 42 on a 50 Hz grid; no dynamic simulation or general sampled-domain validation; salient-pole creation remains disabled because Table 13 omits xq transient data",
     "rotor_mode": {
       "round_rotor": 1,
       "salient_pole": 0

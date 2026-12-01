@@ -1,0 +1,72 @@
+FT-39: Fresh unified-creator corrected round-rotor time-constant retest
+Date: 1 December 2026
+Classification: compiled contributor capture, not a continuous raw tool log
+
+Sources supplied: Lab assistant transcript and a JSON text attachment describing
+pf-round-rotor-creator-retest-20261201-151105-b8e184cd.json. The attachment embeds
+three complete saved tool outputs as Base64 UTF-8: preview, creation and new-type
+readback. Those three were decoded, their duplicate result wrappers checked
+against the leading response, sanitized and archived as readable text plus
+parsed response objects. No Base64 payload is retained to conceal private paths.
+Original Lab files have not been modified.
+
+SHA-256 of the supplied JSON text attachment (not an attestation of the original
+Lab file's exact bytes):
+bbb6ff0d1e875baf2b6a298afd4b4a35c3b4502837f99a75344d65d5cee92c5e
+Each archived saved-output entry includes a historical hash of its original
+decoded bytes. These are not hashes of the sanitized archive. The decoder at
+scripts/decode_round_rotor_capture.py reproduces the transformation without
+importing PowerFactory, writing files or changing numeric results. Accounts,
+personal user/share segments and lab hosts become <user>/<lab-host> placeholders.
+
+Retest request:
+- Component: synchronous_machine; machine_type: round_rotor
+- Rating: 100 MVA, derived rated voltage 10.5 kV; seed: 42
+- New type: MCP RR Retest Type 20261201
+- New machine: MCP RR Retest Gen 20261201
+- Existing grid: MCP Round Rotor Grid 20261011 (50 Hz)
+- Existing bus: MCP Round Rotor Bus 10.5 20261011 (10.5 kV, outserv=1)
+- Requested machine P/Q: 60 MW / 5 Mvar; out_of_service=true
+
+The first preflight stopped because the original prompt unnecessarily required
+an in-service bus. The follow-up explicitly authorized creation/readback at the
+existing out-of-service bus without changing it. The assistant reverified the
+project/case, destinations and unused names, then requested one fresh preview
+and one exact confirmation inside parameters.confirmation. Complete preview
+flags are success=true with applied/type_created/machine_created=false; complete
+creation flags are all true. Confirmation strings match. The complete type
+readback matches the created type's exact path and reports no attribute errors.
+
+Twelve numerical comparisons passed, relative tolerance 1e-4 and absolute 1e-6 s:
+1. Retained writable tds0/tqs0/tdss0/tqss0 versus preview open-circuit inputs.
+2. Retained derived tds/tqs/tdss/tqss versus sampled source short-circuit times.
+3. Derived values versus retained open-circuit/reactance-ratio predictions:
+   tds0*xds/xd, tqs0*xqs/xq, tdss0*xdss/xds, tqss0*xqss/xqs.
+
+Derived       Prediction (s)       Retained (s)        Preview/source (s)
+tds           0.818575059762       0.818575024605       0.818575
+tqs           0.389067967034       0.389067977667       0.389068
+tdss          0.039496998605       0.039496995509       0.039497
+tqss          0.023624000328       0.023624001071       0.023624
+
+The complete creation response also retains type assignment, pgini=60 MW,
+qgini=5 Mvar and outserv=1. The machine and type were intentionally retained;
+no cleanup or successful failure-path rollback is claimed.
+
+Capture limits are explicit in the JSON: activation/project/case responses,
+destination and name checks, separate new-machine readback, before/after old
+type/generator baseline, and final destination reads were inline only and are
+not archived as complete raw payloads. The verification_summary reports the
+bus/frequency/baseline unchanged and expected bus connection, but these are
+compiled contributor claims, not independently preserved raw readback evidence.
+The three archived complete responses independently support creation flags,
+type identity/values, machine attributes retained by the creator and all twelve
+time-constant comparisons. Local arithmetic/export commands initially failed
+on response-wrapper parsing and PowerShell object indexing; corrected extraction
+and arithmetic succeeded. Those capture failures are not creator failures.
+
+Scope: one fresh corrected-creator type/machine case. No PowerFactory load flow,
+short-circuit calculation, RMS/EMT or other dynamic simulation was performed.
+No operating-point feasibility, dynamic accuracy, all-seed/rating/frequency
+coverage, salient-pole mapping, cleanup or rollback behavior is validated here.
+No creator electrical parameters, algorithms or supported modes change.
