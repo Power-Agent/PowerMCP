@@ -2,11 +2,21 @@
 
 import json
 import math
+import sys
 
 import numpy as np
+import pandas as pd
 import pytest
 
-from PyPSA.pypsa_mcp import _to_serializable
+from powermcp.registry import TOOLS
+
+_PYPSA_DIR = str(TOOLS["pypsa"].resolve_server_dir())
+if _PYPSA_DIR not in sys.path:
+    sys.path.insert(0, _PYPSA_DIR)
+
+import pypsa_mcp  # noqa: E402
+
+_to_serializable = pypsa_mcp._to_serializable
 
 
 @pytest.mark.parametrize(
@@ -71,3 +81,16 @@ def test_finite_values_and_nulls_keep_their_types():
     assert isinstance(converted["count"], int)
     assert math.isfinite(converted["negative"])
     json.dumps(converted, allow_nan=False)
+
+
+def test_pandas_series_and_index_are_recursively_converted():
+    series = pd.Series([1.5, np.inf, -np.inf, np.nan])
+    index = pd.Index([1.0, np.nan, np.inf])
+
+    converted_series = _to_serializable(series)
+    converted_index = _to_serializable(index)
+
+    assert converted_series == [1.5, "Infinity", "-Infinity", "NaN"]
+    assert converted_index == [1.0, "NaN", "Infinity"]
+    json.dumps(converted_series, allow_nan=False)
+    json.dumps(converted_index, allow_nan=False)
