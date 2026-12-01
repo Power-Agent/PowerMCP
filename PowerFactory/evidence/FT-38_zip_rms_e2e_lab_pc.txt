@@ -14,8 +14,8 @@ Archived complete artifacts:
 - scripts/FT-38_mcp_creation_prompt.txt: staged creation prompt, including nested
   parameters.confirmation; supplemental run instructions appear below.
 
-Only the account identifier is replaced with LAB_USER in archived JSON/scripts
-and prompt. JSON field values, all samples and historical hashes are otherwise
+Account identifiers and personal share segments use <user>; network hosts use
+<lab-host>. JSON field values, all samples and historical hashes are otherwise
 preserved; repository files use normalized text line endings. capture_text is
 preserved as a JSON string, with the same account substitution. Separate capture
 and state match the corresponding embedded content; final state differs only by
@@ -77,8 +77,9 @@ Failures preceding success are disclosed, not counted as passing evidence:
 This record archives the successful complete evidence set, not the earlier raw
 failure files. No passing claim is inferred from those earlier attempts.
 
-Rerun (adapt LAB_USER and helper REPO path first): place both Python scripts
-together, stop MCP, activate test / Case 1, run PHASE=prepare in interactive
+Rerun (adapt <user> first): keep both Python scripts in the repository's
+PowerFactory/evidence/scripts directory; the helper derives REPO from __file__.
+Stop MCP, activate test / Case 1, run PHASE=prepare in interactive
 ComPython. Use the archived MCP prompt with the new state, exact nested token,
 and complete capture. Stop MCP, reopen interactive PF, select PHASE=run and
 execute once. Preserve state/capture/results before a new attempt; never reuse

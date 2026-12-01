@@ -13,14 +13,14 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-PROJECT = "\\LAB_USER.IntUser\\test.IntPrj"
+PROJECT = "\\<user>.IntUser\\test.IntPrj"
 SOURCE_NAME = "MCP ZIP Load Type Integration 01"
 SOURCE_PATH = (PROJECT + "\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder"
                "\\Load Types.IntPrjfolder\\" + SOURCE_NAME + ".TypLod")
 FIELDS = ("aP", "bP", "cP", "aQ", "bQ", "cQ", "kpu0", "kpu1", "kpu",
           "kqu0", "kqu1", "kqu", "loddy", "i_nln", "t1", "tpf", "tqf",
           "tpu", "tqu", "kpf", "kqf")
-REPO = Path(r"Z:\Studenten\KrishnaPoyil\PowerMCP-tests-layout")
+REPO = Path(__file__).resolve().parents[3]
 P0, Q0 = 1.0, 0.4
 DT, STOP = .01, 5.0
 WINDOWS = (("before", .5, .9), ("dip", 2., 2.8), ("recovered", 4., 4.8))

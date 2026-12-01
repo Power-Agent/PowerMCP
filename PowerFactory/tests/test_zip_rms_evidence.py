@@ -5,6 +5,7 @@ import importlib.util
 import inspect
 import json
 import math
+import re
 import sys
 import tempfile
 import unittest
@@ -19,6 +20,26 @@ SPEC.loader.exec_module(probe)
 
 
 class RmsZipEvidenceTest(unittest.TestCase):
+    def test_evidence_paths_are_sanitized_and_scripts_are_portable(self):
+        # Check both ordinary paths and JSON-escaped paths, including embedded text.
+        private_path = re.compile(r'[A-Za-z]:[\\/]+(?:Studenten|Users)[\\/]+(?!<user>)[^\\/"\s]+')
+        for path in EVIDENCE.rglob("*"):
+            if path.suffix not in (".json", ".txt", ".py"):
+                continue
+            text = path.read_text(encoding="utf-8")
+            self.assertNotRegex(text, private_path, str(path))
+            self.assertNotIn("LAB_" + "USER", text, str(path))
+            self.assertNotIn("ic84" + "yhos", text, str(path))
+        final = json.loads((EVIDENCE / "FT-38_zip_rms_e2e_state_lab_pc.json").read_text(encoding="utf-8"))
+        self.assertTrue(final["result_file"].startswith("\\\\<lab-host>\\"))
+        self.assertIn("\\<user>\\", final["result_file"])
+        e2e = self.load_e2e()
+        self.assertEqual(e2e.h.REPO, EVIDENCE.parents[1])
+        self.assertIn("<user>", e2e.h.PROJECT)
+        self.assertTrue((EVIDENCE / "FT-38_zip_rms_e2e_lab_pc.txt").is_file())
+        self.assertNotIn("0127", e2e.__doc__)
+        self.assertIn("FT-38_zip_rms_e2e_lab_pc.txt", e2e.__doc__)
+
     def load_e2e(self):
         modules = []
         for label, filename in (("ft38_helper", "lab_zip_rms_multiseed_check.py"),

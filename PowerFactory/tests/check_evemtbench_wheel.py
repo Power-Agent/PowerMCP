@@ -98,6 +98,8 @@ for label in component_types:
             raise SystemExit("installed-wheel transformer listing omitted partial zero-sequence discovery")
         if result["partial_table_10_mapping"].get("nominal_frequencies_hz") != [50.0, 60.0]:
             raise SystemExit("installed-wheel transformer listing omitted 50/60 Hz equivalent support")
+        if result["partial_table_10_mapping"].get("nominal_frequency_hz") != 60.0:
+            raise SystemExit("installed-wheel transformer listing omitted the legacy 60 Hz scalar")
 
 print(
     f"Wheel catalog smoke test passed: {len(CATALOGS)} JSON catalogs loaded "

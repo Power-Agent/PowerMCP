@@ -44,6 +44,7 @@
       "default": "unchanged",
       "voltage_class": "110/20",
       "rated_power_mva": 20.0,
+      "nominal_frequency_hz": 60.0,
       "nominal_frequencies_hz": [50.0, 60.0],
       "vector_group": "YNd",
       "clock_number": 11,

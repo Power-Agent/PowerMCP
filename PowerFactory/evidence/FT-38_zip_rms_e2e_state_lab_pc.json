@@ -1,26 +1,26 @@
 {
   "schema": 1,
   "tag": "MCP ZIP E2E baeae8e8",
-  "project": "\\LAB_USER.IntUser\\test.IntPrj",
-  "original_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+  "project": "\\<user>.IntUser\\test.IntPrj",
+  "original_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
   "original_grids": [
-    "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-    "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-    "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-    "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+    "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+    "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+    "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+    "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
   ],
-  "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+  "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
   "roots": [
     {
-      "path": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\MCP ZIP E2E baeae8e8.IntCase",
+      "path": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\MCP ZIP E2E baeae8e8.IntCase",
       "cls": "IntCase"
     },
     {
-      "path": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
+      "path": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
       "cls": "ElmNet"
     },
     {
-      "path": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\MCP ZIP E2E baeae8e8 Feeder.TypLne",
+      "path": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\MCP ZIP E2E baeae8e8 Feeder.TypLne",
       "cls": "TypLne"
     }
   ],
@@ -290,16 +290,16 @@
     "PowerFactory\\evemtbench.py": "d2c3b322bfc04709370a6a0940c6471c7d4caddfc0041c493ba0bd35c20df477",
     "PowerFactory\\data\\evemtbench_loads.json": "434a5578951a44ebde3506b6af0d26d7fd36c9b156a420e5f979025d258ceef0"
   },
-  "type_folder": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder",
+  "type_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder",
   "ready": true,
   "closed": true,
-  "case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\MCP ZIP E2E baeae8e8.IntCase",
-  "grid": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
-  "bus": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Receiving 20.ElmTerm",
-  "feeder_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\MCP ZIP E2E baeae8e8 Feeder.TypLne",
+  "case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\MCP ZIP E2E baeae8e8.IntCase",
+  "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
+  "bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Receiving 20.ElmTerm",
+  "feeder_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\MCP ZIP E2E baeae8e8 Feeder.TypLne",
   "lines": [
-    "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Feeder 0.ElmLne",
-    "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Feeder 1.ElmLne"
+    "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Feeder 0.ElmLne",
+    "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Feeder 1.ElmLne"
   ],
-  "result_file": "\\\\EESL170\\EES\\Studenten\\KrishnaPoyil\\PowerMCP\\PowerFactory\\lab_results\\ZIP_RMS_E2E_20261031T163348Z_1997c5f1.json"
+  "result_file": "\\\\<lab-host>\\EES\\Studenten\\<user>\\PowerMCP\\PowerFactory\\lab_results\\ZIP_RMS_E2E_20261031T163348Z_1997c5f1.json"
 }

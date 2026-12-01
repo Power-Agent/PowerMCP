@@ -714,6 +714,17 @@ after this update or a server restart on the new checkout, request a fresh
 responses retain their historical status wording; they are not current discovery
 metadata. Seeded values, electrical settings and the legacy modes are unchanged.
 
+For legacy `zip`, FT-35 observed constant-impedance RMS response in its tested
+configuration, not ZIP. Use the restricted opt-in `zip_rms` mode for the RMS
+scope above; do not interpret a legacy constant-Z result as validated RMS ZIP.
+The load catalog loader validates the RMS block, supported 20 kV / 50 Hz scope,
+and the complete supported attribute set before connection or object writes.
+
+Transformer discovery retains `partial_table_10_mapping.nominal_frequency_hz=60`
+as a deprecated compatibility field for existing clients. New clients should
+use `nominal_frequencies_hz=[50,60]`, which is the authoritative supported set.
+The retained scalar describes the original 60 Hz scope, not a new default.
+
 ---
 
 ## EvEMTBench Synchronous-Machine Database and Creator

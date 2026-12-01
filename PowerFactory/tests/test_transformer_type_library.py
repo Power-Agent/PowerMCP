@@ -789,6 +789,7 @@ class EvEMTBenchZeroSequenceTest(unittest.TestCase):
         self.assertTrue(listing["creation_parameters"]["r0_r1_ratio"]["nullable"])
         self.assertIn("partial_table_10_mapping", listing)
         self.assertEqual(listing["partial_table_10_mapping"]["nominal_frequencies_hz"], [50.0, 60.0])
+        self.assertEqual(listing["partial_table_10_mapping"]["nominal_frequency_hz"], 60.0)
         self.assertEqual(listing["unmapped_source_tables"], [10, 12])
 
     def test_derived_zero_sequence_verification_failure_cleans_new_folder(self):

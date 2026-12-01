@@ -28,9 +28,9 @@
   },
   "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
   "target": {
-    "grid": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
     "load_name": "MCP ZIP E2E baeae8e8 Load 0",
-    "bus": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Receiving 20.ElmTerm",
+    "bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Receiving 20.ElmTerm",
     "out_of_service": true
   },
   "item": {
@@ -151,8 +151,8 @@
       "limitations": "No general sampled-input, capacitive-Q, transient recovery, nonzero time-constant, frequency-response or EMT validation"
     },
     "type_destination": {
-      "equipment_folder": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder",
-      "load_types_folder": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder",
+      "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder",
+      "load_types_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder",
       "create_folder": false,
       "type_name": "MCP ZIP E2E baeae8e8 Type 0"
     },
@@ -190,9 +190,9 @@
   },
   "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
   "target": {
-    "grid": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
     "load_name": "MCP ZIP E2E baeae8e8 Load 0",
-    "bus": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Receiving 20.ElmTerm",
+    "bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Receiving 20.ElmTerm",
     "out_of_service": true
   },
   "item": {
@@ -313,8 +313,8 @@
       "limitations": "No general sampled-input, capacitive-Q, transient recovery, nonzero time-constant, frequency-response or EMT validation"
     },
     "type_destination": {
-      "equipment_folder": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder",
-      "load_types_folder": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder",
+      "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder",
+      "load_types_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder",
       "create_folder": false,
       "type_name": "MCP ZIP E2E baeae8e8 Type 0"
     },
@@ -322,14 +322,14 @@
   },
   "confirmation_required": "CREATE MCP ZIP E2E baeae8e8 Load 0 AT Receiving 20 20kV seed=0 grid=MCP ZIP E2E baeae8e8 out_of_service=1 plan=9f84b07ac6c4a749a92628494fc1cdbd41e6a00ca7d44a769f47d237c34dc0aa",
   "message": "Created ElmLod 'MCP ZIP E2E baeae8e8 Load 0' and connected it to 'Receiving 20'",
-  "created_load": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\MCP ZIP E2E baeae8e8 Load 0.ElmLod",
+  "created_load": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\MCP ZIP E2E baeae8e8 Load 0.ElmLod",
   "retained_powerfactory_attributes": {
     "plini": 1.252887,
     "qlini": 0.545856,
     "outserv": 1,
-    "typ_id": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP E2E baeae8e8 Type 0.TypLod"
+    "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP E2E baeae8e8 Type 0.TypLod"
   },
-  "created_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP E2E baeae8e8 Type 0.TypLod",
+  "created_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP E2E baeae8e8 Type 0.TypLod",
   "retained_type_attributes": {
     "kpu0": 0.0,
     "kpu1": 1.0,
@@ -387,9 +387,9 @@
   },
   "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
   "target": {
-    "grid": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
     "load_name": "MCP ZIP E2E baeae8e8 Load 4",
-    "bus": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Receiving 20.ElmTerm",
+    "bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Receiving 20.ElmTerm",
     "out_of_service": true
   },
   "item": {
@@ -510,8 +510,8 @@
       "limitations": "No general sampled-input, capacitive-Q, transient recovery, nonzero time-constant, frequency-response or EMT validation"
     },
     "type_destination": {
-      "equipment_folder": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder",
-      "load_types_folder": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder",
+      "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder",
+      "load_types_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder",
       "create_folder": false,
       "type_name": "MCP ZIP E2E baeae8e8 Type 4"
     },
@@ -549,9 +549,9 @@
   },
   "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
   "target": {
-    "grid": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet",
     "load_name": "MCP ZIP E2E baeae8e8 Load 4",
-    "bus": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Receiving 20.ElmTerm",
+    "bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\Receiving 20.ElmTerm",
     "out_of_service": true
   },
   "item": {
@@ -672,8 +672,8 @@
       "limitations": "No general sampled-input, capacitive-Q, transient recovery, nonzero time-constant, frequency-response or EMT validation"
     },
     "type_destination": {
-      "equipment_folder": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder",
-      "load_types_folder": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder",
+      "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder",
+      "load_types_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder",
       "create_folder": false,
       "type_name": "MCP ZIP E2E baeae8e8 Type 4"
     },
@@ -681,14 +681,14 @@
   },
   "confirmation_required": "CREATE MCP ZIP E2E baeae8e8 Load 4 AT Receiving 20 20kV seed=4 grid=MCP ZIP E2E baeae8e8 out_of_service=1 plan=3910ace9c34d94d5f762db66bb61f2423026fb38573d35d770fb10f12ad30457",
   "message": "Created ElmLod 'MCP ZIP E2E baeae8e8 Load 4' and connected it to 'Receiving 20'",
-  "created_load": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\MCP ZIP E2E baeae8e8 Load 4.ElmLod",
+  "created_load": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP ZIP E2E baeae8e8.ElmNet\\MCP ZIP E2E baeae8e8 Load 4.ElmLod",
   "retained_powerfactory_attributes": {
     "plini": 0.443285,
     "qlini": -0.098388,
     "outserv": 1,
-    "typ_id": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP E2E baeae8e8 Type 4.TypLod"
+    "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP E2E baeae8e8 Type 4.TypLod"
   },
-  "created_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP E2E baeae8e8 Type 4.TypLod",
+  "created_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP E2E baeae8e8 Type 4.TypLod",
   "retained_type_attributes": {
     "kpu0": 0.0,
     "kpu1": 1.0,

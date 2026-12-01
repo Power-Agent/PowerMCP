@@ -7,9 +7,9 @@ creations using preview followed by exact confirmation, as specified below.
 Do not alter existing equipment, frequencies, service states or calculation settings.
 
 1. Read this complete state file:
-Z:\Studenten\KrishnaPoyil\PowerMCP\PowerFactory\lab_results\ZIP_RMS_E2E_state.json
+<repo>/PowerFactory/evidence/scripts/lab_results/ZIP_RMS_E2E_state.json
 Require schema=1, ready=true, closed=false, no preparation_error, project=
-\LAB_USER.IntUser\test.IntPrj, and requests containing exactly seeds 0 and 4.
+\<user>.IntUser\test.IntPrj, and requests containing exactly seeds 0 and 4.
 If absent, incomplete or different, STOP. Never invent names or create a replacement grid.
 The prepared temporary case/grid/bus names and exact paths are in this file.
 Do not overwrite the state or run its cleanup.
@@ -17,8 +17,8 @@ Do not overwrite the state or run its cleanup.
 2. Activate test / Case 1 with powerFactoryUnified-create_study_case using:
 {"case_name":"Case 1","base_study_case":"0. Base","open_digsilent":true}
 Then call get_active_project and get_active_study_case. Require exact full paths:
-\LAB_USER.IntUser\test.IntPrj
-\LAB_USER.IntUser\test.IntPrj\Study Cases.IntPrjfolder\Case 1.IntCase
+\<user>.IntUser\test.IntPrj
+\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\Case 1.IntCase
 Do not reject a shortened config path if these actual active paths match.
 
 3. Inspect the existing temporary IntCase by its name/class (state.tag + .IntCase).
@@ -54,7 +54,7 @@ load_created=true, type_created=true and expected exact created_load/type paths.
 If anything fails, STOP and preserve every response; no further creation.
 
 7. Save complete returned JSON OBJECTS in:
-Z:\Studenten\KrishnaPoyil\PowerMCP\PowerFactory\lab_results\ZIP_RMS_E2E_capture.json
+<repo>/PowerFactory/evidence/scripts/lab_results/ZIP_RMS_E2E_capture.json
 with this exact top-level shape:
 {
   "0": {"preview": <complete seed-0 preview object>, "creation": <complete seed-0 creation object>},

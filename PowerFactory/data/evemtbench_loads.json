@@ -29,7 +29,7 @@
     "supported_load_models": ["constant_power", "zip", "zip_rms"],
     "zip_model": {
       "type_class": "TypLod",
-      "scope": "balanced steady-state load flow; RMS and EMT unvalidated",
+      "scope": "balanced steady-state load flow; FT-35 observed constant-impedance RMS response for the tested legacy zip type, not ZIP; use restricted zip_rms for RMS ZIP; EMT unvalidated",
       "requires_type_name": true,
       "requires_load_flow_voltage_dependency": true,
       "writable_coefficients": {

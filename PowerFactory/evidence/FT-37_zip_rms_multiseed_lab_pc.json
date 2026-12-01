@@ -3148,7 +3148,7 @@
         }
       },
       "test_name": "MCP ZIP RMS 33344167",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -3172,14 +3172,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 1.252887,
       "q0_mvar": 0.545856,
@@ -6457,7 +6457,7 @@
         }
       },
       "test_name": "MCP ZIP RMS b9cf5f6d",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -6481,14 +6481,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 1.252887,
       "q0_mvar": 0.545856,
@@ -9766,7 +9766,7 @@
         }
       },
       "test_name": "MCP ZIP RMS da509de6",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -9790,14 +9790,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 0.265082,
       "q0_mvar": 0.143741,
@@ -13075,7 +13075,7 @@
         }
       },
       "test_name": "MCP ZIP RMS 750d81c2",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -13099,14 +13099,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 0.265082,
       "q0_mvar": 0.143741,
@@ -16384,7 +16384,7 @@
         }
       },
       "test_name": "MCP ZIP RMS 7b545316",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -16408,14 +16408,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 1.271831,
       "q0_mvar": 0.857765,
@@ -19693,7 +19693,7 @@
         }
       },
       "test_name": "MCP ZIP RMS c8156ce3",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -19717,14 +19717,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 1.271831,
       "q0_mvar": 0.857765,
@@ -23002,7 +23002,7 @@
         }
       },
       "test_name": "MCP ZIP RMS f2c2a1fd",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -23026,14 +23026,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 0.443285,
       "q0_mvar": -0.098388,
@@ -26311,7 +26311,7 @@
         }
       },
       "test_name": "MCP ZIP RMS 082a3619",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -26335,14 +26335,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 0.443285,
       "q0_mvar": -0.098388,
@@ -29620,7 +29620,7 @@
         }
       },
       "test_name": "MCP ZIP RMS 26900db3",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -29644,14 +29644,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 0.577047,
       "q0_mvar": -0.10059,
@@ -32929,7 +32929,7 @@
         }
       },
       "test_name": "MCP ZIP RMS e3ae0f11",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -32953,14 +32953,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 0.577047,
       "q0_mvar": -0.10059,
@@ -36238,7 +36238,7 @@
         }
       },
       "test_name": "MCP ZIP RMS 1c9dfa50",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -36262,14 +36262,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 1.475791,
       "q0_mvar": -0.46682,
@@ -39547,7 +39547,7 @@
         }
       },
       "test_name": "MCP ZIP RMS 6b880c5d",
-      "source_type": "\\LAB_USER.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
+      "source_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Load Types.IntPrjfolder\\MCP ZIP Load Type Integration 01.TypLod",
       "original_type": {
         "aP": 0.45320945978164673,
         "bP": 0.022793669253587723,
@@ -39571,14 +39571,14 @@
         "kpf": 0.0,
         "kqf": 0.0
       },
-      "original_study_case": "\\LAB_USER.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
+      "original_study_case": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase",
       "original_active_grids": [
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
-        "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+        "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet"
       ],
-      "original_scenario": "\\LAB_USER.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
+      "original_scenario": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Operation Scenarios.IntPrjfolder\\N.IntScenario",
       "nominal_frequency_hz": 50,
       "p0_mw": 1.475791,
       "q0_mvar": -0.46682,

@@ -1,4 +1,6 @@
-"""Staged MCP creation -> interactive RMS test. Read 0127 instructions first.
+"""Staged MCP creation -> interactive RMS test.
+
+Read ../FT-38_zip_rms_e2e_lab_pc.txt and FT-38_mcp_creation_prompt.txt first.
 
 Keep lab_zip_rms_multiseed_check.py beside this file. Never run with MCP active.
 Only PHASE is operator-selected: prepare, run, or cleanup.

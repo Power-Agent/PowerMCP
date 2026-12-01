@@ -3,10 +3,11 @@ FT-37: Multi-seed balanced RMS ZIP settled-voltage response
 Source: contributor-supplied complete Lab PC JSON
 ZIP_RMS_MULTI_20261031T152725Z_8728740a.json (2026-10-31).
 The complete JSON and standalone script are archived alongside this record.
-Only the account identifier ic84yhos is replaced with LAB_USER in both.
+Account identifiers and personal share-path segments use <user> placeholders.
 The JSON retains every field, trace, sampled plan and recorded sampler hash.
-Script numerical logic is unchanged; adapt PROJECT/SOURCE_PATH and REPO before
-rerunning the archived copy. Stop MCP, use interactive ComPython, activate
+Script numerical logic is unchanged; the helper now derives REPO from its
+repository location. Run it in PowerFactory/evidence/scripts and adapt
+PROJECT/SOURCE_PATH before rerunning. Stop MCP, use interactive ComPython, activate
 test / Case 1, and retain the inspected FT-35 source type. The source is read
 and copied, not modified. No public creator or MCP server is imported or invoked.
 

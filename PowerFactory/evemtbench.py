@@ -455,6 +455,25 @@ class EvEMTBenchMixin:
         capacitive = float(power_factor.get("capacitive_min"))
         if not 0 < inductive <= 1 or not 0 < capacitive <= 1:
             raise RuntimeError("EvEMTBench load database has invalid power factor")
+        rms = database.get("powerfactory", {}).get("rms_zip_model")
+        if not isinstance(rms, dict):
+            raise RuntimeError("EvEMTBench load database requires rms_zip_model")
+        for field in ("scope", "parameter_basis", "validation", "limitations"):
+            if not isinstance(rms.get(field), str) or not rms[field].strip():
+                raise RuntimeError(f"Invalid rms_zip_model {field}")
+        for field, expected in (("voltage_kv", 20.), ("grid_frequency_hz", 50.)):
+            value = rms.get(field)
+            if type(value) not in (int, float) or not math.isfinite(value) or value != expected:
+                raise RuntimeError(f"rms_zip_model {field} must be {expected:g}")
+        expected_attributes = dict(loddy=100, i_nln=1, t1=0., tpf=0., tqf=0.,
+                                   tpu=0., tqu=0., kpf=0., kqf=0.)
+        attributes = rms.get("type_attributes")
+        if not isinstance(attributes, dict) or set(attributes) != set(expected_attributes):
+            raise RuntimeError("Invalid rms_zip_model type_attributes")
+        for field, expected in expected_attributes.items():
+            value = attributes[field]
+            if type(value) not in (int, float) or not math.isfinite(value) or value != expected:
+                raise RuntimeError(f"Unsupported rms_zip_model type_attributes.{field}: expected {expected:g}")
         return database
 
     @classmethod
@@ -1307,7 +1326,7 @@ class EvEMTBenchMixin:
                 "limitations": [
                     "Enable Consider Voltage Dependency of Loads in ComLdf to apply ZIP behavior.",
                     "No load-flow command settings are changed by this creator.",
-                    "RMS and EMT ZIP behavior have not been validated.",
+                    "FT-35 observed constant-impedance RMS response for the tested legacy zip type, not ZIP; use restricted zip_rms for RMS ZIP. EMT is unvalidated.",
                 ],
             })
             if load_model == "zip_rms":
@@ -2737,7 +2756,10 @@ class EvEMTBenchMixin:
                 }
             grid = cls._select_grid(app, grid_name)
             if load_model == "zip_rms":
-                frequency = float(grid.GetAttribute("frnom"))
+                try:
+                    frequency = float(grid.GetAttribute("frnom"))
+                except (TypeError, ValueError, AttributeError, OverflowError):
+                    raise RuntimeError("zip_rms requires a 50 Hz destination grid; no grid settings were changed") from None
                 if not math.isfinite(frequency) or frequency != 50.0:
                     raise RuntimeError("zip_rms requires a 50 Hz destination grid; no grid settings were changed")
                 item["resolved_grid_frequency_hz"] = frequency

@@ -1,6 +1,9 @@
 import copy
+import json
 import math
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import Agent_DIgSILENT as agent_module
@@ -41,7 +44,8 @@ class EvEMTBenchLoadTest(unittest.TestCase):
         self.assertIs(grid["ElmLod"][0].GetAttribute("typ_id"), typ)
         self.assertEqual(grid["ElmLod"][0].GetAttribute("outserv"), 1)
         self.assertEqual(result["retained_powerfactory_attributes"]["typ_id"], typ.GetFullName())
-        self.assertIn("RMS and EMT", preview["item"]["limitations"][-1])
+        self.assertIn("constant-impedance RMS response", preview["item"]["limitations"][-1])
+        self.assertIn("zip_rms", preview["item"]["limitations"][-1])
         for key, value in preview["item"]["type_attributes"].items():
             self.assertAlmostEqual(typ.GetAttribute(key), value)
         for key, value in preview["item"]["derived_type_attributes"].items():
@@ -333,6 +337,45 @@ class EvEMTBenchLoadTest(unittest.TestCase):
 class EvEMTBenchRmsZipTest(unittest.TestCase):
     call = EvEMTBenchLoadTest.call
 
+    def test_invalid_rms_catalog_rejected_before_connection(self):
+        agent = agent_module.DIgSILENTAgent
+        original = agent._load_evemtbench_load_database()
+        invalid = []
+        for value in (None, [], "invalid"):
+            data = copy.deepcopy(original)
+            data["powerfactory"]["rms_zip_model"] = value
+            invalid.append(data)
+        data = copy.deepcopy(original)
+        del data["powerfactory"]["rms_zip_model"]
+        invalid.append(data)
+        for field in ("voltage_kv", "grid_frequency_hz", "type_attributes", "scope"):
+            data = copy.deepcopy(original)
+            del data["powerfactory"]["rms_zip_model"][field]
+            invalid.append(data)
+        for field, value in (("voltage_kv", "20"), ("grid_frequency_hz", 60),
+                             ("grid_frequency_hz", True), ("grid_frequency_hz", float("nan")),
+                             ("limitations", "")):
+            data = copy.deepcopy(original)
+            data["powerfactory"]["rms_zip_model"][field] = value
+            invalid.append(data)
+        for field, value in (("tpu", .1), ("t1", "0"), ("loddy", True),
+                             ("i_nln", 2), ("kqf", float("inf")), ("unexpected", 0)):
+            data = copy.deepcopy(original)
+            data["powerfactory"]["rms_zip_model"]["type_attributes"][field] = value
+            invalid.append(data)
+        with tempfile.TemporaryDirectory() as folder, patch.object(agent, "_get_application") as connect:
+            path = Path(folder) / "loads.json"
+            for index, data in enumerate(invalid):
+                with self.subTest(case=index):
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    with patch.object(agent, "_evemtbench_load_database_file", str(path)):
+                        result = agent.create_evemtbench_component("load", dict(
+                            voltage_kv=20., load_name="Load", bus_name="Bus",
+                            type_name="RMS", load_model="zip_rms"))
+                    self.assertFalse(result["success"])
+                    self.assertIn("rms_zip_model", result["message"])
+            connect.assert_not_called()
+
     def test_current_status_describes_tested_cases_without_widening_scope(self):
         agent = agent_module.DIgSILENTAgent
         listing = agent.list_evemtbench_components("load")
@@ -444,11 +487,12 @@ class EvEMTBenchRmsZipTest(unittest.TestCase):
             connect.assert_not_called()
 
     def test_non50_or_invalid_grid_frequency_cannot_create_objects(self):
-        for frequency in (60., 0., float("nan"), float("inf"), None):
+        for frequency in (60., 0., float("nan"), float("inf"), None, "invalid", object()):
             with self.subTest(frequency=frequency):
                 grid, bus, app = self.network(frequency=frequency)
                 result = self.call(app, load_model="zip_rms", type_name="RMS")
                 self.assertFalse(result["success"], result)
+                self.assertIn("requires a 50 Hz destination grid", result["message"])
                 self.assertEqual(grid["ElmLod"], [])
                 self.assertEqual(app.equipment_folder["IntPrjfolder"], [])
 
