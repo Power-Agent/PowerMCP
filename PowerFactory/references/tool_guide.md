@@ -773,6 +773,16 @@ on PowerFactory 2026 SP1. Salient-pole creation remains disabled because Table
 13 does not provide `x'q` or `T'q`; the profile continues to be available
 through the read-only catalog.
 
+The corrected time-input conversion was retested through the unified creator
+in [FT-39](../evidence/FT-39_round_rotor_creator_retest_lab_pc.txt): a fresh
+100 MVA / 10.5 kV, seed-42 type and machine were created out of service on an
+existing 50 Hz grid. The bus remained out of service; no calculation was needed
+for this creation/readback-only check. All twelve time-constant comparisons
+passed. Three complete saved responses (preview, creation, type readback) are
+archived as decoded, sanitized text/JSON; separate machine/context/baseline
+readbacks are disclosed capture gaps and their summaries are compiled claims.
+This closes that specific creator retest, not dynamic or full-domain validation.
+
 ---
 
 ## Configuration

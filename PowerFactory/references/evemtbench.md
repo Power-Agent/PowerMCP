@@ -284,8 +284,15 @@ Table 13 publishes short-circuit time constants. PowerFactory derives those
 from writable open-circuit inputs, so the creator converts them to `tds0`,
 `tqs0`, `tdss0`, and `tqss0`, then verifies the derived `tds`, `tqs`, `tdss`,
 and `tqss` values. These relationships and the rotor mode were established
-through live PowerFactory 2026 SP1 inspection; confirmed creation still needs
-to be repeated after this correction. Salient-pole creation is intentionally unavailable because
+through live PowerFactory 2026 SP1 inspection. The corrected unified creator's
+fresh creation/readback retest passed in [FT-39](../evidence/FT-39_round_rotor_creator_retest_lab_pc.txt)
+for one 100 MVA / 10.5 kV round-rotor machine, seed 42, connected out of service
+to an existing out-of-service bus on a 50 Hz grid. All four open-circuit inputs,
+four derived values against the preview, and four reactance-ratio comparisons
+passed. This is compiled evidence with three complete saved tool responses and
+explicit inline-capture gaps; no load flow or dynamic simulation was run. It is
+not general sampled-domain, operating-point or dynamic-response validation.
+Salient-pole creation is intentionally unavailable because
 Table 13 leaves `x'q` and `T'q` undefined; inventing them would make a generated
 type appear more completely paper-backed than it is.
 

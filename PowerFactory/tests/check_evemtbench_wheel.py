@@ -100,6 +100,10 @@ for label in component_types:
             raise SystemExit("installed-wheel transformer listing omitted 50/60 Hz equivalent support")
         if result["partial_table_10_mapping"].get("nominal_frequency_hz") != 60.0:
             raise SystemExit("installed-wheel transformer listing omitted the legacy 60 Hz scalar")
+    if label == "synchronous_machine":
+        status = result.get("powerfactory", {}).get("status", "")
+        if "FT-39" not in status or "no dynamic simulation" not in status:
+            raise SystemExit("installed-wheel machine status omitted the bounded FT-39 retest")
 
 print(
     f"Wheel catalog smoke test passed: {len(CATALOGS)} JSON catalogs loaded "

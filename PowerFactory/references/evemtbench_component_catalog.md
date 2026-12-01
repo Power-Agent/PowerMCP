@@ -403,7 +403,7 @@ creator and must not be represented as a complete motor database.
 | Underground cables | yes | sequence equivalent validated on SP1 | implemented |
 | Overhead lines/conductors | yes | sequence equivalent validated on SP1 | implemented |
 | Transformers | yes, Tables 10-12 | Table 11; restricted opt-in Table 10 YNd11 equivalent | full core/limb and Table 12 unsupported |
-| Synchronous machines | yes | round-rotor attributes inspected on SP1; open-circuit time-input correction awaits creation retest | round-rotor creator implemented; salient profile catalog-only |
+| Synchronous machines | yes | corrected round-rotor writable/derived time-constant creation/readback passed in FT-39 for 100 MVA / 10.5 kV, seed 42, grid 50 Hz | one out-of-service creation case; no dynamic/general-domain validation; salient profile catalog-only |
 | AC1A exciters | yes | pending | pending |
 | IBRs | yes | pending | pending |
 | Grounding systems | yes | pending | pending |
