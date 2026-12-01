@@ -38,6 +38,8 @@ def _to_serializable(obj: Any) -> Any:
         return _to_serializable(obj.tolist())
     if isinstance(obj, np.generic):
         return _to_serializable(obj.item())
+    if isinstance(obj, (pd.Series, pd.Index)):
+        return _to_serializable(obj.tolist())
     if isinstance(obj, dict):
         return {k: _to_serializable(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
@@ -54,7 +56,6 @@ def _to_serializable(obj: Any) -> Any:
 
 
 # Create an MCP server
-
 mcp = FastMCP("PyPSA-MCP")
 
 
@@ -506,6 +507,9 @@ def optimize_network(
     legacy ``formulation`` and ``pyomo`` arguments remain in the MCP schema so
     existing clients do not break, but only PyPSA's current Kirchhoff/Linopy
     path is available.
+    
+    Non-finite numerical results are encoded as the JSON strings "NaN",
+    "Infinity", and "-Infinity" so responses remain valid strict JSON.
     """
     network_name = _checked_network_source(network_name, purpose="network_name")
     if formulation != "kirchhoff":
@@ -573,7 +577,7 @@ def optimize_network(
                 for bus in network.buses.index
             }
         }
-        return results
+        return _to_serializable(results)
     except Exception as e:
         return {
             "status": "error",
@@ -587,7 +591,11 @@ def optimize_investment(
     carriers: Optional[List[str]] = None,
     multi_investment_periods: bool = False
 ) -> Dict[str, Any]:
-    """Run investment optimization to determine optimal capacity expansion"""
+    """Run investment optimization to determine optimal capacity expansion.
+    
+    Non-finite numerical results are encoded as the JSON strings "NaN",
+    "Infinity", and "-Infinity" so responses remain valid strict JSON.
+    """
     network_name = _checked_network_source(network_name, purpose="network_name")
     network = Network(network_name)
     
@@ -645,7 +653,7 @@ def optimize_investment(
                 }
             }
         }
-        return results
+        return _to_serializable(results)
     except Exception as e:
         return {
             "status": "error",
