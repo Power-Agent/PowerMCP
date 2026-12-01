@@ -1,6 +1,7 @@
 import sys
 import os
 import inspect
+import math
 import tempfile
 from mcp.server.mcpserver import MCPServer as FastMCP
 from pypsa import Network
@@ -27,15 +28,26 @@ del _repo_root, _repo_root_added
 
 
 def _to_serializable(obj: Any) -> Any:
-    """Convert numpy/pandas types to JSON-serializable Python types."""
-    if hasattr(obj, 'item'):  # numpy scalar
-        return obj.item()
-    if hasattr(obj, 'tolist'):  # numpy array
-        return obj.tolist()
+    """Convert numpy/pandas values to strict JSON-compatible Python values.
+
+    JSON has no representation for NaN or infinities. Preserve their meaning
+    explicitly as strings rather than allowing serializers to emit non-standard
+    tokens or silently turning them into null.
+    """
+    if isinstance(obj, np.ndarray):
+        return _to_serializable(obj.tolist())
+    if isinstance(obj, np.generic):
+        return _to_serializable(obj.item())
+    if isinstance(obj, (pd.Series, pd.Index)):
+        return _to_serializable(obj.tolist())
     if isinstance(obj, dict):
         return {k: _to_serializable(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
         return [_to_serializable(x) for x in obj]
+    if isinstance(obj, float) and not math.isfinite(obj):
+        if math.isnan(obj):
+            return "NaN"
+        return "Infinity" if obj > 0 else "-Infinity"
     if hasattr(obj, 'strftime'):  # datetime-like
         return str(obj)
     if hasattr(obj, '__str__') and not isinstance(obj, (str, int, float, bool, type(None))):
@@ -495,6 +507,9 @@ def optimize_network(
     legacy ``formulation`` and ``pyomo`` arguments remain in the MCP schema so
     existing clients do not break, but only PyPSA's current Kirchhoff/Linopy
     path is available.
+    
+    Non-finite numerical results are encoded as the JSON strings "NaN",
+    "Infinity", and "-Infinity" so responses remain valid strict JSON.
     """
     network_name = _checked_network_source(network_name, purpose="network_name")
     if formulation != "kirchhoff":
@@ -562,7 +577,7 @@ def optimize_network(
                 for bus in network.buses.index
             }
         }
-        return results
+        return _to_serializable(results)
     except Exception as e:
         return {
             "status": "error",
@@ -576,7 +591,11 @@ def optimize_investment(
     carriers: Optional[List[str]] = None,
     multi_investment_periods: bool = False
 ) -> Dict[str, Any]:
-    """Run investment optimization to determine optimal capacity expansion"""
+    """Run investment optimization to determine optimal capacity expansion.
+    
+    Non-finite numerical results are encoded as the JSON strings "NaN",
+    "Infinity", and "-Infinity" so responses remain valid strict JSON.
+    """
     network_name = _checked_network_source(network_name, purpose="network_name")
     network = Network(network_name)
     
@@ -634,7 +653,7 @@ def optimize_investment(
                 }
             }
         }
-        return results
+        return _to_serializable(results)
     except Exception as e:
         return {
             "status": "error",
