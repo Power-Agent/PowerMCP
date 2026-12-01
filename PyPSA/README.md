@@ -118,3 +118,25 @@ pytest --cov=pypsa_mcp tests/
 - [PyPSA-Eur](https://github.com/PyPSA/pypsa-eur) - European power system model
 - [PyPSA-Earth](https://github.com/pypsa-meets-earth/pypsa-earth) - Global power system models
 - [MCP Documentation](https://modelcontextprotocol.io/)
+
+
+## JSON representation of non-finite results
+
+PyPSA can produce non-finite numerical values, for example when a component
+has an unlimited capacity or an optimization result has no defined dual value.
+The MCP server converts these values recursively before returning tool
+responses so that the response is valid strict JSON:
+
+| Python value | JSON value |
+|---|---|
+| `float("nan")` | `"NaN"` |
+| `float("inf")` | `"Infinity"` |
+| `float("-inf")` | `"-Infinity"` |
+
+These three sentinels are strings, not JSON numbers. Clients consuming numeric
+fields should recognize these exact strings and convert them to their
+application's non-finite numeric representation when appropriate. Ordinary
+finite numbers, booleans, and `None` retain their normal JSON types. A literal
+text field containing one of these strings is indistinguishable from the
+corresponding sentinel by value alone; clients should use the field's schema
+and meaning when interpreting it.
