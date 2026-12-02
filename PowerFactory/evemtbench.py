@@ -1464,10 +1464,20 @@ class EvEMTBenchMixin:
                 raise RuntimeError("native_polynomial supports only the FT-41 point: 20 MVA 110/20 kV 60 Hz YNd11 seed=42")
             if zero_sequence_model != "unchanged":
                 raise RuntimeError("native_polynomial cannot be combined with a separate zero_sequence_model")
-        if zero_sequence_model not in ("unchanged", "ynd11_equivalent"):
-            raise RuntimeError("zero_sequence_model must be unchanged or ynd11_equivalent")
+        broader_zero = zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent")
+        if zero_sequence_model not in ("unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent"):
+            raise RuntimeError("zero_sequence_model must be unchanged, ynd11_equivalent, dyn5_equivalent or ynd11_25_equivalent")
         if zero_sequence_model == "unchanged" and (r0_r1_ratio is not None or x0_x1_ratio is not None):
-            raise RuntimeError("Zero-sequence ratios require zero_sequence_model=ynd11_equivalent")
+            raise RuntimeError("Zero-sequence ratios require an explicit zero_sequence_model")
+        if broader_zero:
+            point = (("20/0.4", 0.4, "Dyn", 5, 1.5, 0.975) if zero_sequence_model == "dyn5_equivalent"
+                     else ("110/20", 25.0, "YNd", 11, 2.15, 0.925))
+            if ((voltage_class, rated_power_mva, vector_group, clock_number) != point[:4]
+                    or nominal_frequency_hz not in (50.0, 60.0) or seed != 42):
+                raise RuntimeError("New zero-sequence modes require the advertised FT-44 rating/vector/clock, 50/60 Hz and seed=42")
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+                   for v in (r0_r1_ratio, x0_x1_ratio)) or (r0_r1_ratio, x0_x1_ratio) != point[4:]:
+                raise RuntimeError("New zero-sequence modes require explicit FT-44 midpoint ratios; other ratios remain unsupported")
         if zero_sequence_model == "ynd11_equivalent":
             if ((voltage_class, rated_power_mva, vector_group, clock_number) != (
                     "110/20", 20.0, "YNd", 11)
@@ -1553,9 +1563,9 @@ class EvEMTBenchMixin:
             ],
         }
 
-        if zero_sequence_model == "ynd11_equivalent":
+        if zero_sequence_model != "unchanged":
             rules = [rule for rule in source["zero_sequence_rules"]
-                     if rule["when"] == {"limb_count": 3}]
+                     if rule["when"] == ({"vector_group": "Dyn"} if vector_group == "Dyn" else {"limb_count": 3})]
             if len(rules) != 1:
                 raise RuntimeError("Expected one Table 10 three-limb numerical-ratio rule")
             rule = rules[0]
@@ -1594,6 +1604,21 @@ class EvEMTBenchMixin:
                     "Other ratings, frequencies, vector groups, internal-delta and magnetizing models are unsupported.",
                 ],
             }
+            if broader_zero:
+                suffix = "l" if vector_group == "Dyn" else "h"
+                item["zero_sequence"]["type_attributes"].update(
+                    itrmt=0, itrldf=0, iHyster=0, iIntDelta=0, iLimb=3,
+                    itrdr0=0.5, itrdl0=0.5, zx0hl_n=100.0, rtox0_n=0.0)
+                item["zero_sequence"]["derived_type_attributes"].update(itrdr0_lv=0.5, itrdl0_lv=0.5)
+                item["zero_sequence"]["element_attributes"] = {
+                    "neutConfig": 0, "cgnd_" + suffix: 0, "re0tr_" + suffix: 0.0, "xe0tr_" + suffix: 0.0}
+                item["zero_sequence"]["limitations"] = [
+                    "Explicit impedance equivalent only; no physical limb/core response validation.",
+                    "FT-43 type round trips; FT-44 lossless unloaded fault controls at midpoint nameplate/ratios, 50/60 Hz.",
+                    "Seed=42 sampled Table 11 positive-sequence/loss parameters are retained, not replaced by diagnostic midpoints.",
+                    "FT-45 compiled pasted evidence records four creator creations/readbacks; full creation responses and three independent type fields were not supplied. Original lossy-type absolute currents remain unvalidated.",
+                    "Solid star grounding, out-of-service creation only; no saturation combination, other ratios/seeds/configurations, YNyn, Yzn or internal delta.",
+                ]
         if saturation_model == "native_polynomial":
             g = attributes["pfe"] / (1000 * attributes["strn"])
             y = attributes["curmg"] / 100
@@ -1802,6 +1827,8 @@ class EvEMTBenchMixin:
 
         if saturation_model == "native_polynomial" and not out_of_service:
             return failure("native_polynomial integrated testing requires out_of_service=True")
+        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent") and not out_of_service:
+            return failure("New zero-sequence integrated testing requires out_of_service=True")
 
         confirmation_prefix = (
             f"CREATE {transformer_name} WITH {type_name} {voltage_class} "

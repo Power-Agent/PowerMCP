@@ -968,3 +968,21 @@ The installed-wheel smoke test, `tests/check_evemtbench_wheel.py`, runs separate
 in CI against an installed package outside the checkout.
 Validation records and the contribution and function-test reports are in
 [`evidence/`](../evidence/README.md).
+
+### Additional bounded zero-sequence creator tests
+
+Use the unified creator with `component_type="transformer"` and either
+`zero_sequence_model="dyn5_equivalent"` (0.4 MVA, 20/0.4 kV Dyn5, explicit
+`r0_r1_ratio=1.5`, `x0_x1_ratio=0.975`) or `ynd11_25_equivalent` (25 MVA,
+110/20 kV YNd11, explicit ratios 2.15 and 0.925). Both require seed 42,
+50/60 Hz and `out_of_service=True`; saturation must stay `unchanged`.
+Preview without confirmation, review the complete plan, then obtain approval
+before submitting its fresh token inside `parameters.confirmation`.
+Do not enable equipment or run calculations for creator readback.
+FT-44 validates isolated lossless midpoint controls, not sampled lossy types.
+FT-45 records four creations/readbacks as compiled pasted evidence, not a
+complete raw client capture: full creation responses, exact creation arguments
+and independent type fields it0mt/itrdr/itrdl are missing. No calculation or
+cleanup/rollback is claimed. YNyn/internal-delta and other unvalidated
+configurations remain unsupported. Updated status descriptions alter resolved
+plans: obtain fresh previews/confirmation tokens for any future creation.

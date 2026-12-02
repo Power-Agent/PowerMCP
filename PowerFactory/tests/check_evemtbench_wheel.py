@@ -106,6 +106,12 @@ for label in component_types:
             raise SystemExit("installed-wheel transformer listing omitted 50/60 Hz equivalent support")
         if result["partial_table_10_mapping"].get("nominal_frequency_hz") != 60.0:
             raise SystemExit("installed-wheel transformer listing omitted the legacy 60 Hz scalar")
+        broader = result["partial_table_10_mapping"].get("additional_restricted_modes", [])
+        if {p["model"] for p in broader} != {"dyn5_equivalent", "ynd11_25_equivalent"}:
+            raise SystemExit("installed-wheel transformer listing omitted bounded FT-44 modes")
+        status = result["partial_table_10_mapping"].get("additional_mode_constraints", "")
+        if "FT-45 compiled pasted evidence" not in status or "not supplied" not in status:
+            raise SystemExit("installed-wheel transformer listing omitted bounded FT-45 status/capture gaps")
     if label == "synchronous_machine":
         status = result.get("powerfactory", {}).get("status", "")
         if "FT-39" not in status or "no dynamic simulation" not in status:

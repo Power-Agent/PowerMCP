@@ -194,7 +194,14 @@ The two-frequency lossless reference passed (FT-33); integrated 50 Hz creation
 and readback also passed (FT-34), with the new transformer out of service and
 no calculation run.
 This is an impedance equivalent, not a physical limb/core implementation.
-Other rows below remain catalog data; see [mapping limits](evemtbench.md#restricted-table-10-ynd11-equivalent).
+Additional restricted `dyn5_equivalent` and `ynd11_25_equivalent` modes cover
+only 0.4 MVA Dyn5 and 25 MVA YNd11 at explicit midpoint ratios, 50/60 Hz,
+seed 42 and out-of-service creation. FT-43/FT-44 cover native type round trips
+and lossless fault controls. FT-45 adds compiled pasted creation/readback for
+the four mode/frequency pairs, with incomplete raw creation captures and three
+missing independent type fields; lossy absolute currents remain unvalidated.
+Other rows remain catalog data; see
+[additional mapping limits](evemtbench.md#additional-restricted-table-10-equivalents).
 
 | Class | Rating range | Limb/vector condition | `x0/x1` | `r0/r1` |
 |---|---|---|---|---|

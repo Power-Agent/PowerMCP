@@ -205,3 +205,12 @@ Live records and contribution and function-test reports are indexed in
 [`evidence/`](evidence/README.md). See the
 [validation notes](references/tool_guide.md#automated-tests-and-validation-reports)
 for confirmation binding and PDF diagram restoration limitations.
+
+Additional restricted zero-sequence modes are `dyn5_equivalent` (0.4 MVA,
+20/0.4 kV Dyn5) and `ynd11_25_equivalent` (25 MVA, 110/20 kV YNd11).
+Both require 50/60 Hz, seed 42, explicit fixed midpoint ratios and out-of-service
+creation. FT-43/FT-44 cover type round trips and isolated lossless fault controls;
+FT-45 records four creator creations/readbacks as compiled pasted evidence,
+with incomplete raw creation captures and three missing independent type fields.
+Defaults and existing modes remain
+unchanged. See [scope and limits](references/evemtbench.md#additional-restricted-table-10-equivalents).

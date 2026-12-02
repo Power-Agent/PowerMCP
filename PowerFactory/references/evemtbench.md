@@ -325,6 +325,45 @@ Salient-pole creation is intentionally unavailable because
 Table 13 leaves `x'q` and `T'q` undefined; inventing them would make a generated
 type appear more completely paper-backed than it is.
 
+## Additional restricted Table 10 equivalents
+
+Two additional opt-ins retain the existing Table 11 sampling without adding
+random draws or changing defaults:
+
+| `zero_sequence_model` | Configuration | Required R0/R1 | Required X0/X1 | Solid star point |
+|---|---|---|---|---|
+| `dyn5_equivalent` | 0.4 MVA, 20/0.4 kV Dyn5 | 1.5 | 0.975 | LV |
+| `ynd11_25_equivalent` | 25 MVA, 110/20 kV YNd11 | 2.15 | 0.925 | HV |
+
+Both require seed 42, 50 or 60 Hz and `out_of_service=True`. Ratios must be
+explicit and exactly the listed midpoints. Other seeds/ratios/configurations
+and saturation combinations are rejected before engine connection. The older
+20 MVA `ynd11_equivalent` mode and its intervals are unchanged.
+
+New types explicitly select linear RMS/EMT magnetization, no hysteresis or
+internal delta, a three-limb selector, 0.5/0.5 zero-sequence leakage split and
+magnetizing ratio 100 with R/X=0. These are retained diagnostic settings, not
+physical core-response validation. R0 and X0 scale the sampled positive-sequence
+impedances separately; sampled iron losses/no-load current remain untouched.
+
+FT-43 records ten type round trips. FT-44 records sixteen isolated fault-control
+scenarios for the two configurations at midpoint nameplate data and 50/60 Hz,
+with independent sequence-network currents, neutral resistance and delta I0
+blocking. Those controls used zero iron losses/no-load current, unlike creator
+sampling: they do not certify the lossy sampled type's absolute currents.
+FT-45 records successful creation/readback for all four mode/frequency pairs
+as compiled contributor-pasted evidence. Complete native creation responses
+were referenced but not attached; exact creation arguments and individual
+readback fields `it0mt`, `itrdr`, `itrdl` are not archived. Other supplied type
+fields match the preview, and element paths/type assignments, solid star
+grounding, bus service states and captured source baselines were checked.
+No calculation, success-case cleanup or failure-path rollback is claimed.
+
+YNyn series impedance versus magnetizing-branch interpretation remains
+unresolved; its FT-43 probes are not accepted Table 10 mappings. Yzn, internal
+delta, other rating/core cases and block-transformer extensions remain disabled.
+Updated plans require fresh preview/confirmation tokens; do not reuse old ones.
+
 ## Affiliation
 
 PowerFactory development and validation contributions by Aswin Krishna Poyil
