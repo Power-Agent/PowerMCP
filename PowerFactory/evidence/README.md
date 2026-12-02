@@ -2,6 +2,8 @@
 
 Latest follow-up records:
 
+- [FT-40](FT-40_transformer_saturation_emt_lab_pc.txt): isolated lossless three-limb 60 Hz YNd11 EMT saturation diagnostic, with [original Lab traces](FT-40_transformer_saturation_emt_lab_pc.json), [channel discovery](FT-40_emt_channel_discovery_lab_pc.json), [corrected offline reproduction](FT-40_corrected_reference_reproduction.json) and [provenance](FT-40_provenance.json). Original raw comparison retained; projected-flux reference bounded to the observed configuration. Updated script not yet rerun live; no creator/default changes or full paper/inrush validation.
+
 - [FT-39](FT-39_round_rotor_creator_retest_lab_pc.txt): corrected unified round-rotor creation/readback retest, with [compiled JSON and three decoded saved responses](FT-39_round_rotor_creator_retest_lab_pc.json). Twelve time-constant comparisons passed; inline capture gaps disclosed; no simulation.
 - [FT-38](FT-38_zip_rms_e2e_lab_pc.txt): real unified MCP preview/confirmation through RMS simulation of the actual two created loads, with [complete result](FT-38_zip_rms_e2e_lab_pc.json), [capture](FT-38_zip_rms_e2e_capture_lab_pc.json), [final state](FT-38_zip_rms_e2e_state_lab_pc.json) and [staged script](scripts/lab_zip_rms_e2e_check.py). Inductive/capacitive settled response passed; restoration and cleanup confirmed.
 - [FT-37](FT-37_zip_rms_multiseed_lab_pc.txt): six sampled ZIP cases covering both Q signs plus six constant-power controls, with [complete JSON](FT-37_zip_rms_multiseed_lab_pc.json) and [standalone script](scripts/lab_zip_rms_multiseed_check.py). Settled balanced 20 kV / 50 Hz response only; not public creator integration.

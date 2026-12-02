@@ -1,0 +1,44 @@
+BOUNDED EMT SATURATION DIAGNOSTIC — 2 DECEMBER 2026
+
+Source Lab result: TRANSFORMER_SAT_EMT_20261202T120802Z_b898cad8.json.
+Eight completed 0.1 s runs: linear/polynomial, 0.8/1.6 pu voltage setpoints,
+50/25 microsecond EMT steps. Native frequency 60 Hz. Source equipment and
+commands receive no attribute writes; temporary case/grid/type are deleted.
+Original Lab JSON reports restoration, cleanup and monitored type preservation
+successful. Original JSON and its original analysis are preserved unchanged.
+Archive hashes use UTF-8 bytes with CRLF normalized to LF only, so Windows Git
+line-ending conversion does not change provenance checks. Supplied-byte hashes
+remain exact hashes of the original uploaded files. No other byte changes are
+ignored (including changed values/comments, whitespace, BOMs or lone CR).
+
+Original raw phase-flux comparison passed its configured 1% plus 1e-5 pu
+tolerance, with a worst saturated discrepancy about 0.0120612 pu (0.6022% of
+reference peak). Halving the time step did not remove that residual.
+
+Offline reproduction evaluates the positive/negative-sequence flux component:
+psi_core_j = psi_j - (psi_a + psi_b + psi_c)/3.
+No fitted constants, time shifts or resampling are used. With this fixed
+projection the saturated-case maximum discrepancy is about 1.12e-10 pu.
+This is a channel/reference interpretation supported by these recorded traces,
+not an independently proven general rule for every transformer model.
+
+The updated Lab response checker retains both the original raw comparison and
+the projected comparison. Its projection is restricted to lossless three-limb
+20 MVA 110/20 kV, 60 Hz YNd11, no internal delta, no hysteresis. Existing
+tolerances are unchanged; discovery-only remains the script default.
+
+Files for reproduction (keep together):
+- analyze_transformer_emt_residual.py
+- lab_transformer_emt_saturation_check.py
+Run the analyzer with source JSON and a NEW output JSON path. It records source,
+analysis-script and reference-script SHA256 hashes and refuses output overwrite.
+
+The derived analysis is not a new Lab execution. Do not replace historical
+results, claim full paper equivalence, or infer inrush/remanence/hysteresis,
+50 Hz, five-limb, YNyn, internal-delta or loaded-transformer validation.
+Do not redistribute the manufacturer's technical-reference PDF in the repo.
+
+No creator feature, repository commit or push is included in this stage.
+This FT-40 package archives original sanitized Lab JSON, scripts, corrected
+analysis and regression checks. No creator mode is enabled. A revised live run would be new evidence, not a rewrite of the
+original run.
