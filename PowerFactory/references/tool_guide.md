@@ -986,3 +986,22 @@ and independent type fields it0mt/itrdr/itrdl are missing. No calculation or
 cleanup/rollback is claimed. YNyn/internal-delta and other unvalidated
 configurations remain unsupported. Updated status descriptions alter resolved
 plans: obtain fresh previews/confirmation tokens for any future creation.
+
+### Restricted block creator test
+
+Unified `component_type="transformer"`, `voltage_class="Block"` requires explicit
+`generator_rated_power_mva` and `high_voltage_kv`. Only transformer-rating/LV
+pairs 40/6.3, 200/10.5, 800/21 and 1200/27 MVA/kV are enabled; generator MVA
+selects the inclusive LV band, while HV is explicitly 110 or 345 kV.
+YNd11, seed 42, 50/60 Hz and `out_of_service=True` are mandatory. Keep saturation
+and zero-sequence modes unchanged. Fixed Table 11 midpoint nameplates are used,
+not random samples. Existing classes/defaults do not change.
+FT-46 validates native copied type retention. FT-47 adds sixteen complete
+creation offloads and final aggregate readbacks; historical preview/individual
+envelopes, exact creation arguments and complete pre-creation baselines are
+unavailable. Subsequent source reads are not before-state evidence. No selected
+active-grid flag or sizing/electrical-response validation is claimed.
+Preview without confirmation, obtain approval, then pass the exact
+fresh token inside `parameters.confirmation`. Do not enable equipment or run
+calculations for creation/readback. Updated descriptions change resolved plans;
+obtain fresh previews/tokens for future creation, never reuse evidence tokens.

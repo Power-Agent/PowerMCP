@@ -1433,6 +1433,7 @@ class EvEMTBenchMixin:
                 "saturation": database["saturation"],
                 "partial_table_10_mapping": database["powerfactory"].get("partial_table_10_mapping", {}),
                 "partial_table_12_mapping": database["powerfactory"].get("partial_table_12_mapping", {}),
+                "restricted_block_creation": database.get("restricted_block_creation", {}),
                 "unmapped_source_tables": database["powerfactory"][
                     "unmapped_source_tables"
                 ],
@@ -1440,6 +1441,14 @@ class EvEMTBenchMixin:
             }
         except Exception as exc:
             return {"success": False, "message": str(exc)}
+
+    @staticmethod
+    def _block_generator_voltage(generator_rated_power_mva):
+        value = generator_rated_power_mva
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or not 0 < value <= 1200):
+            raise RuntimeError("Block requires explicit finite generator_rated_power_mva in (0, 1200]")
+        return next(v for upper, v in ((40, 6.3), (200, 10.5), (800, 21), (1200, 27)) if value <= upper)
 
     @classmethod
     def _evemtbench_transformer_plan(
@@ -1455,7 +1464,28 @@ class EvEMTBenchMixin:
         r0_r1_ratio: Optional[float] = None,
         x0_x1_ratio: Optional[float] = None,
         saturation_model: str = "unchanged",
+        generator_rated_power_mva: Optional[float] = None,
+        high_voltage_kv: Optional[float] = None,
     ):
+        block_selection = None
+        if voltage_class != "Block" and (generator_rated_power_mva is not None or high_voltage_kv is not None):
+            raise RuntimeError("generator_rated_power_mva and high_voltage_kv are only valid for Block")
+        if voltage_class == "Block":
+            lv = cls._block_generator_voltage(generator_rated_power_mva)
+            if (isinstance(high_voltage_kv, bool) or not isinstance(high_voltage_kv, (int, float))
+                    or high_voltage_kv not in (110., 345.)):
+                raise RuntimeError("Block requires explicit high_voltage_kv=110 or 345")
+            expected_lv = {40.: 6.3, 200.: 10.5, 800.: 21., 1200.: 27.}.get(rated_power_mva)
+            if (lv != expected_lv or vector_group != "YNd" or clock_number != 11
+                    or seed != 42 or nominal_frequency_hz not in (50., 60.)):
+                raise RuntimeError("Block supports only FT-46 voltage pairs: 40/6.3, 200/10.5, 800/21 or 1200/27 MVA/kV, explicit HV 110/345, YNd11, 50/60 Hz and seed=42")
+            if zero_sequence_model != "unchanged" or saturation_model != "unchanged":
+                raise RuntimeError("Block requires unchanged zero-sequence and saturation modes")
+            block_selection = dict(generator_rated_power_mva=float(generator_rated_power_mva),
+                high_voltage_kv=float(high_voltage_kv), low_voltage_kv=lv,
+                basis="Generator MVA inclusive upper bounds 40/200/800/1200; explicit HV engineering choice, no project inference",
+                sampling="Fixed Table 11 midpoint nameplate controls; not a full block sampler",
+                validation="FT-46 copied type round trips; FT-47 sixteen complete creation offloads and final aggregate readbacks. Historical previews/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation")
         if saturation_model not in ("unchanged", "native_polynomial"):
             raise RuntimeError("saturation_model must be unchanged or native_polynomial")
         if saturation_model == "native_polynomial":
@@ -1484,7 +1514,9 @@ class EvEMTBenchMixin:
                     or nominal_frequency_hz not in (50.0, 60.0)):
                 raise RuntimeError("ynd11_equivalent supports only 20 MVA 110/20 kV 50 or 60 Hz YNd11")
         database = cls._load_evemtbench_database()
-        source = database["classes"][voltage_class]
+        source = (dict(database["restricted_block_creation"], high_voltage_kv=float(high_voltage_kv),
+                       low_voltage_kv=block_selection["low_voltage_kv"])
+                  if block_selection else database["classes"][voltage_class])
         rng = random.Random(seed)
 
         def sampled(value):
@@ -1562,6 +1594,9 @@ class EvEMTBenchMixin:
                 "unmapped_source_tables"
             ],
         }
+        if block_selection:
+            attributes.update(itrldf=0, iHyster=0, iIntDelta=0)
+            item["block_voltage_selection"] = block_selection
 
         if zero_sequence_model != "unchanged":
             rules = [rule for rule in source["zero_sequence_rules"]
@@ -1720,6 +1755,8 @@ class EvEMTBenchMixin:
         r0_r1_ratio: Optional[float] = None,
         x0_x1_ratio: Optional[float] = None,
         saturation_model: str = "unchanged",
+        generator_rated_power_mva: Optional[float] = None,
+        high_voltage_kv: Optional[float] = None,
     ) -> dict[str, Any]:
         """Preview or create a new database-backed TypTr2 and ElmTr2."""
         voltage_class = str(voltage_class or "").strip()
@@ -1756,7 +1793,7 @@ class EvEMTBenchMixin:
             database = cls._load_evemtbench_database()
         except Exception as exc:
             return failure(str(exc))
-        if voltage_class not in database["classes"]:
+        if voltage_class not in database["classes"] and voltage_class != "Block":
             return failure(
                 "voltage_class must be one of: "
                 + ", ".join(database["classes"])
@@ -1821,12 +1858,16 @@ class EvEMTBenchMixin:
                 r0_r1_ratio,
                 x0_x1_ratio,
                 saturation_model,
+                generator_rated_power_mva,
+                high_voltage_kv,
             )
         except Exception as exc:
             return failure(str(exc))
 
         if saturation_model == "native_polynomial" and not out_of_service:
             return failure("native_polynomial integrated testing requires out_of_service=True")
+        if voltage_class == "Block" and not out_of_service:
+            return failure("Block integrated testing requires out_of_service=True")
         if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent") and not out_of_service:
             return failure("New zero-sequence integrated testing requires out_of_service=True")
 
@@ -1883,7 +1924,8 @@ class EvEMTBenchMixin:
                 )
             high_bus = cls._select_bus(grid, high_bus_name)
             low_bus = cls._select_bus(grid, low_bus_name)
-            transformer_class = database["classes"][voltage_class]
+            transformer_class = (item["parameters"] if voltage_class == "Block"
+                                 else database["classes"][voltage_class])
             for label, bus, expected in (
                 (
                     "high-voltage",
@@ -2003,6 +2045,8 @@ class EvEMTBenchMixin:
                 "tr2cn_l",
                 "nt2ag",
             }
+            if voltage_class == "Block":
+                structural_names.update(("itrldf", "iHyster", "iIntDelta"))
             structural = {
                 name: value
                 for name, value in attributes.items()

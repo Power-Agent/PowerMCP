@@ -256,12 +256,21 @@ Columns are rated apparent power `Sn`, short-circuit voltage `uk`, winding loss
 | 345/25 | 600 | `[16.0; 20.0]` | `[1200; 1680]` | `[240; 360]` | `[0.20; 0.28]` | `YNd` |
 | 345/25 | 800 | `[16.0; 20.0]` | `[1440; 2080]` | `[320; 480]` | `[0.18; 0.26]` | `YNd` |
 
-The `Block` class uses the same rows as 110/20 and 345/25 plus the following:
+The paper's `Block` class uses the same rows as 110/20 and 345/25 plus the following:
 
 | Sn (MVA) | uk (%) | Pk (kW) | Pl (kW) | Il (%) | Group |
 |---:|---:|---:|---:|---:|---|
 | 1000 | `[16.0; 20.0]` | `[1600; 2400]` | `[400; 600]` | `[0.16; 0.24]` | `YNd` |
 | 1200 | `[16.0; 20.0]` | `[1680; 2640]` | `[480; 720]` | `[0.14; 0.22]` | `YNd` |
+
+Only a separate bounded creator option is executable: 40/200/800/1200 MVA
+midpoint nameplates with 6.3/10.5/21/27 kV respectively, explicit generator
+rating/HV selection, HV 110/345 kV, YNd11, seed 42, 50/60 Hz and out-of-service
+creation. FT-46 is copied type retention; FT-47 adds sixteen complete creation
+offloads and final aggregate readbacks with historical preview/individual and
+pre-creation-baseline capture gaps, not sizing/electrical-response validation.
+Other block data remain catalog-only. See
+[block mapping limits](evemtbench.md#restricted-block-voltage-selection).
 
 For block transformers the low-side generator voltage depends on generator
 rating: 6.3 kV up to 40 MVA, 10.5 kV up to 200 MVA, 21 kV up to 800 MVA, and

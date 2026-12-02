@@ -112,6 +112,13 @@ for label in component_types:
         status = result["partial_table_10_mapping"].get("additional_mode_constraints", "")
         if "FT-45 compiled pasted evidence" not in status or "not supplied" not in status:
             raise SystemExit("installed-wheel transformer listing omitted bounded FT-45 status/capture gaps")
+        block = result.get("restricted_block_creation", {})
+        if block.get("high_voltage_choices_kv") != [110, 345] or len(block.get("ratings", [])) != 4:
+            raise SystemExit("installed-wheel listing omitted restricted block voltage/nameplate scope")
+        if any(s not in block.get("validation", "") for s in ("FT-46", "FT-47", "unavailable")):
+            raise SystemExit("installed-wheel block status omitted FT-46/FT-47 and capture gaps")
+        if not inputs["generator_rated_power_mva"].get("nullable") or not inputs["high_voltage_kv"].get("nullable"):
+            raise SystemExit("installed-wheel listing omitted optional explicit block inputs")
     if label == "synchronous_machine":
         status = result.get("powerfactory", {}).get("status", "")
         if "FT-39" not in status or "no dynamic simulation" not in status:

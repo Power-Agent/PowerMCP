@@ -243,9 +243,35 @@
       ]
     }
   },
+  "restricted_block_creation": {
+    "voltage_class": "Block",
+    "source_tables": [11],
+    "generator_voltage_bands": [
+      {"generator_rating_upper_mva": 40, "low_voltage_kv": 6.3},
+      {"generator_rating_upper_mva": 200, "low_voltage_kv": 10.5},
+      {"generator_rating_upper_mva": 800, "low_voltage_kv": 21},
+      {"generator_rating_upper_mva": 1200, "low_voltage_kv": 27}
+    ],
+    "high_voltage_choices_kv": [110, 345],
+    "rating_low_voltage_pairs": [{"rated_power_mva": 40, "low_voltage_kv": 6.3}, {"rated_power_mva": 200, "low_voltage_kv": 10.5}, {"rated_power_mva": 800, "low_voltage_kv": 21}, {"rated_power_mva": 1200, "low_voltage_kv": 27}],
+    "vector_group": "YNd",
+    "clock_number": 11,
+    "seed": 42,
+    "nominal_frequencies_hz": [50, 60],
+    "out_of_service_required": true,
+    "sampling": "Fixed Table 11 midpoint nameplate controls; no additional random draws",
+    "validation": "FT-46 copied native type/nameplate round trips passed; FT-47 sixteen complete creation offloads and final aggregate type/element/bus readbacks. Historical preview/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation.",
+    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Only listed transformer-rating/LV pairs. No Table 10, saturation, internal delta, grounding/fault or RMS/EMT validation.",
+    "ratings": [
+      {"rated_power_mva": 40, "short_circuit_voltage_pct": {"value": 12.5}, "winding_losses_kw": {"value": 157.5}, "no_load_losses_kw": {"value": 25}, "no_load_current_pct": {"value": 0.375}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 200, "short_circuit_voltage_pct": {"value": 15}, "winding_losses_kw": {"value": 630}, "no_load_losses_kw": {"value": 100}, "no_load_current_pct": {"value": 0.315}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 800, "short_circuit_voltage_pct": {"value": 18}, "winding_losses_kw": {"value": 1760}, "no_load_losses_kw": {"value": 400}, "no_load_current_pct": {"value": 0.22}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 1200, "short_circuit_voltage_pct": {"value": 18}, "winding_losses_kw": {"value": 2160}, "no_load_losses_kw": {"value": 600}, "no_load_current_pct": {"value": 0.18}, "vector_groups": ["YNd"]}
+    ]
+  },
   "catalog_only": {
     "Block": {
-      "reason": "The low-side voltage depends on generator rating and the high side depends on the project voltage level; implementation requires an explicit voltage-selection rule.",
+      "reason": "The unrestricted block family remains catalog-only. restricted_block_creation exposes bounded explicit HV/generator-rating midpoint controls, FT-46 type retention and FT-47 creator/final aggregate readbacks with disclosed capture gaps; no sizing or electrical response validation.",
       "source_tables": [10, 11]
     },
     "other_component_families": {

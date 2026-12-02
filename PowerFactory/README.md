@@ -214,3 +214,11 @@ FT-45 records four creator creations/readbacks as compiled pasted evidence,
 with incomplete raw creation captures and three missing independent type fields.
 Defaults and existing modes remain
 unchanged. See [scope and limits](references/evemtbench.md#additional-restricted-table-10-equivalents).
+
+`voltage_class="Block"` has a restricted midpoint-nameplate opt-in with explicit
+generator MVA and HV inputs, four rating/LV pairs, 50/60 Hz and out-of-service
+creation. FT-46 covers copied type retention; FT-47 adds sixteen complete
+creation offloads and final aggregate readbacks, with historical preview,
+individual-envelope and pre-creation-baseline capture gaps. No sizing or
+electrical-response validation. The unrestricted block family remains catalog-only.
+See [block limits](references/evemtbench.md#restricted-block-voltage-selection).

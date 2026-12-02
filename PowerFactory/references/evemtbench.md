@@ -53,8 +53,8 @@ still pending. In particular, Table 11 gives vector-group families but does not
 select a clock number for every generated transformer, so the caller must
 provide that engineering choice explicitly.
 
-The paper's `Block` class is catalog-only because its voltage ratio depends on
-generator rating and project voltage. Table 12 has the fixed native equivalent
+The unrestricted `Block` family remains catalog-only; the restricted midpoint
+option below requires explicit generator rating and HV selection. Table 12 has the fixed native equivalent
 described below; the complete paper saturation model remains unsupported.
 Table 10 has only the restricted opt-in impedance equivalent below; full
 core/limb mapping is not implemented. The paper's ranges are a research basis,
@@ -361,8 +361,47 @@ No calculation, success-case cleanup or failure-path rollback is claimed.
 
 YNyn series impedance versus magnetizing-branch interpretation remains
 unresolved; its FT-43 probes are not accepted Table 10 mappings. Yzn, internal
-delta, other rating/core cases and block-transformer extensions remain disabled.
+delta and other rating/core cases remain disabled. The separate block option
+below does not enable any zero-sequence or saturation mapping.
 Updated plans require fresh preview/confirmation tokens; do not reuse old ones.
+
+## Restricted block voltage selection
+
+`voltage_class="Block"` requires separate `rated_power_mva` (transformer),
+`generator_rated_power_mva` and `high_voltage_kv` inputs. No rating is inferred
+from an existing generator, transformer or bus. Generator MVA selects LV with
+inclusive upper bounds 40/200/800/1200 -> 6.3/10.5/21/27 kV; non-positive,
+non-finite, boolean or >1200 inputs are rejected. HV must explicitly be 110 or
+345 kV; this is a bounded engineering choice, not automatic project inference.
+
+Only transformer-rating/LV pairs 40 MVA/6.3 kV, 200/10.5, 800/21 and 1200/27
+are enabled. The generator rating must fall in the corresponding LV band;
+this restriction is not a general generator/transformer sizing rule. YNd11,
+seed 42, 50/60 Hz, `out_of_service=True`, unchanged saturation and unchanged
+zero-sequence modes are required. Block-only inputs are rejected for other
+classes. Both bus voltages and grid frequency must match the resolved plan.
+
+Table 11 midpoint nameplates are fixed, not sampled; no new random draws or
+existing-class/default changes. Linear RMS/EMT magnetization, no hysteresis
+and no internal delta are explicit; no new grounding/zero-sequence settings
+are assigned. FT-46 covers sixteen copied native type/nameplate round trips.
+FT-47 adds sixteen complete creation response offloads and final aggregate
+type/element/bus readbacks; all planned type fields, assignments/endpoints and
+out-of-service states were checked. Historical preview envelopes, exact
+creation arguments, immediate individual readback envelopes and complete
+pre-creation baselines are unavailable. Subsequent source reads are not
+before-state evidence; exporter-materialized project/case payloads are
+distinguished from original offloads. Selected-active-grid flag was unavailable
+and no physical-grid selection is inferred. No calculation, sizing, response,
+cleanup or rollback validation is claimed. Full block sampling, other
+ratings/voltages, Table 10, core behavior, saturation and fault/RMS/EMT response
+remain unsupported. Obtain a fresh preview and approval before confirmation;
+generator rating is confirmation-bound even within the same voltage band.
+
+The legacy five-class list is unchanged. Discovery exposes the additional
+bounded option separately as `restricted_block_creation`, including fixed
+nameplates and bounded FT-46/FT-47 validation status. Historical tokens/status
+remain in evidence; future creation requires fresh preview/approval tokens.
 
 ## Affiliation
 
