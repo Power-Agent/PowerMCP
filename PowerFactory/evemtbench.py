@@ -2187,7 +2187,7 @@ class EvEMTBenchMixin:
             return result
 
         except Exception as exc:
-            if ("zero_sequence" in item or "saturation" in item) and created_type is not None and grid is not None:
+            if created_type is not None and grid is not None:
                 survivors = cls._find_named_contents(grid, transformer_name, "ElmTr2")
                 if survivors:
                     return failure(str(exc), rolled_back=False, type_created=True,

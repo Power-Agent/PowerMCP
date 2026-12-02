@@ -128,3 +128,23 @@ class BlockCreatorTest(unittest.TestCase):
         self.assertFalse(result["success"])
         self.assertIn("confirmation must exactly match",result["message"])
         self.assertEqual(self.transformer_types(folder),[])
+
+    def test_partial_element_rollback_preserves_block_type(self):
+        folder, grid, high, low, app = self.network(110., 6.3)
+        grid.reject_attribute = "outserv"
+        preview = self.call(app, **self.options())
+        create = fixtures.FakeObject.CreateObject
+        def cannot_delete(parent, class_name, name):
+            obj = create(parent, class_name, name)
+            if class_name == "ElmTr2":
+                obj.delete_fails = True
+            return obj
+        with patch.object(fixtures.FakeObject, "CreateObject", cannot_delete):
+            result = self.call(app, confirmation=preview["confirmation_required"], **self.options())
+        self.assertFalse(result["success"])
+        self.assertFalse(result["rolled_back"], result)
+        self.assertTrue(result["type_created"])
+        self.assertEqual(len(grid["ElmTr2"]), 1)
+        self.assertEqual(result["remaining_transformer"], grid["ElmTr2"][0].GetFullName())
+        self.assertEqual(len(self.transformer_types(folder)), 1)
+        self.assertIs(grid["ElmTr2"][0].GetAttribute("typ_id"), self.transformer_types(folder)[0])
