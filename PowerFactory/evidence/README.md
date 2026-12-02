@@ -2,6 +2,10 @@
 
 Latest follow-up records:
 
+- [FT-42](FT-42_integrated_saturation_creation_lab_pc.txt): unified restricted native saturation creation and independent readback, with [compiled JSON](FT-42_integrated_saturation_creation_lab_pc.json), sanitized [pasted preview](FT-42_preview_pasted_response.txt)/[creation](FT-42_creation_pasted_response.txt) and [provenance](FT-42_provenance.json). Transformer/buses retained out of service; no calculation on the created transformer; original preview-text defect and capture gaps disclosed.
+
+- [FT-41](FT-41_transformer_saturation_emt_lossy_lab_pc.txt): isolated lossy YNd11 EMT saturation diagnostic with [complete traces](FT-41_transformer_saturation_emt_lossy_lab_pc.json), [provenance](FT-41_provenance.json) and [script](scripts/lab_transformer_emt_lossy_saturation_check.py). Sampled no-load inputs retained; eight response/loss-current checks passed; inferred branch voltage, single-point scope; FT-42 separately records integrated creation/readback without simulation.
+
 - [FT-40](FT-40_transformer_saturation_emt_lab_pc.txt): isolated lossless three-limb 60 Hz YNd11 EMT saturation diagnostic, with [original Lab traces](FT-40_transformer_saturation_emt_lab_pc.json), [channel discovery](FT-40_emt_channel_discovery_lab_pc.json), [corrected offline reproduction](FT-40_corrected_reference_reproduction.json) and [provenance](FT-40_provenance.json). Original raw comparison retained; projected-flux reference bounded to the observed configuration. Updated script not yet rerun live; no creator/default changes or full paper/inrush validation.
 
 - [FT-39](FT-39_round_rotor_creator_retest_lab_pc.txt): corrected unified round-rotor creation/readback retest, with [compiled JSON and three decoded saved responses](FT-39_round_rotor_creator_retest_lab_pc.json). Twelve time-constant comparisons passed; inline capture gaps disclosed; no simulation.

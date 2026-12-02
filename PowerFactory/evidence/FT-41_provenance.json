@@ -1,0 +1,21 @@
+{
+  "archived_hash_basis": "UTF-8 text bytes with CRLF normalized to LF only",
+  "line_endings_normalized": true,
+  "supplied_filename": "TRANSFORMER_SAT_EMT_LOSSY_20261202T124746Z_1f7ec09d.json",
+  "supplied_sha256": "aadb78d8fc612ef5cbd58957dcf9de8435c536329f89a2d1f4d67ea198d917ef",
+  "script_hash_note": "The original embedded Lab script hash is historical; the archived script uses a sanitized PROJECT placeholder. The archive removes a redundant final blank line for Git whitespace checks; executable statements are unchanged.",
+  "archived_files": [
+    {
+      "path": "FT-41_transformer_saturation_emt_lossy_lab_pc.json",
+      "archived_sha256": "d95e4be3cf9c848882a1c136e2dfe8b1db0353541bea64b4cb4923ebc02eec2a"
+    },
+    {
+      "path": "scripts/lab_transformer_emt_lossy_saturation_check.py",
+      "archived_sha256": "a70c353a97a9720ea5b4a7d925521250402356745a93d9cd9e44d3660f40500d"
+    },
+    {
+      "path": "FT-41_transformer_saturation_emt_lossy_lab_pc.txt",
+      "archived_sha256": "e3c8e75a5c541201da42ac731beabb1aacad60bc5332d175f93c454d4ccaaa51"
+    }
+  ]
+}
