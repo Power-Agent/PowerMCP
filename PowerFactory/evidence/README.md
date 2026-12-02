@@ -251,3 +251,25 @@ but not attached; exact creation arguments and independent type fields
 it0mt/itrdr/itrdl are missing. See the accompanying notes, sanitized source
 transcripts and provenance. No calculation, cleanup/rollback or sampled
 lossy-response claim; historical previews/tokens/status are preserved.
+
+FT-46: complete `FT-46_block_voltage_mapping_lab_pc.json` records sixteen
+temporary native block-nameplate copies at four LV bands, two explicit HV
+choices and 50/60 Hz. Existing monitored types, inventory and context unchanged;
+cleanup complete, no calculations. The earlier failed context preflight is
+preserved separately with zero rows and no baseline captured. Archived helper
+uses a distinct filename to preserve historical diagnostics; provenance
+distinguishes supplied/runtime/archive hashes and documents that adaptation.
+No integrated creator, sizing, core/limb, Table 10, saturation or electrical
+response validation is claimed.
+
+FT-47: `FT-47_block_creator_readback_lab_pc.json` compiles sixteen complete
+creation response offloads and final native aggregate readbacks (16 types,
+16 elements, 12 buses), grid frequencies, subsequent source queries and
+exporter-materialized active project/case payloads. Selected sanitized complete
+offloads are in `FT-47_raw/`; provenance retains supplied ZIP/original-entry
+hashes separately from LF-normalized archive hashes. Historical preview and
+individual readback envelopes, exact creation arguments and complete
+pre-creation baselines are unavailable. Subsequent source queries are not
+before-state evidence; no physical-grid selection, sizing, calculation,
+cleanup/rollback or electrical response is inferred. Unrelated/truncated ZIP
+offloads and session context are excluded from repository publication.
