@@ -1,0 +1,446 @@
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229545568-copilot-tool-output-c89a88d2e0b4424aacadfd587d10b596.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229586686-copilot-tool-output-0382a5146f434442a420e239400fef06.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229613860-copilot-tool-output-eedd8105faff426aab9762087252c52d.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229637816-copilot-tool-output-ce9afc4901244d989dda34d6b8c2a9e3.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229571751-copilot-tool-output-4f857e5dc2c94369a386a1da7994b0f8.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229596439-copilot-tool-output-440da7eb2a2a4bc1943f5afed8d34af3.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229625339-copilot-tool-output-f256ccbfa1cd44488c4ce269d4ddcaee.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229649625-copilot-tool-output-df3f1e1546ad4d9587b7e10345be25c8.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_active_project
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_active_project"}
+
+get_active_study_case
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_active_study_case"}
+
+Read-only retrieval completed. No objects were recreated or changed, and no calculations ran.
+
+## Complete Native Creation Captures
+
+- Dyn 50: `1796229545568-copilot-tool-output-c89a88d2e0b4424aacadfd587d10b596.txt`
+- Dyn 60: `1796229586686-copilot-tool-output-0382a5146f434442a420e239400fef06.txt`
+- YNd25 50: `1796229613860-copilot-tool-output-eedd8105faff426aab9762087252c52d.txt`
+- YNd25 60: `1796229637816-copilot-tool-output-ce9afc4901244d989dda34d6b8c2a9e3.txt`
+
+## Complete Subsequent Individual Type Readbacks
+
+```json
+[
+  {
+    "capture": "C:/Users/<user>/AppData/Local/Temp/1796229807473-copilot-tool-output-d811e89c23ff47d89f9f5487cc2803d4.txt",
+    "name": "MCP Dyn Z0 Type Extended 50",
+    "class_name": "TypTr2",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Dyn Z0 Type Extended 50.TypTr2",
+    "values": {
+      "nt2ph": 3,
+      "strn": 0.4000000059604645,
+      "frnom": 50.0,
+      "utrn_h": 20.0,
+      "utrn_l": 0.4000000059604645,
+      "tr2cn_h": "D",
+      "tr2cn_l": "YN",
+      "nt2ag": 5.0,
+      "r1pu": 0.009759432636201382,
+      "x1pu": 0.05187854543328285,
+      "r0pu": 0.014639148488640785,
+      "x0pu": 0.05058157444000244,
+      "ur0tr": 1.4639148712158203,
+      "uk0tr": 5.2657389640808105,
+      "pcutr": 3.903773069381714,
+      "uktr": 5.278853893280029,
+      "pfe": 0.6980090141296387,
+      "curmg": 1.0116050243377686,
+      "itrmt": 0,
+      "itrldf": 0,
+      "iLimb": 3,
+      "iIntDelta": 0,
+      "iHyster": 0,
+      "itrdr0": 0.5,
+      "itrdl0": 0.5,
+      "itrdr0_lv": 0.5,
+      "itrdl0_lv": 0.5,
+      "zx0hl_n": 100.0,
+      "rtox0_n": 0.0
+    }
+  },
+  {
+    "capture": "C:/Users/<user>/AppData/Local/Temp/1796229810888-copilot-tool-output-fd996b1777a94e97a93e3fb2988c5cb7.txt",
+    "name": "MCP Dyn Z0 Type Extended 60",
+    "class_name": "TypTr2",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Dyn Z0 Type Extended 60.TypTr2",
+    "values": {
+      "nt2ph": 3,
+      "strn": 0.4000000059604645,
+      "frnom": 60.0,
+      "utrn_h": 20.0,
+      "utrn_l": 0.4000000059604645,
+      "tr2cn_h": "D",
+      "tr2cn_l": "YN",
+      "nt2ag": 5.0,
+      "r1pu": 0.009759432636201382,
+      "x1pu": 0.05187854543328285,
+      "r0pu": 0.014639148488640785,
+      "x0pu": 0.05058157444000244,
+      "ur0tr": 1.4639148712158203,
+      "uk0tr": 5.2657389640808105,
+      "pcutr": 3.903773069381714,
+      "uktr": 5.278853893280029,
+      "pfe": 0.6980090141296387,
+      "curmg": 1.0116050243377686,
+      "itrmt": 0,
+      "itrldf": 0,
+      "iLimb": 3,
+      "iIntDelta": 0,
+      "iHyster": 0,
+      "itrdr0": 0.5,
+      "itrdl0": 0.5,
+      "itrdr0_lv": 0.5,
+      "itrdl0_lv": 0.5,
+      "zx0hl_n": 100.0,
+      "rtox0_n": 0.0
+    }
+  },
+  {
+    "capture": "C:/Users/<user>/AppData/Local/Temp/1796229814236-copilot-tool-output-2811b503760a4752a59956b6736107e9.txt",
+    "name": "MCP YNd25 Z0 Type Extended 50",
+    "class_name": "TypTr2",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNd25 Z0 Type Extended 50.TypTr2",
+    "values": {
+      "nt2ph": 3,
+      "strn": 25.0,
+      "frnom": 50.0,
+      "utrn_h": 110.0,
+      "utrn_l": 20.0,
+      "tr2cn_h": "YN",
+      "tr2cn_l": "D",
+      "nt2ag": 11.0,
+      "r1pu": 0.004405002109706402,
+      "x1pu": 0.11270248889923096,
+      "r0pu": 0.00947075430303812,
+      "x0pu": 0.10424980521202087,
+      "ur0tr": 0.9470754265785217,
+      "uk0tr": 10.467910766601562,
+      "pcutr": 110.12505340576172,
+      "uktr": 11.278854370117188,
+      "pfe": 16.825088500976562,
+      "curmg": 0.42232099175453186,
+      "itrmt": 0,
+      "itrldf": 0,
+      "iLimb": 3,
+      "iIntDelta": 0,
+      "iHyster": 0,
+      "itrdr0": 0.5,
+      "itrdl0": 0.5,
+      "itrdr0_lv": 0.5,
+      "itrdl0_lv": 0.5,
+      "zx0hl_n": 100.0,
+      "rtox0_n": 0.0
+    }
+  },
+  {
+    "capture": "C:/Users/<user>/AppData/Local/Temp/1796229819346-copilot-tool-output-581f7ac24a55473d888a2f8c2591a39f.txt",
+    "name": "MCP YNd25 Z0 Type Extended 60",
+    "class_name": "TypTr2",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNd25 Z0 Type Extended 60.TypTr2",
+    "values": {
+      "nt2ph": 3,
+      "strn": 25.0,
+      "frnom": 60.0,
+      "utrn_h": 110.0,
+      "utrn_l": 20.0,
+      "tr2cn_h": "YN",
+      "tr2cn_l": "D",
+      "nt2ag": 11.0,
+      "r1pu": 0.004405002109706402,
+      "x1pu": 0.11270248889923096,
+      "r0pu": 0.00947075430303812,
+      "x0pu": 0.10424980521202087,
+      "ur0tr": 0.9470754265785217,
+      "uk0tr": 10.467910766601562,
+      "pcutr": 110.12505340576172,
+      "uktr": 11.278854370117188,
+      "pfe": 16.825088500976562,
+      "curmg": 0.42232099175453186,
+      "itrmt": 0,
+      "itrldf": 0,
+      "iLimb": 3,
+      "iIntDelta": 0,
+      "iHyster": 0,
+      "itrdr0": 0.5,
+      "itrdl0": 0.5,
+      "itrdr0_lv": 0.5,
+      "itrdl0_lv": 0.5,
+      "zx0hl_n": 100.0,
+      "rtox0_n": 0.0
+    }
+  }
+]
+```
+
+## Complete Final Bus/Grid Readback
+
+### 50 Hz
+
+```json
+{
+  "grid": {
+    "name": "MCP Z0 Extended 50Hz",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet",
+    "frnom": 50.0
+  },
+  "buses": [
+    {
+      "name": "MCP Z0 Dyn HV 20 50",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP Z0 Dyn HV 20 50.ElmTerm",
+      "uknom": 20.0,
+      "outserv": 1
+    },
+    {
+      "name": "MCP Z0 Dyn LV 0.4 50",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP Z0 Dyn LV 0.4 50.ElmTerm",
+      "uknom": 0.4000000059604645,
+      "outserv": 1
+    },
+    {
+      "name": "MCP Z0 YNd HV 110 50",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP Z0 YNd HV 110 50.ElmTerm",
+      "uknom": 110.0,
+      "outserv": 1
+    },
+    {
+      "name": "MCP Z0 YNd LV 20 50",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP Z0 YNd LV 20 50.ElmTerm",
+      "uknom": 20.0,
+      "outserv": 1
+    }
+  ]
+}
+```
+
+### 60 Hz
+
+```json
+{
+  "grid": {
+    "name": "MCP Z0 Extended 60Hz",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet",
+    "frnom": 60.0
+  },
+  "buses": [
+    {
+      "name": "MCP Z0 Dyn HV 20 60",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP Z0 Dyn HV 20 60.ElmTerm",
+      "uknom": 20.0,
+      "outserv": 1
+    },
+    {
+      "name": "MCP Z0 Dyn LV 0.4 60",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP Z0 Dyn LV 0.4 60.ElmTerm",
+      "uknom": 0.4000000059604645,
+      "outserv": 1
+    },
+    {
+      "name": "MCP Z0 YNd HV 110 60",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP Z0 YNd HV 110 60.ElmTerm",
+      "uknom": 110.0,
+      "outserv": 1
+    },
+    {
+      "name": "MCP Z0 YNd LV 20 60",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP Z0 YNd LV 20 60.ElmTerm",
+      "uknom": 20.0,
+      "outserv": 1
+    }
+  ]
+}
+```
+
+## Complete Source-Baseline Readbacks
+
+Fresh native captures:
+
+- `EvEMTBench baseline`
+- `1400 MVA baseline`
+
+```json
+[
+  {
+    "name": "EvEMTBench Test Type 110-20",
+    "class_name": "TypTr2",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\EvEMTBench Test Type 110-20.TypTr2",
+    "values": {
+      "strn": 20.0,
+      "frnom": 60.0,
+      "utrn_h": 110.0,
+      "utrn_l": 20.0,
+      "tr2cn_h": "YN",
+      "tr2cn_l": "D",
+      "nt2ag": 11.0,
+      "r1pu": 0.004756252747029066,
+      "x1pu": 0.11268821358680725,
+      "r0pu": 0.0,
+      "x0pu": 0.029999999329447746,
+      "itrmt": 0,
+      "itrldf": 0,
+      "iLimb": 3,
+      "iIntDelta": 0,
+      "iHyster": 0,
+      "itrdr0": 0.8999999761581421,
+      "itrdl0": 0.8999999761581421,
+      "itrdr0_lv": 0.10000002384185791,
+      "itrdl0_lv": 0.10000002384185791,
+      "zx0hl_n": 100.0,
+      "rtox0_n": 0.0,
+      "pfe": 14.55005931854248,
+      "curmg": 0.42232099175453186,
+      "uk0tr": 3.0,
+      "ur0tr": 0.0,
+      "pcutr": 95.12505340576172,
+      "uktr": 11.278854370117188
+    }
+  },
+  {
+    "name": "Trf Grid 1400 MVA 345/300 kV (EMT)",
+    "class_name": "TypTr2",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\Trf Grid 1400 MVA 345/300 kV (EMT).TypTr2",
+    "values": {
+      "strn": 1400.0,
+      "frnom": 50.0,
+      "utrn_h": 345.0,
+      "utrn_l": 300.0,
+      "tr2cn_h": "YN",
+      "tr2cn_l": "YN",
+      "nt2ag": 0.0,
+      "r1pu": 0.002199999988079071,
+      "x1pu": 0.19298745691776276,
+      "r0pu": 0.002199999988079071,
+      "x0pu": 0.19299998879432678,
+      "itrmt": 0,
+      "itrldf": 0,
+      "iLimb": 3,
+      "iIntDelta": 0,
+      "iHyster": 0,
+      "itrdr0": 0.8999999761581421,
+      "itrdl0": 0.8999999761581421,
+      "itrdr0_lv": 0.10000002384185791,
+      "itrdl0_lv": 0.10000002384185791,
+      "zx0hl_n": 100.0,
+      "rtox0_n": 0.0,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "uk0tr": 19.301252365112305,
+      "ur0tr": 0.2199999988079071,
+      "pcutr": 3080.0,
+      "uktr": 19.299999237060547
+    }
+  }
+]
+```
+
+## Active Objects
+
+```json
+{
+  "project": {
+    "name": "test",
+    "full_name": "\\<user>.IntUser\\test.IntPrj"
+  },
+  "study_case": {
+    "name": "Case 1",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase"
+  }
+}
+```

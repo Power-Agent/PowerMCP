@@ -228,3 +228,26 @@ type, impedance, grounding and connection checks. The grid stayed at its existin
 read queries failed; name-and-class queries then returned the intended objects.
 No calculation, cleanup or failure-path rollback is claimed by this successful
 creation. The complete preview is not archived in the supplied JSON extracts.
+
+FT-43: `FT-43_zero_sequence_mapping_lab_pc.json` records ten temporary-type
+round trips at 50/60 Hz, with type/context preservation and complete cleanup.
+YNyn probes compare native inputs only, not accepted physical/paper mappings.
+
+FT-44: `FT-44_zero_sequence_fault_reference_lab_pc.json` records sixteen
+isolated Dyn5/25 MVA YNd11 lossless fault-control scenarios at 50/60 Hz,
+independent current agreement, neutral resistance, delta I0 blocking and
+restoration/cleanup. Existing monitored type snapshots match. No integrated
+creator, lossy absolute-current, core/limb, YNyn/internal-delta or block claim.
+Complete supplied JSON and diagnostic scripts are sanitized; per-record
+provenance distinguishes original attachment hashes, recorded runtime hashes
+and archived-script hashes. Historical result labels and status strings remain
+unchanged. FT-44's runner also needs the FT-43 mapping script beside it.
+
+FT-45: `FT-45_integrated_broader_zero_sequence_creation_lab_pc.json` compiles
+four pasted previews, creation summaries, element readbacks and subsequent
+individual type/final-state readbacks for Dyn5/25 MVA YNd11 at 50/60 Hz.
+Objects and buses remain out of service. Full creation responses were named
+but not attached; exact creation arguments and independent type fields
+it0mt/itrdr/itrdl are missing. See the accompanying notes, sanitized source
+transcripts and provenance. No calculation, cleanup/rollback or sampled
+lossy-response claim; historical previews/tokens/status are preserved.
