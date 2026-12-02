@@ -3,6 +3,11 @@
 Connect an AI assistant to DIgSILENT PowerFactory to inspect models, run
 calculations and fault simulations, build equipment, and export results.
 
+Transformer saturation has a restricted, opt-in `native_polynomial` point;
+defaults and existing random sampling remain unchanged. FT-40/FT-41 cover
+isolated native-characteristic diagnostics, not the paper's complete model.
+FT-42 records integrated creator creation/readback without simulation; see [scope and restrictions](references/evemtbench.md#restricted-native-polynomial-saturation-equivalent).
+
 ## Architecture
 
 ```text

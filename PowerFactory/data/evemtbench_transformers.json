@@ -39,6 +39,22 @@
       "clock_number": "nt2ag"
     },
     "unmapped_source_tables": [10, 12],
+    "partial_table_12_mapping": {
+      "option": "saturation_model=native_polynomial",
+      "default": "unchanged",
+      "voltage_class": "110/20",
+      "rated_power_mva": 20.0,
+      "nominal_frequency_hz": 60.0,
+      "vector_group": "YNd",
+      "clock_number": 11,
+      "seed": 42,
+      "psi0": 1.225,
+      "ksat": 15,
+      "xmair": 0.15,
+      "scope": "Fixed native polynomial diagnostic equivalent; sampled iron losses/no-load current retained; out-of-service creation only",
+      "validation": "FT-40 lossless and FT-41 lossy isolated native-characteristic checks; FT-42 integrated creator creation/readback only, without simulation",
+      "limitations": "Not the paper's complete piecewise characteristic or full Table 12 sampler; no RMS saturation, inrush, remanence, hysteresis, other seeds/configurations or combination with the separate zero-sequence mode"
+    },
     "partial_table_10_mapping": {
       "option": "zero_sequence_model=ynd11_equivalent",
       "default": "unchanged",
@@ -80,7 +96,7 @@
     "flux_linkage_pu": {"min": 1.2, "max": 1.25},
     "air_core_reactance_multiplier_of_uk": {"min": 1.0, "max": 2.0},
     "saturation_sharpness": {"value": 15.0},
-    "powerfactory_mapping_status": "pending"
+    "powerfactory_mapping_status": "partial fixed native_polynomial equivalent; complete paper-model mapping remains pending"
   },
   "classes": {
     "20/0.4": {

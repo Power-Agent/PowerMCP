@@ -4,6 +4,23 @@
 
 Detailed tool inventories, equipment examples, configuration, and validation notes.
 
+## Restricted transformer saturation preview
+
+For `component_type="transformer"`, optional `parameters.saturation_model`
+defaults to `"unchanged"`. The experimental `"native_polynomial"` value accepts
+only 20 MVA, 110/20 kV, 60 Hz, YNd11, seed 42, `out_of_service=true`, with the
+separate zero-sequence mode left `"unchanged"`. It keeps sampled no-load losses
+and current, and uses the fixed FT-41 native saturation/grounding configuration.
+The preview's `item.saturation` lists every explicit write and limitation.
+Obtain a fresh preview and supply its exact token in `parameters.confirmation`.
+Do not reuse a default-mode token: the resolved saturation plan is token-bound.
+Creation returns retained saturation/derived attributes and element grounding.
+FT-41 validates an isolated lossy no-load response only; integrated creator
+readback passed separately in FT-42 without calculation; the supplied record is
+compiled from pasted responses, not a saved raw client capture. No paper-model equivalence, broad parameter sampler,
+RMS saturation, inrush/remanence/hysteresis or mode-combination support follows.
+See [the research basis](evemtbench.md#restricted-native-polynomial-saturation-equivalent).
+
 ## Implemented Functions
 
 ### MCP Tools (`MCP_PowerFactory.py`)

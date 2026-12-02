@@ -92,6 +92,12 @@ for label in component_types:
             raise SystemExit("installed-wheel RMS ZIP status omitted sampled-domain limits")
     if label == "transformer":
         inputs = result["creation_parameters"]
+        if inputs["saturation_model"].get("default") != "unchanged":
+            raise SystemExit("installed-wheel transformer listing changed the saturation default")
+        if result.get("partial_table_12_mapping", {}).get("seed") != 42:
+            raise SystemExit("installed-wheel transformer listing omitted fixed saturation scope")
+        if "FT-42" not in result["partial_table_12_mapping"].get("validation", ""):
+            raise SystemExit("installed-wheel transformer saturation status omitted integrated readback")
         if inputs["zero_sequence_model"].get("default") != "unchanged":
             raise SystemExit("installed-wheel transformer listing changed the default zero-sequence mode")
         if not inputs["r0_r1_ratio"].get("nullable") or not result.get("partial_table_10_mapping"):

@@ -1432,6 +1432,7 @@ class EvEMTBenchMixin:
                 "vector_groups": database["vector_groups"],
                 "saturation": database["saturation"],
                 "partial_table_10_mapping": database["powerfactory"].get("partial_table_10_mapping", {}),
+                "partial_table_12_mapping": database["powerfactory"].get("partial_table_12_mapping", {}),
                 "unmapped_source_tables": database["powerfactory"][
                     "unmapped_source_tables"
                 ],
@@ -1453,7 +1454,16 @@ class EvEMTBenchMixin:
         zero_sequence_model: str = "unchanged",
         r0_r1_ratio: Optional[float] = None,
         x0_x1_ratio: Optional[float] = None,
+        saturation_model: str = "unchanged",
     ):
+        if saturation_model not in ("unchanged", "native_polynomial"):
+            raise RuntimeError("saturation_model must be unchanged or native_polynomial")
+        if saturation_model == "native_polynomial":
+            if (voltage_class, rated_power_mva, nominal_frequency_hz, vector_group, clock_number, seed) != (
+                    "110/20", 20.0, 60.0, "YNd", 11, 42):
+                raise RuntimeError("native_polynomial supports only the FT-41 point: 20 MVA 110/20 kV 60 Hz YNd11 seed=42")
+            if zero_sequence_model != "unchanged":
+                raise RuntimeError("native_polynomial cannot be combined with a separate zero_sequence_model")
         if zero_sequence_model not in ("unchanged", "ynd11_equivalent"):
             raise RuntimeError("zero_sequence_model must be unchanged or ynd11_equivalent")
         if zero_sequence_model == "unchanged" and (r0_r1_ratio is not None or x0_x1_ratio is not None):
@@ -1584,6 +1594,28 @@ class EvEMTBenchMixin:
                     "Other ratings, frequencies, vector groups, internal-delta and magnetizing models are unsupported.",
                 ],
             }
+        if saturation_model == "native_polynomial":
+            g = attributes["pfe"] / (1000 * attributes["strn"])
+            y = attributes["curmg"] / 100
+            if not (0 < g < y):
+                raise RuntimeError("Sampled no-load data cannot define a positive lossy magnetizing branch")
+            item["saturation"] = {
+                "model": saturation_model, "source_table": 12,
+                "sampling": "Fixed FT-41 diagnostic point; no new random draws or full Table 12 sampler",
+                "type_attributes": {"itrmt": 2, "itrldf": 0, "iLimb": 3, "iIntDelta": 0,
+                    "iHyster": 0, "psi0": 1.225, "ksat": 15, "xmair": 0.15,
+                    "r0pu": 0.0, "x0pu": 0.03, "itrdl0": 0.9, "itrdr0": 0.9},
+                "derived_type_attributes": {"xmlin": 1 / math.sqrt(y*y - g*g), "gm1": g,
+                    "itrdl0_lv": 0.1, "itrdr0_lv": 0.1},
+                "element_attributes": {"neutConfig": 0, "cgnd_h": 0, "re0tr_h": 0.0, "xe0tr_h": 0.0},
+                "limitations": [
+                    "Native polynomial equivalent only; not the paper's complete piecewise characteristic.",
+                    "FT-41 covers one lossy no-load parameter point at 60 Hz; FT-42 adds creator creation/readback only, without simulation.",
+                    "Fixed R0/X0, leakage split and solid HV grounding reproduce the diagnostic; not Table 10 samples.",
+                    "Sampled iron losses and no-load current are retained; RMS saturation stays disabled.",
+                    "Other seeds, frequencies, ratings, vector groups, core models, mode combinations and inrush/hysteresis are unsupported.",
+                ],
+            }
         return item
 
     @classmethod
@@ -1662,6 +1694,7 @@ class EvEMTBenchMixin:
         zero_sequence_model: str = "unchanged",
         r0_r1_ratio: Optional[float] = None,
         x0_x1_ratio: Optional[float] = None,
+        saturation_model: str = "unchanged",
     ) -> dict[str, Any]:
         """Preview or create a new database-backed TypTr2 and ElmTr2."""
         voltage_class = str(voltage_class or "").strip()
@@ -1762,9 +1795,13 @@ class EvEMTBenchMixin:
                 zero_sequence_model,
                 r0_r1_ratio,
                 x0_x1_ratio,
+                saturation_model,
             )
         except Exception as exc:
             return failure(str(exc))
+
+        if saturation_model == "native_polynomial" and not out_of_service:
+            return failure("native_polynomial integrated testing requires out_of_service=True")
 
         confirmation_prefix = (
             f"CREATE {transformer_name} WITH {type_name} {voltage_class} "
@@ -1895,7 +1932,10 @@ class EvEMTBenchMixin:
                 "confirmation_required": required_confirmation,
                 "message": (
                     "Preview only; no transformer type, grid element, cubicle, "
-                    "or switch was created. Saturation and full Table 10 core/limb mapping remain unsupported."
+                    "or switch was created. "
+                    + ("Restricted native polynomial equivalent selected; RMS saturation remains disabled. "
+                       if "saturation" in item else "Saturation settings remain unchanged. ")
+                    + "Complete paper saturation and full Table 10 core/limb mapping remain unsupported."
                 ),
             }
             if not confirmation:
@@ -2021,6 +2061,14 @@ class EvEMTBenchMixin:
                     "after deriving uk0 and ur0")
                 cls._verify_attributes(created_type, attributes, "Transformer type",
                                        "after zero-sequence assignment")
+            retained_saturation = retained_saturation_derived = None
+            if "saturation" in item:
+                saturation = item["saturation"]
+                commit_type_attributes(saturation["type_attributes"], "native saturation", direct=True)
+                retained_saturation = cls._verify_attributes(created_type, saturation["type_attributes"], "Transformer saturation")
+                retained_saturation_derived = cls._verify_attributes(created_type, saturation["derived_type_attributes"], "Transformer saturation derived")
+                cls._verify_attributes(created_type, {n: v for n, v in attributes.items() if n != "itrmt"},
+                                       "Transformer type", "after saturation assignment; sampled losses retained")
             if str(created_type.GetAttribute("loc_name")) != type_name:
                 raise RuntimeError(
                     f"PowerFactory did not retain type name: {type_name}"
@@ -2033,6 +2081,8 @@ class EvEMTBenchMixin:
             }
             if "zero_sequence" in item:
                 element_attributes.update(item["zero_sequence"]["element_attributes"])
+            if "saturation" in item:
+                element_attributes.update(item["saturation"]["element_attributes"])
             _, _, created_transformer, retained_element = cls._create_connected_element(
                 app,
                 "ElmTr2",
@@ -2055,15 +2105,18 @@ class EvEMTBenchMixin:
                     f"'{transformer_name}'"
                 ),
             })
-            if "zero_sequence" in item:
+            if "zero_sequence" in item or "saturation" in item:
                 retained_element["typ_id"] = created_type.GetFullName()
                 result.update(retained_zero_sequence_attributes=retained_zero_sequence,
                               retained_zero_sequence_derived_attributes=retained_zero_derived,
                               retained_element_attributes=retained_element)
+            if "saturation" in item:
+                result.update(retained_saturation_attributes=retained_saturation,
+                              retained_saturation_derived_attributes=retained_saturation_derived)
             return result
 
         except Exception as exc:
-            if "zero_sequence" in item and created_type is not None and grid is not None:
+            if ("zero_sequence" in item or "saturation" in item) and created_type is not None and grid is not None:
                 survivors = cls._find_named_contents(grid, transformer_name, "ElmTr2")
                 if survivors:
                     return failure(str(exc), rolled_back=False, type_created=True,

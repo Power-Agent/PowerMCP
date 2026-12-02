@@ -54,10 +54,39 @@ select a clock number for every generated transformer, so the caller must
 provide that engineering choice explicitly.
 
 The paper's `Block` class is catalog-only because its voltage ratio depends on
-generator rating and project voltage. Table 12 saturation remains catalog-only.
+generator rating and project voltage. Table 12 has the fixed native equivalent
+described below; the complete paper saturation model remains unsupported.
 Table 10 has only the restricted opt-in impedance equivalent below; full
 core/limb mapping is not implemented. The paper's ranges are a research basis,
 not a claim that every sampled type is suitable for a specific study.
+
+#### Restricted native polynomial saturation equivalent
+
+`saturation_model="native_polynomial"` is opt-in. The default `"unchanged"`
+preserves the previous linear EMT initialization and all existing sampling.
+The initial supported point is only 20 MVA, 110/20 kV, 60 Hz YNd11, seed 42,
+with `out_of_service=true` and `zero_sequence_model="unchanged"`.
+Other seeds and combinations are rejected before connecting to PowerFactory.
+
+The mode sets `itrmt=2`, `itrldf=0`, `iLimb=3`, `iIntDelta=0`, `iHyster=0`,
+`psi0=1.225`, `ksat=15`, `xmair=0.15`; sampled `pfe` and `curmg` are retained.
+The native engine derives `xmlin` from the reactive no-load current, accounting
+for iron losses. Do not pre-multiply `psi0` by `(ksat+1)/ksat`: the native model
+performs its own transition-flux conversion. The fixed diagnostic zero-sequence
+values are `r0pu=0`, `x0pu=0.03`, HV leakage fractions `itrdl0=itrdr0=0.9`
+(LV 0.1), with solid internal HV grounding. These are not Table 10 samples.
+
+FT-40 and FT-41 cover isolated lossless/lossy no-load native-characteristic
+checks at this point, using 0.8/1.6 pu source setpoints and 50/25 microsecond
+steps. FT-41 estimates the loss-branch voltage from flux derivatives; it is not
+an independently measured voltage or full time-trajectory reference. Integrated
+creator creation/readback passed in FT-42 without a calculation on the created
+transformer; its record contains compiled pasted responses, not a saved raw
+client capture. No RMS saturation, inrush, remanence,
+hysteresis, other frequencies/core models or full sampled-domain validation
+is claimed. This is not the paper's complete piecewise characteristic or a
+Table 12 sampler. `unmapped_source_tables` continues to include 10 and 12;
+`partial_table_12_mapping` discloses the bounded native option separately.
 
 #### Restricted Table 10 YNd11 equivalent
 
