@@ -244,3 +244,13 @@ def test_a_roots_variable_with_no_directory_is_refused(monkeypatch):
     monkeypatch.setenv(ALLOWED_ROOTS_ENV, "   ")
     style, msg = doctor._containment_status()
     assert style == "red" and "at least one directory" in msg
+
+
+def test_tara_dependency_reports_the_pypowergem_wheel(monkeypatch):
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(doctor, "probe_installed", lambda name: name == "pyPowerGEM")
+    assert doctor._dep_status(get_tool("tara")) == ("green", "ok")
+    monkeypatch.setattr(doctor, "probe_installed", lambda name: False)
+    style, message = doctor._dep_status(get_tool("tara"))
+    assert style == "yellow"
+    assert "pypowergem" in message.lower()

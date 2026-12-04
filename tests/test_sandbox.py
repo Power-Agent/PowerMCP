@@ -100,6 +100,16 @@ GUARDED = {
         "translate_to_sienna": ["xml_path", "output_path"],
         "compare_solutions": ["xml_path_a", "xml_path_b"],
     },
+    "TARA/tara_mcp.py": {
+        "open_case": ["case_path"],
+        "save_case": ["out_path"],
+        "apply_inch_file": ["inch_path"],
+        "load_contingencies": ["con_path", "sub_path"],
+        "compare_cases": ["case_a_path", "case_b_path", "output_dir"],
+        "run_batch_contingency_analysis": ["case_path", "con_path", "output_dir"],
+        "summarize_batch_results": ["job_dir"],
+        "read_tara_report": ["report_path"],
+    },
 }
 
 
@@ -267,7 +277,12 @@ def _checked_arguments(server: str) -> dict[str, set[str]]:
             and isinstance(inner.value, ast.Call)
             and isinstance(inner.value.func, ast.Name)
             and inner.value.func.id
-            in {"checked_path", "checked_read_tree", "_checked_network_source"}
+            in {
+                "checked_path",
+                "checked_read_tree",
+                "ensure_checked_directory",
+                "_checked_network_source",
+            }
         }
         for node in ast.walk(tree)
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))

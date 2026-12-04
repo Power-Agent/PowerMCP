@@ -1,0 +1,8 @@
+ AC Contingency Voltage Report for Client-example
+   Created - 12/03/2026 10:00:00. TARA Ver 2503.2.0.0 64-bit. LFCase-.\Cases\case33.raw. Rev-PTI33
+Bus #,Bus Name,Base kV,Area,Zone,Bus Type,Min Volt Limit,Max Volt Limit,%Vdrop Limit, Cont Name                      ,Cont ID,Base Volt,Cont Volt,%Vdrop,Vmag Violation,Vchng Violation,# of Branches,Radial Index,Max MW Flow,
+4,WEST,69.0,2,2,1,0.9500,1.0500,10.0, LINE 1-2 CKT 1                 ,1,0.9900,0.7000,29.29,WLow,Yes,2,0,40.0,
+4,WEST,69.0,2,2,1,0.9500,1.0500,10.0, O_BRIEN TIE                    ,2,0.9900,0.9300,6.06,Low,No,2,0,40.0,
+3,EAST,138.0,2,2,2,0.9500,1.0500,10.0, LINE 1-2 CKT 1                 ,1,1.0100,0.9100,9.90,WLow,No,3,0,148.0,
+2,SOUTH,345.0,1,1,1,0.9500,1.0500,10.0, GEN_3                          ,3,1.0000,1.0700,-7.00,WHigh,No,3,0,180.0,
+1,NORTH,345.0,1,1,3,0.9500,1.0500,10.0, GEN_3                          ,3,1.0200,1.0000,1.96,,No,2,0,180.0,
