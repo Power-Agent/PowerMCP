@@ -1,0 +1,7 @@
+ Contingency List for Client-example
+   Created - 12/03/2026 10:00:00. TARA Ver 2503.2.0.0 64-bit. LFCase-.\Cases\case33.raw. Rev-PTI33
+Cont ID, Cont Name                      ,OpenBr,ClosBr, Gener,  Load, Shunt, #Isl,#BsIsl,IsoltLoad,IsolatGen,IgnrEv,StatEr,#InpErr,ContSta,DupInd,Duplicate, Area, Zone,Load Event Decrease,Gen Event Decrease,Total Load Decrease,Total Gen Decrease,Positive Load Isolated (does not include decrease or remove load events),Negative Load Isolated (does not include decrease or remove load events),Pmax Isolated ,
+      1, LINE 1-2 CKT 1                 ,     1,     0,     0,     0,     0,    0,     0,      0.0,      0.0,     0,     0,      0,     OK,     0,         ,    1,    1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,
+      2, O_BRIEN TIE                    ,     2,     0,     0,     0,     0,    0,     0,      0.0,      0.0,     0,     0,      0,     OK,     0,         ,    1,    1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,
+      3, GEN_3                          ,     0,     0,     1,     0,     0,    0,     0,      0.0,      0.0,     0,     0,      0,     OK,     0,         ,    2,    2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,
+      4, XFMR 3-4-5                     ,     1,     0,     0,     0,     0,    0,     0,      0.0,      0.0,     0,     0,      0,     OK,     0,         ,    2,    2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,

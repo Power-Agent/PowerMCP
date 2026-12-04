@@ -1,0 +1,3 @@
+ AC Contingency Bus Mismatch Report for Client-example
+   Created - 12/03/2026 10:00:00. TARA Ver 2503.2.0.0 64-bit. LFCase-.\Cases\case33.raw. Rev-PTI33
+Cont ID, Cont Name                      ,  Bus#,Bus Name    ,Volt,Area,Zone,Vmag [PU], Vmag [kV], Vangle,CodeBTyp,   GShntOn,   BShntOn,  PMism,  QMism,  MVAMism,  Reason,Q Change,Plant Volt Sched, CombQMin, CombQMax,

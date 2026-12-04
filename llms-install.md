@@ -23,8 +23,10 @@ an agent shell, which has no TTY.
 2. **Don't install into the system Python** and don't use `sudo`. Use a dedicated
    virtual environment (step 2).
 3. **Commercial software is the user's to install.** PSS/E, PSLF, PowerFactory,
-   PowerWorld, PSCAD and LTspice must already be installed and licensed on this
-   machine. Never download vendor installers or enter license details.
+   PowerWorld, PSCAD, TARA and LTspice must already be installed and licensed on
+   this machine. Never download vendor installers or enter license details.
+   TARA's pyPowerGEM wheel comes from PowerGEM, not PyPI: ask the user for the
+   `.whl` file and install it into the venv with `"$PY" -m pip install <file>`.
 4. **Leave the user's other MCP servers alone.** The installer only adds, updates or
    removes entries whose names start with `powermcp_`, and it backs up each client
    config file once (`*.powermcp.bak`) before its first write.
@@ -46,7 +48,7 @@ py -0p                               # Windows: lists every installed Python
 - **PSS/E and PowerFactory load a vendor Python module built for one Python version.**
   Match the venv to the vendor folder: `PSSPY311` needs Python 3.11, and
   `PowerFactory 2024\Python\3.11` needs Python 3.11.
-- **Windows only:** `powerworld`, `psse`, `pslf`, `powerfactory`, `pscad`. On macOS
+- **Windows only:** `powerworld`, `psse`, `pslf`, `powerfactory`, `pscad`, `tara`. On macOS
   or Linux the installer skips them with `Not available on this platform/Python`.
   Tell the user instead of trying to work around it.
 - See which clients are present: `claude --version` (Claude Code),
@@ -102,6 +104,7 @@ Map each tool the user wants to its pip extra:
 | `pslf` | GE PSLF | `pslf` | Windows | PSLF installed (path in step 4) |
 | `powerfactory` | DIgSILENT PowerFactory | `powerfactory` | Windows | PowerFactory installed (path in step 4) |
 | `pscad` | PSCAD | `pscad-windows` | Windows | PSCAD installed |
+| `tara` | PowerGEM TARA | `tara` | Windows | PowerGEM's pyPowerGEM wheel installed in the venv, and a TARA license |
 
 Convenience extras: `opensource` (every open-source extra), `windows` (every Windows
 vendor tool), `all` (everything).
@@ -136,6 +139,8 @@ and ask the user only if you can't find it. Then store it:
 | `psse.python_lib` | PSS/E `PSSPYxxx` folder matching the venv Python | `C:\Program Files\PTI\PSSE36\36.2\PSSPY311` |
 | `psse.bin` | PSS/E `PSSBIN` folder | `C:\Program Files\PTI\PSSE36\36.2\PSSBIN` |
 | `pslf.python_lib` | folder that contains the `PSLF_PYTHON` module | `C:\Program Files\GE PSLF\PSLF_PYTHON` |
+| `tara.exe` | optional: `tara.exe` for batch runs | leave unset: it is found in the pyPowerGEM wheel; set it only when `get_tara_status` reports no `tara.exe` |
+| `tara.dll` | optional: `tara.dll` for pyPowerGEM | leave unset: pyPowerGEM finds its own |
 | `powerfactory.python_path` | PowerFactory's Python folder matching the venv Python | `C:\Program Files\DIgSILENT\PowerFactory 2024\Python\3.11` |
 | `ltspice.exe` | LTspice executable (normally auto-detected, so set it only when `doctor` reports it missing) | `C:\Program Files\ADI\LTspice\LTspice.exe` |
 | `hope.repo_root` | root of the user's HOPE.jl checkout | ask the user |

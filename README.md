@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python Version](https://img.shields.io/badge/python-3.11%20to%203.14-blue.svg)](https://www.python.org/downloads/)
 
-PowerMCP is an open-source collection of MCP servers for power system software such as PSS/E, PowerWorld, PowerFactory, PSLF, PSCAD, OpenDSS, pandapower, and PyPSA. These tools enable LLMs to directly interact with power system applications, facilitating intelligent coordination, simulation, and control in the energy domain.
+PowerMCP is an open-source collection of MCP servers for power system software such as PSS/E, PowerWorld, PowerFactory, PSLF, PSCAD, TARA, OpenDSS, pandapower, and PyPSA. These tools enable LLMs to directly interact with power system applications, facilitating intelligent coordination, simulation, and control in the energy domain.
 
 PowerMCP is part of [PowerAgent](https://poweragent.seas.harvard.edu/), an open-source community for agentic AI in power systems, maintained by the Power and AI Initiative (PAI) at Harvard SEAS.
 
@@ -111,7 +111,7 @@ The base install includes the open-source engines that need no extra setup: **pa
 pip install "powermcp[psse]"              # add PSS/E support
 pip install "powermcp[andes,opendss]"     # add several tools at once
 pip install "powermcp[opensource]"        # all open-source tools (ANDES, Egret, OpenDSS, surge, HOPE, LTSpice, GenX)
-pip install "powermcp[windows]"           # all Windows vendor tools (PowerWorld, PSS/E, PSLF, PowerFactory, PSCAD)
+pip install "powermcp[windows]"           # all Windows vendor tools (PowerWorld, PSS/E, PSLF, PowerFactory, PSCAD, TARA)
 pip install "powermcp[all]"               # everything (closed-source tools still need the local software)
 ```
 
@@ -135,6 +135,7 @@ pip install "powermcp[all]"               # everything (closed-source tools stil
 | GE PSLF | `pslf` | `pslf` | Windows | needs PSLF installed |
 | PowerFactory | `powerfactory` | `powerfactory` | Windows | needs PowerFactory installed |
 | PSCAD | `pscad` | `pscad-windows` | Windows | needs PSCAD installed |
+| PowerGEM TARA | `tara` | `tara` | Windows | needs PowerGEM's pyPowerGEM wheel and a TARA license; see [TARA/README.md](TARA/README.md) |
 
 ### Set up with the interactive installer
 
@@ -172,6 +173,7 @@ These tools wrap commercial or locally-installed software, so PowerMCP stores th
 |---|---|---|
 | PSS/E | `psse.python_lib`, `psse.bin`, optional `psse.bus_size` | `powermcp config set psse.python_lib "C:\Program Files\PTI\PSSE36\36.2\PSSPY311"`. The engine starts at the bus size set in the PSS/E GUI; for a larger case, `powermcp config set psse.bus_size 150000` |
 | PSLF | `pslf.python_lib` | `powermcp config set pslf.python_lib "C:\Program Files\GE PSLF\PSLF_PYTHON"` |
+| TARA | `tara.exe`, `tara.dll` *(both optional)* | Found in the pyPowerGEM wheel by default. Override: `powermcp config set tara.exe "C:\TARA\tara.exe"` |
 | PowerFactory | `powerfactory.python_path` | `powermcp config set powerfactory.python_path "...\DIgSILENT\PowerFactory 2024\Python\3.11"` |
 | LTSpice | `ltspice.exe` *(auto-detected)* | Found automatically in standard locations — usually no setup needed. Override: `powermcp config set ltspice.exe "C:\Program Files\ADI\LTspice\LTspice.exe"` |
 | HOPE | `hope.repo_root`, `hope.julia_bin`, `hope.julia_depot_path` | `powermcp config set hope.repo_root "C:\src\HOPE"` |

@@ -1,0 +1,6 @@
+ Warning and Error List for Client-example
+   Created - 12/03/2026 10:00:00. TARA Ver 2503.2.0.0 64-bit. LFCase-.\Cases\case33.raw. Rev-PTI33
+WarnInd,WarnID,SeverLvl,Message,File,Line,
+1,WarnID-101-,0,Read 5 buses from the case,,,
+2,WarnID-205-,1,Generator 1 at bus 3 is at its reactive limit,,,
+3,WarnID-310-,2,Bus 5, area 3, has no load,,,

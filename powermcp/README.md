@@ -48,6 +48,7 @@ pip install "powermcp[all]"             # everything
 | `powerworld` | PowerWorld | needs licensed Simulator (COM); extra also installs `numba` (required by esa 1.3.5) |
 | `psse`, `pslf`, `powerfactory` | PSS/E, PSLF, PowerFactory | engine loaded from a configured local path |
 | `pscad-windows` | PSCAD | Windows only; pulls `mhi-pscad`/`mhi-psout` |
+| `tara` | TARA | Windows only; needs PowerGEM's pyPowerGEM wheel, which is not on PyPI |
 | `opensource` | all open-source tools | convenience group |
 | `windows` / `all` | Windows / everything | convenience groups |
 
@@ -297,13 +298,13 @@ yellow = a path/config is missing; it also reminds you which tools need external
 | `test_config.py` | config read/write, `get_path` resolution + actionable errors, Windows-path round-trip |
 | `test_registry.py` | tool metadata consistency, path resolution across layouts |
 | `test_runner.py` | `powermcp run` launches once; no library shadowing; preflight + namespace-package probe; `python -m powermcp` |
-| `test_vendor_import.py` | PSS/E & PSLF import **without** the software and init the engine exactly once |
+| `test_vendor_import.py` | PSS/E, PSLF & TARA import **without** the software and init the engine exactly once |
 | `test_clients.py` | idempotent merge, foreign-server preservation, prune, backup, Codex TOML |
 | `test_wizard.py` | tool selection (`--tools`/`--all`, preselection of installed/configured tools), Windows/surge filtering, non-interactive handling |
 | `test_doctor.py` | dependency/path status, namespace-shadow check |
 | `test_detect.py` | LTSpice executable auto-detection across install layouts |
 
-> **Licensed tools (PSS/E, PSLF, PowerFactory, PSCAD, PowerWorld, LTSpice)** can't run in CI.
+> **Licensed tools (PSS/E, PSLF, TARA, PowerFactory, PSCAD, PowerWorld, LTSpice)** can't run in CI.
 > The suite verifies they *import safely* and produce actionable errors; running an actual
 > tool requires the software installed and a `powermcp config set ...` path, then
 > `powermcp doctor` and a live `powermcp run <tool>` from your MCP client.
