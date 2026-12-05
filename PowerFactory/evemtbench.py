@@ -1432,6 +1432,9 @@ class EvEMTBenchMixin:
                 "vector_groups": database["vector_groups"],
                 "saturation": database["saturation"],
                 "partial_table_10_mapping": database["powerfactory"].get("partial_table_10_mapping", {}),
+                "partial_table_12_mapping": database["powerfactory"].get("partial_table_12_mapping", {}),
+                "restricted_block_creation": database.get("restricted_block_creation", {}),
+                "restricted_ynyn_author_creation": database["powerfactory"].get("restricted_ynyn_author_creation", {}),
                 "unmapped_source_tables": database["powerfactory"][
                     "unmapped_source_tables"
                 ],
@@ -1439,6 +1442,14 @@ class EvEMTBenchMixin:
             }
         except Exception as exc:
             return {"success": False, "message": str(exc)}
+
+    @staticmethod
+    def _block_generator_voltage(generator_rated_power_mva):
+        value = generator_rated_power_mva
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or not 0 < value <= 1200):
+            raise RuntimeError("Block requires explicit finite generator_rated_power_mva in (0, 1200]")
+        return next(v for upper, v in ((40, 6.3), (200, 10.5), (800, 21), (1200, 27)) if value <= upper)
 
     @classmethod
     def _evemtbench_transformer_plan(
@@ -1453,18 +1464,70 @@ class EvEMTBenchMixin:
         zero_sequence_model: str = "unchanged",
         r0_r1_ratio: Optional[float] = None,
         x0_x1_ratio: Optional[float] = None,
+        saturation_model: str = "unchanged",
+        generator_rated_power_mva: Optional[float] = None,
+        high_voltage_kv: Optional[float] = None,
     ):
-        if zero_sequence_model not in ("unchanged", "ynd11_equivalent"):
-            raise RuntimeError("zero_sequence_model must be unchanged or ynd11_equivalent")
+        block_selection = None
+        if voltage_class != "Block" and (generator_rated_power_mva is not None or high_voltage_kv is not None):
+            raise RuntimeError("generator_rated_power_mva and high_voltage_kv are only valid for Block")
+        if voltage_class == "Block":
+            lv = cls._block_generator_voltage(generator_rated_power_mva)
+            if (isinstance(high_voltage_kv, bool) or not isinstance(high_voltage_kv, (int, float))
+                    or high_voltage_kv not in (110., 345.)):
+                raise RuntimeError("Block requires explicit high_voltage_kv=110 or 345")
+            expected_lv = {40.: 6.3, 200.: 10.5, 800.: 21., 1200.: 27.}.get(rated_power_mva)
+            if (lv != expected_lv or vector_group != "YNd" or clock_number != 11
+                    or seed != 42 or nominal_frequency_hz not in (50., 60.)):
+                raise RuntimeError("Block supports only FT-46 voltage pairs: 40/6.3, 200/10.5, 800/21 or 1200/27 MVA/kV, explicit HV 110/345, YNd11, 50/60 Hz and seed=42")
+            if zero_sequence_model != "unchanged" or saturation_model != "unchanged":
+                raise RuntimeError("Block requires unchanged zero-sequence and saturation modes")
+            block_selection = dict(generator_rated_power_mva=float(generator_rated_power_mva),
+                high_voltage_kv=float(high_voltage_kv), low_voltage_kv=lv,
+                basis="Generator MVA inclusive upper bounds 40/200/800/1200; explicit HV engineering choice, no project inference",
+                sampling="Fixed Table 11 midpoint nameplate controls; not a full block sampler",
+                validation="FT-46 copied type round trips; FT-47 sixteen complete creation offloads and final aggregate readbacks. Historical previews/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation")
+        if saturation_model not in ("unchanged", "native_polynomial"):
+            raise RuntimeError("saturation_model must be unchanged or native_polynomial")
+        if saturation_model == "native_polynomial":
+            if (voltage_class, rated_power_mva, nominal_frequency_hz, vector_group, clock_number, seed) != (
+                    "110/20", 20.0, 60.0, "YNd", 11, 42):
+                raise RuntimeError("native_polynomial supports only the FT-41 point: 20 MVA 110/20 kV 60 Hz YNd11 seed=42")
+            if zero_sequence_model != "unchanged":
+                raise RuntimeError("native_polynomial cannot be combined with a separate zero_sequence_model")
+        broader_zero = zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent")
+        ynyn = zero_sequence_model == "ynyn_author_equivalent"
+        ynyn_point = None
+        if zero_sequence_model not in ("unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent"):
+            raise RuntimeError("Unknown zero_sequence_model; see transformer discovery for restricted modes")
+        if ynyn:
+            if ((voltage_class, rated_power_mva, vector_group, clock_number, seed) != ("380/110", 100., "YNyn", 0, 42)
+                    or nominal_frequency_hz not in (50., 60.)):
+                raise RuntimeError("ynyn_author_equivalent requires 100 MVA 380/110 kV YNyn0, 50/60 Hz and seed=42")
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+                   for v in (r0_r1_ratio, x0_x1_ratio)) or r0_r1_ratio != 1. or x0_x1_ratio not in (7.5, 2.4, 55., 3.5):
+                raise RuntimeError("ynyn_author_equivalent requires explicit r0_r1_ratio=1 and x0_x1_ratio=7.5, 2.4, 55 or 3.5")
+            ynyn_point = {7.5: (3, False, 6.5), 2.4: (3, True, 1.7), 55.: (5, False, 55.), 3.5: (5, True, 1.7)}[x0_x1_ratio]
         if zero_sequence_model == "unchanged" and (r0_r1_ratio is not None or x0_x1_ratio is not None):
-            raise RuntimeError("Zero-sequence ratios require zero_sequence_model=ynd11_equivalent")
+            raise RuntimeError("Zero-sequence ratios require an explicit zero_sequence_model")
+        if broader_zero:
+            point = (("20/0.4", 0.4, "Dyn", 5, 1.5, 0.975) if zero_sequence_model == "dyn5_equivalent"
+                     else ("110/20", 25.0, "YNd", 11, 2.15, 0.925))
+            if ((voltage_class, rated_power_mva, vector_group, clock_number) != point[:4]
+                    or nominal_frequency_hz not in (50.0, 60.0) or seed != 42):
+                raise RuntimeError("New zero-sequence modes require the advertised FT-44 rating/vector/clock, 50/60 Hz and seed=42")
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+                   for v in (r0_r1_ratio, x0_x1_ratio)) or (r0_r1_ratio, x0_x1_ratio) != point[4:]:
+                raise RuntimeError("New zero-sequence modes require explicit FT-44 midpoint ratios; other ratios remain unsupported")
         if zero_sequence_model == "ynd11_equivalent":
             if ((voltage_class, rated_power_mva, vector_group, clock_number) != (
                     "110/20", 20.0, "YNd", 11)
                     or nominal_frequency_hz not in (50.0, 60.0)):
                 raise RuntimeError("ynd11_equivalent supports only 20 MVA 110/20 kV 50 or 60 Hz YNd11")
         database = cls._load_evemtbench_database()
-        source = database["classes"][voltage_class]
+        source = (dict(database["restricted_block_creation"], high_voltage_kv=float(high_voltage_kv),
+                       low_voltage_kv=block_selection["low_voltage_kv"])
+                  if block_selection else database["classes"][voltage_class])
         rng = random.Random(seed)
 
         def sampled(value):
@@ -1517,6 +1580,9 @@ class EvEMTBenchMixin:
             "pfe": sampled(rating["no_load_losses_kw"]),
             "curmg": sampled(rating["no_load_current_pct"]),
         }
+        if ynyn:
+            # FT-51 covers this diagnostic nameplate, not sampled no-load/loss data.
+            attributes.update(uktr=15., pcutr=405., pfe=0., curmg=0.)
         item = {
             "name": type_name,
             "catalog_id": database["catalog_id"],
@@ -1542,10 +1608,14 @@ class EvEMTBenchMixin:
                 "unmapped_source_tables"
             ],
         }
+        if block_selection:
+            attributes.update(itrldf=0, iHyster=0, iIntDelta=0)
+            item["block_voltage_selection"] = block_selection
 
-        if zero_sequence_model == "ynd11_equivalent":
+        if zero_sequence_model != "unchanged":
             rules = [rule for rule in source["zero_sequence_rules"]
-                     if rule["when"] == {"limb_count": 3}]
+                     if rule["when"] == (dict(limb_count=ynyn_point[0], internal_delta=ynyn_point[1]) if ynyn
+                                         else {"vector_group": "Dyn"} if vector_group == "Dyn" else {"limb_count": 3})]
             if len(rules) != 1:
                 raise RuntimeError("Expected one Table 10 three-limb numerical-ratio rule")
             rule = rules[0]
@@ -1582,6 +1652,63 @@ class EvEMTBenchMixin:
                     "HV star point is connected with zero neutral impedance; delta side has no star point.",
                     "Independent lossless reference only; original lossy-type absolute currents and RMS/EMT remain unvalidated.",
                     "Other ratings, frequencies, vector groups, internal-delta and magnetizing models are unsupported.",
+                ],
+            }
+            if broader_zero:
+                suffix = "l" if vector_group == "Dyn" else "h"
+                item["zero_sequence"]["type_attributes"].update(
+                    itrmt=0, itrldf=0, iHyster=0, iIntDelta=0, iLimb=3,
+                    itrdr0=0.5, itrdl0=0.5, zx0hl_n=100.0, rtox0_n=0.0)
+                item["zero_sequence"]["derived_type_attributes"].update(itrdr0_lv=0.5, itrdl0_lv=0.5)
+                item["zero_sequence"]["element_attributes"] = {
+                    "neutConfig": 0, "cgnd_" + suffix: 0, "re0tr_" + suffix: 0.0, "xe0tr_" + suffix: 0.0}
+                item["zero_sequence"]["limitations"] = [
+                    "Explicit impedance equivalent only; no physical limb/core response validation.",
+                    "FT-43 type round trips; FT-44 lossless unloaded fault controls at midpoint nameplate/ratios, 50/60 Hz.",
+                    "Seed=42 sampled Table 11 positive-sequence/loss parameters are retained, not replaced by diagnostic midpoints.",
+                    "FT-45 compiled pasted evidence records four creator creations/readbacks; full creation responses and three independent type fields were not supplied. Original lossy-type absolute currents remain unvalidated.",
+                    "Solid star grounding, out-of-service creation only; no saturation combination, other ratios/seeds/configurations, YNyn, Yzn or internal delta.",
+                ]
+            if ynyn:
+                zero = item["zero_sequence"]
+                zero.update(limb_selector=ynyn_point[0], source_delta_sampling_branch=ynyn_point[1],
+                    physical_internal_delta=False, zx0hl_n=ynyn_point[2],
+                    positive_nameplate="Fixed FT-51 diagnostic midpoint; pfe=curmg=0, winding resistance retained; not sampled Table 11 losses",
+                    required_native_defaults=dict(iIntDelta=0, itrdr0=.9, itrdl0=.9),
+                    validation="FT-50 native assignments and FT-51 isolated fault controls passed; FT-52 eight integrated out-of-service creations/readbacks passed; no integrated response validation")
+                zero["type_attributes"] = dict(itrmt=0, itrldf=0, iHyster=0, iIntDelta=0,
+                    iLimb=ynyn_point[0], itapch=0, r0pu=r0, x0pu=x0, zx0hl_n=ynyn_point[2], rtox0_n=0.)
+                zero["derived_type_attributes"].update(itrdr0=.9, itrdl0=.9, itrdr0_lv=.1, itrdl0_lv=.1)
+                zero["element_attributes"] = dict(neutConfig=0, cgnd_h=0, cgnd_l=0,
+                    re0tr_h=0., xe0tr_h=0., re0tr_l=0., xe0tr_l=0.)
+                zero["limitations"] = [
+                    "Only four explicit FT-51 midpoint zero-sequence rows, 100 MVA 380/110 kV YNyn0, 50/60 Hz, seed=42, out-of-service creation.",
+                    "Author delta_sampling_branch selects numeric ranges only; native iIntDelta remains zero. No physical internal-delta support.",
+                    "Fresh 0.9 distribution defaults are verified, not overridden or fitted. Table 10 ratios set r0pu/x0pu; magnetizing ratio is separate.",
+                    "No-load branch is disabled (pfe=curmg=0), winding resistance retained; not the source generator or a full Table 11 sampler.",
+                    "FT-52 eight integrated out-of-service creations/readbacks passed; recorded-field preservation only, no integrated response validation. FT-51 console retained 25 scenario warnings in a combined log; not warning-free.",
+                    "Other ratios/seeds/ratings, lossy no-load response, physical core/limb, Yzn, saturation combinations and RMS/EMT remain unsupported.",
+                ]
+        if saturation_model == "native_polynomial":
+            g = attributes["pfe"] / (1000 * attributes["strn"])
+            y = attributes["curmg"] / 100
+            if not (0 < g < y):
+                raise RuntimeError("Sampled no-load data cannot define a positive lossy magnetizing branch")
+            item["saturation"] = {
+                "model": saturation_model, "source_table": 12,
+                "sampling": "Fixed FT-41 diagnostic point; no new random draws or full Table 12 sampler",
+                "type_attributes": {"itrmt": 2, "itrldf": 0, "iLimb": 3, "iIntDelta": 0,
+                    "iHyster": 0, "psi0": 1.225, "ksat": 15, "xmair": 0.15,
+                    "r0pu": 0.0, "x0pu": 0.03, "itrdl0": 0.9, "itrdr0": 0.9},
+                "derived_type_attributes": {"xmlin": 1 / math.sqrt(y*y - g*g), "gm1": g,
+                    "itrdl0_lv": 0.1, "itrdr0_lv": 0.1},
+                "element_attributes": {"neutConfig": 0, "cgnd_h": 0, "re0tr_h": 0.0, "xe0tr_h": 0.0},
+                "limitations": [
+                    "Native polynomial equivalent only; not the paper's complete piecewise characteristic.",
+                    "FT-41 covers one lossy no-load parameter point at 60 Hz; FT-42 adds creator creation/readback only, without simulation.",
+                    "Fixed R0/X0, leakage split and solid HV grounding reproduce the diagnostic; not Table 10 samples.",
+                    "Sampled iron losses and no-load current are retained; RMS saturation stays disabled.",
+                    "Other seeds, frequencies, ratings, vector groups, core models, mode combinations and inrush/hysteresis are unsupported.",
                 ],
             }
         return item
@@ -1662,6 +1789,9 @@ class EvEMTBenchMixin:
         zero_sequence_model: str = "unchanged",
         r0_r1_ratio: Optional[float] = None,
         x0_x1_ratio: Optional[float] = None,
+        saturation_model: str = "unchanged",
+        generator_rated_power_mva: Optional[float] = None,
+        high_voltage_kv: Optional[float] = None,
     ) -> dict[str, Any]:
         """Preview or create a new database-backed TypTr2 and ElmTr2."""
         voltage_class = str(voltage_class or "").strip()
@@ -1698,7 +1828,7 @@ class EvEMTBenchMixin:
             database = cls._load_evemtbench_database()
         except Exception as exc:
             return failure(str(exc))
-        if voltage_class not in database["classes"]:
+        if voltage_class not in database["classes"] and voltage_class != "Block":
             return failure(
                 "voltage_class must be one of: "
                 + ", ".join(database["classes"])
@@ -1762,9 +1892,19 @@ class EvEMTBenchMixin:
                 zero_sequence_model,
                 r0_r1_ratio,
                 x0_x1_ratio,
+                saturation_model,
+                generator_rated_power_mva,
+                high_voltage_kv,
             )
         except Exception as exc:
             return failure(str(exc))
+
+        if saturation_model == "native_polynomial" and not out_of_service:
+            return failure("native_polynomial integrated testing requires out_of_service=True")
+        if voltage_class == "Block" and not out_of_service:
+            return failure("Block integrated testing requires out_of_service=True")
+        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent") and not out_of_service:
+            return failure("New zero-sequence integrated testing requires out_of_service=True")
 
         confirmation_prefix = (
             f"CREATE {transformer_name} WITH {type_name} {voltage_class} "
@@ -1819,7 +1959,8 @@ class EvEMTBenchMixin:
                 )
             high_bus = cls._select_bus(grid, high_bus_name)
             low_bus = cls._select_bus(grid, low_bus_name)
-            transformer_class = database["classes"][voltage_class]
+            transformer_class = (item["parameters"] if voltage_class == "Block"
+                                 else database["classes"][voltage_class])
             for label, bus, expected in (
                 (
                     "high-voltage",
@@ -1895,7 +2036,10 @@ class EvEMTBenchMixin:
                 "confirmation_required": required_confirmation,
                 "message": (
                     "Preview only; no transformer type, grid element, cubicle, "
-                    "or switch was created. Saturation and full Table 10 core/limb mapping remain unsupported."
+                    "or switch was created. "
+                    + ("Restricted native polynomial equivalent selected; RMS saturation remains disabled. "
+                       if "saturation" in item else "Saturation settings remain unchanged. ")
+                    + "Complete paper saturation and full Table 10 core/limb mapping remain unsupported."
                 ),
             }
             if not confirmation:
@@ -1936,6 +2080,8 @@ class EvEMTBenchMixin:
                 "tr2cn_l",
                 "nt2ag",
             }
+            if voltage_class == "Block":
+                structural_names.update(("itrldf", "iHyster", "iIntDelta"))
             structural = {
                 name: value
                 for name, value in attributes.items()
@@ -2013,6 +2159,9 @@ class EvEMTBenchMixin:
             retained_zero_sequence = retained_zero_derived = None
             if "zero_sequence" in item:
                 zero = item["zero_sequence"]
+                if "required_native_defaults" in zero:
+                    cls._verify_attributes(created_type, zero["required_native_defaults"],
+                                           "Transformer native defaults", "before zero-sequence assignment; do not override")
                 commit_type_attributes(zero["type_attributes"], "zero sequence", direct=True)
                 retained_zero_sequence = cls._verify_attributes(
                     created_type, zero["type_attributes"], "Transformer zero sequence")
@@ -2021,6 +2170,14 @@ class EvEMTBenchMixin:
                     "after deriving uk0 and ur0")
                 cls._verify_attributes(created_type, attributes, "Transformer type",
                                        "after zero-sequence assignment")
+            retained_saturation = retained_saturation_derived = None
+            if "saturation" in item:
+                saturation = item["saturation"]
+                commit_type_attributes(saturation["type_attributes"], "native saturation", direct=True)
+                retained_saturation = cls._verify_attributes(created_type, saturation["type_attributes"], "Transformer saturation")
+                retained_saturation_derived = cls._verify_attributes(created_type, saturation["derived_type_attributes"], "Transformer saturation derived")
+                cls._verify_attributes(created_type, {n: v for n, v in attributes.items() if n != "itrmt"},
+                                       "Transformer type", "after saturation assignment; sampled losses retained")
             if str(created_type.GetAttribute("loc_name")) != type_name:
                 raise RuntimeError(
                     f"PowerFactory did not retain type name: {type_name}"
@@ -2033,6 +2190,8 @@ class EvEMTBenchMixin:
             }
             if "zero_sequence" in item:
                 element_attributes.update(item["zero_sequence"]["element_attributes"])
+            if "saturation" in item:
+                element_attributes.update(item["saturation"]["element_attributes"])
             _, _, created_transformer, retained_element = cls._create_connected_element(
                 app,
                 "ElmTr2",
@@ -2055,15 +2214,18 @@ class EvEMTBenchMixin:
                     f"'{transformer_name}'"
                 ),
             })
-            if "zero_sequence" in item:
+            if "zero_sequence" in item or "saturation" in item:
                 retained_element["typ_id"] = created_type.GetFullName()
                 result.update(retained_zero_sequence_attributes=retained_zero_sequence,
                               retained_zero_sequence_derived_attributes=retained_zero_derived,
                               retained_element_attributes=retained_element)
+            if "saturation" in item:
+                result.update(retained_saturation_attributes=retained_saturation,
+                              retained_saturation_derived_attributes=retained_saturation_derived)
             return result
 
         except Exception as exc:
-            if "zero_sequence" in item and created_type is not None and grid is not None:
+            if created_type is not None and grid is not None:
                 survivors = cls._find_named_contents(grid, transformer_name, "ElmTr2")
                 if survivors:
                     return failure(str(exc), rolled_back=False, type_created=True,

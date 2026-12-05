@@ -92,14 +92,36 @@ for label in component_types:
             raise SystemExit("installed-wheel RMS ZIP status omitted sampled-domain limits")
     if label == "transformer":
         inputs = result["creation_parameters"]
+        if inputs["saturation_model"].get("default") != "unchanged":
+            raise SystemExit("installed-wheel transformer listing changed the saturation default")
+        if result.get("partial_table_12_mapping", {}).get("seed") != 42:
+            raise SystemExit("installed-wheel transformer listing omitted fixed saturation scope")
+        if "FT-42" not in result["partial_table_12_mapping"].get("validation", ""):
+            raise SystemExit("installed-wheel transformer saturation status omitted integrated readback")
         if inputs["zero_sequence_model"].get("default") != "unchanged":
             raise SystemExit("installed-wheel transformer listing changed the default zero-sequence mode")
+        ynyn = result.get("restricted_ynyn_author_creation", {})
+        if ynyn.get("physical_internal_delta") is not False or len(ynyn.get("midpoint_rows", [])) != 4:
+            raise SystemExit("installed-wheel transformer listing omitted restricted YNyn scope")
         if not inputs["r0_r1_ratio"].get("nullable") or not result.get("partial_table_10_mapping"):
             raise SystemExit("installed-wheel transformer listing omitted partial zero-sequence discovery")
         if result["partial_table_10_mapping"].get("nominal_frequencies_hz") != [50.0, 60.0]:
             raise SystemExit("installed-wheel transformer listing omitted 50/60 Hz equivalent support")
         if result["partial_table_10_mapping"].get("nominal_frequency_hz") != 60.0:
             raise SystemExit("installed-wheel transformer listing omitted the legacy 60 Hz scalar")
+        broader = result["partial_table_10_mapping"].get("additional_restricted_modes", [])
+        if {p["model"] for p in broader} != {"dyn5_equivalent", "ynd11_25_equivalent"}:
+            raise SystemExit("installed-wheel transformer listing omitted bounded FT-44 modes")
+        status = result["partial_table_10_mapping"].get("additional_mode_constraints", "")
+        if "FT-45 compiled pasted evidence" not in status or "not supplied" not in status:
+            raise SystemExit("installed-wheel transformer listing omitted bounded FT-45 status/capture gaps")
+        block = result.get("restricted_block_creation", {})
+        if block.get("high_voltage_choices_kv") != [110, 345] or len(block.get("ratings", [])) != 4:
+            raise SystemExit("installed-wheel listing omitted restricted block voltage/nameplate scope")
+        if any(s not in block.get("validation", "") for s in ("FT-46", "FT-47", "unavailable")):
+            raise SystemExit("installed-wheel block status omitted FT-46/FT-47 and capture gaps")
+        if not inputs["generator_rated_power_mva"].get("nullable") or not inputs["high_voltage_kv"].get("nullable"):
+            raise SystemExit("installed-wheel listing omitted optional explicit block inputs")
     if label == "synchronous_machine":
         status = result.get("powerfactory", {}).get("status", "")
         if "FT-39" not in status or "no dynamic simulation" not in status:

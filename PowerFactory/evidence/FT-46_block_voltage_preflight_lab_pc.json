@@ -1,0 +1,29 @@
+{
+  "success": false,
+  "scope": "Sixteen temporary block TypTr2 voltage/nameplate round trips only",
+  "rows": [],
+  "cleanup_ok": true,
+  "remaining_objects": [],
+  "existing_types_unchanged": false,
+  "calculations_run": false,
+  "creator_support_changed": false,
+  "limitations": [
+    "No transformer element, cubicle, source or network created; no calculation or simulation.",
+    "Only copied native types changed; all existing monitored type values/inventory/context must remain unchanged.",
+    "Transformer and generator ratings are separate explicit controls; no sizing relationship is inferred or validated.",
+    "YNd11 is an explicit engineering choice. Table 10 block ratios, physical limb/core, saturation and grounding/fault response are not validated.",
+    "Four Table 11 midpoint nameplates at eight HV/LV pairs, each at 50/60 Hz; not all ratings/seeds or voltage configurations."
+  ],
+  "test_name": "MCP Z0 Map bc9d44df",
+  "error": "Set PROJECT and manually activate test / existing Case 1",
+  "type_inventory_unchanged": false,
+  "context_unchanged": false,
+  "cleanup_errors": [],
+  "success_meaning": "Native type voltage/nameplate retention only; not integrated creator or electrical response validation",
+  "voltage_rule_basis": "Paper transformer modeling paragraph: generator MVA, not transformer MVA; inclusive upper bounds 40/200/800/1200",
+  "high_voltage_selection": "Explicit diagnostic engineering choices 110/345 kV; no automatic project voltage inference",
+  "script_sha256": {
+    "lab_block_transformer_voltage_check.py": "5bf18d1e9ba1a392ae095e0b30d43c313d4141d87ef8cd2af43a79acbb87af54",
+    "lab_transformer_zero_sequence_mapping_check.py": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718"
+  }
+}

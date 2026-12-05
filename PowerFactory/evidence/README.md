@@ -2,6 +2,12 @@
 
 Latest follow-up records:
 
+- [FT-42](FT-42_integrated_saturation_creation_lab_pc.txt): unified restricted native saturation creation and independent readback, with [compiled JSON](FT-42_integrated_saturation_creation_lab_pc.json), sanitized [pasted preview](FT-42_preview_pasted_response.txt)/[creation](FT-42_creation_pasted_response.txt) and [provenance](FT-42_provenance.json). Transformer/buses retained out of service; no calculation on the created transformer; original preview-text defect and capture gaps disclosed.
+
+- [FT-41](FT-41_transformer_saturation_emt_lossy_lab_pc.txt): isolated lossy YNd11 EMT saturation diagnostic with [complete traces](FT-41_transformer_saturation_emt_lossy_lab_pc.json), [provenance](FT-41_provenance.json) and [script](scripts/lab_transformer_emt_lossy_saturation_check.py). Sampled no-load inputs retained; eight response/loss-current checks passed; inferred branch voltage, single-point scope; FT-42 separately records integrated creation/readback without simulation.
+
+- [FT-40](FT-40_transformer_saturation_emt_lab_pc.txt): isolated lossless three-limb 60 Hz YNd11 EMT saturation diagnostic, with [original Lab traces](FT-40_transformer_saturation_emt_lab_pc.json), [channel discovery](FT-40_emt_channel_discovery_lab_pc.json), [corrected offline reproduction](FT-40_corrected_reference_reproduction.json) and [provenance](FT-40_provenance.json). Original raw comparison retained; projected-flux reference bounded to the observed configuration. Updated script not yet rerun live; no creator/default changes or full paper/inrush validation.
+
 - [FT-39](FT-39_round_rotor_creator_retest_lab_pc.txt): corrected unified round-rotor creation/readback retest, with [compiled JSON and three decoded saved responses](FT-39_round_rotor_creator_retest_lab_pc.json). Twelve time-constant comparisons passed; inline capture gaps disclosed; no simulation.
 - [FT-38](FT-38_zip_rms_e2e_lab_pc.txt): real unified MCP preview/confirmation through RMS simulation of the actual two created loads, with [complete result](FT-38_zip_rms_e2e_lab_pc.json), [capture](FT-38_zip_rms_e2e_capture_lab_pc.json), [final state](FT-38_zip_rms_e2e_state_lab_pc.json) and [staged script](scripts/lab_zip_rms_e2e_check.py). Inductive/capacitive settled response passed; restoration and cleanup confirmed.
 - [FT-37](FT-37_zip_rms_multiseed_lab_pc.txt): six sampled ZIP cases covering both Q signs plus six constant-power controls, with [complete JSON](FT-37_zip_rms_multiseed_lab_pc.json) and [standalone script](scripts/lab_zip_rms_multiseed_check.py). Settled balanced 20 kV / 50 Hz response only; not public creator integration.
@@ -222,3 +228,113 @@ type, impedance, grounding and connection checks. The grid stayed at its existin
 read queries failed; name-and-class queries then returned the intended objects.
 No calculation, cleanup or failure-path rollback is claimed by this successful
 creation. The complete preview is not archived in the supplied JSON extracts.
+
+FT-43: `FT-43_zero_sequence_mapping_lab_pc.json` records ten temporary-type
+round trips at 50/60 Hz, with type/context preservation and complete cleanup.
+YNyn probes compare native inputs only, not accepted physical/paper mappings.
+
+FT-44: `FT-44_zero_sequence_fault_reference_lab_pc.json` records sixteen
+isolated Dyn5/25 MVA YNd11 lossless fault-control scenarios at 50/60 Hz,
+independent current agreement, neutral resistance, delta I0 blocking and
+restoration/cleanup. Existing monitored type snapshots match. No integrated
+creator, lossy absolute-current, core/limb, YNyn/internal-delta or block claim.
+Complete supplied JSON and diagnostic scripts are sanitized; per-record
+provenance distinguishes original attachment hashes, recorded runtime hashes
+and archived-script hashes. Historical result labels and status strings remain
+unchanged. FT-44's runner also needs the FT-43 mapping script beside it.
+
+FT-45: `FT-45_integrated_broader_zero_sequence_creation_lab_pc.json` compiles
+four pasted previews, creation summaries, element readbacks and subsequent
+individual type/final-state readbacks for Dyn5/25 MVA YNd11 at 50/60 Hz.
+Objects and buses remain out of service. Full creation responses were named
+but not attached; exact creation arguments and independent type fields
+it0mt/itrdr/itrdl are missing. See the accompanying notes, sanitized source
+transcripts and provenance. No calculation, cleanup/rollback or sampled
+lossy-response claim; historical previews/tokens/status are preserved.
+
+FT-46: complete `FT-46_block_voltage_mapping_lab_pc.json` records sixteen
+temporary native block-nameplate copies at four LV bands, two explicit HV
+choices and 50/60 Hz. Existing monitored types, inventory and context unchanged;
+cleanup complete, no calculations. The earlier failed context preflight is
+preserved separately with zero rows and no baseline captured. Archived helper
+uses a distinct filename to preserve historical diagnostics; provenance
+distinguishes supplied/runtime/archive hashes and documents that adaptation.
+No integrated creator, sizing, core/limb, Table 10, saturation or electrical
+response validation is claimed.
+
+FT-47: `FT-47_block_creator_readback_lab_pc.json` compiles sixteen complete
+creation response offloads and final native aggregate readbacks (16 types,
+16 elements, 12 buses), grid frequencies, subsequent source queries and
+exporter-materialized active project/case payloads. Selected sanitized complete
+offloads are in `FT-47_raw/`; provenance retains supplied ZIP/original-entry
+hashes separately from LF-normalized archive hashes. Historical preview and
+individual readback envelopes, exact creation arguments and complete
+pre-creation baselines are unavailable. Subsequent source queries are not
+before-state evidence; no physical-grid selection, sizing, calculation,
+cleanup/rollback or electrical response is inferred. Unrelated/truncated ZIP
+offloads and session context are excluded from repository publication.
+
+FT-48: the complete initial failed YNyn mapping capture and two corrected
+successful captures are retained separately. The successful captures each cover
+eight passive-T engineering probes (internal delta off/on, limb selector 3/5,
+50/60 Hz). With internal delta off, primary zero-sequence distribution fields
+are checked; alternative measurement/distribution fields can remain stale and
+are explicitly not validated. With internal delta on, the six terminal-test
+inputs and recovered passive branches are checked. The initial failure is not
+reclassified as a pass. Exact historical mapping-run scripts were not supplied.
+
+FT-49: the complete supplied isolated YNyn fault-reference capture contains
+eight successful runs, 64 transformer rows and 64 source-only controls. Both
+fault orientations, finite source zero-sequence impedance, and separate HV/LV
+neutral-resistance controls are reproduced offline in physical ohms. All four
+scripts from the supplied ZIP match the recorded runtime SHA-256 values;
+sanitized copies are under `scripts/FT-49/`. Original/runtime hashes remain
+distinct from UTF-8/LF-normalized archive hashes. All runs report restoration,
+cleanup and unchanged existing types/type inventories, with no remaining objects.
+This is supplied historical evidence, not an independent PowerFactory rerun.
+
+Neither record enables YNyn/internal-delta creation or changes defaults. These
+100 MVA, 380/110 kV engineering-equivalent checks do not resolve paper Table 10
+parameter interpretation or validate physical core/limb response, Yzn, arbitrary
+ratings/vector groups, lossy sampled YNyn response, saturation or RMS/EMT.
+Unvalidated configurations remain unsupported. No Lab rerun is required to
+archive or run the offline regression tests.
+
+FT-50: `FT-50_ynyn_author_mapping_lab_pc.json` retains all 24 successful
+fresh-type source-assignment checks at 100 MVA, 380/110 kV, 50/60 Hz:
+both author sampling branches, 3/5 selectors and correlated low/mid/high
+ratio controls. The pinned author code applies Table 10 ratios directly to
+r0pu/x0pu and independently sets zx0hl_n with rtox0_n=0. Its delta sampling
+label does not set native iIntDelta. The reference source is archived as inert
+.py.txt data under `scripts/FT-51/`; never execute its destructive generator.
+
+FT-51: `FT-51_ynyn_author_fault_reference_lab_pc.json` retains 24 successful
+isolated runs, 192 transformer fault rows, 192 source-only controls and 1152
+load-flow/short-circuit command executions. Offline tests reproduce all 768
+current comparisons in physical ohms, both fault orientations, source-Z0
+and HV/LV neutral-resistance sensitivities. Original/restored contexts and
+existing type before/after snapshots match; all cleanup inventories are empty.
+
+The complete supplied combined console is preserved, including the preceding
+author-mapping run, 25 operation-scenario-incomplete warnings and the reused
+ComPython label "MCP ZIP Voltage Responce Check". This is not a warning-free
+run or proof of a complete operation scenario. Provenance separates supplied
+capture hashes, recorded runtime hashes, reconstructed configured-script hash
+matches and UTF-8/LF-normalized archive hashes. Exact Lab script files were
+not separately supplied for these runs.
+
+These records resolve source-assignment interpretation, not full dataset
+reproduction or physical internal-delta behavior. The diagnostic keeps
+iIntDelta=0, disables the no-load branch (pfe=curmg=0), retains winding
+resistance and uses a fixed positive-nameplate midpoint. No creator/default
+changes; physical core/limb, full sampled lossy response, arbitrary ratings,
+Yzn, saturation and RMS/EMT configurations remain unvalidated and unsupported.
+No PowerFactory rerun is needed for evidence archiving or offline tests.
+
+### FT-52: restricted YNyn creator readback
+
+Eight approved out-of-service 100 MVA 380/110 kV YNyn0 midpoint creations at 50/60 Hz passed independent recorded-field and inventory checks. See `FT-52_provenance.json` for hashes and capture limits. Complete supplied preview/creation offloads retain duplicate JSON documents, six filename swaps, and 72 wrong-class attribute errors. The copied grid transcript is not an immutable native audit log; one purported readback is a duplicate creation response. The archived reader is a reviewed template, not the exact configured runtime file. Historical runtime hashes and pending status strings remain unchanged. Two approved grids remain added; no activation restoration or successful-object cleanup is claimed. FT-51 scenario warnings remain disclosed. No integrated electrical response, physical internal delta, full sampled losses, core/limb behavior, other ratios/seeds/ratings, Yzn, or saturation/RMS/EMT combinations are validated. Defaults remain unchanged.
+
+### FT-53: native physical internal-delta equivalent diagnostics
+
+Eight temporary-copy mapping controls with `iIntDelta=1`, unequal branch R/X and two delta-branch impedance scales passed, followed by eight isolated fault-reference cases at 50/60 Hz using 3/5-limb selectors. Offline tests reproduce 64 transformer rows (256 current comparisons), 64 source controls and cleanup/preservation checks. See `FT-53_provenance.json` for complete captures and script-reconstruction limits. The full combined console retains the initial empty-MAPPING_FILE launcher failure and nine scenario warnings. Existing recorded equipment/context and inventories match before/after, not every native attribute; cached results may be invalidated. Exact configured Lab script files were not separately supplied: five dependency reconstructions match recorded hashes; the fault-launcher reconstruction does not and remains unreconciled. No creator/default change: physical internal-delta creator support, general Table 10/source-author equivalence, physical core/limb behavior, full sampled losses, tertiary ratings, Yzn and saturation/RMS/EMT remain unsupported.

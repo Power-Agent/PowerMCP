@@ -53,11 +53,40 @@ still pending. In particular, Table 11 gives vector-group families but does not
 select a clock number for every generated transformer, so the caller must
 provide that engineering choice explicitly.
 
-The paper's `Block` class is catalog-only because its voltage ratio depends on
-generator rating and project voltage. Table 12 saturation remains catalog-only.
+The unrestricted `Block` family remains catalog-only; the restricted midpoint
+option below requires explicit generator rating and HV selection. Table 12 has the fixed native equivalent
+described below; the complete paper saturation model remains unsupported.
 Table 10 has only the restricted opt-in impedance equivalent below; full
 core/limb mapping is not implemented. The paper's ranges are a research basis,
 not a claim that every sampled type is suitable for a specific study.
+
+#### Restricted native polynomial saturation equivalent
+
+`saturation_model="native_polynomial"` is opt-in. The default `"unchanged"`
+preserves the previous linear EMT initialization and all existing sampling.
+The initial supported point is only 20 MVA, 110/20 kV, 60 Hz YNd11, seed 42,
+with `out_of_service=true` and `zero_sequence_model="unchanged"`.
+Other seeds and combinations are rejected before connecting to PowerFactory.
+
+The mode sets `itrmt=2`, `itrldf=0`, `iLimb=3`, `iIntDelta=0`, `iHyster=0`,
+`psi0=1.225`, `ksat=15`, `xmair=0.15`; sampled `pfe` and `curmg` are retained.
+The native engine derives `xmlin` from the reactive no-load current, accounting
+for iron losses. Do not pre-multiply `psi0` by `(ksat+1)/ksat`: the native model
+performs its own transition-flux conversion. The fixed diagnostic zero-sequence
+values are `r0pu=0`, `x0pu=0.03`, HV leakage fractions `itrdl0=itrdr0=0.9`
+(LV 0.1), with solid internal HV grounding. These are not Table 10 samples.
+
+FT-40 and FT-41 cover isolated lossless/lossy no-load native-characteristic
+checks at this point, using 0.8/1.6 pu source setpoints and 50/25 microsecond
+steps. FT-41 estimates the loss-branch voltage from flux derivatives; it is not
+an independently measured voltage or full time-trajectory reference. Integrated
+creator creation/readback passed in FT-42 without a calculation on the created
+transformer; its record contains compiled pasted responses, not a saved raw
+client capture. No RMS saturation, inrush, remanence,
+hysteresis, other frequencies/core models or full sampled-domain validation
+is claimed. This is not the paper's complete piecewise characteristic or a
+Table 12 sampler. `unmapped_source_tables` continues to include 10 and 12;
+`partial_table_12_mapping` discloses the bounded native option separately.
 
 #### Restricted Table 10 YNd11 equivalent
 
@@ -295,6 +324,86 @@ not general sampled-domain, operating-point or dynamic-response validation.
 Salient-pole creation is intentionally unavailable because
 Table 13 leaves `x'q` and `T'q` undefined; inventing them would make a generated
 type appear more completely paper-backed than it is.
+
+## Additional restricted Table 10 equivalents
+
+Two additional opt-ins retain the existing Table 11 sampling without adding
+random draws or changing defaults:
+
+| `zero_sequence_model` | Configuration | Required R0/R1 | Required X0/X1 | Solid star point |
+|---|---|---|---|---|
+| `dyn5_equivalent` | 0.4 MVA, 20/0.4 kV Dyn5 | 1.5 | 0.975 | LV |
+| `ynd11_25_equivalent` | 25 MVA, 110/20 kV YNd11 | 2.15 | 0.925 | HV |
+
+Both require seed 42, 50 or 60 Hz and `out_of_service=True`. Ratios must be
+explicit and exactly the listed midpoints. Other seeds/ratios/configurations
+and saturation combinations are rejected before engine connection. The older
+20 MVA `ynd11_equivalent` mode and its intervals are unchanged.
+
+New types explicitly select linear RMS/EMT magnetization, no hysteresis or
+internal delta, a three-limb selector, 0.5/0.5 zero-sequence leakage split and
+magnetizing ratio 100 with R/X=0. These are retained diagnostic settings, not
+physical core-response validation. R0 and X0 scale the sampled positive-sequence
+impedances separately; sampled iron losses/no-load current remain untouched.
+
+FT-43 records ten type round trips. FT-44 records sixteen isolated fault-control
+scenarios for the two configurations at midpoint nameplate data and 50/60 Hz,
+with independent sequence-network currents, neutral resistance and delta I0
+blocking. Those controls used zero iron losses/no-load current, unlike creator
+sampling: they do not certify the lossy sampled type's absolute currents.
+FT-45 records successful creation/readback for all four mode/frequency pairs
+as compiled contributor-pasted evidence. Complete native creation responses
+were referenced but not attached; exact creation arguments and individual
+readback fields `it0mt`, `itrdr`, `itrdl` are not archived. Other supplied type
+fields match the preview, and element paths/type assignments, solid star
+grounding, bus service states and captured source baselines were checked.
+No calculation, success-case cleanup or failure-path rollback is claimed.
+
+YNyn source-assignment interpretation is resolved by the pinned author code
+and FT-50/51. Its restricted fixed diagnostic creator is documented in
+[YNyn limits](ynyn_restricted_creation.md); FT-52 verifies eight out-of-service creations/readbacks, not integrated electrical response.
+FT-43/48/49 engineering probes are not reclassified as author mappings. Yzn, physical internal
+delta and other rating/core cases remain disabled. The separate block option
+below does not enable any zero-sequence or saturation mapping.
+Updated plans require fresh preview/confirmation tokens; do not reuse old ones.
+
+## Restricted block voltage selection
+
+`voltage_class="Block"` requires separate `rated_power_mva` (transformer),
+`generator_rated_power_mva` and `high_voltage_kv` inputs. No rating is inferred
+from an existing generator, transformer or bus. Generator MVA selects LV with
+inclusive upper bounds 40/200/800/1200 -> 6.3/10.5/21/27 kV; non-positive,
+non-finite, boolean or >1200 inputs are rejected. HV must explicitly be 110 or
+345 kV; this is a bounded engineering choice, not automatic project inference.
+
+Only transformer-rating/LV pairs 40 MVA/6.3 kV, 200/10.5, 800/21 and 1200/27
+are enabled. The generator rating must fall in the corresponding LV band;
+this restriction is not a general generator/transformer sizing rule. YNd11,
+seed 42, 50/60 Hz, `out_of_service=True`, unchanged saturation and unchanged
+zero-sequence modes are required. Block-only inputs are rejected for other
+classes. Both bus voltages and grid frequency must match the resolved plan.
+
+Table 11 midpoint nameplates are fixed, not sampled; no new random draws or
+existing-class/default changes. Linear RMS/EMT magnetization, no hysteresis
+and no internal delta are explicit; no new grounding/zero-sequence settings
+are assigned. FT-46 covers sixteen copied native type/nameplate round trips.
+FT-47 adds sixteen complete creation response offloads and final aggregate
+type/element/bus readbacks; all planned type fields, assignments/endpoints and
+out-of-service states were checked. Historical preview envelopes, exact
+creation arguments, immediate individual readback envelopes and complete
+pre-creation baselines are unavailable. Subsequent source reads are not
+before-state evidence; exporter-materialized project/case payloads are
+distinguished from original offloads. Selected-active-grid flag was unavailable
+and no physical-grid selection is inferred. No calculation, sizing, response,
+cleanup or rollback validation is claimed. Full block sampling, other
+ratings/voltages, Table 10, core behavior, saturation and fault/RMS/EMT response
+remain unsupported. Obtain a fresh preview and approval before confirmation;
+generator rating is confirmation-bound even within the same voltage band.
+
+The legacy five-class list is unchanged. Discovery exposes the additional
+bounded option separately as `restricted_block_creation`, including fixed
+nameplates and bounded FT-46/FT-47 validation status. Historical tokens/status
+remain in evidence; future creation requires fresh preview/approval tokens.
 
 ## Affiliation
 

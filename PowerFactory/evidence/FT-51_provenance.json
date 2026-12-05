@@ -1,0 +1,88 @@
+{
+  "classification": "Sanitized complete supplied Lab captures; offline reproduction, not an independent rerun",
+  "disclosure": "24 isolated runs, 192 transformer rows, 192 source controls and 1152 command executions. Full supplied combined console is retained, including the earlier mapping run, 25 scenario warnings and reused ComPython label.",
+  "hash_policy": "Supplied/runtime hashes cover original bytes; archived hashes cover UTF-8 bytes with CRLF normalized to LF.",
+  "archived_files": [
+    {
+      "supplied_name": "YNYN_AUTHOR_FAULT_REFERENCE_20261205T125800Z_a4d2c4e3.json",
+      "supplied_sha256": "05aa54022e8e1b2b2e260a4b7da99e2b2e862c44efbf7b2b2d2042a1a6d0a46a",
+      "path": "FT-51_ynyn_author_fault_reference_lab_pc.json",
+      "archived_sha256": "4284032fae09410daf1af25a157810ef837f20dc135db34411fdbf018c2e076d"
+    },
+    {
+      "supplied_name": "info - Activating Project    test...txt",
+      "supplied_sha256": "cfd266473ec41421dbbb4a63d397cd5abc1157f8b482514a810592495f703beb",
+      "path": "FT-51_ynyn_author_combined_console_lab_pc.txt",
+      "archived_sha256": "88af0f7e9614034a01c9b298f38ac29c2c3819620ebb2920a2fdafaa037eb9aa"
+    },
+    {
+      "path": "scripts/FT-51/lab_ynyn_author_fault_reference_check.py",
+      "archived_sha256": "1bdad63ebdd777115507bae40f2f512500e881636b586d52385f48c380d94da8",
+      "runtime_sha256": "bea0799036444f03dd9900786aaff55e686b3df74bff4faa584dde7f480764a9",
+      "reconciliation": "Local reviewed code with only PROJECT configured and UTF-8/LF matches recorded runtime SHA-256; not a separately supplied Lab script",
+      "reconstruction_hash_matches": true
+    },
+    {
+      "path": "scripts/FT-51/lab_ynyn_internal_delta_mapping_check.py",
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "runtime_sha256": "fc84fb0c1b3126604677012022953c18254454d03b59ee1ea476f66cc3c85fdb",
+      "reconciliation": "Local reviewed code with only PROJECT configured and UTF-8/LF matches recorded runtime SHA-256; not a separately supplied Lab script",
+      "reconstruction_hash_matches": true
+    },
+    {
+      "path": "scripts/FT-51/lab_transformer_zero_sequence_mapping_check.py",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "runtime_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
+      "reconciliation": "Local reviewed code with only PROJECT configured and UTF-8/LF matches recorded runtime SHA-256; not a separately supplied Lab script",
+      "reconstruction_hash_matches": true
+    },
+    {
+      "path": "scripts/FT-51/lab_transformer_earth_fault_reference_check.py",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
+      "runtime_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "reconciliation": "Local reviewed code with only PROJECT configured and UTF-8/LF matches recorded runtime SHA-256; not a separately supplied Lab script",
+      "reconstruction_hash_matches": true
+    },
+    {
+      "path": "scripts/FT-51/lab_ynyn_author_mapping_check.py",
+      "archived_sha256": "409997e88f3acbd33e279cf83aaa7590464b46a221d3312886876a85e12b716a",
+      "runtime_sha256": "27d73b559069bfdfbd4cfa11bc852ee383bce1fc9781b7f56139f27d98055a67",
+      "reconciliation": "Local reviewed code with only PROJECT configured and UTF-8/LF matches recorded runtime SHA-256; not a separately supplied Lab script",
+      "reconstruction_hash_matches": true
+    },
+    {
+      "path": "scripts/FT-51/evemtbench_author_generate_trafo_lib.py.txt",
+      "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "runtime_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "reconciliation": "Local reviewed code with only PROJECT configured and UTF-8/LF matches recorded runtime SHA-256; not a separately supplied Lab script",
+      "reconstruction_hash_matches": true
+    }
+  ],
+  "author_source": {
+    "commit": "c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad",
+    "blob": "b3893c4d3161a1725464f0b6eddd63be3c468647",
+    "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+    "url": "https://github.com/EvEMTBench/evemtbench-dataset/blob/c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad/parameter_sampling/generate_trafo_lib.py"
+  },
+  "creator_support_changed": false,
+  "defaults_changed": false,
+  "unsupported": [
+    "Physical iIntDelta=1 / internal-delta creator support",
+    "Full sampled lossy YNyn response",
+    "Physical core/limb response",
+    "RMS/EMT or saturation response",
+    "Arbitrary ratings/vector groups",
+    "Full source RNG/dataset reproduction",
+    "Production YNyn creator support"
+  ],
+  "scope": "Author-code zero-sequence assignments, not physical internal-delta validation",
+  "warnings": {
+    "operation_scenario_data_incomplete_count": 25,
+    "text": "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "attribution": "Count belongs to the complete combined console, not solely the fault run; scenario warning does not establish a warning-free or complete scenario."
+  },
+  "reused_console_label": "Python Script 'MCP ZIP Voltage Responce Check' successfully executed",
+  "log_label_disclosure": "Reused object label preserved; result filenames and reconciled runtime hashes identify the diagnostics.",
+  "runtime_script_disclosure": "Exact Lab script ZIP not supplied for these runs. Reconstructed hash matches are distinguished from supplied-byte evidence.",
+  "native_scope": "iIntDelta remains native zero; delta_sampling_branch is only an author sampling label. pfe/curmg are zeroed, winding resistance retained."
+}

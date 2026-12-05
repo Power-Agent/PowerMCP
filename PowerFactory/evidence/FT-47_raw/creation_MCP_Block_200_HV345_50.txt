@@ -1,0 +1,108 @@
+{
+  "success": true,
+  "applied": true,
+  "type_created": true,
+  "transformer_created": true,
+  "voltage_class": "Block",
+  "zero_sequence_model": "unchanged",
+  "seed": 42,
+  "catalog_id": "evemtbench-transformers-tables-10-12-v1",
+  "source": {
+    "title": "A simulation based dataset of faults and events for machine learning in power systems",
+    "authors": [
+      "Georg Kordowich",
+      "Jonathan Loebel",
+      "Julian Oelhaf",
+      "Andreas Maier",
+      "Siming Bayer",
+      "Christian Bergler",
+      "Johann Jaeger"
+    ],
+    "arxiv": "2608.19777",
+    "year": 2026,
+    "tables": [
+      10,
+      11,
+      12
+    ]
+  },
+  "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
+  "target": {
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet",
+    "transformer_name": "MCP Block 200 HV345 50",
+    "type_name": "MCP Block Type 200 HV345 50",
+    "high_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV345 50.ElmTerm",
+    "low_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV10.5 50.ElmTerm",
+    "out_of_service": true
+  },
+  "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder",
+  "item": {
+    "name": "MCP Block Type 200 HV345 50",
+    "catalog_id": "evemtbench-transformers-tables-10-12-v1",
+    "source_tables": [
+      10,
+      11,
+      12
+    ],
+    "published_vector_groups": [
+      "YNd"
+    ],
+    "selected_vector_group": "YNd",
+    "clock_number": 11,
+    "clock_numbers_referenced_in_text": [
+      5,
+      11
+    ],
+    "parameters": {
+      "rated_power_mva": 200.0,
+      "nominal_frequency_hz": 50.0,
+      "high_voltage_kv": 345.0,
+      "low_voltage_kv": 10.5,
+      "short_circuit_voltage_pct": 15.0,
+      "winding_losses_kw": 630.0,
+      "no_load_losses_kw": 100.0,
+      "no_load_current_pct": 0.315
+    },
+    "powerfactory_attributes": {
+      "nt2ph": 3,
+      "frnom": 50.0,
+      "itrmt": 0,
+      "itrdr": 0.5,
+      "itrdl": 0.5,
+      "it0mt": 0,
+      "tr2cn_h": "YN",
+      "tr2cn_l": "D",
+      "nt2ag": 11,
+      "strn": 200.0,
+      "utrn_h": 345.0,
+      "utrn_l": 10.5,
+      "uktr": 15.0,
+      "pcutr": 630.0,
+      "pfe": 100.0,
+      "curmg": 0.315,
+      "itrldf": 0,
+      "iHyster": 0,
+      "iIntDelta": 0
+    },
+    "unmapped_source_tables": [
+      10,
+      12
+    ],
+    "block_voltage_selection": {
+      "generator_rated_power_mva": 200.0,
+      "high_voltage_kv": 345.0,
+      "low_voltage_kv": 10.5,
+      "basis": "Generator MVA inclusive upper bounds 40/200/800/1200; explicit HV engineering choice, no project inference",
+      "sampling": "Fixed Table 11 midpoint nameplate controls; not a full block sampler",
+      "validation": "FT-46 copied native type/nameplate round trips only; integrated creator readback pending; no electrical response validation"
+    },
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 200 HV345 50.TypTr2"
+  },
+  "confirmation_required": "CREATE MCP Block 200 HV345 50 WITH MCP Block Type 200 HV345 50 Block 200MVA YNd11 50Hz seed=42 grid=MCP Block Check 50Hz buses=MCP Block HV345 50->MCP Block LV10.5 50 out_of_service=1 plan=e992395ae6c6246cb7ff385c479722e5bc6444b69b2073e18d5851348727c294",
+  "message": "Created TypTr2 'MCP Block Type 200 HV345 50' and connected ElmTr2 'MCP Block 200 HV345 50'",
+  "created_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 200 HV345 50.TypTr2",
+  "created_transformer": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block 200 HV345 50.ElmTr2",
+  "component_type": "transformer"
+}
+
+{"result":"{\n  \"success\": true,\n  \"applied\": true,\n  \"type_created\": true,\n  \"transformer_created\": true,\n  \"voltage_class\": \"Block\",\n  \"zero_sequence_model\": \"unchanged\",\n  \"seed\": 42,\n  \"catalog_id\": \"evemtbench-transformers-tables-10-12-v1\",\n  \"source\": {\n    \"title\": \"A simulation based dataset of faults and events for machine learning in power systems\",\n    \"authors\": [\n      \"Georg Kordowich\",\n      \"Jonathan Loebel\",\n      \"Julian Oelhaf\",\n      \"Andreas Maier\",\n      \"Siming Bayer\",\n      \"Christian Bergler\",\n      \"Johann Jaeger\"\n    ],\n    \"arxiv\": \"2608.19777\",\n    \"year\": 2026,\n    \"tables\": [\n      10,\n      11,\n      12\n    ]\n  },\n  \"affiliation\": \"Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)\",\n  \"target\": {\n    \"grid\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\",\n    \"transformer_name\": \"MCP Block 200 HV345 50\",\n    \"type_name\": \"MCP Block Type 200 HV345 50\",\n    \"high_voltage_bus\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV345 50.ElmTerm\",\n    \"low_voltage_bus\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV10.5 50.ElmTerm\",\n    \"out_of_service\": true\n  },\n  \"equipment_folder\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\",\n  \"item\": {\n    \"name\": \"MCP Block Type 200 HV345 50\",\n    \"catalog_id\": \"evemtbench-transformers-tables-10-12-v1\",\n    \"source_tables\": [\n      10,\n      11,\n      12\n    ],\n    \"published_vector_groups\": [\n      \"YNd\"\n    ],\n    \"selected_vector_group\": \"YNd\",\n    \"clock_number\": 11,\n    \"clock_numbers_referenced_in_text\": [\n      5,\n      11\n    ],\n    \"parameters\": {\n      \"rated_power_mva\": 200.0,\n      \"nominal_frequency_hz\": 50.0,\n      \"high_voltage_kv\": 345.0,\n      \"low_voltage_kv\": 10.5,\n      \"short_circuit_voltage_pct\": 15.0,\n      \"winding_losses_kw\": 630.0,\n      \"no_load_losses_kw\": 100.0,\n      \"no_load_current_pct\": 0.315\n    },\n    \"powerfactory_attributes\": {\n      \"nt2ph\": 3,\n      \"frnom\": 50.0,\n      \"itrmt\": 0,\n      \"itrdr\": 0.5,\n      \"itrdl\": 0.5,\n      \"it0mt\": 0,\n      \"tr2cn_h\": \"YN\",\n      \"tr2cn_l\": \"D\",\n      \"nt2ag\": 11,\n      \"strn\": 200.0,\n      \"utrn_h\": 345.0,\n      \"utrn_l\": 10.5,\n      \"uktr\": 15.0,\n      \"pcutr\": 630.0,\n      \"pfe\": 100.0,\n      \"curmg\": 0.315,\n      \"itrldf\": 0,\n      \"iHyster\": 0,\n      \"iIntDelta\": 0\n    },\n    \"unmapped_source_tables\": [\n      10,\n      12\n    ],\n    \"block_voltage_selection\": {\n      \"generator_rated_power_mva\": 200.0,\n      \"high_voltage_kv\": 345.0,\n      \"low_voltage_kv\": 10.5,\n      \"basis\": \"Generator MVA inclusive upper bounds 40/200/800/1200; explicit HV engineering choice, no project inference\",\n      \"sampling\": \"Fixed Table 11 midpoint nameplate controls; not a full block sampler\",\n      \"validation\": \"FT-46 copied native type/nameplate round trips only; integrated creator readback pending; no electrical response validation\"\n    },\n    \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 200 HV345 50.TypTr2\"\n  },\n  \"confirmation_required\": \"CREATE MCP Block 200 HV345 50 WITH MCP Block Type 200 HV345 50 Block 200MVA YNd11 50Hz seed=42 grid=MCP Block Check 50Hz buses=MCP Block HV345 50->MCP Block LV10.5 50 out_of_service=1 plan=e992395ae6c6246cb7ff385c479722e5bc6444b69b2073e18d5851348727c294\",\n  \"message\": \"Created TypTr2 'MCP Block Type 200 HV345 50' and connected ElmTr2 'MCP Block 200 HV345 50'\",\n  \"created_type\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 200 HV345 50.TypTr2\",\n  \"created_transformer\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block 200 HV345 50.ElmTr2\",\n  \"component_type\": \"transformer\"\n}"}

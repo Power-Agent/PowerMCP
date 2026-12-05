@@ -3,6 +3,11 @@
 Connect an AI assistant to DIgSILENT PowerFactory to inspect models, run
 calculations and fault simulations, build equipment, and export results.
 
+Transformer saturation has a restricted, opt-in `native_polynomial` point;
+defaults and existing random sampling remain unchanged. FT-40/FT-41 cover
+isolated native-characteristic diagnostics, not the paper's complete model.
+FT-42 records integrated creator creation/readback without simulation; see [scope and restrictions](references/evemtbench.md#restricted-native-polynomial-saturation-equivalent).
+
 ## Architecture
 
 ```text
@@ -200,3 +205,29 @@ Live records and contribution and function-test reports are indexed in
 [`evidence/`](evidence/README.md). See the
 [validation notes](references/tool_guide.md#automated-tests-and-validation-reports)
 for confirmation binding and PDF diagram restoration limitations.
+
+Additional restricted zero-sequence modes are `dyn5_equivalent` (0.4 MVA,
+20/0.4 kV Dyn5) and `ynd11_25_equivalent` (25 MVA, 110/20 kV YNd11).
+Both require 50/60 Hz, seed 42, explicit fixed midpoint ratios and out-of-service
+creation. FT-43/FT-44 cover type round trips and isolated lossless fault controls;
+FT-45 records four creator creations/readbacks as compiled pasted evidence,
+with incomplete raw creation captures and three missing independent type fields.
+Defaults and existing modes remain
+unchanged. See [scope and limits](references/evemtbench.md#additional-restricted-table-10-equivalents).
+
+`voltage_class="Block"` has a restricted midpoint-nameplate opt-in with explicit
+generator MVA and HV inputs, four rating/LV pairs, 50/60 Hz and out-of-service
+creation. FT-46 covers copied type retention; FT-47 adds sixteen complete
+creation offloads and final aggregate readbacks, with historical preview,
+individual-envelope and pre-creation-baseline capture gaps. No sizing or
+electrical-response validation. The unrestricted block family remains catalog-only.
+See [block limits](references/evemtbench.md#restricted-block-voltage-selection).
+
+YNyn has a restricted diagnostic opt-in, `zero_sequence_model="ynyn_author_equivalent"`:
+100 MVA 380/110 kV YNyn0, 50/60 Hz, seed=42, R0/R1=1 and one of four explicit
+X0/X1 midpoints. It keeps native internal delta off and requires out-of-service
+creation. The fixed diagnostic nameplate disables no-load losses/current;
+this is not full YNyn sampling or physical core/delta support. Defaults remain
+unchanged. FT-52 verifies eight integrated out-of-service creations/readbacks;
+electrical response of those integrated objects is not validated. See
+[YNyn limits](references/ynyn_restricted_creation.md).

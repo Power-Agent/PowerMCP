@@ -1,0 +1,377 @@
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229545568-copilot-tool-output-c89a88d2e0b4424aacadfd587d10b596.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229571751-copilot-tool-output-4f857e5dc2c94369a386a1da7994b0f8.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229586686-copilot-tool-output-0382a5146f434442a420e239400fef06.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229596439-copilot-tool-output-440da7eb2a2a4bc1943f5afed8d34af3.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229613860-copilot-tool-output-eedd8105faff426aab9762087252c52d.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229637816-copilot-tool-output-ce9afc4901244d989dda34d6b8c2a9e3.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229649625-copilot-tool-output-df3f1e1546ad4d9587b7e10345be25c8.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229625339-copilot-tool-output-f256ccbfa1cd44488c4ce269d4ddcaee.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_active_project
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_active_project"}
+
+get_active_study_case
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_active_study_case"}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229663703-copilot-tool-output-2efeb27489944b65aab3f53e8bdfd88b.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+Read , line 1 to the end
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796229666671-copilot-tool-output-b0396d7c842b4a01853cd83ace776baa.txt",
+  "view_range": [
+    1,
+    -1
+  ]
+}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+All four transformer/type creations succeeded. No failures or retries occurred.
+
+## Full Native Capture Files
+
+- `Dyn 50 creation response`
+- `Dyn 60 creation response`
+- `YNd25 50 creation response`
+- `YNd25 60 creation response`
+
+## Creation Results
+
+### Dyn 50
+
+```json
+{
+  "success": true,
+  "applied": true,
+  "type_created": true,
+  "transformer_created": true,
+  "created_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Dyn Z0 Type Extended 50.TypTr2",
+  "created_transformer": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP Dyn Z0 Extended 50.ElmTr2",
+  "retained_element_attributes": {
+    "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Dyn Z0 Type Extended 50.TypTr2",
+    "outserv": 1,
+    "neutConfig": 0,
+    "cgnd_l": 0,
+    "re0tr_l": 0.0,
+    "xe0tr_l": 0.0
+  },
+  "confirmation_required": "CREATE MCP Dyn Z0 Extended 50 WITH MCP Dyn Z0 Type Extended 50 20/0.4 0.4MVA Dyn5 50Hz seed=42 grid=MCP Z0 Extended 50Hz buses=MCP Z0 Dyn HV 20 50->MCP Z0 Dyn LV 0.4 50 out_of_service=1 plan=d4103ebfa671343f32df380b918b09beb984453b824a6c524fa3aa448fc07a22"
+}
+```
+
+### Dyn 60
+
+```json
+{
+  "success": true,
+  "applied": true,
+  "type_created": true,
+  "transformer_created": true,
+  "created_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Dyn Z0 Type Extended 60.TypTr2",
+  "created_transformer": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP Dyn Z0 Extended 60.ElmTr2",
+  "retained_element_attributes": {
+    "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Dyn Z0 Type Extended 60.TypTr2",
+    "outserv": 1,
+    "neutConfig": 0,
+    "cgnd_l": 0,
+    "re0tr_l": 0.0,
+    "xe0tr_l": 0.0
+  },
+  "confirmation_required": "CREATE MCP Dyn Z0 Extended 60 WITH MCP Dyn Z0 Type Extended 60 20/0.4 0.4MVA Dyn5 60Hz seed=42 grid=MCP Z0 Extended 60Hz buses=MCP Z0 Dyn HV 20 60->MCP Z0 Dyn LV 0.4 60 out_of_service=1 plan=c85628abdba8e060ddd4913ed1ef6b00e22f5060628327936bcc487895f78c3b"
+}
+```
+
+### YNd25 50
+
+```json
+{
+  "success": true,
+  "applied": true,
+  "type_created": true,
+  "transformer_created": true,
+  "created_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNd25 Z0 Type Extended 50.TypTr2",
+  "created_transformer": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP YNd25 Z0 Extended 50.ElmTr2",
+  "retained_element_attributes": {
+    "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNd25 Z0 Type Extended 50.TypTr2",
+    "outserv": 1,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+  },
+  "confirmation_required": "CREATE MCP YNd25 Z0 Extended 50 WITH MCP YNd25 Z0 Type Extended 50 110/20 25MVA YNd11 50Hz seed=42 grid=MCP Z0 Extended 50Hz buses=MCP Z0 YNd HV 110 50->MCP Z0 YNd LV 20 50 out_of_service=1 plan=5d3f5eb3065f53ba73d7a3d5614467edc21a432ee310f17df0d4bfacab890331"
+}
+```
+
+### YNd25 60
+
+```json
+{
+  "success": true,
+  "applied": true,
+  "type_created": true,
+  "transformer_created": true,
+  "created_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNd25 Z0 Type Extended 60.TypTr2",
+  "created_transformer": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP YNd25 Z0 Extended 60.ElmTr2",
+  "retained_element_attributes": {
+    "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNd25 Z0 Type Extended 60.TypTr2",
+    "outserv": 1,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+  },
+  "confirmation_required": "CREATE MCP YNd25 Z0 Extended 60 WITH MCP YNd25 Z0 Type Extended 60 110/20 25MVA YNd11 60Hz seed=42 grid=MCP Z0 Extended 60Hz buses=MCP Z0 YNd HV 110 60->MCP Z0 YNd LV 20 60 out_of_service=1 plan=cca3016a2c1f9efc475b45faa56b9205f0f9bf6e4c160f43466a47057f3b6f46"
+}
+```
+
+## Independent Element Readbacks
+
+### Dyn 50
+
+```json
+{
+  "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP Dyn Z0 Extended 50.ElmTr2",
+  "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Dyn Z0 Type Extended 50.TypTr2",
+  "outserv": 1,
+  "bushv": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP Z0 Dyn HV 20 50.ElmTerm\\MCP Dyn Z0 Extended 50 Cubicle 1.StaCubic",
+  "buslv": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP Z0 Dyn LV 0.4 50.ElmTerm\\MCP Dyn Z0 Extended 50 Cubicle 2.StaCubic",
+  "neutConfig": 0,
+  "cgnd_l": 0,
+  "re0tr_l": 0.0,
+  "xe0tr_l": 0.0
+}
+```
+
+### Dyn 60
+
+```json
+{
+  "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP Dyn Z0 Extended 60.ElmTr2",
+  "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Dyn Z0 Type Extended 60.TypTr2",
+  "outserv": 1,
+  "bushv": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP Z0 Dyn HV 20 60.ElmTerm\\MCP Dyn Z0 Extended 60 Cubicle 1.StaCubic",
+  "buslv": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP Z0 Dyn LV 0.4 60.ElmTerm\\MCP Dyn Z0 Extended 60 Cubicle 2.StaCubic",
+  "neutConfig": 0,
+  "cgnd_l": 0,
+  "re0tr_l": 0.0,
+  "xe0tr_l": 0.0
+}
+```
+
+### YNd25 50
+
+```json
+{
+  "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP YNd25 Z0 Extended 50.ElmTr2",
+  "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNd25 Z0 Type Extended 50.TypTr2",
+  "outserv": 1,
+  "bushv": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP Z0 YNd HV 110 50.ElmTerm\\MCP YNd25 Z0 Extended 50 Cubicle 1.StaCubic",
+  "buslv": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet\\MCP Z0 YNd LV 20 50.ElmTerm\\MCP YNd25 Z0 Extended 50 Cubicle 2.StaCubic",
+  "neutConfig": 0,
+  "cgnd_h": 0,
+  "re0tr_h": 0.0,
+  "xe0tr_h": 0.0
+}
+```
+
+### YNd25 60
+
+```json
+{
+  "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP YNd25 Z0 Extended 60.ElmTr2",
+  "typ_id": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNd25 Z0 Type Extended 60.TypTr2",
+  "outserv": 1,
+  "bushv": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP Z0 YNd HV 110 60.ElmTerm\\MCP YNd25 Z0 Extended 60 Cubicle 1.StaCubic",
+  "buslv": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet\\MCP Z0 YNd LV 20 60.ElmTerm\\MCP YNd25 Z0 Extended 60 Cubicle 2.StaCubic",
+  "neutConfig": 0,
+  "cgnd_h": 0,
+  "re0tr_h": 0.0,
+  "xe0tr_h": 0.0
+}
+```
+
+## Type Readback Values
+
+The native readback captures are available at:
+
+- `Dyn 50 type readback`
+- `Dyn 60 type readback`
+- `YNd25 50 type readback`
+- `YNd25 60 type readback`
+
+Verified for all four types:
+
+```json
+{
+  "itrmt": 0,
+  "itrldf": 0,
+  "iHyster": 0,
+  "iIntDelta": 0,
+  "iLimb": 3,
+  "itrdr0": 0.5,
+  "itrdl0": 0.5,
+  "itrdr0_lv": 0.5,
+  "itrdl0_lv": 0.5,
+  "zx0hl_n": 100.0,
+  "rtox0_n": 0.0
+}
+```
+
+## Bus and Grid Verification
+
+All eight buses have `outserv=1`.
+
+- 50 Hz grid: `frnom=50.0 Hz`
+- 60 Hz grid: `frnom=60.0 Hz`
+
+Both full 50/60 Hz bus groups were independently read and match their previewed voltages and full paths.
+
+## Existing Source Baselines
+
+- `EvEMTBench Test Type 110-20` remains unchanged at 20 MVA, 60 Hz, YN/D, 11 clock, 110/20 kV.
+- `Trf Grid 1400 MVA 345/300 kV (EMT)` remains unchanged at 1400 MVA, 50 Hz, YN/YN, 345/300 kV.
+
+## Active Objects
+
+- Project: `\<user>.IntUser\test.IntPrj`
+- Study case: `\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\Case 1.IntCase`
+
+No grids were recreated, no equipment was enabled, and no calculations were run.

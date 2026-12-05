@@ -1,0 +1,32 @@
+{
+  "line_endings_normalized": true,
+  "archived_hash_basis": "UTF-8 text bytes with CRLF normalized to LF only",
+  "updated_script_executed_on_lab_pc": false,
+  "note": "Archived original Lab JSON content unchanged apart from LF normalization; original uploaded bytes remain untouched. Historical script hashes are not hashes of the updated archived scripts.",
+  "archived_files": [
+    {
+      "path": "FT-40_transformer_saturation_emt_lab_pc.json",
+      "source_filename": "TRANSFORMER_SAT_EMT_20261202T120802Z_b898cad8.json",
+      "supplied_sha256": "f3acfbf043809781fed2caeea6f4028fc0d7ef8cde3290ff3d0ab8cf628e9182",
+      "archived_sha256": "057582ef1f41fb3a4f72ad6678a75da81904ca5cf2e1f53139b8fd4a29e857b2"
+    },
+    {
+      "path": "FT-40_emt_channel_discovery_lab_pc.json",
+      "source_filename": "TRANSFORMER_EMT_CHANNELS_20261202T120459Z_b2f15027.json",
+      "supplied_sha256": "e5e9ba85c3c09c2d697120cf345288f100f7e19f2d6a6b1dd3f46c912e29b262",
+      "archived_sha256": "a60c6c5774c2c407e309110af8e08f76a4a6e60d7167ac288d5f694fbf981433"
+    },
+    {
+      "path": "scripts/lab_transformer_emt_saturation_check.py",
+      "archived_sha256": "9edf6de22179e0b6d957fb158075d9a09c0a2e9e766cde88a0147ea6ec75c6fe"
+    },
+    {
+      "path": "scripts/analyze_transformer_emt_residual.py",
+      "archived_sha256": "b5b330167e13dbe543f109bd4fe887d38641b917d6e7a7cf695ac0110b931161"
+    },
+    {
+      "path": "FT-40_corrected_reference_reproduction.json",
+      "archived_sha256": "c4681a19e85f30021b9c025abeefda0fbdbc3c7a4e73ffd8ac7a7f2b4dfcb068"
+    }
+  ]
+}

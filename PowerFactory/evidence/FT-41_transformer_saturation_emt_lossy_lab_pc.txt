@@ -1,0 +1,48 @@
+FT-41 — LOSSY YNd11 EMT NATIVE SATURATION DIAGNOSTIC
+Contributor-supplied complete Lab JSON, 2 December 2026.
+
+Original result: TRANSFORMER_SAT_EMT_LOSSY_20261202T124746Z_1f7ec09d.json.
+Eight completed 0.1 s runs: linear/polynomial, 0.8/1.6 pu voltage setpoints,
+50/25 microsecond steps, 60 Hz, 20 MVA 110/20 YNd11, three-limb setting,
+no internal delta or hysteresis. Copied source is the existing inspected
+EvEMTBench Test Type 110-20. Fixed psi0=1.225, ksat=15, xmair=0.15.
+These are diagnostic points, not a full Table 12 sampler or paper-model proof.
+
+Sampled no-load data retained on the temporary copies:
+pfe=14.55005931854248 kW; curmg=0.42232099175453186 percent;
+xmlin=240.3801727294922 pu; gm1=0.0007275029784068465 pu.
+The source type and monitored attributes of all existing types were unchanged.
+Original Case 1, active grids and scenario were restored; cleanup passed with
+no remaining temporary objects. The complete result includes traces and
+per-sample independent-reference calculations, not a truncated Output extract.
+
+The reference uses the documented native polynomial with its linear saturated
+continuation and the fixed phase-flux projection discovered in FT-40. Total
+current includes gm*uM. Branch voltage is inferred from a three-point central
+derivative of raw phase flux divided by 2*pi*frnom, not independently measured.
+The projected-voltage alternative is diagnostic only and never selected to
+obtain a pass. No gain, time shift or waveform fitting is performed.
+
+All eight runs passed total-current and separate loss-current checks.
+At 1.6 pu, polynomial worst total-current errors were about 1.29149e-5 pu
+(50 us) and 1.00776e-5 pu (25 us). Omitting the loss term gives about
+1.09e-3 pu error. Saturation is exercised on all phases at both time steps.
+Total tolerance: 1e-5 pu plus 1 percent of reference peak. Loss-branch tolerance:
+1e-7 pu plus 2 percent of loss-current peak; it must also improve the omitted
+loss comparison by at least 10x and have nontrivial loss-current RMS.
+
+Warnings disclosed: unbalanced EMT initialized from balanced load flow; the
+original scenario reports incomplete scenario data upon restoration. No fatal
+error is reported. The warnings are not presented as having been eliminated.
+
+Limits: isolated no-load characteristic agreement at one seed/parameter point;
+not an independent time-trajectory solution, broad parameter-domain validation,
+50 Hz, loaded operation, core-physics validation, inrush, remanence, hysteresis,
+other vector groups or complete paper-model equivalence. Creator integration
+is a separate pending creation/readback test, not this experiment.
+
+Original supplied bytes remain untouched. Archive hashes normalize CRLF to LF
+only; supplied-byte hashes remain exact. Script hashes embedded in the original
+JSON are historical hashes of the Lab file (including its configured PROJECT),
+not claims that the sanitized placeholder script has identical bytes.
+The manufacturer's technical-reference PDF is not redistributed.

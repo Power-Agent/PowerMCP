@@ -194,7 +194,14 @@ The two-frequency lossless reference passed (FT-33); integrated 50 Hz creation
 and readback also passed (FT-34), with the new transformer out of service and
 no calculation run.
 This is an impedance equivalent, not a physical limb/core implementation.
-Other rows below remain catalog data; see [mapping limits](evemtbench.md#restricted-table-10-ynd11-equivalent).
+Additional restricted `dyn5_equivalent` and `ynd11_25_equivalent` modes cover
+only 0.4 MVA Dyn5 and 25 MVA YNd11 at explicit midpoint ratios, 50/60 Hz,
+seed 42 and out-of-service creation. FT-43/FT-44 cover native type round trips
+and lossless fault controls. FT-45 adds compiled pasted creation/readback for
+the four mode/frequency pairs, with incomplete raw creation captures and three
+missing independent type fields; lossy absolute currents remain unvalidated.
+Other rows remain catalog data; see
+[additional mapping limits](evemtbench.md#additional-restricted-table-10-equivalents).
 
 | Class | Rating range | Limb/vector condition | `x0/x1` | `r0/r1` |
 |---|---|---|---|---|
@@ -249,12 +256,21 @@ Columns are rated apparent power `Sn`, short-circuit voltage `uk`, winding loss
 | 345/25 | 600 | `[16.0; 20.0]` | `[1200; 1680]` | `[240; 360]` | `[0.20; 0.28]` | `YNd` |
 | 345/25 | 800 | `[16.0; 20.0]` | `[1440; 2080]` | `[320; 480]` | `[0.18; 0.26]` | `YNd` |
 
-The `Block` class uses the same rows as 110/20 and 345/25 plus the following:
+The paper's `Block` class uses the same rows as 110/20 and 345/25 plus the following:
 
 | Sn (MVA) | uk (%) | Pk (kW) | Pl (kW) | Il (%) | Group |
 |---:|---:|---:|---:|---:|---|
 | 1000 | `[16.0; 20.0]` | `[1600; 2400]` | `[400; 600]` | `[0.16; 0.24]` | `YNd` |
 | 1200 | `[16.0; 20.0]` | `[1680; 2640]` | `[480; 720]` | `[0.14; 0.22]` | `YNd` |
+
+Only a separate bounded creator option is executable: 40/200/800/1200 MVA
+midpoint nameplates with 6.3/10.5/21/27 kV respectively, explicit generator
+rating/HV selection, HV 110/345 kV, YNd11, seed 42, 50/60 Hz and out-of-service
+creation. FT-46 is copied type retention; FT-47 adds sixteen complete creation
+offloads and final aggregate readbacks with historical preview/individual and
+pre-creation-baseline capture gaps, not sizing/electrical-response validation.
+Other block data remain catalog-only. See
+[block mapping limits](evemtbench.md#restricted-block-voltage-selection).
 
 For block transformers the low-side generator voltage depends on generator
 rating: 6.3 kV up to 40 MVA, 10.5 kV up to 200 MVA, 21 kV up to 800 MVA, and
@@ -402,7 +418,7 @@ creator and must not be represented as a complete motor database.
 | Loads | yes | power mapped; opt-in `zip` for load flow; `zip_rms` restricted to balanced settled 20 kV / 50 Hz response with zero time constants | constant power default; FT-37 six sampled ZIP cases with both Q signs plus six controls passed; FT-38 two actual unified-creator loads passed RMS response; full sampled domain, transient dynamics, other operating modes and EMT unvalidated |
 | Underground cables | yes | sequence equivalent validated on SP1 | implemented |
 | Overhead lines/conductors | yes | sequence equivalent validated on SP1 | implemented |
-| Transformers | yes, Tables 10-12 | Table 11; restricted opt-in Table 10 YNd11 equivalent | full core/limb and Table 12 unsupported |
+| Transformers | yes, Tables 10-12 | Table 11; restricted zero-sequence equivalents; fixed native polynomial point (FT-40/41), creator readback FT-42; restricted YNyn author-assignment midpoint mode (FT-50/51) | FT-52 eight out-of-service YNyn creations/readbacks only; physical internal delta, full core/limb and paper Table 12 unsupported; see [YNyn limits](ynyn_restricted_creation.md) |
 | Synchronous machines | yes | corrected round-rotor writable/derived time-constant creation/readback passed in FT-39 for 100 MVA / 10.5 kV, seed 42, grid 50 Hz | one out-of-service creation case; no dynamic/general-domain validation; salient profile catalog-only |
 | AC1A exciters | yes | pending | pending |
 | IBRs | yes | pending | pending |

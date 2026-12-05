@@ -1,0 +1,191 @@
+get_active_project
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_active_project"}
+
+get_active_study_case
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_active_study_case"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_components
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_components"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+"Read" failed
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796219429184-copilot-tool-output-6b5733d3d50d9e1a4d4d279c4d3.txt"
+}
+Tool execution failed: Path does not exist
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796219429184-copilot-tool-output-6b5733d3d5a84ba3afd0d9b3793209bb.txt"
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796219429184-copilot-tool-output-6b5733d3d5a84ba3afd0d9b3793209bb.txt",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 120 to 132
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796219429184-copilot-tool-output-6b5733d3d5a84ba3afd0d9b3793209bb.txt",
+  "view_range": [
+    120,
+    132
+  ]
+}
+
+Read , lines 90 to 119
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796219429184-copilot-tool-output-6b5733d3d5a84ba3afd0d9b3793209bb.txt",
+  "view_range": [
+    90,
+    119
+  ]
+}
+
+```json
+{
+  "success": true,
+  "applied": false,
+  "type_created": false,
+  "transformer_created": false,
+  "voltage_class": "110/20",
+  "zero_sequence_model": "unchanged",
+  "seed": 42,
+  "catalog_id": "evemtbench-transformers-tables-10-12-v1",
+  "source": {
+    "title": "A simulation based dataset of faults and events for machine learning in power systems",
+    "authors": [
+      "Georg Kordowich",
+      "Jonathan Loebel",
+      "Julian Oelhaf",
+      "Andreas Maier",
+      "Siming Bayer",
+      "Christian Bergler",
+      "Johann Jaeger"
+    ],
+    "arxiv": "2608.19777",
+    "year": 2026,
+    "tables": [10, 11, 12]
+  },
+  "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
+  "target": {
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Sat Integration 60Hz.ElmNet",
+    "transformer_name": "MCP Sat Integration 01",
+    "type_name": "MCP Sat Type Integration 01",
+    "high_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Sat Integration 60Hz.ElmNet\\MCP 60Hz HV 110.ElmTerm",
+    "low_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Sat Integration 60Hz.ElmNet\\MCP 60Hz LV 20.ElmTerm",
+    "out_of_service": true
+  },
+  "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder",
+  "item": {
+    "name": "MCP Sat Type Integration 01",
+    "catalog_id": "evemtbench-transformers-tables-10-12-v1",
+    "source_tables": [10, 11, 12],
+    "published_vector_groups": ["YNd"],
+    "selected_vector_group": "YNd",
+    "clock_number": 11,
+    "clock_numbers_referenced_in_text": [5, 11],
+    "parameters": {
+      "rated_power_mva": 20.0,
+      "nominal_frequency_hz": 60.0,
+      "high_voltage_kv": 110.0,
+      "low_voltage_kv": 20.0,
+      "short_circuit_voltage_pct": 11.278854,
+      "winding_losses_kw": 95.125054,
+      "no_load_losses_kw": 14.550059,
+      "no_load_current_pct": 0.422321
+    },
+    "powerfactory_attributes": {
+      "nt2ph": 3,
+      "frnom": 60.0,
+      "itrmt": 0,
+      "itrdr": 0.5,
+      "itrdl": 0.5,
+      "it0mt": 0,
+      "tr2cn_h": "YN",
+      "tr2cn_l": "D",
+      "nt2ag": 11,
+      "strn": 20.0,
+      "utrn_h": 110.0,
+      "utrn_l": 20.0,
+      "uktr": 11.278854,
+      "pcutr": 95.125054,
+      "pfe": 14.550059,
+      "curmg": 0.422321
+    },
+    "unmapped_source_tables": [10, 12],
+    "saturation": {
+      "model": "native_polynomial",
+      "source_table": 12,
+      "sampling": "Fixed FT-41 diagnostic point; no new random draws or full Table 12 sampler",
+      "type_attributes": {
+        "itrmt": 2,
+        "itrldf": 0,
+        "iLimb": 3,
+        "iIntDelta": 0,
+        "iHyster": 0,
+        "psi0": 1.225,
+        "ksat": 15,
+        "xmair": 0.15,
+        "r0pu": 0.0,
+        "x0pu": 0.03,
+        "itrdl0": 0.9,
+        "itrdr0": 0.9
+      },
+      "derived_type_attributes": {
+        "xmlin": 240.3801555123397,
+        "gm1": 0.00072750295,
+        "itrdl0_lv": 0.1,
+        "itrdr0_lv": 0.1
+      },
+      "element_attributes": {
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0
+      },
+      "limitations": [
+        "Native polynomial equivalent only; not the paper's complete piecewise characteristic.",
+        "FT-41 covers one lossy no-load parameter point at 60 Hz; integrated creator readback is pending.",
+        "Fixed R0/X0, leakage split and solid HV grounding reproduce the diagnostic; not Table 10 samples.",
+        "Sampled iron losses and no-load current are retained; RMS saturation stays disabled.",
+        "Other seeds, frequencies, ratings, vector groups, core models, mode combinations and inrush/hysteresis are unsupported."
+      ]
+    }
+  },
+  "confirmation_required": "CREATE MCP Sat Integration 01 WITH MCP Sat Type Integration 01 110/20 20MVA YNd11 60Hz seed=42 grid=MCP Sat Integration 60Hz buses=MCP 60Hz HV 110->MCP 60Hz LV 20 out_of_service=1 plan=f2eeef051c30a1cd23777160b91f7162151ff8787826748e6a67678bf9e13543",
+  "message": "Preview only; no transformer type, grid element, cubicle, or switch was created. Saturation and full Table 10 core/limb mapping remain unsupported.",
+  "component_type": "transformer"
+}
+```
+
+Test / Case 1 remained active:
+
+- Project: `\<user>.IntUser\test.IntPrj`
+- Study case: `\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\Case 1.IntCase`
+
+Both proposed names remain absent. No objects or equipment were modified. Awaiting approval.
