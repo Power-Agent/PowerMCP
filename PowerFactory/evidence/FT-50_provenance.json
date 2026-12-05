@@ -1,0 +1,32 @@
+{
+  "classification": "Sanitized complete supplied Lab captures; offline reproduction, not an independent rerun",
+  "disclosure": "24 fresh-type author-code assignment checks, not electrical response. Full combined console is archived with FT-51.",
+  "hash_policy": "Supplied/runtime hashes cover original bytes; archived hashes cover UTF-8 bytes with CRLF normalized to LF.",
+  "archived_files": [
+    {
+      "supplied_name": "YNYN_AUTHOR_MAPPING_20261205T124326Z_8e77f039.json",
+      "supplied_sha256": "8853eb7d71c33103e4edafcbee83854130856352e65b72f3feb8446caaefc6f3",
+      "path": "FT-50_ynyn_author_mapping_lab_pc.json",
+      "archived_sha256": "02f29a268d65f17fd2dc7f9caff0a3f917db41ae0b5f6e68ba317cfe1792ff1e"
+    }
+  ],
+  "author_source": {
+    "commit": "c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad",
+    "blob": "b3893c4d3161a1725464f0b6eddd63be3c468647",
+    "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+    "url": "https://github.com/EvEMTBench/evemtbench-dataset/blob/c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad/parameter_sampling/generate_trafo_lib.py"
+  },
+  "creator_support_changed": false,
+  "defaults_changed": false,
+  "unsupported": [
+    "Physical iIntDelta=1 / internal-delta creator support",
+    "Full sampled lossy YNyn response",
+    "Physical core/limb response",
+    "RMS/EMT or saturation response",
+    "Arbitrary ratings/vector groups",
+    "Full source RNG/dataset reproduction",
+    "Production YNyn creator support"
+  ],
+  "scope": "Author-code zero-sequence assignments, not physical internal-delta validation",
+  "script_reconciliation": "Four runtime hashes also match the FT-51 reconciled versions; sanitized scripts are archived under scripts/FT-51."
+}

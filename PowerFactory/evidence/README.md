@@ -299,3 +299,34 @@ parameter interpretation or validate physical core/limb response, Yzn, arbitrary
 ratings/vector groups, lossy sampled YNyn response, saturation or RMS/EMT.
 Unvalidated configurations remain unsupported. No Lab rerun is required to
 archive or run the offline regression tests.
+
+FT-50: `FT-50_ynyn_author_mapping_lab_pc.json` retains all 24 successful
+fresh-type source-assignment checks at 100 MVA, 380/110 kV, 50/60 Hz:
+both author sampling branches, 3/5 selectors and correlated low/mid/high
+ratio controls. The pinned author code applies Table 10 ratios directly to
+r0pu/x0pu and independently sets zx0hl_n with rtox0_n=0. Its delta sampling
+label does not set native iIntDelta. The reference source is archived as inert
+.py.txt data under `scripts/FT-51/`; never execute its destructive generator.
+
+FT-51: `FT-51_ynyn_author_fault_reference_lab_pc.json` retains 24 successful
+isolated runs, 192 transformer fault rows, 192 source-only controls and 1152
+load-flow/short-circuit command executions. Offline tests reproduce all 768
+current comparisons in physical ohms, both fault orientations, source-Z0
+and HV/LV neutral-resistance sensitivities. Original/restored contexts and
+existing type before/after snapshots match; all cleanup inventories are empty.
+
+The complete supplied combined console is preserved, including the preceding
+author-mapping run, 25 operation-scenario-incomplete warnings and the reused
+ComPython label "MCP ZIP Voltage Responce Check". This is not a warning-free
+run or proof of a complete operation scenario. Provenance separates supplied
+capture hashes, recorded runtime hashes, reconstructed configured-script hash
+matches and UTF-8/LF-normalized archive hashes. Exact Lab script files were
+not separately supplied for these runs.
+
+These records resolve source-assignment interpretation, not full dataset
+reproduction or physical internal-delta behavior. The diagnostic keeps
+iIntDelta=0, disables the no-load branch (pfe=curmg=0), retains winding
+resistance and uses a fixed positive-nameplate midpoint. No creator/default
+changes; physical core/limb, full sampled lossy response, arbitrary ratings,
+Yzn, saturation and RMS/EMT configurations remain unvalidated and unsupported.
+No PowerFactory rerun is needed for evidence archiving or offline tests.
