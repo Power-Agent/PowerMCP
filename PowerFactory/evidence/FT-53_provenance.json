@@ -1,0 +1,110 @@
+{
+  "classification": "Sanitized complete supplied Lab captures; offline reproduction, not an independent rerun",
+  "hash_policy": "supplied/runtime hashes cover original bytes; archive hashes cover sanitized UTF-8/LF; recorded hashes and failed attempts are not rewritten",
+  "archived_files": [
+    {
+      "path": "FT-53_physical_delta_mapping_lab_pc.json",
+      "supplied_name": "YNYN_PHYSICAL_DELTA_MAPPING_20261205T150709Z_502a7854.json",
+      "supplied_sha256": "08fc911daab4db1bdb40c639eaddc1c74b0a33591ed39fceb8e0ad783d64a358",
+      "archived_sha256": "787f286bbe22e4ca43247a6a252afe49f0a5eb1c33a44b766d40b30f50bb0a2d"
+    },
+    {
+      "path": "FT-53_physical_delta_fault_lab_pc.json",
+      "supplied_name": "YNYN_PHYSICAL_DELTA_FAULT_20261205T150949Z_d7211ac3.json",
+      "supplied_sha256": "e5edd30a58526c5ed86551569f312284baa1f3ebf1196cfb8356a5cfbaf7b225",
+      "archived_sha256": "34f4cb31c6a21d928931fa932ec2f8d0112cf626da94990f3f8431353d43f95d"
+    },
+    {
+      "path": "FT-53_physical_delta_combined_console_lab_pc.txt",
+      "supplied_name": "info - Activating Project    test.. (1).txt",
+      "supplied_sha256": "4781e4979f283257fbdcff92c85831f3ab24a5fa06fafbd9cb9ee23efd2f393b",
+      "archived_sha256": "29728aaff23478cebe67ff263b5ced1c92cef5879693f15b7d3d5f9a04c29d86"
+    },
+    {
+      "path": "scripts/FT-53/lab_ynyn_physical_delta_check.py",
+      "archived_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "runtime_sha256": "73167368fb48f2b79e2a39b83bee2ffe7ed90726666f21f18b4fa9723aca2ba4",
+      "reconstructed_sha256": "73167368fb48f2b79e2a39b83bee2ffe7ed90726666f21f18b4fa9723aca2ba4",
+      "reconstruction_hash_matches": true,
+      "source_kind": "reviewed local template, not a separately supplied configured Lab script",
+      "reconciliation": "Compare UTF-8/LF with declared PROJECT/MAPPING_FILE configuration; a mismatch is retained, not hidden"
+    },
+    {
+      "path": "scripts/FT-53/lab_ynyn_internal_delta_mapping_check.py",
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "runtime_sha256": "fc84fb0c1b3126604677012022953c18254454d03b59ee1ea476f66cc3c85fdb",
+      "reconstructed_sha256": "fc84fb0c1b3126604677012022953c18254454d03b59ee1ea476f66cc3c85fdb",
+      "reconstruction_hash_matches": true,
+      "source_kind": "reviewed local template, not a separately supplied configured Lab script",
+      "reconciliation": "Compare UTF-8/LF with declared PROJECT/MAPPING_FILE configuration; a mismatch is retained, not hidden"
+    },
+    {
+      "path": "scripts/FT-53/lab_ynyn_fault_response_check.py",
+      "archived_sha256": "4984f49cad6e0fbd8fde8820c1696fd04c53da3fd596d10a396fe97f0ae750ce",
+      "runtime_sha256": "4984f49cad6e0fbd8fde8820c1696fd04c53da3fd596d10a396fe97f0ae750ce",
+      "reconstructed_sha256": "4984f49cad6e0fbd8fde8820c1696fd04c53da3fd596d10a396fe97f0ae750ce",
+      "reconstruction_hash_matches": true,
+      "source_kind": "reviewed local template, not a separately supplied configured Lab script",
+      "reconciliation": "Compare UTF-8/LF with declared PROJECT/MAPPING_FILE configuration; a mismatch is retained, not hidden"
+    },
+    {
+      "path": "scripts/FT-53/lab_transformer_zero_sequence_mapping_check.py",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "runtime_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
+      "reconstructed_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
+      "reconstruction_hash_matches": true,
+      "source_kind": "reviewed local template, not a separately supplied configured Lab script",
+      "reconciliation": "Compare UTF-8/LF with declared PROJECT/MAPPING_FILE configuration; a mismatch is retained, not hidden"
+    },
+    {
+      "path": "scripts/FT-53/lab_transformer_earth_fault_reference_check.py",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
+      "runtime_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "reconstructed_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "reconstruction_hash_matches": true,
+      "source_kind": "reviewed local template, not a separately supplied configured Lab script",
+      "reconciliation": "Compare UTF-8/LF with declared PROJECT/MAPPING_FILE configuration; a mismatch is retained, not hidden"
+    },
+    {
+      "path": "scripts/FT-53/lab_ynyn_physical_delta_fault_check.py",
+      "archived_sha256": "c8185735982c7e7a7ccc31e2c92884cdcd33d80a32177c848c51541bbbeb296a",
+      "runtime_sha256": "b7551f81f15ff60135ea53e7db93231f964072d8b608dec871e4ad9c6026e7af",
+      "reconstructed_sha256": "b28d2fe62a474ea9879a789c2bd5dbf262292d19b9244e1cada2c38370c4e940",
+      "reconstruction_hash_matches": false,
+      "source_kind": "reviewed local template, not a separately supplied configured Lab script",
+      "reconciliation": "Compare UTF-8/LF with declared PROJECT/MAPPING_FILE configuration; a mismatch is retained, not hidden"
+    }
+  ],
+  "creator_support_changed": false,
+  "defaults_changed": false,
+  "validated_scope": "Eight declared native iIntDelta=1 passive-T equivalent controls, unequal branch R/X, two delta impedance scales, 3/5-limb selectors and 50/60 Hz; mapping plus isolated linear short-circuit references only",
+  "counts": {
+    "mapping_rows": 8,
+    "isolated_runs": 8,
+    "fault_rows": 64,
+    "current_comparisons": 256,
+    "source_controls": 64,
+    "command_executions": 384,
+    "combined_console_scenario_warnings": 9
+  },
+  "disclosures": [
+    "Full combined console includes earlier creator verification, the initial empty-MAPPING_FILE launcher failure, successful mapping, successful faults and nine incomplete-operation-scenario warnings; not a warning-free run.",
+    "Both complete JSONs and complete supplied console retained after path sanitization and line-ending normalization.",
+    "Existing recorded fields/inventories and independently queried active physical-grid sets match before/after; not every native attribute or whole-project preservation.",
+    "All eight isolated cases report restored context, successful cleanup, empty remaining-object lists and unchanged original type fields/inventory.",
+    "Only temporary networks/cases/types were calculated; existing cached calculation results may be invalidated.",
+    "Original six configured Lab scripts have not been separately supplied. Local templates and explicit reconstruction comparisons are archived; matching reconstruction is not an original runtime-file submission.",
+    "Native alternative split fields are captured but not asserted to be aliases; no fitting of circuit branches to measured fault currents.",
+    "iIntDelta=1 native equivalent-circuit validation is not the author delta-sampling label, a physical core model or an accepted general Table 10 mapping."
+  ],
+  "unsupported": [
+    "Physical internal-delta creator support",
+    "Author-source physical-delta equivalence or full Table 10 mapping",
+    "Full sampled lossy response",
+    "Physical core/limb behavior",
+    "Tertiary thermal/current-rating validation",
+    "Saturation, RMS/EMT response",
+    "Yzn",
+    "Arbitrary ratings/ratios/seeds and untested configurations"
+  ]
+}
