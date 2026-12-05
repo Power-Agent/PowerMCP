@@ -1,0 +1,58 @@
+{
+  "classification": "Sanitized supplied Lab PC captures; offline reproduction, not an independent rerun",
+  "hash_policy": "supplied/runtime hashes cover original bytes; archived hashes cover UTF-8 bytes with CRLF normalized to LF",
+  "disclosure": "All four supplied ZIP scripts match recorded fault-runtime hashes byte for byte. Archived scripts differ only by account-path sanitization and UTF-8/LF normalization; runtime hashes in result payloads are not rewritten.",
+  "archived_files": [
+    {
+      "supplied_name": "YNYN_FAULT_REFERENCE_20261205T121137Z_ed30b896.json",
+      "supplied_sha256": "4b41a4cc069de0c83136b1e5c73a18e1aa7dbc6f19a29844933c3367e8f38d44",
+      "path": "FT-49_ynyn_fault_reference_lab_pc.json",
+      "archived_sha256": "a463eb0b2807fb832bccf513ce70ed924e7e9dacce5d163999ab60c2c2d51864"
+    },
+    {
+      "entry": "lab_ynyn_fault_response_check.py",
+      "path": "scripts/FT-49/lab_ynyn_fault_response_check.py",
+      "supplied_sha256": "033dd00696f094bdbe3ee86e085be894b4b8c8ebc485f35a4035cf77b41fc1b8",
+      "runtime_sha256": "033dd00696f094bdbe3ee86e085be894b4b8c8ebc485f35a4035cf77b41fc1b8",
+      "runtime_hash_matches": true,
+      "archived_sha256": "4984f49cad6e0fbd8fde8820c1696fd04c53da3fd596d10a396fe97f0ae750ce"
+    },
+    {
+      "entry": "lab_ynyn_internal_delta_mapping_check.py",
+      "path": "scripts/FT-49/lab_ynyn_internal_delta_mapping_check.py",
+      "supplied_sha256": "fc84fb0c1b3126604677012022953c18254454d03b59ee1ea476f66cc3c85fdb",
+      "runtime_sha256": "fc84fb0c1b3126604677012022953c18254454d03b59ee1ea476f66cc3c85fdb",
+      "runtime_hash_matches": true,
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167"
+    },
+    {
+      "entry": "lab_transformer_zero_sequence_mapping_check.py",
+      "path": "scripts/FT-49/lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
+      "runtime_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
+      "runtime_hash_matches": true,
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718"
+    },
+    {
+      "entry": "lab_transformer_earth_fault_reference_check.py",
+      "path": "scripts/FT-49/lab_transformer_earth_fault_reference_check.py",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "runtime_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "runtime_hash_matches": true,
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6"
+    }
+  ],
+  "unsupported": [
+    "Unresolved paper Table 10 mapping",
+    "Physical core/limb response",
+    "Arbitrary YNyn ratings or vector groups",
+    "YNyn creator support",
+    "Yzn",
+    "Lossy sampled YNyn fault validation",
+    "RMS/EMT or saturation response"
+  ],
+  "creator_support_changed": false,
+  "defaults_changed": false,
+  "supplied_zip_name": "YNYN_FAULT_SCRIPTS_20261205_131451_87415d27.zip",
+  "supplied_zip_sha256": "84d337bbb1080146d7880fd0d4d74ce7e7394830c7d622445a29dda326171cad"
+}

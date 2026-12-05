@@ -273,3 +273,29 @@ pre-creation baselines are unavailable. Subsequent source queries are not
 before-state evidence; no physical-grid selection, sizing, calculation,
 cleanup/rollback or electrical response is inferred. Unrelated/truncated ZIP
 offloads and session context are excluded from repository publication.
+
+FT-48: the complete initial failed YNyn mapping capture and two corrected
+successful captures are retained separately. The successful captures each cover
+eight passive-T engineering probes (internal delta off/on, limb selector 3/5,
+50/60 Hz). With internal delta off, primary zero-sequence distribution fields
+are checked; alternative measurement/distribution fields can remain stale and
+are explicitly not validated. With internal delta on, the six terminal-test
+inputs and recovered passive branches are checked. The initial failure is not
+reclassified as a pass. Exact historical mapping-run scripts were not supplied.
+
+FT-49: the complete supplied isolated YNyn fault-reference capture contains
+eight successful runs, 64 transformer rows and 64 source-only controls. Both
+fault orientations, finite source zero-sequence impedance, and separate HV/LV
+neutral-resistance controls are reproduced offline in physical ohms. All four
+scripts from the supplied ZIP match the recorded runtime SHA-256 values;
+sanitized copies are under `scripts/FT-49/`. Original/runtime hashes remain
+distinct from UTF-8/LF-normalized archive hashes. All runs report restoration,
+cleanup and unchanged existing types/type inventories, with no remaining objects.
+This is supplied historical evidence, not an independent PowerFactory rerun.
+
+Neither record enables YNyn/internal-delta creation or changes defaults. These
+100 MVA, 380/110 kV engineering-equivalent checks do not resolve paper Table 10
+parameter interpretation or validate physical core/limb response, Yzn, arbitrary
+ratings/vector groups, lossy sampled YNyn response, saturation or RMS/EMT.
+Unvalidated configurations remain unsupported. No Lab rerun is required to
+archive or run the offline regression tests.
