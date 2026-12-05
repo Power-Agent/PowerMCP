@@ -39,6 +39,27 @@
       "clock_number": "nt2ag"
     },
     "unmapped_source_tables": [10, 12],
+    "restricted_ynyn_author_creation": {
+      "option": "zero_sequence_model=ynyn_author_equivalent",
+      "default": "unchanged",
+      "voltage_class": "380/110",
+      "rated_power_mva": 100.0,
+      "vector_group": "YNyn",
+      "clock_number": 0,
+      "nominal_frequencies_hz": [50.0, 60.0],
+      "seed": 42,
+      "required_r0_r1_ratio": 1.0,
+      "midpoint_rows": [
+        {"x0_x1_ratio": 7.5, "limb_selector": 3, "source_delta_sampling_branch": false, "zx0hl_n": 6.5},
+        {"x0_x1_ratio": 2.4, "limb_selector": 3, "source_delta_sampling_branch": true, "zx0hl_n": 1.7},
+        {"x0_x1_ratio": 55.0, "limb_selector": 5, "source_delta_sampling_branch": false, "zx0hl_n": 55.0},
+        {"x0_x1_ratio": 3.5, "limb_selector": 5, "source_delta_sampling_branch": true, "zx0hl_n": 1.7}
+      ],
+      "fixed_positive_nameplate": {"uktr": 15.0, "pcutr": 405.0, "pfe": 0.0, "curmg": 0.0},
+      "physical_internal_delta": false,
+      "validation": "FT-50 author assignments and FT-51 isolated fault controls passed; FT-52 eight integrated out-of-service creations/readbacks passed; no integrated response validation",
+      "limitations": "Out-of-service only; fresh 0.9 zero-sequence distribution defaults required, not overridden. Source sampling label is not native internal delta. Fixed diagnostic nameplate, not sampled Table 11 losses. Physical internal delta, core/limb response, lossy no-load response, other ratios/seeds/ratings, Yzn and saturation/RMS/EMT remain unsupported. FT-51 combined console preserves 25 scenario warnings."
+    },
     "partial_table_12_mapping": {
       "option": "saturation_model=native_polynomial",
       "default": "unchanged",

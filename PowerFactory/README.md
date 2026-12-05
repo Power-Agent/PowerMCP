@@ -222,3 +222,12 @@ creation offloads and final aggregate readbacks, with historical preview,
 individual-envelope and pre-creation-baseline capture gaps. No sizing or
 electrical-response validation. The unrestricted block family remains catalog-only.
 See [block limits](references/evemtbench.md#restricted-block-voltage-selection).
+
+YNyn has a restricted diagnostic opt-in, `zero_sequence_model="ynyn_author_equivalent"`:
+100 MVA 380/110 kV YNyn0, 50/60 Hz, seed=42, R0/R1=1 and one of four explicit
+X0/X1 midpoints. It keeps native internal delta off and requires out-of-service
+creation. The fixed diagnostic nameplate disables no-load losses/current;
+this is not full YNyn sampling or physical core/delta support. Defaults remain
+unchanged. FT-52 verifies eight integrated out-of-service creations/readbacks;
+electrical response of those integrated objects is not validated. See
+[YNyn limits](references/ynyn_restricted_creation.md).

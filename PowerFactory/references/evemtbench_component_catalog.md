@@ -418,7 +418,7 @@ creator and must not be represented as a complete motor database.
 | Loads | yes | power mapped; opt-in `zip` for load flow; `zip_rms` restricted to balanced settled 20 kV / 50 Hz response with zero time constants | constant power default; FT-37 six sampled ZIP cases with both Q signs plus six controls passed; FT-38 two actual unified-creator loads passed RMS response; full sampled domain, transient dynamics, other operating modes and EMT unvalidated |
 | Underground cables | yes | sequence equivalent validated on SP1 | implemented |
 | Overhead lines/conductors | yes | sequence equivalent validated on SP1 | implemented |
-| Transformers | yes, Tables 10-12 | Table 11; restricted opt-in Table 10 YNd11 equivalent; fixed native polynomial point (FT-40/FT-41), integrated creation/readback FT-42 | full core/limb and paper Table 12 model unsupported; no response test of the integrated saturation transformer |
+| Transformers | yes, Tables 10-12 | Table 11; restricted zero-sequence equivalents; fixed native polynomial point (FT-40/41), creator readback FT-42; restricted YNyn author-assignment midpoint mode (FT-50/51) | FT-52 eight out-of-service YNyn creations/readbacks only; physical internal delta, full core/limb and paper Table 12 unsupported; see [YNyn limits](ynyn_restricted_creation.md) |
 | Synchronous machines | yes | corrected round-rotor writable/derived time-constant creation/readback passed in FT-39 for 100 MVA / 10.5 kV, seed 42, grid 50 Hz | one out-of-service creation case; no dynamic/general-domain validation; salient profile catalog-only |
 | AC1A exciters | yes | pending | pending |
 | IBRs | yes | pending | pending |

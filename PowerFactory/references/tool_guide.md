@@ -983,7 +983,7 @@ FT-44 validates isolated lossless midpoint controls, not sampled lossy types.
 FT-45 records four creations/readbacks as compiled pasted evidence, not a
 complete raw client capture: full creation responses, exact creation arguments
 and independent type fields it0mt/itrdr/itrdl are missing. No calculation or
-cleanup/rollback is claimed. YNyn/internal-delta and other unvalidated
+cleanup/rollback is claimed. Physical internal-delta and other unvalidated
 configurations remain unsupported. Updated status descriptions alter resolved
 plans: obtain fresh previews/confirmation tokens for any future creation.
 
@@ -1005,3 +1005,9 @@ Preview without confirmation, obtain approval, then pass the exact
 fresh token inside `parameters.confirmation`. Do not enable equipment or run
 calculations for creation/readback. Updated descriptions change resolved plans;
 obtain fresh previews/tokens for future creation, never reuse evidence tokens.
+
+Restricted YNyn creation uses `zero_sequence_model="ynyn_author_equivalent"`,
+class `380/110`, 100 MVA, YNyn0, 50/60 Hz, seed=42, R0/R1=1 and explicit X0/X1
+7.5, 2.4, 55 or 3.5. Out-of-service only; fixed uk=15%, Pcu=405 kW,
+pfe=curmg=0. Sampling labels do not enable physical internal delta. Integrated
+FT-52 creator readback passed for eight out-of-service objects, not integrated electrical response. See [YNyn limits](ynyn_restricted_creation.md).

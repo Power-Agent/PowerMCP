@@ -1434,6 +1434,7 @@ class EvEMTBenchMixin:
                 "partial_table_10_mapping": database["powerfactory"].get("partial_table_10_mapping", {}),
                 "partial_table_12_mapping": database["powerfactory"].get("partial_table_12_mapping", {}),
                 "restricted_block_creation": database.get("restricted_block_creation", {}),
+                "restricted_ynyn_author_creation": database["powerfactory"].get("restricted_ynyn_author_creation", {}),
                 "unmapped_source_tables": database["powerfactory"][
                     "unmapped_source_tables"
                 ],
@@ -1495,8 +1496,18 @@ class EvEMTBenchMixin:
             if zero_sequence_model != "unchanged":
                 raise RuntimeError("native_polynomial cannot be combined with a separate zero_sequence_model")
         broader_zero = zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent")
-        if zero_sequence_model not in ("unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent"):
-            raise RuntimeError("zero_sequence_model must be unchanged, ynd11_equivalent, dyn5_equivalent or ynd11_25_equivalent")
+        ynyn = zero_sequence_model == "ynyn_author_equivalent"
+        ynyn_point = None
+        if zero_sequence_model not in ("unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent"):
+            raise RuntimeError("Unknown zero_sequence_model; see transformer discovery for restricted modes")
+        if ynyn:
+            if ((voltage_class, rated_power_mva, vector_group, clock_number, seed) != ("380/110", 100., "YNyn", 0, 42)
+                    or nominal_frequency_hz not in (50., 60.)):
+                raise RuntimeError("ynyn_author_equivalent requires 100 MVA 380/110 kV YNyn0, 50/60 Hz and seed=42")
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+                   for v in (r0_r1_ratio, x0_x1_ratio)) or r0_r1_ratio != 1. or x0_x1_ratio not in (7.5, 2.4, 55., 3.5):
+                raise RuntimeError("ynyn_author_equivalent requires explicit r0_r1_ratio=1 and x0_x1_ratio=7.5, 2.4, 55 or 3.5")
+            ynyn_point = {7.5: (3, False, 6.5), 2.4: (3, True, 1.7), 55.: (5, False, 55.), 3.5: (5, True, 1.7)}[x0_x1_ratio]
         if zero_sequence_model == "unchanged" and (r0_r1_ratio is not None or x0_x1_ratio is not None):
             raise RuntimeError("Zero-sequence ratios require an explicit zero_sequence_model")
         if broader_zero:
@@ -1569,6 +1580,9 @@ class EvEMTBenchMixin:
             "pfe": sampled(rating["no_load_losses_kw"]),
             "curmg": sampled(rating["no_load_current_pct"]),
         }
+        if ynyn:
+            # FT-51 covers this diagnostic nameplate, not sampled no-load/loss data.
+            attributes.update(uktr=15., pcutr=405., pfe=0., curmg=0.)
         item = {
             "name": type_name,
             "catalog_id": database["catalog_id"],
@@ -1600,7 +1614,8 @@ class EvEMTBenchMixin:
 
         if zero_sequence_model != "unchanged":
             rules = [rule for rule in source["zero_sequence_rules"]
-                     if rule["when"] == ({"vector_group": "Dyn"} if vector_group == "Dyn" else {"limb_count": 3})]
+                     if rule["when"] == (dict(limb_count=ynyn_point[0], internal_delta=ynyn_point[1]) if ynyn
+                                         else {"vector_group": "Dyn"} if vector_group == "Dyn" else {"limb_count": 3})]
             if len(rules) != 1:
                 raise RuntimeError("Expected one Table 10 three-limb numerical-ratio rule")
             rule = rules[0]
@@ -1653,6 +1668,26 @@ class EvEMTBenchMixin:
                     "Seed=42 sampled Table 11 positive-sequence/loss parameters are retained, not replaced by diagnostic midpoints.",
                     "FT-45 compiled pasted evidence records four creator creations/readbacks; full creation responses and three independent type fields were not supplied. Original lossy-type absolute currents remain unvalidated.",
                     "Solid star grounding, out-of-service creation only; no saturation combination, other ratios/seeds/configurations, YNyn, Yzn or internal delta.",
+                ]
+            if ynyn:
+                zero = item["zero_sequence"]
+                zero.update(limb_selector=ynyn_point[0], source_delta_sampling_branch=ynyn_point[1],
+                    physical_internal_delta=False, zx0hl_n=ynyn_point[2],
+                    positive_nameplate="Fixed FT-51 diagnostic midpoint; pfe=curmg=0, winding resistance retained; not sampled Table 11 losses",
+                    required_native_defaults=dict(iIntDelta=0, itrdr0=.9, itrdl0=.9),
+                    validation="FT-50 native assignments and FT-51 isolated fault controls passed; FT-52 eight integrated out-of-service creations/readbacks passed; no integrated response validation")
+                zero["type_attributes"] = dict(itrmt=0, itrldf=0, iHyster=0, iIntDelta=0,
+                    iLimb=ynyn_point[0], itapch=0, r0pu=r0, x0pu=x0, zx0hl_n=ynyn_point[2], rtox0_n=0.)
+                zero["derived_type_attributes"].update(itrdr0=.9, itrdl0=.9, itrdr0_lv=.1, itrdl0_lv=.1)
+                zero["element_attributes"] = dict(neutConfig=0, cgnd_h=0, cgnd_l=0,
+                    re0tr_h=0., xe0tr_h=0., re0tr_l=0., xe0tr_l=0.)
+                zero["limitations"] = [
+                    "Only four explicit FT-51 midpoint zero-sequence rows, 100 MVA 380/110 kV YNyn0, 50/60 Hz, seed=42, out-of-service creation.",
+                    "Author delta_sampling_branch selects numeric ranges only; native iIntDelta remains zero. No physical internal-delta support.",
+                    "Fresh 0.9 distribution defaults are verified, not overridden or fitted. Table 10 ratios set r0pu/x0pu; magnetizing ratio is separate.",
+                    "No-load branch is disabled (pfe=curmg=0), winding resistance retained; not the source generator or a full Table 11 sampler.",
+                    "FT-52 eight integrated out-of-service creations/readbacks passed; recorded-field preservation only, no integrated response validation. FT-51 console retained 25 scenario warnings in a combined log; not warning-free.",
+                    "Other ratios/seeds/ratings, lossy no-load response, physical core/limb, Yzn, saturation combinations and RMS/EMT remain unsupported.",
                 ]
         if saturation_model == "native_polynomial":
             g = attributes["pfe"] / (1000 * attributes["strn"])
@@ -1868,7 +1903,7 @@ class EvEMTBenchMixin:
             return failure("native_polynomial integrated testing requires out_of_service=True")
         if voltage_class == "Block" and not out_of_service:
             return failure("Block integrated testing requires out_of_service=True")
-        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent") and not out_of_service:
+        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent") and not out_of_service:
             return failure("New zero-sequence integrated testing requires out_of_service=True")
 
         confirmation_prefix = (
@@ -2124,6 +2159,9 @@ class EvEMTBenchMixin:
             retained_zero_sequence = retained_zero_derived = None
             if "zero_sequence" in item:
                 zero = item["zero_sequence"]
+                if "required_native_defaults" in zero:
+                    cls._verify_attributes(created_type, zero["required_native_defaults"],
+                                           "Transformer native defaults", "before zero-sequence assignment; do not override")
                 commit_type_attributes(zero["type_attributes"], "zero sequence", direct=True)
                 retained_zero_sequence = cls._verify_attributes(
                     created_type, zero["type_attributes"], "Transformer zero sequence")

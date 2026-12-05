@@ -359,8 +359,10 @@ fields match the preview, and element paths/type assignments, solid star
 grounding, bus service states and captured source baselines were checked.
 No calculation, success-case cleanup or failure-path rollback is claimed.
 
-YNyn series impedance versus magnetizing-branch interpretation remains
-unresolved; its FT-43 probes are not accepted Table 10 mappings. Yzn, internal
+YNyn source-assignment interpretation is resolved by the pinned author code
+and FT-50/51. Its restricted fixed diagnostic creator is documented in
+[YNyn limits](ynyn_restricted_creation.md); FT-52 verifies eight out-of-service creations/readbacks, not integrated electrical response.
+FT-43/48/49 engineering probes are not reclassified as author mappings. Yzn, physical internal
 delta and other rating/core cases remain disabled. The separate block option
 below does not enable any zero-sequence or saturation mapping.
 Updated plans require fresh preview/confirmation tokens; do not reuse old ones.

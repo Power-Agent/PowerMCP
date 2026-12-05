@@ -100,6 +100,9 @@ for label in component_types:
             raise SystemExit("installed-wheel transformer saturation status omitted integrated readback")
         if inputs["zero_sequence_model"].get("default") != "unchanged":
             raise SystemExit("installed-wheel transformer listing changed the default zero-sequence mode")
+        ynyn = result.get("restricted_ynyn_author_creation", {})
+        if ynyn.get("physical_internal_delta") is not False or len(ynyn.get("midpoint_rows", [])) != 4:
+            raise SystemExit("installed-wheel transformer listing omitted restricted YNyn scope")
         if not inputs["r0_r1_ratio"].get("nullable") or not result.get("partial_table_10_mapping"):
             raise SystemExit("installed-wheel transformer listing omitted partial zero-sequence discovery")
         if result["partial_table_10_mapping"].get("nominal_frequencies_hz") != [50.0, 60.0]:
