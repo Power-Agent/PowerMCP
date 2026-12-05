@@ -330,3 +330,7 @@ resistance and uses a fixed positive-nameplate midpoint. No creator/default
 changes; physical core/limb, full sampled lossy response, arbitrary ratings,
 Yzn, saturation and RMS/EMT configurations remain unvalidated and unsupported.
 No PowerFactory rerun is needed for evidence archiving or offline tests.
+
+### FT-52: restricted YNyn creator readback
+
+Eight approved out-of-service 100 MVA 380/110 kV YNyn0 midpoint creations at 50/60 Hz passed independent recorded-field and inventory checks. See `FT-52_provenance.json` for hashes and capture limits. Complete supplied preview/creation offloads retain duplicate JSON documents, six filename swaps, and 72 wrong-class attribute errors. The copied grid transcript is not an immutable native audit log; one purported readback is a duplicate creation response. The archived reader is a reviewed template, not the exact configured runtime file. Historical runtime hashes and pending status strings remain unchanged. Two approved grids remain added; no activation restoration or successful-object cleanup is claimed. FT-51 scenario warnings remain disclosed. No integrated electrical response, physical internal delta, full sampled losses, core/limb behavior, other ratios/seeds/ratings, Yzn, or saturation/RMS/EMT combinations are validated. Defaults remain unchanged.
