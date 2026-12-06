@@ -4,6 +4,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_privacy import assert_sanitized_evidence
 
 EVIDENCE = Path(__file__).resolve().parents[1]/'evidence'
 
@@ -27,7 +28,7 @@ class YnynEvidenceTest(unittest.TestCase):
             for item in p['archived_files']:
                 raw = (EVIDENCE/item['path']).read_bytes().replace(b'\r\n', b'\n')
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), item['archived_sha256'])
-                self.assertNotRegex(raw.decode(), r'(?i)ic84yhos|KrishnaPoyil|EESL170')
+                assert_sanitized_evidence(self, raw)
                 self.assertRegex(item['supplied_sha256'], r'^[0-9a-f]{64}$')
 
     def test_fault_script_runtime_reconciliation_and_syntax(self):

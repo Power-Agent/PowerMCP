@@ -4,6 +4,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_privacy import assert_sanitized_evidence
 
 E=Path(__file__).resolve().parents[1]/'evidence'
 P=E/'FT-54_raw/previews'
@@ -50,7 +51,7 @@ class PhysicalDeltaCreationEvidenceTest(unittest.TestCase):
         for item in p['archived_files']:
             raw=(E/item['path']).read_bytes().replace(b'\r\n',b'\n')
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['archived_sha256'],item['path'])
-            self.assertNotRegex(raw.decode('utf-8'),r'(?i)ic84yhos|KrishnaPoyil|EESL170')
+            assert_sanitized_evidence(self, raw)
         for phrase in ('client-compiled','nt2ag','Summary Grid','rejected PSCAD','not separately supplied','nine scenario warnings'):
             self.assertIn(phrase,' '.join(p['disclosures']))
 

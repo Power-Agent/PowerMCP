@@ -4,6 +4,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_privacy import assert_sanitized_evidence
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "evidence"
 
@@ -28,7 +29,7 @@ class BlockCreationEvidenceTest(unittest.TestCase):
         for item in provenance["archived_files"]:
             raw = (EVIDENCE/item["path"]).read_bytes().replace(b"\r\n", b"\n")
             self.assertEqual(hashlib.sha256(raw).hexdigest(), item["archived_sha256"])
-            self.assertNotRegex(raw.decode("utf-8"), r"(?i)ic84yhos|KrishnaPoyil|EESL170")
+            assert_sanitized_evidence(self, raw)
         for key in ("historical_preview_envelopes_archived", "exact_creation_arguments_archived",
                     "immediate_individual_readback_envelopes_archived", "complete_precreation_baselines_archived",
                     "selected_active_physical_grid_captured", "calculations_run_reported"):

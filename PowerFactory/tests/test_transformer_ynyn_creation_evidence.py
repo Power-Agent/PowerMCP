@@ -4,6 +4,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_privacy import assert_sanitized_evidence
 
 E = Path(__file__).resolve().parents[1] / 'evidence'
 
@@ -40,8 +41,7 @@ class YnynCreationEvidenceTest(unittest.TestCase):
         for item in provenance['archived_files']:
             data = (E/item['path']).read_bytes().replace(b'\r\n', b'\n')
             self.assertEqual(hashlib.sha256(data).hexdigest(), item['archived_sha256'], item['path'])
-            for identity in (b'KrishnaPoyil', b'EESL170', b'ic84yhos'):
-                self.assertNotIn(identity, data)
+            assert_sanitized_evidence(self, data)
         disclosures = ' '.join(provenance['disclosures'])
         for phrase in ('72 attribute errors', 'Six preview', '25 scenario warnings', 'not an immutable', 'exact configured runtime', 'recorded fields'):
             self.assertIn(phrase, disclosures)

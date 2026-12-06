@@ -5,6 +5,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_privacy import assert_sanitized_evidence
 
 E = Path(__file__).resolve().parents[1]/'evidence'
 
@@ -49,7 +50,7 @@ class PhysicalDeltaEvidenceTest(unittest.TestCase):
         for item in provenance['archived_files']:
             raw = (E/item['path']).read_bytes().replace(b'\r\n',b'\n')
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['archived_sha256'])
-            self.assertNotRegex(raw.decode('utf-8'),r'(?i)ic84yhos|KrishnaPoyil|EESL170')
+            assert_sanitized_evidence(self, raw)
 
     def test_runtime_reconstructions_are_not_original_script_submissions(self):
         records = [r for r in load('FT-53_provenance.json')['archived_files'] if 'runtime_sha256' in r]

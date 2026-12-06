@@ -4,6 +4,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_privacy import assert_sanitized_evidence
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "evidence"
 
@@ -19,7 +20,7 @@ class BlockEvidenceTest(unittest.TestCase):
         for item in provenance["archived_files"]:
             raw = (EVIDENCE/item["path"]).read_bytes().replace(b"\r\n", b"\n")
             self.assertEqual(hashlib.sha256(raw).hexdigest(), item["archived_sha256"])
-            self.assertNotRegex(raw.decode("utf-8"), r"(?i)ic84yhos|KrishnaPoyil|EESL170")
+            assert_sanitized_evidence(self, raw)
         stopped = load("FT-46_block_voltage_preflight_lab_pc.json")
         self.assertFalse(stopped["success"])
         self.assertEqual(stopped["rows"], [])
