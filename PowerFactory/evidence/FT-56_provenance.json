@@ -1,0 +1,1089 @@
+{
+  "classification": "Archived supplied Lab results with independent offline nodal reproduction; not a new engine rerun",
+  "creator_support_changed": false,
+  "defaults_changed": false,
+  "archived_files": [
+    {
+      "path": "FT-56_lossy_initial_failure_lab_pc.json",
+      "supplied_sha256": "1643502905b65da70f31aaf4fe555fcf26a82413e9d2300feaabd381ca2b3fa7",
+      "archived_sha256": "3ac71e5b048df35ce52c3265763db7985758e1af065cf8471dc839e2826d0aaf",
+      "supplied_name": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5.json",
+      "source_kind": "complete supplied JSON",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lab_lossy_linear_response_check.py",
+      "supplied_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "archived_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lab_lossy_linear_response_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lab_lossy_linear_plan.py",
+      "supplied_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "archived_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lab_lossy_linear_plan.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lab_lossy_linear_reference.py",
+      "supplied_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "archived_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lab_lossy_linear_reference.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lab_table10_linear_block_check.py",
+      "supplied_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "archived_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lab_table10_linear_block_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lab_linear_transformer_plan.py",
+      "supplied_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "archived_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lab_linear_transformer_plan.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lab_transformer_zero_sequence_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lab_transformer_earth_fault_reference_check.py",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lab_transformer_earth_fault_reference_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lab_ynyn_physical_delta_check.py",
+      "supplied_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "archived_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lab_ynyn_physical_delta_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lab_ynyn_internal_delta_mapping_check.py",
+      "supplied_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lab_ynyn_internal_delta_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/evemtbench_author_generate_trafo_lib.py.txt",
+      "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "evemtbench_author_generate_trafo_lib.py.txt",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lossy_linear_validation_plan.json",
+      "supplied_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "archived_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lossy_linear_validation_plan.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/lab_lossy_config.json",
+      "supplied_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+      "archived_sha256": "6d4168fb9e6e8ffc0196cb9087375798de2f6d6f1f6e4110e7dea2467593b9f8",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "lab_lossy_config.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/bundle_manifest.json",
+      "supplied_sha256": "a36e3151e961e27a8fecd3fb982ad6d0c5554ae5ecc11a8a94f6155c7bf26163",
+      "archived_sha256": "a36e3151e961e27a8fecd3fb982ad6d0c5554ae5ecc11a8a94f6155c7bf26163",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "bundle_manifest.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "scripts/FT-56/initial_failure/runtime_manifest.json",
+      "supplied_sha256": "e0914c4c25cf8d5cc6e235b46095fcfcab38009736900e42f745cf9bfa149e35",
+      "archived_sha256": "76a8c9f009077ffab9424055e6ca0c0d6f5dd0e445f7d00cd3759ae9649a79b6",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "original_entry": "runtime_manifest.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "initial_failure"
+    },
+    {
+      "path": "FT-56_solver_accuracy_lab_pc.json",
+      "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+      "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
+      "supplied_name": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "source_kind": "complete supplied JSON",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_lossy_linear_response_check.py",
+      "supplied_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "archived_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_lossy_linear_response_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_lossy_linear_plan.py",
+      "supplied_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "archived_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_lossy_linear_plan.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_lossy_linear_reference.py",
+      "supplied_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "archived_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_lossy_linear_reference.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_table10_linear_block_check.py",
+      "supplied_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "archived_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_table10_linear_block_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_linear_transformer_plan.py",
+      "supplied_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "archived_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_linear_transformer_plan.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_transformer_zero_sequence_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_transformer_earth_fault_reference_check.py",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_transformer_earth_fault_reference_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_ynyn_physical_delta_check.py",
+      "supplied_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "archived_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_ynyn_physical_delta_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_ynyn_internal_delta_mapping_check.py",
+      "supplied_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_ynyn_internal_delta_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/evemtbench_author_generate_trafo_lib.py.txt",
+      "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "evemtbench_author_generate_trafo_lib.py.txt",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lossy_linear_validation_plan.json",
+      "supplied_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "archived_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lossy_linear_validation_plan.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_lossy_config.json",
+      "supplied_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+      "archived_sha256": "6d4168fb9e6e8ffc0196cb9087375798de2f6d6f1f6e4110e7dea2467593b9f8",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_lossy_config.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/lab_lossy_solver_accuracy_check.py",
+      "supplied_sha256": "50fe2bd07d9cebce02c1b6dcc11013e1f772b1dfa337b40ecf7272363bb8ab59",
+      "archived_sha256": "50fe2bd07d9cebce02c1b6dcc11013e1f772b1dfa337b40ecf7272363bb8ab59",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "lab_lossy_solver_accuracy_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5.json",
+      "supplied_sha256": "1643502905b65da70f31aaf4fe555fcf26a82413e9d2300feaabd381ca2b3fa7",
+      "archived_sha256": "3ac71e5b048df35ce52c3265763db7985758e1af065cf8471dc839e2826d0aaf",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/accuracy_bundle_manifest.json",
+      "supplied_sha256": "26edabc4569cf04ee92ea67f7dd94a54e2cfa3bc64e72afc95dfa8a1f5fefb24",
+      "archived_sha256": "26edabc4569cf04ee92ea67f7dd94a54e2cfa3bc64e72afc95dfa8a1f5fefb24",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "accuracy_bundle_manifest.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "scripts/FT-56/solver_accuracy/runtime_manifest.json",
+      "supplied_sha256": "9ae85b40065b4fde984b805291010b3d58fed8a888f7403ff05b006b51db2216",
+      "archived_sha256": "bd1297b59e5be83eb6bf5a3a20248b77fad89df3bf59669ca991aaf55a6f2730",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "original_entry": "runtime_manifest.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "solver_accuracy"
+    },
+    {
+      "path": "FT-56_accuracy_preflight_stop_lab_pc.json",
+      "supplied_sha256": "4a08336b5f5844d1368e468f2fc1f1f6af25f6860724d0ce7f52b6142d79326d",
+      "archived_sha256": "cef225a7edb8a60a607ff8a3a924a1f1358ab5978c6c62d9c182d662d0ab5f6a",
+      "supplied_name": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2.json",
+      "source_kind": "complete supplied JSON",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_lossy_linear_response_check.py",
+      "supplied_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "archived_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_lossy_linear_response_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_lossy_linear_plan.py",
+      "supplied_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "archived_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_lossy_linear_plan.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_lossy_linear_reference.py",
+      "supplied_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "archived_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_lossy_linear_reference.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_table10_linear_block_check.py",
+      "supplied_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "archived_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_table10_linear_block_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_linear_transformer_plan.py",
+      "supplied_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "archived_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_linear_transformer_plan.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_transformer_zero_sequence_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_transformer_earth_fault_reference_check.py",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_transformer_earth_fault_reference_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_ynyn_physical_delta_check.py",
+      "supplied_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "archived_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_ynyn_physical_delta_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_ynyn_internal_delta_mapping_check.py",
+      "supplied_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_ynyn_internal_delta_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/evemtbench_author_generate_trafo_lib.py.txt",
+      "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "evemtbench_author_generate_trafo_lib.py.txt",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lossy_linear_validation_plan.json",
+      "supplied_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "archived_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lossy_linear_validation_plan.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_lossy_config.json",
+      "supplied_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+      "archived_sha256": "6d4168fb9e6e8ffc0196cb9087375798de2f6d6f1f6e4110e7dea2467593b9f8",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_lossy_config.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lab_lossy_linear_accurate_batch.py",
+      "supplied_sha256": "b71e742e93283bbf18d1cc66ec2d35f6955f82f939eeb79e941d6519a262ffd3",
+      "archived_sha256": "b71e742e93283bbf18d1cc66ec2d35f6955f82f939eeb79e941d6519a262ffd3",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lab_lossy_linear_accurate_batch.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+      "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/original_lab_lossy_linear_response_check.py.txt",
+      "supplied_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "archived_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "original_lab_lossy_linear_response_check.py.txt",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/lossy_accuracy_core_changes.patch",
+      "supplied_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "archived_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "lossy_accuracy_core_changes.patch",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/accurate_batch_manifest.json",
+      "supplied_sha256": "b518e003c63e8d403c6492dc1c47bb55c609d96e96ac3ce8605519997931d69f",
+      "archived_sha256": "b518e003c63e8d403c6492dc1c47bb55c609d96e96ac3ce8605519997931d69f",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "accurate_batch_manifest.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "scripts/FT-56/preflight_stop/runtime_manifest.json",
+      "supplied_sha256": "9064dbd9aacbb8055dfd6533a939769545b425f9a0dec5b23e41392d8939f77b",
+      "archived_sha256": "1a75be49badf75408889bef1febeef1df47d8c0fa2482afc2e702f9a9389e9ac",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "original_entry": "runtime_manifest.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "preflight_stop"
+    },
+    {
+      "path": "FT-56_lossy_linear_batch_lab_pc.json",
+      "supplied_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+      "archived_sha256": "c652289240b958eccf3ff1f667d4ae43083648fcbedd47e36ac41bfb75d76754",
+      "supplied_name": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2 (1).json",
+      "source_kind": "complete supplied JSON",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_lossy_linear_response_check.py",
+      "supplied_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "archived_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_lossy_linear_response_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_lossy_linear_plan.py",
+      "supplied_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "archived_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_lossy_linear_plan.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_lossy_linear_reference.py",
+      "supplied_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "archived_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_lossy_linear_reference.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_table10_linear_block_check.py",
+      "supplied_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "archived_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_table10_linear_block_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_linear_transformer_plan.py",
+      "supplied_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "archived_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_linear_transformer_plan.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_transformer_zero_sequence_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_transformer_earth_fault_reference_check.py",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_transformer_earth_fault_reference_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_ynyn_physical_delta_check.py",
+      "supplied_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "archived_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_ynyn_physical_delta_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_ynyn_internal_delta_mapping_check.py",
+      "supplied_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_ynyn_internal_delta_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/evemtbench_author_generate_trafo_lib.py.txt",
+      "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "evemtbench_author_generate_trafo_lib.py.txt",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lossy_linear_validation_plan.json",
+      "supplied_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "archived_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lossy_linear_validation_plan.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_lossy_config.json",
+      "supplied_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+      "archived_sha256": "6d4168fb9e6e8ffc0196cb9087375798de2f6d6f1f6e4110e7dea2467593b9f8",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_lossy_config.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lab_lossy_linear_accurate_batch.py",
+      "supplied_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+      "archived_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lab_lossy_linear_accurate_batch.py",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+      "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/original_lab_lossy_linear_response_check.py.txt",
+      "supplied_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "archived_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "original_lab_lossy_linear_response_check.py.txt",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/lossy_accuracy_core_changes.patch",
+      "supplied_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "archived_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "lossy_accuracy_core_changes.patch",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/accurate_batch_manifest.json",
+      "supplied_sha256": "bae866086893fd33b756d846d4c226f06e19338c2a2a2dd52901247ad154d3a7",
+      "archived_sha256": "bae866086893fd33b756d846d4c226f06e19338c2a2a2dd52901247ad154d3a7",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "accurate_batch_manifest.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "scripts/FT-56/final_batch/runtime_manifest.json",
+      "supplied_sha256": "af68fb7e8781015713da0241b969e83815a3a0a7b2df66740117ae51a1b2ca0e",
+      "archived_sha256": "6f2e2a464454e5845d09adf372b3799a2965b5182df56dcb5d4189f8830b38c4",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "original_entry": "runtime_manifest.json",
+      "source_kind": "complete supplied runtime ZIP entry",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "FT-56_lossy_batch_interim_checkpoint_lab_pc.json",
+      "supplied_sha256": "8b9df901d268124d3e9b1208aad6ea02f3e8120cdab8e3f9aa5b4442298c74fc",
+      "archived_sha256": "a66196712bae90caca9c620776fd211f3d53b7cce8bf4c14905f62995c650d26",
+      "supplied_name": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+      "source_kind": "supplied interim checkpoint, not final success/failure",
+      "attempt": "interim_checkpoint"
+    },
+    {
+      "path": "FT-56_revised_lossy_batch_console_lab_pc.txt",
+      "supplied_sha256": "66f32d58cb8a2d79d52c688df449fb5149b4dd8babbcdd1837a8a9590f015a50",
+      "archived_sha256": "66f32d58cb8a2d79d52c688df449fb5149b4dd8babbcdd1837a8a9590f015a50",
+      "supplied_name": "FT-56_revised_lossy_batch_console_lab_pc.txt",
+      "source_kind": "supplied console export with disclosed missing printed summary",
+      "attempt": "final_batch"
+    },
+    {
+      "path": "FT-56_solver_accuracy_console_pasted_lab_pc.txt",
+      "supplied_sha256": "1a815e3ba38aaa3cdbdeb87101c65cd13bf0f3723787105a8cca04353e07fb33",
+      "archived_sha256": "8381f2f53384f5dc2fa9572e0557282c4abf5cad67a4c86128a3cb41c1a6a0d5",
+      "supplied_name": "Pasted text.txt",
+      "source_kind": "supplied pasted solver console; not an immutable native audit log",
+      "attempt": "solver_accuracy"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "initial_failure",
+      "result_path": "FT-56_lossy_initial_failure_lab_pc.json",
+      "supplied_zip": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5_scripts.zip",
+      "supplied_zip_sha256": "8698678d1675d42d7f9cc0e612dbf3d01a46e0cfb130b0b14c244634b19892c7",
+      "entry_count": 14,
+      "all_entries_archived": true,
+      "runtime_hash_reconciliation": [
+        {
+          "name": "lab_lossy_linear_response_check.py",
+          "recorded_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "supplied_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_plan.py",
+          "recorded_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "supplied_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_reference.py",
+          "recorded_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "supplied_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "matches": true
+        },
+        {
+          "name": "lab_table10_linear_block_check.py",
+          "recorded_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "supplied_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "matches": true
+        },
+        {
+          "name": "lab_linear_transformer_plan.py",
+          "recorded_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "supplied_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_zero_sequence_mapping_check.py",
+          "recorded_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "supplied_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_earth_fault_reference_check.py",
+          "recorded_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "supplied_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_physical_delta_check.py",
+          "recorded_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "supplied_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_internal_delta_mapping_check.py",
+          "recorded_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "supplied_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "matches": true
+        },
+        {
+          "name": "evemtbench_author_generate_trafo_lib.py.txt",
+          "recorded_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "supplied_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "matches": true
+        },
+        {
+          "name": "lossy_linear_validation_plan.json",
+          "recorded_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "supplied_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_config.json",
+          "recorded_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "supplied_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "attempt": "solver_accuracy",
+      "result_path": "FT-56_solver_accuracy_lab_pc.json",
+      "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
+      "supplied_zip_sha256": "6af2421869fe92d78c89dc6db13c5652eeaa9106488b0a10fffc9b14d0de6dea",
+      "entry_count": 16,
+      "all_entries_archived": true,
+      "runtime_hash_reconciliation": [
+        {
+          "name": "lab_lossy_linear_response_check.py",
+          "recorded_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "supplied_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_plan.py",
+          "recorded_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "supplied_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_reference.py",
+          "recorded_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "supplied_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "matches": true
+        },
+        {
+          "name": "lab_table10_linear_block_check.py",
+          "recorded_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "supplied_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "matches": true
+        },
+        {
+          "name": "lab_linear_transformer_plan.py",
+          "recorded_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "supplied_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_zero_sequence_mapping_check.py",
+          "recorded_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "supplied_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_earth_fault_reference_check.py",
+          "recorded_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "supplied_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_physical_delta_check.py",
+          "recorded_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "supplied_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_internal_delta_mapping_check.py",
+          "recorded_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "supplied_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "matches": true
+        },
+        {
+          "name": "evemtbench_author_generate_trafo_lib.py.txt",
+          "recorded_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "supplied_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "matches": true
+        },
+        {
+          "name": "lossy_linear_validation_plan.json",
+          "recorded_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "supplied_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_config.json",
+          "recorded_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "supplied_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_solver_accuracy_check.py",
+          "recorded_sha256": "50fe2bd07d9cebce02c1b6dcc11013e1f772b1dfa337b40ecf7272363bb8ab59",
+          "supplied_entry_sha256": "50fe2bd07d9cebce02c1b6dcc11013e1f772b1dfa337b40ecf7272363bb8ab59",
+          "matches": true
+        },
+        {
+          "name": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5.json",
+          "recorded_sha256": "1643502905b65da70f31aaf4fe555fcf26a82413e9d2300feaabd381ca2b3fa7",
+          "supplied_entry_sha256": "1643502905b65da70f31aaf4fe555fcf26a82413e9d2300feaabd381ca2b3fa7",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "attempt": "preflight_stop",
+      "result_path": "FT-56_accuracy_preflight_stop_lab_pc.json",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
+      "supplied_zip_sha256": "3692b4ff71c89c052b0016a818b7caf47d9464920b0a2d43d7a8b78eeb0ed8bf",
+      "entry_count": 18,
+      "all_entries_archived": true,
+      "runtime_hash_reconciliation": [
+        {
+          "name": "lab_lossy_linear_response_check.py",
+          "recorded_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "supplied_entry_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_plan.py",
+          "recorded_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "supplied_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_reference.py",
+          "recorded_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "supplied_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "matches": true
+        },
+        {
+          "name": "lab_table10_linear_block_check.py",
+          "recorded_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "supplied_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "matches": true
+        },
+        {
+          "name": "lab_linear_transformer_plan.py",
+          "recorded_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "supplied_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_zero_sequence_mapping_check.py",
+          "recorded_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "supplied_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_earth_fault_reference_check.py",
+          "recorded_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "supplied_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_physical_delta_check.py",
+          "recorded_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "supplied_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_internal_delta_mapping_check.py",
+          "recorded_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "supplied_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "matches": true
+        },
+        {
+          "name": "evemtbench_author_generate_trafo_lib.py.txt",
+          "recorded_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "supplied_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "matches": true
+        },
+        {
+          "name": "lossy_linear_validation_plan.json",
+          "recorded_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "supplied_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_config.json",
+          "recorded_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "supplied_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_accurate_batch.py",
+          "recorded_sha256": "b71e742e93283bbf18d1cc66ec2d35f6955f82f939eeb79e941d6519a262ffd3",
+          "supplied_entry_sha256": "b71e742e93283bbf18d1cc66ec2d35f6955f82f939eeb79e941d6519a262ffd3",
+          "matches": true
+        },
+        {
+          "name": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+          "recorded_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "supplied_entry_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "matches": true
+        },
+        {
+          "name": "original_lab_lossy_linear_response_check.py.txt",
+          "recorded_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "supplied_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "matches": true
+        },
+        {
+          "name": "lossy_accuracy_core_changes.patch",
+          "recorded_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "supplied_entry_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "attempt": "final_batch",
+      "result_path": "FT-56_lossy_linear_batch_lab_pc.json",
+      "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
+      "supplied_zip_sha256": "c51d4d28409065623c0b7298d42d734fcd03675617ce1c6ff431b9afc050980b",
+      "entry_count": 18,
+      "all_entries_archived": true,
+      "runtime_hash_reconciliation": [
+        {
+          "name": "lab_lossy_linear_response_check.py",
+          "recorded_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "supplied_entry_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_plan.py",
+          "recorded_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "supplied_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_reference.py",
+          "recorded_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "supplied_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "matches": true
+        },
+        {
+          "name": "lab_table10_linear_block_check.py",
+          "recorded_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "supplied_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "matches": true
+        },
+        {
+          "name": "lab_linear_transformer_plan.py",
+          "recorded_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "supplied_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_zero_sequence_mapping_check.py",
+          "recorded_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "supplied_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_earth_fault_reference_check.py",
+          "recorded_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "supplied_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_physical_delta_check.py",
+          "recorded_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "supplied_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_internal_delta_mapping_check.py",
+          "recorded_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "supplied_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "matches": true
+        },
+        {
+          "name": "evemtbench_author_generate_trafo_lib.py.txt",
+          "recorded_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "supplied_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "matches": true
+        },
+        {
+          "name": "lossy_linear_validation_plan.json",
+          "recorded_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "supplied_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_config.json",
+          "recorded_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "supplied_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_accurate_batch.py",
+          "recorded_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "supplied_entry_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "matches": true
+        },
+        {
+          "name": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+          "recorded_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "supplied_entry_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "matches": true
+        },
+        {
+          "name": "original_lab_lossy_linear_response_check.py.txt",
+          "recorded_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "supplied_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "matches": true
+        },
+        {
+          "name": "lossy_accuracy_core_changes.patch",
+          "recorded_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "supplied_entry_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "preserved_whitespace": [
+    {
+      "path": "PowerFactory/evidence/scripts/FT-56/preflight_stop/lossy_accuracy_core_changes.patch",
+      "sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "reason": "Preserve captured text/script/patch whitespace; no global/code whitespace waiver"
+    },
+    {
+      "path": "PowerFactory/evidence/scripts/FT-56/final_batch/lossy_accuracy_core_changes.patch",
+      "sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "reason": "Preserve captured text/script/patch whitespace; no global/code whitespace waiver"
+    }
+  ],
+  "final_console_capture_gap": "Final console omits printed result paths and final JSON summary; all 624 calculations and matching temporary-case activation/restoration are present.",
+  "disclosures": [
+    "Initial failure remains success=false after three calculations: two lossless controls passed, first lossy no-load row failed at the LV current/reactive-power zero-reference checks.",
+    "Solver diagnostic success means eleven calculations completed safely, not all reference rows passed. Default/0.1-factor rows failed; 0.01/0.001-factor repeats passed with original acceptance tolerances.",
+    "The first revised batch stopped before calculation or solver writes because the MV attribute was not identified; not a transformer-response failure.",
+    "The interim checkpoint has 467 completed passing rows and pending restoration/cleanup. It is superseded by the separate final attachment of the same output stem.",
+    "Final batch has 78 types, 156 lossless controls, 468 lossy rows, 624 load flows and 624 verified HV/MV/LV accuracy guards.",
+    "Both incomplete-operation-scenario warnings remain in the final console and solver-console paste. They are not reclassified as resolved.",
+    "Initial failure and preflight-stop console excerpts were supplied in chat, not as separate full raw-console files; their complete JSONs and all supplied runtime ZIP entries are archived.",
+    "Final console lacks printed result paths and final JSON summary. Do not reconstruct missing lines; native temporary-case identity matches the JSON.",
+    "Existing recorded fields/inventories/context match, not every native attribute or cached result. Temporary owned objects cleaned; native result caches may invalidate.",
+    "All configured runtime hashes were reconciled against supplied raw ZIP entries BEFORE sanitization. Original ZIP/raw hashes differ from sanitized LF-normalized archive hashes.",
+    "ZIP binaries are not committed because they contain original private paths. Every supplied text entry is retained after identity redaction, LF normalization and JSON pretty printing; original manifest hash claims are preserved, not rewritten.",
+    "Sanitized archived scripts are inspection artifacts, not byte-identical executable configured scripts. No uploaded script is executed by regression tests.",
+    "Only verified temporary command settings were tightened. Production defaults, model-equation erreq and creator support were not changed.",
+    "Block source transformer-MVA policy and API generator-MVA/HV selection policy remain distinct. Author delta-sampling labels are not physical internal-delta windings.",
+    "Matched deterministic loss endpoints at midpoint leakage are not all sample combinations, source RNG reproduction, physical core behavior or integrated creator electrical-response validation."
+  ],
+  "unsupported": [
+    "Yzn",
+    "lossy fault/grounding interactions",
+    "physical core/limb behavior",
+    "saturation/RMS/EMT combinations",
+    "inrush/remanence/hysteresis",
+    "unrestricted Block sizing/sampling",
+    "tertiary ratings",
+    "clock-angle certification",
+    "untested ratings, seeds, ratios and combinations",
+    "complete Table 12 characteristic/sampling"
+  ]
+}
