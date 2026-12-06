@@ -1,0 +1,66 @@
+[
+  {
+    "object_query": "MCP PD Type*.TypTr2",
+    "variables": [
+      "nt2ph",
+      "frnom",
+      "strn",
+      "utrn_h",
+      "utrn_l",
+      "tr2cn_h",
+      "tr2cn_l",
+      "uktr",
+      "pcutr",
+      "pfe",
+      "curmg",
+      "it0mt",
+      "itrmt",
+      "itrldf",
+      "iHyster",
+      "iIntDelta",
+      "iLimb",
+      "itapch",
+      "r1pu",
+      "x1pu",
+      "itrdr",
+      "itrdl",
+      "r0pu",
+      "x0pu",
+      "zx0hl_n",
+      "rtox0_n",
+      "r0pu_hls",
+      "x0pu_hls",
+      "r0pu_hlo",
+      "x0pu_hlo",
+      "r0pu_lho",
+      "x0pu_lho"
+    ],
+    "include_metadata": true,
+    "include_project_objects": true,
+    "max_results": 20
+  },
+  {
+    "object_query": "MCP PD*.ElmTr2",
+    "variables": [
+      "outserv",
+      "typ_id",
+      "neutConfig",
+      "cgnd_h",
+      "cgnd_l",
+      "re0tr_h",
+      "xe0tr_h",
+      "re0tr_l",
+      "xe0tr_l"
+    ],
+    "include_metadata": true,
+    "max_results": 20
+  },
+  {
+    "object_query": "MCP PD* Cubicle *.StaCubic",
+    "variables": [
+      "cterm"
+    ],
+    "include_metadata": true,
+    "max_results": 30
+  }
+]

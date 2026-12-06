@@ -1,0 +1,22 @@
+{
+  "component_type": "transformer",
+  "parameters": {
+    "voltage_class": "380/110",
+    "rated_power_mva": 100.0,
+    "nominal_frequency_hz": 50,
+    "vector_group": "YNyn",
+    "clock_number": 0,
+    "seed": 42,
+    "out_of_service": true,
+    "zero_sequence_model": "ynyn_physical_delta_equivalent",
+    "physical_delta_control": "C5D4",
+    "saturation_model": "unchanged",
+    "transformer_name": "MCP PD C5D4 50",
+    "type_name": "MCP PD Type C5D4 50",
+    "grid_name": "MCP YNyn Creator 50Hz",
+    "high_voltage_bus_name": "MCP YNyn HV 380 50",
+    "low_voltage_bus_name": "MCP YNyn LV 110 50",
+    "confirmation": "CREATE MCP PD C5D4 50 WITH MCP PD Type C5D4 50 380/110 100MVA YNyn0 50Hz seed=42 grid=MCP YNyn Creator 50Hz buses=MCP YNyn HV 380 50->MCP YNyn LV 110 50 out_of_service=1 plan=9d161a21b65500323a989068a183fa57fb740895feee7b5deaf508d1108331ba",
+    "open_digsilent": false
+  }
+}

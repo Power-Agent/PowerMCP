@@ -1,0 +1,28 @@
+{
+  "capture_kind": "FT-54 read-only creator preview",
+  "identity": "MCP PD C5D1 60",
+  "component_type": "transformer",
+  "native_target": {
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet",
+    "transformer_name": "MCP PD C5D1 60",
+    "type_name": "MCP PD Type C5D1 60",
+    "high_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm",
+    "low_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm",
+    "out_of_service": true
+  },
+  "input_file": "preview_07_MCP_PD_C5D1_60_input.json",
+  "input_sha256": "3B99EF9E660B9DDFD97030B0EE18AD685C4B17A02AF47626D6E47CF3D67E6337",
+  "original_tool_output_offload": "preview_07_MCP_PD_C5D1_60_tool_output_offload.txt",
+  "original_tool_output_offload_bytes": 17183,
+  "original_tool_output_offload_sha256": "BDF6F80A6FC2DB925DC9C9CA9FC0CF540023D2F9064E85F287FC27739F59B213",
+  "extracted_native_response": "preview_07_MCP_PD_C5D1_60_native_response_from_offload.json",
+  "native_response_sha256": "9F0604E6A03B5F49A9DACF4E62B1D4894AC649EF988BFBAC738A38033E955820",
+  "extracted_client_envelope": "preview_07_MCP_PD_C5D1_60_client_envelope_from_offload.json",
+  "client_envelope_sha256": "9A03594AF99731E0617DB7759A01DB813A3C9EC84CB68484FAEAB3BC4164592C",
+  "extraction_note": "Original tool output offload preserved byte-for-byte. Native response and client envelope are extracted client-output sections, not an immutable native audit export.",
+  "success": true,
+  "applied": false,
+  "type_created": false,
+  "transformer_created": false,
+  "confirmation_required": "CREATE MCP PD C5D1 60 WITH MCP PD Type C5D1 60 380/110 100MVA YNyn0 60Hz seed=42 grid=MCP YNyn Creator 60Hz buses=MCP YNyn HV 380 60->MCP YNyn LV 110 60 out_of_service=1 plan=ccdf3f8b7d92e4a4ef044f381548f1ab1f14015237b818725336b20c8a62ff97"
+}

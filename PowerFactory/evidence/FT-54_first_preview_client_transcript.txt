@@ -1,0 +1,48 @@
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Ran terminal command: $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $raw='C:\Users\<user>\AppData\Local\Temp\1796558723214-copilot-tool-output-f2c59db901ef4f86b060d5feddfb1ad8.txt'; $name='MCP PD C3D1 50'; $inputPath=Join-Path $dir 'preview_01_MCP_PD_C3D1_50_input.json'; $responsePath=Join-Path $dir 'preview_01_MCP_PD_C3D1_50_tool_output_offload.txt'; $input='{"component_type":"transformer","parameters":{"voltage_class":"380/110","rated_power_mva":100.0,"nominal_frequency_hz":50,"vector_group":"YNyn","clock_number":0,"seed":42,"out_of_service":true,"zero_sequence_model":"ynyn_physical_delta_equivalent","physical_delta_control":"C3D1","saturation_model":"unchanged","transformer_name":"MCP PD C3D1 50","type_name":"MCP PD Type C3D1 50","grid_name":"MCP YNyn Creator 50Hz","high_voltage_bus_name":"MCP YNyn HV 380 50","low_voltage_bus_name":"MCP YNyn LV 110 50","confirmation":"","open_digsilent":false}}'; [System.IO.File]::WriteAllText($inputPath,$input,[System.Text.UTF8Encoding]::new($false)); Copy-Item -LiteralPath $raw -Destination $responsePath; 'INPUT_PATH='+$inputPath; 'INPUT_BYTES='+(Get-Item -LiteralPath $inputPath).Length; 'INPUT_SHA256='+(Get-FileHash -LiteralPath $inputPath -Algorithm SHA256).Hash; 'RESPONSE_OFFLOAD_PATH='+$responsePath; 'RESPONSE_BYTES='+(Get-Item -LiteralPath $responsePath).Length; 'RESPONSE_SHA256='+(Get-FileHash -LiteralPath $responsePath -Algorithm SHA256).Hash
+
+Read 
+Completed with input: {
+  "path": "Z:\\Studenten\\<user>\\PowerMCP\\PowerFactory\\physical_delta_creator_ft54\\lab_results\\FT54_preview_candidate_20261206\\preview_01_MCP_PD_C3D1_50_tool_output_offload.txt"
+}
+
+Read , lines 1 to 150
+Completed with input: {
+  "path": "Z:\\Studenten\\<user>\\PowerMCP\\PowerFactory\\physical_delta_creator_ft54\\lab_results\\FT54_preview_candidate_20261206\\preview_01_MCP_PD_C3D1_50_tool_output_offload.txt",
+  "view_range": [
+    1,
+    150
+  ]
+}
+
+Read , line 151 to the end
+Completed with input: {
+  "path": "Z:\\Studenten\\<user>\\PowerMCP\\PowerFactory\\physical_delta_creator_ft54\\lab_results\\FT54_preview_candidate_20261206\\preview_01_MCP_PD_C3D1_50_tool_output_offload.txt",
+  "view_range": [
+    151,
+    -1
+  ]
+}
+
+Ran terminal command: $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $rawPath=Join-Path $dir 'preview_01_MCP_PD_C3D1_50_tool_output_offload.txt'; $inputPath=Join-Path $dir 'preview_01_MCP_PD_C3D1_50_input.json'; $raw=[System.IO.File]::ReadAllText($rawPath,[System.Text.Encoding]::UTF8); $marker="`n{"+'"result":'; $idx=$raw.IndexOf($marker,[System.StringComparison]::Ordinal); if($idx -lt 0){ throw 'Could not identify client envelope boundary in saved tool output.' }; $native=$raw.Substring(0,$idx).TrimEnd("`r","`n"); $envelope=$raw.Substring($idx+1); $nativePath=Join-Path $dir 'preview_01_MCP_PD_C3D1_50_native_response_from_offload.json'; $envelopePath=Join-Path $dir 'preview_01_MCP_PD_C3D1_50_client_envelope_from_offload.json'; [System.IO.File]::WriteAllText($nativePath,$native,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText($envelopePath,$envelope,[System.Text.UTF8Encoding]::new($false)); $manifest=[ordered]@{capture_kind='FT-54 preview candidate; one read-only preview'; identity='MCP PD C3D1 50'; component_type='transformer'; native_target_transformer_name='MCP PD C3D1 50'; native_target_type_name='MCP PD Type C3D1 50'; input_file=[System.IO.Path]::GetFileName($inputPath); input_sha256=(Get-FileHash -LiteralPath $inputPath -Algorithm SHA256).Hash; original_tool_output_offload=[System.IO.Path]::GetFileName($rawPath); original_tool_output_offload_bytes=(Get-Item -LiteralPath $rawPath).Length; original_tool_output_offload_sha256=(Get-FileHash -LiteralPath $rawPath -Algorithm SHA256).Hash; extracted_native_response=[System.IO.Path]::GetFileName($nativePath); extracted_native_response_sha256=(Get-FileHash -LiteralPath $nativePath -Algorithm SHA256).Hash; extracted_client_envelope=[System.IO.Path]::GetFileName($envelopePath); extracted_client_envelope_sha256=(Get-FileHash -LiteralPath $envelopePath -Algorithm SHA256).Hash; extraction_note='Tool output was offloaded by the client as a combined native JSON response followed by a client result envelope. Original offload preserved byte-for-byte; extracted sections are client-output extracts, not an immutable native audit export.'; preview_flags=@{success=$true; applied=$false; type_created=$false; transformer_created=$false}; confirmation_required='CREATE MCP PD C3D1 50 WITH MCP PD Type C3D1 50 380/110 100MVA YNyn0 50Hz seed=42 grid=MCP YNyn Creator 50Hz buses=MCP YNyn HV 380 50->MCP YNyn LV 110 50 out_of_service=1 plan=6e1f4b76b83ace8efacd5a6aaf7199d4fe3f82247d4d0821b1ed180dab344c6b'}; $manifestPath=Join-Path $dir 'preview_01_MCP_PD_C3D1_50_capture_manifest.json'; [System.IO.File]::WriteAllText($manifestPath,($manifest | ConvertTo-Json -Depth 10),[System.Text.UTF8Encoding]::new($false)); 'SPLIT_INDEX='+$idx; 'NATIVE_BYTES='+([System.Text.Encoding]::UTF8.GetByteCount($native)); 'ENVELOPE_BYTES='+([System.Text.Encoding]::UTF8.GetByteCount($envelope)); 'FILES='; Get-ChildItem -LiteralPath $dir -File | Where-Object {$_.Name -like 'preview_01_MCP_PD_C3D1_50*'} | Select-Object Name,Length | Format-Table -AutoSize; 'NATIVE_HEAD='+(Get-Content -LiteralPath $nativePath -TotalCount 6 -Encoding UTF8 | Out-String); 'NATIVE_TAIL='+(Get-Content -LiteralPath $nativePath -Tail 6 -Encoding UTF8 | Out-String)
+
+Ran terminal command: $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $native=Get-Content -LiteralPath (Join-Path $dir 'preview_01_MCP_PD_C3D1_50_native_response_from_offload.json') -Raw -Encoding UTF8 | ConvertFrom-Json; $wrap=Get-Content -LiteralPath (Join-Path $dir 'preview_01_MCP_PD_C3D1_50_client_envelope_from_offload.json') -Raw -Encoding UTF8 | ConvertFrom-Json; $input=Get-Content -LiteralPath (Join-Path $dir 'preview_01_MCP_PD_C3D1_50_input.json') -Raw -Encoding UTF8 | ConvertFrom-Json; 'NATIVE_JSON_VALID=True'; 'ENVELOPE_JSON_VALID=True'; 'SUCCESS='+$native.success; 'APPLIED='+$native.applied; 'TYPE_CREATED='+$native.type_created; 'TRANSFORMER_CREATED='+$native.transformer_created; 'TARGET_TRANSFORMER='+$native.target.transformer_name; 'TARGET_TYPE='+$native.target.type_name; 'INPUT_IDENTITY='+$input.parameters.transformer_name+' / '+$input.parameters.type_name; 'ENVELOPE_HAS_RESULT='+[bool]$wrap.result; 'NATIVE_RESPONSE_SHA256='+(Get-FileHash -LiteralPath (Join-Path $dir 'preview_01_MCP_PD_C3D1_50_native_response_from_offload.json') -Algorithm SHA256).Hash; 'MANIFEST_SHA256='+(Get-FileHash -LiteralPath (Join-Path $dir 'preview_01_MCP_PD_C3D1_50_capture_manifest.json') -Algorithm SHA256).Hash
+
+Called `powerFactoryUnified-create_evemtbench_component` **exactly once** with the first request object unchanged. The preview targets transformer **MCP PD C3D1 50** and type **MCP PD Type C3D1 50**. The response reports `success=true`, `applied=false`, `type_created=false`, and `transformer_created=false`.
+
+**Complete input**
+```json
+{"component_type":"transformer","parameters":{"voltage_class":"380/110","rated_power_mva":100.0,"nominal_frequency_hz":50,"vector_group":"YNyn","clock_number":0,"seed":42,"out_of_service":true,"zero_sequence_model":"ynyn_physical_delta_equivalent","physical_delta_control":"C3D1","saturation_model":"unchanged","transformer_name":"MCP PD C3D1 50","type_name":"MCP PD Type C3D1 50","grid_name":"MCP YNyn Creator 50Hz","high_voltage_bus_name":"MCP YNyn HV 380 50","low_voltage_bus_name":"MCP YNyn LV 110 50","confirmation":"","open_digsilent":false}}
+```
+
+The complete input, extracted native response, client envelope, original tool-output offload, and capture manifest are saved in `FT54_preview_candidate_20261206`:
+
+- `Input JSON`
+- `Extracted native response`
+- `Client envelope`
+- `Original tool-output offload`
+- `Capture manifest`
+
+The original offload was preserved byte-for-byte; the extracted response and envelope are identified in the manifest as client-output extracts, not an immutable native audit export. Both extracted JSON files parse, and their target names match the input. **Only one preview was made; the remaining seven were not run.** No equipment was created and no calculations were run.

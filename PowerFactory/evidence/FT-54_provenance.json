@@ -1,0 +1,1167 @@
+{
+  "classification": "Sanitized complete supplied Lab captures; offline verification, not an independent engine rerun",
+  "hash_policy": "supplied/runtime hashes cover original bytes; archive hashes cover sanitized UTF-8 with CRLF/bare CR normalized to LF; historical tokens/status/manifest hashes are retained",
+  "archived_files": [
+    {
+      "path": "FT-54_creator_baseline_lab_pc.json",
+      "archived_sha256": "1759ac3ac803044b76ce8668df941b58ac75236dbc8f2d43b6db1493d50de4e3",
+      "supplied_name": "PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json",
+      "supplied_sha256": "3471773c2830a6a830471cdc95ec39bee1bac7015cde21e8d95871d721a5ec1b",
+      "source_kind": "complete supplied inspection JSON"
+    },
+    {
+      "path": "FT-54_creator_verify_lab_pc.json",
+      "archived_sha256": "f884b502241c85d077ef2fe99fbe16d56afe849ee1f28a97c16cda0369361c10",
+      "supplied_name": "PHYSICAL_DELTA_CREATOR_VERIFY_20261206T123523Z_b2ab0ca5.json",
+      "supplied_sha256": "3a0c1bc10bf77ed88b013f3a0cf256d46b2803be98a425c67011cb55aa78fce6",
+      "source_kind": "complete supplied inspection JSON"
+    },
+    {
+      "path": "FT-54_raw/previews/physical_delta_creator_requests.json",
+      "archived_sha256": "c7f914cf83b8ccaaab9fb1146b1c576e27791c1f3ae342e394a7d461f38c0e43",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "physical_delta_creator_requests.json",
+      "supplied_sha256": "c7f914cf83b8ccaaab9fb1146b1c576e27791c1f3ae342e394a7d461f38c0e43",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/FT54_previews_capture_manifest.json",
+      "archived_sha256": "02a5ce8d815c5172aa5db027698c7a5e2d4bf0f56f7d6082db76fe78b3d6ae94",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "FT54_previews_capture_manifest.json",
+      "supplied_sha256": "e737a3938f1152f2f55d79b31309fd55bb5af1800c2eeb050cad3101e3c76101",
+      "source_kind": "complete supplied ZIP entry",
+      "also_supplied_separately": "FT54_previews_capture_manifest.json"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_01_MCP_PD_C3D1_50_input.json",
+      "archived_sha256": "abf6045365e8cc87ab64d19d2bd0f1f962388c4340b39949bc0411fb25c60744",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_01_MCP_PD_C3D1_50_input.json",
+      "supplied_sha256": "6ba336683ebeeb9d7d5521a1452c83f877ffdc521bfc9221480e84dcae70bdc1",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_01_MCP_PD_C3D1_50_tool_output_offload.txt",
+      "archived_sha256": "3a0942cd9e1e39c7488e622918d88f5d786c5941dc67c406310f256f2cf76dc4",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_01_MCP_PD_C3D1_50_tool_output_offload.txt",
+      "supplied_sha256": "6cb6b641b1d0c6976445a13a0a53e0c32b414d601f7559b121c210a4a70972de",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_01_MCP_PD_C3D1_50_native_response_from_offload.json",
+      "archived_sha256": "d1f5aed134d059e149f65ebae1f71e4bf67dae8c245b45ed60a2e553d0d5d151",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_01_MCP_PD_C3D1_50_native_response_from_offload.json",
+      "supplied_sha256": "6f8f848e41454f0238a41538c7635d78b04cecc65dc76178cd05d69d9967e207",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_01_MCP_PD_C3D1_50_client_envelope_from_offload.json",
+      "archived_sha256": "9fe45e6a4756b9db29f808ccadd27370018496359c094de53b3d11228f06af76",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_01_MCP_PD_C3D1_50_client_envelope_from_offload.json",
+      "supplied_sha256": "3585322e2a0a57b4ddb7f91bd2e546d8b6417f6159fc20d79175e2d22516279b",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_01_MCP_PD_C3D1_50_capture_manifest.json",
+      "archived_sha256": "d8080fe4f1dc41e027f353e1bbf502d9dd79465f0643f4ff9ed1ac0861bb3f11",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_01_MCP_PD_C3D1_50_capture_manifest.json",
+      "supplied_sha256": "85b68104694a0632be1ec326b1bc94d8dbdd34bca133229d58592383f7283157",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_02_MCP_PD_C3D4_50_input.json",
+      "archived_sha256": "52cf260f679ced6c059f9662009e246521786e5b50085a0a3cf3e935e3e101e8",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_02_MCP_PD_C3D4_50_input.json",
+      "supplied_sha256": "d3a752ca50d290ef32c72809699674de4811e03b0dc7e311abc0fc6444dd24a2",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_02_MCP_PD_C3D4_50_tool_output_offload.txt",
+      "archived_sha256": "ca3af36aeba06b9252d7f43569d3b60ee0d2cedd28d5eef38d77742731df3371",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_02_MCP_PD_C3D4_50_tool_output_offload.txt",
+      "supplied_sha256": "5875cfd2fc223f90969a0852e09684f8e8070b2c5596af406396f1f578728915",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_02_MCP_PD_C3D4_50_native_response_from_offload.json",
+      "archived_sha256": "ef7c56cac7da696653ffd2558ffbbaab17da8c19fb19ced677eb4f37a49d392c",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_02_MCP_PD_C3D4_50_native_response_from_offload.json",
+      "supplied_sha256": "ece8f247bbac77d08eaff5be6b66d5f29051257375b591cccee437d148416f0d",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_02_MCP_PD_C3D4_50_client_envelope_from_offload.json",
+      "archived_sha256": "3967b43545cfe8c80c65de9136b4b429034a542a10c08ad487f97e89b3dfa963",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_02_MCP_PD_C3D4_50_client_envelope_from_offload.json",
+      "supplied_sha256": "1c5fb1f456c4c5ef919c440101759e9b49c2a69329b3e96f55a16a651d382645",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_02_MCP_PD_C3D4_50_capture_manifest.json",
+      "archived_sha256": "da7e3ab4113393070e35f6d7387a26e77636935d4cb5a3dd8677270e3cd2e893",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_02_MCP_PD_C3D4_50_capture_manifest.json",
+      "supplied_sha256": "69ba4703abe0cb870012bd38c1fe2957ddc64f078c87460a8fde1f7a3480e53b",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_03_MCP_PD_C5D1_50_input.json",
+      "archived_sha256": "4635dc7e0e3666ced022fae5e09d84c2873202905277c0cf581e9f1191c55a5e",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_03_MCP_PD_C5D1_50_input.json",
+      "supplied_sha256": "beda59942a4fea01045003265a168ef37836e777044a65a4b165ff151a9bc13d",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_03_MCP_PD_C5D1_50_tool_output_offload.txt",
+      "archived_sha256": "c875eb2cfcd5f954f4dc3fa6b2e13a3b234e45a6a4635e76a876e431852e33b4",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_03_MCP_PD_C5D1_50_tool_output_offload.txt",
+      "supplied_sha256": "6710468865e3f16a41f5780604345cb098dffef630d435cee23a09b2dfecfa1f",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_03_MCP_PD_C5D1_50_native_response_from_offload.json",
+      "archived_sha256": "53aadf7548063b1f2e87a3a998a8fbe7920c4cbbb7328b8aa54cf276a2ed6a38",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_03_MCP_PD_C5D1_50_native_response_from_offload.json",
+      "supplied_sha256": "ac2e96144c270f6e8ec862e0476c41dd9103af642bfdcd379210b5b25195328f",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_03_MCP_PD_C5D1_50_client_envelope_from_offload.json",
+      "archived_sha256": "a19a84fbad6369133b05834234bff3acd6d561cfc045b9c12edb88b97758e273",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_03_MCP_PD_C5D1_50_client_envelope_from_offload.json",
+      "supplied_sha256": "743795c9b4dfbbc9f2ff85a53cc5379355aa51f1cc26167db977e3cfdd03dd8e",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_03_MCP_PD_C5D1_50_capture_manifest.json",
+      "archived_sha256": "35b0d67f2ea1aa75ee60e410c1f48bdd5b715bac403541e04f427a4a769504ba",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_03_MCP_PD_C5D1_50_capture_manifest.json",
+      "supplied_sha256": "c22b87e941251a46985a361ae15323f74a45b30101387ec4701b8fe74ab7f167",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_04_MCP_PD_C5D4_50_input.json",
+      "archived_sha256": "a7d42e8a3a75842a4b65165e59a9c72bfdfd7f23145853c998646208ab09d452",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_04_MCP_PD_C5D4_50_input.json",
+      "supplied_sha256": "ae2dd9bdbab0f019ac2f8255c2a894d34e8d61775411753ec637d66b7164bfa7",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_04_MCP_PD_C5D4_50_tool_output_offload.txt",
+      "archived_sha256": "abdbbc48d92cec50e7a6781db27142fdedf2706976a5469b62bc0415b5c20469",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_04_MCP_PD_C5D4_50_tool_output_offload.txt",
+      "supplied_sha256": "01a651378e5822e93fc044d31b21b325ceec9454ffcae07a1b48e20819a1b5c2",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_04_MCP_PD_C5D4_50_native_response_from_offload.json",
+      "archived_sha256": "53f1bb45648ef9ecf03bff1c7e1a1811a8caef76e42189d29d66d6dd2a1d7b3b",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_04_MCP_PD_C5D4_50_native_response_from_offload.json",
+      "supplied_sha256": "fdc6b097f8f149fef0bdc006c8ee8a03d3d0875dfd58a398be50bb0a170a21f6",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_04_MCP_PD_C5D4_50_client_envelope_from_offload.json",
+      "archived_sha256": "050e5c021a63062f38d3f857bea58b6691d9499c7adf3d194b2e7941551db96d",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_04_MCP_PD_C5D4_50_client_envelope_from_offload.json",
+      "supplied_sha256": "788bc0dbbb36cda8aef3ed49cd9bfa5b1e0302a118168c6770e6a082b619b331",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_04_MCP_PD_C5D4_50_capture_manifest.json",
+      "archived_sha256": "2f2504d4412adeee97fc5359da3ffe01a4c0cf3789d60895862af0112562018a",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_04_MCP_PD_C5D4_50_capture_manifest.json",
+      "supplied_sha256": "1db94082f9038ae0f05db0c5bf06a7c2bd15163b75a6753e17134b2206f409b9",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_05_MCP_PD_C3D1_60_input.json",
+      "archived_sha256": "9cc6036e7cc01616205b2aea7e2aee525b61310cda42f9b6d154830a2e26656a",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_05_MCP_PD_C3D1_60_input.json",
+      "supplied_sha256": "217da456b7cf41e49b39273103f68ad8574465079a1fbace316908f118da4d09",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_05_MCP_PD_C3D1_60_tool_output_offload.txt",
+      "archived_sha256": "6641dfd64c7324b9860e6dd25861d81d2da601a40226c0a17bf4307c212e3f95",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_05_MCP_PD_C3D1_60_tool_output_offload.txt",
+      "supplied_sha256": "67f1f963791d1c8b0ed0fda20ea4b4ba48751bbcd88d603b6b8d3531f80a5072",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_05_MCP_PD_C3D1_60_native_response_from_offload.json",
+      "archived_sha256": "bcb40b584cd20c03b57aedc0f0b625a84a1be6fea64714edee17baf2e0b2173e",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_05_MCP_PD_C3D1_60_native_response_from_offload.json",
+      "supplied_sha256": "4eb1e9c65a6b6cea095b35d0f5edd06128185a3a861b5e6f50c0184ea9ce042b",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_05_MCP_PD_C3D1_60_client_envelope_from_offload.json",
+      "archived_sha256": "dfc5552f9a6ac0177c43b5d3adcdc850c100ea9c9fe235c21478cdc6e4af2504",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_05_MCP_PD_C3D1_60_client_envelope_from_offload.json",
+      "supplied_sha256": "2b3972a0a8041e728f2ad2b23f274eb7e004df455d33eb1533ff8586038a28c7",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_05_MCP_PD_C3D1_60_capture_manifest.json",
+      "archived_sha256": "055b4dac8f9c2454bca275dd367a68ccad0afeac5f8aba395c165fded8c27b45",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_05_MCP_PD_C3D1_60_capture_manifest.json",
+      "supplied_sha256": "aa4a5b282b35b702abd34a00d2473b33aefabc0d3f9abb391ee0fdeeb6206448",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_06_MCP_PD_C3D4_60_input.json",
+      "archived_sha256": "e0506ce0c50f80d06e65c3804685a4e44259081f02b663d3600685aa00597ff1",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_06_MCP_PD_C3D4_60_input.json",
+      "supplied_sha256": "102261368f35a4d8edfa5bd81e45e99c1d405fc4caff64c5520382979fc71d97",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_06_MCP_PD_C3D4_60_tool_output_offload.txt",
+      "archived_sha256": "0ed7871a7a4758396488f1fbd3ed6839e937719f479ecc140c8380eea97a4995",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_06_MCP_PD_C3D4_60_tool_output_offload.txt",
+      "supplied_sha256": "1dddb85deef75d48448d1e5ee07802d67c301cd04da52442ac5ce777561d2c46",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_06_MCP_PD_C3D4_60_native_response_from_offload.json",
+      "archived_sha256": "dfe868ebf991a7fb4a37182483c2fd2e8564b2451898e448923beaf42b5cb3e0",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_06_MCP_PD_C3D4_60_native_response_from_offload.json",
+      "supplied_sha256": "79f53692de6410ae1c720e60989bb55a9d865f9da38fa4ebbfc2a53493bce86f",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_06_MCP_PD_C3D4_60_client_envelope_from_offload.json",
+      "archived_sha256": "aaf45ed7250bed95ba0cc45c2d1a6cbb3e5daa2b616ba5ca5619d52fc71d0786",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_06_MCP_PD_C3D4_60_client_envelope_from_offload.json",
+      "supplied_sha256": "34bd254991ded30097a83027f36fd7584a92e0d798afa892c34867b3d748c794",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_06_MCP_PD_C3D4_60_capture_manifest.json",
+      "archived_sha256": "8a600bfb4f794a3f33b7eb3a637147c98fca7f16397019b97432f6315a3cffbb",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_06_MCP_PD_C3D4_60_capture_manifest.json",
+      "supplied_sha256": "24d63eb52df9283725afc60d0051c6b2bc903e03ad0300e93fc420f212e30c0d",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_07_MCP_PD_C5D1_60_input.json",
+      "archived_sha256": "1ff2abed151687d0b968b07db7226622a7f98ed4e6372239473b52b76008c63c",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_07_MCP_PD_C5D1_60_input.json",
+      "supplied_sha256": "3b99ef9e660b9ddfd97030b0ee18ad685c4b17a02af47626d6e47cf3d67e6337",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_07_MCP_PD_C5D1_60_tool_output_offload.txt",
+      "archived_sha256": "a66709095013044e2639006f1bd84c181e4d7d8b426239c4788c89187f69abc4",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_07_MCP_PD_C5D1_60_tool_output_offload.txt",
+      "supplied_sha256": "bdf6f80a6fc2db925dc9c9ca9fc0cf540023d2f9064e85f287fc27739f59b213",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_07_MCP_PD_C5D1_60_native_response_from_offload.json",
+      "archived_sha256": "171821ceb9c521664218bccbeb8519a8a6e8c2e22cc958d3b218d292fab02040",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_07_MCP_PD_C5D1_60_native_response_from_offload.json",
+      "supplied_sha256": "9f0604e6a03b5f49a9dacf4e62b1d4894ac649ef988bfbac738a38033e955820",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_07_MCP_PD_C5D1_60_client_envelope_from_offload.json",
+      "archived_sha256": "f1c717d070d42e36b56ac2dbcab2c574239f15d62f4b34e7b6d9d3c0b0a302ee",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_07_MCP_PD_C5D1_60_client_envelope_from_offload.json",
+      "supplied_sha256": "9a03594af99731e0617db7759a01db813a3c9ec84cb68484faeab3bc4164592c",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_07_MCP_PD_C5D1_60_capture_manifest.json",
+      "archived_sha256": "7c9b700bce554b4872a56286638651585a2372642bf4dc644c857774b7828131",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_07_MCP_PD_C5D1_60_capture_manifest.json",
+      "supplied_sha256": "4aafa91cfad643592e180a6cd277afb7d8b3844c151a74e98beb55c15b4c130d",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_08_MCP_PD_C5D4_60_input.json",
+      "archived_sha256": "33c393c19f0ec3831aabced75c46a6f3bd1bf894b1bbfd7a7eaaccedb21cc9f6",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_08_MCP_PD_C5D4_60_input.json",
+      "supplied_sha256": "5111e55d48fddf2d1cb93a61b8c134220a70e40a67bf3acb95a4c9fc77a4c569",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_08_MCP_PD_C5D4_60_tool_output_offload.txt",
+      "archived_sha256": "3b545f159383ba117f9a300989c67d367d0ed6694da154ff4e3c0042a7718199",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_08_MCP_PD_C5D4_60_tool_output_offload.txt",
+      "supplied_sha256": "535b04891ef0621539356491b1c0d40ccc0585bb9f9c1349bdbbf3aec176b34c",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_08_MCP_PD_C5D4_60_native_response_from_offload.json",
+      "archived_sha256": "1935d27b4faafa31513672aa56573eedc892f442513ad9371c7353c3b086f56e",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_08_MCP_PD_C5D4_60_native_response_from_offload.json",
+      "supplied_sha256": "aa000463e7a4e2429badaa4abf1971dff93919d9abf9aece636eeaf6d21f1f51",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_08_MCP_PD_C5D4_60_client_envelope_from_offload.json",
+      "archived_sha256": "e004530f9cfd7e6c3c9c846bb991cf157538634fd56a36ad60e99a560a37f247",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_08_MCP_PD_C5D4_60_client_envelope_from_offload.json",
+      "supplied_sha256": "d822051cce6fcca5eab1c274cd4c3cb5d6507538d796a39e78ae6f460e485c46",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/previews/preview_08_MCP_PD_C5D4_60_capture_manifest.json",
+      "archived_sha256": "b8e4033e98d02c77d2caa6d79964b563e9aacf79a12466449b1b0285a30b974d",
+      "supplied_zip": "FT54_eight_previews_20261206.zip",
+      "original_entry": "preview_08_MCP_PD_C5D4_60_capture_manifest.json",
+      "supplied_sha256": "1b09b758a618d15bc36558a1f081b5a6d704ee5c967edccf22c68c02d48b0e78",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json",
+      "archived_sha256": "1759ac3ac803044b76ce8668df941b58ac75236dbc8f2d43b6db1493d50de4e3",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json",
+      "supplied_sha256": "3471773c2830a6a830471cdc95ec39bee1bac7015cde21e8d95871d721a5ec1b",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/physical_delta_creator_requests.json",
+      "archived_sha256": "c7f914cf83b8ccaaab9fb1146b1c576e27791c1f3ae342e394a7d461f38c0e43",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "physical_delta_creator_requests.json",
+      "supplied_sha256": "c7f914cf83b8ccaaab9fb1146b1c576e27791c1f3ae342e394a7d461f38c0e43",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/FT54_creation_capture_manifest.json",
+      "archived_sha256": "8c0ebb0d8890ac2c2170f13c5ba5166d17845b85dd26d6ed1f6d218fabde6449",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "FT54_creation_capture_manifest.json",
+      "supplied_sha256": "e3598db6fcad42703e3c063e0fc9af7fac415a8db2481becd0a008780aa12e33",
+      "source_kind": "complete supplied ZIP entry",
+      "also_supplied_separately": "FT54_creation_capture_manifest.json"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_01_MCP_PD_C3D1_50_input.json",
+      "archived_sha256": "7ab082bf08dc75d8934db918a91f5b19ba089f59857a8cab599b6d717f07e80b",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_01_MCP_PD_C3D1_50_input.json",
+      "supplied_sha256": "6465b1c4cf35d9de054a33064ceb83f4ffd3f6b6eda697132384db7b02bc77a7",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_01_MCP_PD_C3D1_50_tool_output_offload.txt",
+      "archived_sha256": "92e2c005a6051e6e0b0c30944c0efba98dadeb36957eabf2d23f88b3d36dc70e",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_01_MCP_PD_C3D1_50_tool_output_offload.txt",
+      "supplied_sha256": "4a2dcf60eaaf1dcd0dbac14b5a22d606e36b669e81458cadd0888ab29a84fadf",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_01_MCP_PD_C3D1_50_native_response_from_offload.json",
+      "archived_sha256": "172d53bc937aed66ba252123842ca82184ef2589b8555175e11c3597c3a266b7",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_01_MCP_PD_C3D1_50_native_response_from_offload.json",
+      "supplied_sha256": "6a54441c4f438a8b838bc9d820f1f28d4ae6755bca004912b65728f688500b3c",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_01_MCP_PD_C3D1_50_client_envelope_from_offload.json",
+      "archived_sha256": "f139069e398a4c3b145ef31b5a6df2d9a3761c1d62d68d0bbd68c1e0bbc59e70",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_01_MCP_PD_C3D1_50_client_envelope_from_offload.json",
+      "supplied_sha256": "20d6ef0e0bab3ef940e4a81cc414355041b838209ef43939dadfce0469b0e7b0",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_01_MCP_PD_C3D1_50_capture_manifest.json",
+      "archived_sha256": "ad2876e24677345e770dff73a2e9d9627e7d9677b36a87bf8cb8453c47451826",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_01_MCP_PD_C3D1_50_capture_manifest.json",
+      "supplied_sha256": "b0192ae6fc6843e950cd2aa2cec8d800af953b2630b95047a66ea4e974430888",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/creation_01_MCP_PD_C3D1_50_readback.json",
+      "archived_sha256": "d30832565a38a6feb56ca2889652a7166df2cf3589c61aeffd2df4aa30350943",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/creation_01_MCP_PD_C3D1_50_readback.json",
+      "supplied_sha256": "f6237317e82b216a6be567d928d893a1d42c8b33e89930fd9be389afd7076886",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_02_MCP_PD_C3D4_50_input.json",
+      "archived_sha256": "e7a43dea498d205ab5b06820bebe339122924fd8e286b5853225b8d79b991f82",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_02_MCP_PD_C3D4_50_input.json",
+      "supplied_sha256": "77e6ff57e6e097929c0c8eabbed28d081fcc698a182596a48e45055ec3192889",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_02_MCP_PD_C3D4_50_tool_output_offload.txt",
+      "archived_sha256": "35e8e1a4041a3ef922d0014ee0f9865e6b422b963a2de0308947e798e446deae",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_02_MCP_PD_C3D4_50_tool_output_offload.txt",
+      "supplied_sha256": "0f7333e77ae7f570a47dc093350709db93d59e0fb3f45fd78425774d9211d1e4",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_02_MCP_PD_C3D4_50_native_response_from_offload.json",
+      "archived_sha256": "512f6a1a10c98ae31c4d4088afadfecf6ed8022bc11fce5f675e28f059260264",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_02_MCP_PD_C3D4_50_native_response_from_offload.json",
+      "supplied_sha256": "f3e869e32706de842a6b8bc23ad057a7a1be9d7aef06d916d6ba6b256b7c4b61",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_02_MCP_PD_C3D4_50_client_envelope_from_offload.json",
+      "archived_sha256": "48c6b799ee98d11c3c1c6851a29ad8e5b329745a05e50d17ffd06a6eaa630fd9",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_02_MCP_PD_C3D4_50_client_envelope_from_offload.json",
+      "supplied_sha256": "e830779fd4850135a1f60da6d6e203fd1a0c603172a3dbd9c1114ad1bb530ee4",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_02_MCP_PD_C3D4_50_capture_manifest.json",
+      "archived_sha256": "c9bfe36a7db8fe5b862b2e9f21e8852a271b64c7aefe9dc6f9947bd0bbdcfa9e",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_02_MCP_PD_C3D4_50_capture_manifest.json",
+      "supplied_sha256": "262e541af01c5e57ca539792b86ad0edfdc35f59135a261595459f91792a7e79",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/creation_02_MCP_PD_C3D4_50_readback.json",
+      "archived_sha256": "4dfb7d2b92b9eff49972f442fcf31aea912d14911d526e8784878dde905f5f40",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/creation_02_MCP_PD_C3D4_50_readback.json",
+      "supplied_sha256": "84b239e66eebb5c2b8a013aa828bbb543c783773856e30001aee45216d6f73c7",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_03_MCP_PD_C5D1_50_input.json",
+      "archived_sha256": "cc32f3f12031dc44963bb0411985b436152a7c55bc07ea0e7acea80ab09ac939",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_03_MCP_PD_C5D1_50_input.json",
+      "supplied_sha256": "80330c3e7deae44a59ce5ed71b91bbdbf5b2e1dafe6ce7dce3f53f3d5b2ec7aa",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_03_MCP_PD_C5D1_50_tool_output_offload.txt",
+      "archived_sha256": "ecbd062a652e230e8c44dbedf04ee2c812ea36ce18fb13c270e932978cb73dd1",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_03_MCP_PD_C5D1_50_tool_output_offload.txt",
+      "supplied_sha256": "43d942c9124c2875ff08dd33c865227171898e07620f5969555274d1eea2d95e",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_03_MCP_PD_C5D1_50_native_response_from_offload.json",
+      "archived_sha256": "08348a69ad47de59a7e53c8a1248b783bd0a26dcf0d7519282bbde2128990249",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_03_MCP_PD_C5D1_50_native_response_from_offload.json",
+      "supplied_sha256": "94a0191b739f5874edfea07ccea865b434a71968b0289fae1aece7ca6d35776d",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_03_MCP_PD_C5D1_50_client_envelope_from_offload.json",
+      "archived_sha256": "907ceb89b996b937ca4de1f7a28d1084d9e14041866240fe67629361a2e691c5",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_03_MCP_PD_C5D1_50_client_envelope_from_offload.json",
+      "supplied_sha256": "0906a6f9157dd75725342f91232b373f0d712b051f1df61bc69c6f1626345d2b",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_03_MCP_PD_C5D1_50_capture_manifest.json",
+      "archived_sha256": "51aa7097ea1b1c96bf03058877c8f3f0f70a73dac3a364a5d5f0fc67e2d9d81c",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_03_MCP_PD_C5D1_50_capture_manifest.json",
+      "supplied_sha256": "74629deee14650aa515631c95b8856a8ecc65889cf9c89403504f35913f2e90a",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/creation_03_MCP_PD_C5D1_50_readback.json",
+      "archived_sha256": "0d66313acec1df9ecf569336030a83534c6a995c072a110d07a32c536f606301",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/creation_03_MCP_PD_C5D1_50_readback.json",
+      "supplied_sha256": "a636d33be0b18e9fa8d34ba466c5a92d82224b4e5a38183ddbfab02c95883138",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_04_MCP_PD_C5D4_50_input.json",
+      "archived_sha256": "bf505bd28bb764cae5825f97361a05be0ac6e027655dd3879873d14d6a015250",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_04_MCP_PD_C5D4_50_input.json",
+      "supplied_sha256": "0b25d6a8342fe079878224db473ba558489b67a9bf9eb79721fd5dc59cfdc2ed",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_04_MCP_PD_C5D4_50_tool_output_offload.txt",
+      "archived_sha256": "cf2c99347e3e21acf76cb4e0f73e244bbd7565873205b7493b75a33af0fedc82",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_04_MCP_PD_C5D4_50_tool_output_offload.txt",
+      "supplied_sha256": "e45c5f0a4eebafc33b3230ac1dcc934cf29f29cf044607776445a563607da08c",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_04_MCP_PD_C5D4_50_native_response_from_offload.json",
+      "archived_sha256": "fabc7e525853d568db91b693c871bc68b9927fa3521ce2b51f0fdc92cd0b7f26",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_04_MCP_PD_C5D4_50_native_response_from_offload.json",
+      "supplied_sha256": "ac6db11557405dac5dc1b9a8faaf2a3ce434e0c61a0139934443d4e8b279b7d1",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_04_MCP_PD_C5D4_50_client_envelope_from_offload.json",
+      "archived_sha256": "57ac1003773c759ff9e814ee882782139a5fb3c9b91fc6e18f54a097c195d0e9",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_04_MCP_PD_C5D4_50_client_envelope_from_offload.json",
+      "supplied_sha256": "81a4eda56d3f2ab71ab5d94fb1df5c8369a1260756f3b3a6e0ca8b060d9fe39b",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_04_MCP_PD_C5D4_50_capture_manifest.json",
+      "archived_sha256": "c71f4601adadbbfadf9101e10596eab17dd485c87e3e24d9234e4bb3cc1e1d6b",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_04_MCP_PD_C5D4_50_capture_manifest.json",
+      "supplied_sha256": "97c21db96cc941a30fcaa7601cbd9ab82d960ceac84f9e16fe76e3ca8316a0c5",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/creation_04_MCP_PD_C5D4_50_readback.json",
+      "archived_sha256": "cd7fd3dfbb44fbef0f19ab92a2d42ec86345c07405a86badecc24b048066a65b",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/creation_04_MCP_PD_C5D4_50_readback.json",
+      "supplied_sha256": "3b0484dd534e3dc35435e1385b388528cff66ffa0de59d1d00abd4047ac6b865",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_05_MCP_PD_C3D1_60_input.json",
+      "archived_sha256": "9ba6102575c505cefcb769a881842ba74387bc113997d8b690d86e2e039cc072",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_05_MCP_PD_C3D1_60_input.json",
+      "supplied_sha256": "147692717e63222579cf6e940bfe28f5826dfe76eb21af19b6638082ac27d9c1",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_05_MCP_PD_C3D1_60_tool_output_offload.txt",
+      "archived_sha256": "afcb9f02314d056f4bfa4851cf065597fe369e2dd11a0881dbac27e5d18e580e",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_05_MCP_PD_C3D1_60_tool_output_offload.txt",
+      "supplied_sha256": "6ce261f0f165a164fc1804275c045af9d51f372efc271311097973909c6bd6c8",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_05_MCP_PD_C3D1_60_native_response_from_offload.json",
+      "archived_sha256": "84d3bfa43df27eee3e773faa727e5577c3c7d420a94c2e4e5b5bfbb98228cdfd",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_05_MCP_PD_C3D1_60_native_response_from_offload.json",
+      "supplied_sha256": "c10cc8862c08647887270bfcc4e91a3000bcf8b1c324d1c8137998bf2bdd23df",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_05_MCP_PD_C3D1_60_client_envelope_from_offload.json",
+      "archived_sha256": "91f94dea908014ad6053a456343dd24893bde5ba7ee3125606f8ce3d598fd71e",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_05_MCP_PD_C3D1_60_client_envelope_from_offload.json",
+      "supplied_sha256": "f476b53f66f49525290d8242b326160aba6228ae0a22994c5a422cf442727fc9",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_05_MCP_PD_C3D1_60_capture_manifest.json",
+      "archived_sha256": "64244cc07ce0dd5fa73138eaf156a48ecc03d3815fb12442420f42c9f861e26b",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_05_MCP_PD_C3D1_60_capture_manifest.json",
+      "supplied_sha256": "e656e6cbd36af0a7869dd45744fd6bc325daeced8a3ed578c41fcddb1c9d9ab7",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/creation_05_MCP_PD_C3D1_60_readback.json",
+      "archived_sha256": "5c7bf6076e4ea4d68afe92dde67332d7da28d3e28486f8c0bb82598308287110",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/creation_05_MCP_PD_C3D1_60_readback.json",
+      "supplied_sha256": "09c8c9b884390031ae71eb66c23e6de554b16bce4fe750bd2ffe015723dcaafc",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_06_MCP_PD_C3D4_60_input.json",
+      "archived_sha256": "ed05178271e3db02b4fc79cf8c5c80023be18c0f11b61c90384a1b413a72f9b8",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_06_MCP_PD_C3D4_60_input.json",
+      "supplied_sha256": "d8ab86469ed94b241b85e3b8c81843798129c0eaa8cfd5b76a6a195e745e0559",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_06_MCP_PD_C3D4_60_tool_output_offload.txt",
+      "archived_sha256": "508443a07a629a0a532c081ae652bc562520a98f66ed8d453acfcac26a1ad60f",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_06_MCP_PD_C3D4_60_tool_output_offload.txt",
+      "supplied_sha256": "0f756eaea37dbe29d2ba6e7d61a4cff98fec01c0b08c79b7c7ebfe1d3d3a08d7",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_06_MCP_PD_C3D4_60_native_response_from_offload.json",
+      "archived_sha256": "42eaba943febe397256653257faddc06e27bc6c4cd0a46847dacc9f3ff13ef2b",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_06_MCP_PD_C3D4_60_native_response_from_offload.json",
+      "supplied_sha256": "9818f6b3713c7895bf9541b725c6bf6ff7f9aa9e7214e14bd720421b8faf08af",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_06_MCP_PD_C3D4_60_client_envelope_from_offload.json",
+      "archived_sha256": "596eef78b2995d89307153fde0b4be580b3135df317c0f5e6d738f58d77f5468",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_06_MCP_PD_C3D4_60_client_envelope_from_offload.json",
+      "supplied_sha256": "1580043bc59d8447a4364d397f8217c55f8dc8a51e9626030d3eec56174c3c8f",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_06_MCP_PD_C3D4_60_capture_manifest.json",
+      "archived_sha256": "9b70096ca8e773c1437c2f881a27c340d133917453b8a8b55cc31da3200f7c8f",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_06_MCP_PD_C3D4_60_capture_manifest.json",
+      "supplied_sha256": "4ca27e0fa0f14f2e5103715d2c34d63529ded47d3940ee7ed1c5c04750b078d2",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/creation_06_MCP_PD_C3D4_60_readback.json",
+      "archived_sha256": "aaf34852b59f7fb1c5fd18a68af18b7a1d012b6c9b1930d9619564874faf1cef",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/creation_06_MCP_PD_C3D4_60_readback.json",
+      "supplied_sha256": "41a42bef0ad757b075a0210e661174962fce7fa1ab018434a40a296c1d3229ce",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_07_MCP_PD_C5D1_60_input.json",
+      "archived_sha256": "d69f3e349c903407c915e682720ad5523dd1a1b54c8f626e42b775909c09cb14",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_07_MCP_PD_C5D1_60_input.json",
+      "supplied_sha256": "f26735918965790641a426c4f7e165e76fc51be6767df5cbae4aeea718b8db01",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_07_MCP_PD_C5D1_60_tool_output_offload.txt",
+      "archived_sha256": "e9a267f3b8a63ae8e95417cfbccd3542586dff7a95c401f6ae6884fb00c58413",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_07_MCP_PD_C5D1_60_tool_output_offload.txt",
+      "supplied_sha256": "ed3d960475c58c9617e15751b1c40603590d2572de85febad702f45b3373c904",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_07_MCP_PD_C5D1_60_native_response_from_offload.json",
+      "archived_sha256": "b63b123d4315af484cb113a935134d717948ec88ba17453f6008c5f4ab051a89",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_07_MCP_PD_C5D1_60_native_response_from_offload.json",
+      "supplied_sha256": "d34f323a29e90fcdb6ed7ac4db9fecddf9b819d74a1d4d2ac84101b9017282fe",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_07_MCP_PD_C5D1_60_client_envelope_from_offload.json",
+      "archived_sha256": "740bfbfdd05301af055a3e4480d414c5cd188cab0add6c6f62139c92420d6d4f",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_07_MCP_PD_C5D1_60_client_envelope_from_offload.json",
+      "supplied_sha256": "daacca8e55a167f2669a54d4816a04ee5ec4d60a649db9689512d5ef408f5ba1",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_07_MCP_PD_C5D1_60_capture_manifest.json",
+      "archived_sha256": "9cd404fc53dbf5f78909e7da02ce35a30accad008f9c16df2cfa934de6b2bf97",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_07_MCP_PD_C5D1_60_capture_manifest.json",
+      "supplied_sha256": "f21b27e8cfd1bb54529412a2cef98414f0d7bdaf101548cfd60b9fa393c206ce",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/creation_07_MCP_PD_C5D1_60_readback.json",
+      "archived_sha256": "f4723da6e12892d499a521c18d261d0e2d8a82bc89d43d7abb64b79a63e6ce1c",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/creation_07_MCP_PD_C5D1_60_readback.json",
+      "supplied_sha256": "db46b22473942d0eaade00470382247581933205374592f1fc2f2ef8c2fe2f10",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_08_MCP_PD_C5D4_60_input.json",
+      "archived_sha256": "b056daa1f88ea62aaa12cd4968e94de4bbd3a37e63b0421cdd72817639ea8cb2",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_08_MCP_PD_C5D4_60_input.json",
+      "supplied_sha256": "ac5beecf6af7fa7d786eee589000519b489f7862850b6e4b40557a2f00e1a167",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_08_MCP_PD_C5D4_60_tool_output_offload.txt",
+      "archived_sha256": "9eb56f8047552de812d6d5141ec6e817d0832cd2cdd3e137028b67eaa7500cc9",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_08_MCP_PD_C5D4_60_tool_output_offload.txt",
+      "supplied_sha256": "ebdb01f69c1f540a26a9897d1ed3196c83260f01a43b020f1e8dde4b46e84560",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_08_MCP_PD_C5D4_60_native_response_from_offload.json",
+      "archived_sha256": "3f4f36c7ca266d497cd7b57e775f17b76995d969d9596da37d27a6d80d32733f",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_08_MCP_PD_C5D4_60_native_response_from_offload.json",
+      "supplied_sha256": "4dd048c7ca35ba34481a4e7eeda720df768b4e9f7b5d87860cb3e3d7a79e2d11",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_08_MCP_PD_C5D4_60_client_envelope_from_offload.json",
+      "archived_sha256": "5f63b7d27b982a7e5a7db87817e801d7602b82f63bf9ba13298082394d609b91",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_08_MCP_PD_C5D4_60_client_envelope_from_offload.json",
+      "supplied_sha256": "25b59e5897fcba7d5cbb99d80ff4a53d2b407f3673942658a5b704311819fb16",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_08_MCP_PD_C5D4_60_capture_manifest.json",
+      "archived_sha256": "c879369fc4d8879377b1b742b01c1c730c3c42469849daed8e51a552fa1e9736",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_08_MCP_PD_C5D4_60_capture_manifest.json",
+      "supplied_sha256": "dfebd6390439d2da5843098a5a75206b4e301c962a9d46a4339ae043277148a1",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/creation_08_MCP_PD_C5D4_60_readback.json",
+      "archived_sha256": "34bdd13d38ea524201ad8078446a2efe464abd8011357a03f638510649f4a886",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/creation_08_MCP_PD_C5D4_60_readback.json",
+      "supplied_sha256": "b11a9f63624f79fc909fece6bee333237332f82c205909858a1cf96c96e4cb01",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/creation_readback_query_manifest.json",
+      "archived_sha256": "9cdfbf8a68eba34092a27fad621ef5b5611ab2e6f20981e90e20240e9f781542",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/creation_readback_query_manifest.json",
+      "supplied_sha256": "6111da5f5de114805bb036baa87d47414f738f3ab3032d75b6e5649fb66d0efd",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/creation_readback_verified_summary.json",
+      "archived_sha256": "cd5bf5ea4f373d8404b9451cea02263569bb5ac529d71ec48121ea6cdc23b89c",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/creation_readback_verified_summary.json",
+      "supplied_sha256": "c5c67f2aead340ebd598d0f857e4f650f26e54cfdbbb5f53fd9ac43d6e4e38d3",
+      "source_kind": "complete supplied ZIP entry",
+      "also_supplied_separately": "creation_readback_verified_summary.json"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_1796559362535-copilot-tool-output-5dac7d6669a24c6c923bf51d5abd09e5.txt",
+      "archived_sha256": "242c9e0fe69df0ee61f8977317e9e0590db65c4d930fe7f3935704af348876eb",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_1796559362535-copilot-tool-output-5dac7d6669a24c6c923bf51d5abd09e5.txt",
+      "supplied_sha256": "0877f465835d47da74e4648a91d5131266932f57442b9057b77627d566d1f24d",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_1796559366413-copilot-tool-output-d0651c510e94485f8602ea1edaae92e2.txt",
+      "archived_sha256": "c0dbfffd2afef29de59654fc3d6e1204af14e1e602737bfed5b72c1c93f4da33",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_1796559366413-copilot-tool-output-d0651c510e94485f8602ea1edaae92e2.txt",
+      "supplied_sha256": "0cd96f110dd050b4789c2bda558adf4552471993f130424f4ba0803bb015336a",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_1796559370139-copilot-tool-output-583fb4b5f77341b1827058deb10f64cb.txt",
+      "archived_sha256": "700cfe19e9f4eb30030e551f70c3f9cea09547dc1f79fdd0f053d9169760799b",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_1796559370139-copilot-tool-output-583fb4b5f77341b1827058deb10f64cb.txt",
+      "supplied_sha256": "2d4d55c0d8e30d7efcc9addad91a1acec9013afc21a568d29332f32a4782c21a",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_1796559373922-copilot-tool-output-97e294f0a6d3406c8f1090a8332ffc8d.txt",
+      "archived_sha256": "b7f3b85f3bfb193636aa5433aa0700ebe95027394a026e0cb7617650f7402766",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_1796559373922-copilot-tool-output-97e294f0a6d3406c8f1090a8332ffc8d.txt",
+      "supplied_sha256": "339c4fa8fdf52e2756939fa4b58b02969d03cc7e8bfd254279d3436e2042f2cb",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_1796559377834-copilot-tool-output-8a90ab93ca6c48dfa0a4bec6d0314a7c.txt",
+      "archived_sha256": "3fa8dc98ff0bbc7e02d907738ca348e5d6c183b4498d4f32581d2bfbd3d21c70",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_1796559377834-copilot-tool-output-8a90ab93ca6c48dfa0a4bec6d0314a7c.txt",
+      "supplied_sha256": "853ffa2d93e28469f5183d4965e4c758e77598ba646f39b786b54156a48900dc",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_1796559381262-copilot-tool-output-7f4d8cf422244232a6c43bb80495eaf7.txt",
+      "archived_sha256": "25e2674aef9d13f1012f9aa23fed4957daf6e43c9090619e0b777454bee75872",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_1796559381262-copilot-tool-output-7f4d8cf422244232a6c43bb80495eaf7.txt",
+      "supplied_sha256": "1624e0912f66cfd4efa74d27c08e8be3a243ddacccc91939c8b05eb30267e0b6",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_1796559384991-copilot-tool-output-b59065aed48046e2ac5b60182cee18df.txt",
+      "archived_sha256": "eca11f712d7cd68b6b6e47364f2ae26ec09cba91aedbfa4162b70d46d1ebc698",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_1796559384991-copilot-tool-output-b59065aed48046e2ac5b60182cee18df.txt",
+      "supplied_sha256": "8c5d58c868ff3f4df0a412cd08c02a41570736655287235824a2c628f4ec9842",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_1796559388973-copilot-tool-output-3c1021d94d0c4141876885aebf42705d.txt",
+      "archived_sha256": "3f3d780a92a5ab56c01dd33f1a3c5d76276f96892013ba57fcee7452387de5ec",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_1796559388973-copilot-tool-output-3c1021d94d0c4141876885aebf42705d.txt",
+      "supplied_sha256": "0cdd65e5b99529222929397d13835a3f3ac7e4b1c45ede0bc396c8251056550c",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C3D1_50_client_envelope.json",
+      "archived_sha256": "716b74d133955b2811b811f4856169c69d3c25dd37c58334b80b58b18f83e56a",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C3D1_50_client_envelope.json",
+      "supplied_sha256": "ac6dba9c01cef3f80eb55e578839b39a105bcba76b1efe4873337bca5345ea00",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C3D1_50_native_response.json",
+      "archived_sha256": "00cd5b625ff1f53225030ceb719d1c74a4e50d92eaa0340249c52d2b38197028",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C3D1_50_native_response.json",
+      "supplied_sha256": "ff77d26de6f63938dc5c60655323fc7b47ca1a676714ec697990a48112991dd5",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C3D1_60_client_envelope.json",
+      "archived_sha256": "6c630f1d3c2bf7f58fb52f50c17b25de5e87e9e147fae5d7931ae0cb4166473d",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C3D1_60_client_envelope.json",
+      "supplied_sha256": "cc6ec6c32e155caca78828625c867eca77f201733055c6a55eed15bf49444cbc",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C3D1_60_native_response.json",
+      "archived_sha256": "9f650c003d57621a0ab47d3ab1a2878f22ab463f84f5b8f31ac707347de89935",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C3D1_60_native_response.json",
+      "supplied_sha256": "f4c962c77e9947d4067479ce1bd7140e2d3baa2125f736cc6afa3324e9d5183a",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C3D4_50_client_envelope.json",
+      "archived_sha256": "679da83a9dcd8c71ad2ccacc7f58e677d1f56276afebecf41cadab9de8b15b9a",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C3D4_50_client_envelope.json",
+      "supplied_sha256": "afec3557a342e18062a87c0ec8bcd4ec1e87fb4f16a0c9813f06c15f75c83154",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C3D4_50_native_response.json",
+      "archived_sha256": "bdfc5c995fe0b64f628ad6aa477ae34470f72838203612b77ddaddb5ce4ae502",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C3D4_50_native_response.json",
+      "supplied_sha256": "5bc6b5b3d927493ba5ea3d2cfa31b76cbe4f080df867ead01580c3d04e5bf573",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C3D4_60_client_envelope.json",
+      "archived_sha256": "c80e53da97b1909692f5c87ce460a52504e0acb0f3a6f65dcc221726b5ee4c75",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C3D4_60_client_envelope.json",
+      "supplied_sha256": "985a85aad4bafb5c3f1a2d9bf792d99c1b27c3d644d048b13774d946d43b429a",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C3D4_60_native_response.json",
+      "archived_sha256": "a31aeb1e50cf5d38241affdbf0e89ef1be631a4eb4ff58dacf18021a26fc7a0c",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C3D4_60_native_response.json",
+      "supplied_sha256": "ab48f4c5be3db9d4141a21959f3c6b4a1f96365941d01394934252a875545cca",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C5D1_50_client_envelope.json",
+      "archived_sha256": "223db3fe4daaa3ec2ee2bd8aac6917a3e500e6cf9e8f10a24d6096469111b7b9",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C5D1_50_client_envelope.json",
+      "supplied_sha256": "cd8107cecfa90728a90fec58bbc33837d18ec047ca2a479a3419387f20287cb0",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C5D1_50_native_response.json",
+      "archived_sha256": "3309729c2c4c5e7c217ef530b00db42b117b653cd8a90d01f4a0a0bfc8fe8a84",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C5D1_50_native_response.json",
+      "supplied_sha256": "8ad2dfbafcc5c19f111b1c5428952bfafdb164614418d69052c846fac4a63a24",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C5D1_60_client_envelope.json",
+      "archived_sha256": "371fdd3e2350b78d5d9ac28b411a3aea709a858c94204dba63b79d1eba97fbe5",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C5D1_60_client_envelope.json",
+      "supplied_sha256": "840c42edb8cde15d03418c4c61567d645303668cedf5bef2592503799fb5c239",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C5D1_60_native_response.json",
+      "archived_sha256": "36c30b03eca034d366e98ab8163722284a34a1ad21c19b2bf797bfe7eff2c7cf",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C5D1_60_native_response.json",
+      "supplied_sha256": "635d5133d1975eee7282b74c2cb6d5800164ebdbd19c4f61a4b5cbad55e186e1",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C5D4_50_client_envelope.json",
+      "archived_sha256": "f7edc6caadc1673b73a6d8a094d9d000d6319024fa9e7f7d55e4adc378a72142",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C5D4_50_client_envelope.json",
+      "supplied_sha256": "6d72833676e6d4b9fbdf48594376b2410a0a43282477aa5f8e120273899d36b7",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C5D4_50_native_response.json",
+      "archived_sha256": "dcedacb94780a0cc5a8a791b44bb7652e562214eade9008cf28d1636bb35a437",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C5D4_50_native_response.json",
+      "supplied_sha256": "cd9fd89ce82d78ec1672b6bea0a434bea703fdcb31ce4cd3c1560ffe438d43b6",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C5D4_60_client_envelope.json",
+      "archived_sha256": "4a96fabacb9188e111b3f80f5038bcf665a8379fd0455385815c47c938985d9f",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C5D4_60_client_envelope.json",
+      "supplied_sha256": "b7d837c905e7d8abe2e32ca277fcd991f29f934ddbbd21ea4d77996e55de6b91",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_MCP_PD_Type_C5D4_60_native_response.json",
+      "archived_sha256": "7e555922b4400949a89a137469bc6e8fbccef236b472adadfe1bf3656d8d319a",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_MCP_PD_Type_C5D4_60_native_response.json",
+      "supplied_sha256": "e5980a1452415413ca3073169a45e731a3a3781630fc4e93c0d2670ce98df6dc",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/individual_type_readback_capture_manifest.json",
+      "archived_sha256": "246619848fab275556b0c35d50b9289bbe6df2ea821832ceea5fffb290737cda",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/individual_type_readback_capture_manifest.json",
+      "supplied_sha256": "7abcc18d6aff1e36ac17d3b6e5d3ae639a05b2eef0567dbb6831d2a963602532",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/readback_cubicles_client_envelope.json",
+      "archived_sha256": "7babaa9bd9679cfbfc7bf996b4539757d9e166ecf8c74d503b45426350d2258d",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/readback_cubicles_client_envelope.json",
+      "supplied_sha256": "3fa44ec8cd08398dfc190c1154d338d8ef1e0c24100ed38d580116e6dd369dc3",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/readback_cubicles_native_response.json",
+      "archived_sha256": "72539ca503832138905e7d74245e786f8e9779cbfa7ec415ad3c166ee5c90d52",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/readback_cubicles_native_response.json",
+      "supplied_sha256": "cc96bcf4ce398f74d08b6cd737b79ba8bfb92ff64febf7de8f2293541fd9b7da",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/readback_cubicles_tool_output_offload.txt",
+      "archived_sha256": "1582b33974c02859b135dd5562117f844ee45ab3ead84898bba6282ea2893bb7",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/readback_cubicles_tool_output_offload.txt",
+      "supplied_sha256": "3c1efe1af28136da4cf5ebe87dc5ae7ff49a0adf5a001a291e75ff1dcbd0e998",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/readback_elements_client_envelope.json",
+      "archived_sha256": "a6b25e6605ecef5600edc7dd0fd546177edde37c4244294c2b1c44cf84328536",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/readback_elements_client_envelope.json",
+      "supplied_sha256": "7f85265b70483b7c9e8865b3f88d559b7ae8dcb307474d1e9f28eed5cdd78a3b",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/readback_elements_native_response.json",
+      "archived_sha256": "159c6797892703f99e3590cf73a506bbf3f8fbfd84cff093d7eaeb62622760dd",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/readback_elements_native_response.json",
+      "supplied_sha256": "83933a90b25cf8b0c14154cdd60e7ae0207768651abb79ce8e1f24560570b266",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/readback_elements_tool_output_offload.txt",
+      "archived_sha256": "4d6d21f3a6faa26905b44f31087665754840c8449a3ba0ad4e6f0039de9dee46",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/readback_elements_tool_output_offload.txt",
+      "supplied_sha256": "873dabe102583897e19749936ce21e024edc647e1c5d66c25181009c636e34a1",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/readback_types_client_envelope.json",
+      "archived_sha256": "6cbdbc190c2d08b453e57225468e043cc8a9a86dcdce94817ae7f33d8b8706e9",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/readback_types_client_envelope.json",
+      "supplied_sha256": "6baf306c64a5678c0413cc41d3b33da14548e2e5f27801dfb6d81746a0cb335c",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/readback_types_native_response.json",
+      "archived_sha256": "36cd6fb886f8ae96679222df6dd01b734898ebc5f76662d5b273b0c33e1a097d",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/readback_types_native_response.json",
+      "supplied_sha256": "3afe8130f356b9340ecb25972c67c6bd50daaeb569d4b4bbb9d8e81b630513b8",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_raw/creations/creation_readback/readback_types_tool_output_offload.txt",
+      "archived_sha256": "b42f6aabdbe3c297700adc3c8925f7880290dc2421c10b312f69fdc3549e9809",
+      "supplied_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "creation_readback/readback_types_tool_output_offload.txt",
+      "supplied_sha256": "1a7e060ddfd7662c8b0c36c56a1c9f06384e5f68bf2e0c261d65584c36e36918",
+      "source_kind": "complete supplied ZIP entry"
+    },
+    {
+      "path": "FT-54_preflight_client_transcript.txt",
+      "archived_sha256": "b4651ff6ab277b28e7af569399c09b4897e06898dd95b586bb8b20f2c2d4d4c5",
+      "supplied_name": "Pasted text.txt",
+      "supplied_sha256": "b3fcb982a90e5d418babf2db122bd9449ebbe0213b415e57b681334b3878589b",
+      "source_kind": "complete supplied client transcript, not native console/audit export"
+    },
+    {
+      "path": "FT-54_first_preview_client_transcript.txt",
+      "archived_sha256": "d33f7eb1aa9f968e099e73b0a6f89d88a10f00652525041c4efefdc551c63169",
+      "supplied_name": "Pasted text.txt",
+      "supplied_sha256": "f947fdde3dad5711bcc6f17f796f11d437c991cc3e09f01a99615caff11b7adc",
+      "source_kind": "complete supplied client transcript, not native console/audit export"
+    },
+    {
+      "path": "FT-54_remaining_previews_client_transcript.txt",
+      "archived_sha256": "11fbd961f779c887941a69e478f9545a66e76261513ce2342369c1b7fc06c762",
+      "supplied_name": "Pasted text.txt",
+      "supplied_sha256": "e3f4a2d92eadce525ffb372104574233f4eddec1b94ff7ddb620a9879acc553a",
+      "source_kind": "complete supplied client transcript, not native console/audit export"
+    },
+    {
+      "path": "FT-54_creation_client_transcript.txt",
+      "archived_sha256": "3314d2f08c24d32d714fb3487c4b0293e48e1ffcd9ff3f793b8d509f9dc36808",
+      "supplied_name": "I\u2019ll perform the required live pref.txt",
+      "supplied_sha256": "9bdede2daea56cbc32dab34bf9759b2c7151bff4ea29cdd1178a30541453bd0f",
+      "source_kind": "complete supplied client transcript, not native console/audit export"
+    },
+    {
+      "path": "scripts/FT-54/lab_physical_delta_creator_readback.py",
+      "archived_sha256": "072e97f4a4e33413b327f0a821d17955090cc11512415a2512b73669b0465a5c",
+      "source_kind": "reviewed local template, not separately supplied configured Lab script",
+      "runtime_sha256": "75095a7989ccd3d9d01a89a71d620a4dd16d8b22c4f4e9153984203832847829",
+      "reconstruction_sha256": "75095a7989ccd3d9d01a89a71d620a4dd16d8b22c4f4e9153984203832847829",
+      "reconstruction_hash_matches": true
+    },
+    {
+      "path": "scripts/FT-54/lab_ynyn_creator_readback_check.py",
+      "archived_sha256": "759ba12278af7bf9dfec7888c1cb6643ffeaaa6f8550107675e9ee137f3d7ab4",
+      "source_kind": "reviewed local template, not separately supplied configured Lab script",
+      "runtime_sha256": "759ba12278af7bf9dfec7888c1cb6643ffeaaa6f8550107675e9ee137f3d7ab4",
+      "reconstruction_sha256": "759ba12278af7bf9dfec7888c1cb6643ffeaaa6f8550107675e9ee137f3d7ab4",
+      "reconstruction_hash_matches": true
+    },
+    {
+      "path": "scripts/FT-54/lab_physical_delta_creator_verify.py",
+      "archived_sha256": "eabb26d170edf13f13b3e608fe07dbc7f78a47da1b4c77f1ceed4eb6e3e8b083",
+      "source_kind": "reviewed local template, not separately supplied configured Lab script",
+      "runtime_sha256": "87d879a36a3426b9f4c4669c966d81702751ea61f575e9697c1f01707cc1df36",
+      "reconstruction_sha256": "87d879a36a3426b9f4c4669c966d81702751ea61f575e9697c1f01707cc1df36",
+      "reconstruction_hash_matches": true
+    },
+    {
+      "path": "FT-54_preview_plan_hash_audit.json",
+      "archived_sha256": "7985d06b261466b803467c1cdaa856194f561137b1c542d90362228e7fdddc78",
+      "source_kind": "local audit of supplied original captures"
+    },
+    {
+      "path": "FT-54_verify_console_excerpt.txt",
+      "archived_sha256": "7f0b01f31cb5a32829f3ae70cc08e1b0abf34d0f1e87b61b2e4142e5d9200107",
+      "source_kind": "sanitized contributor-pasted excerpt; not an original console export"
+    }
+  ],
+  "supplied_archives": [
+    {
+      "supplied_name": "FT54_eight_previews_20261206.zip",
+      "supplied_sha256": "02a3ca1e9e5721e6294f6f304686baafc7f948bd2ea5b0b3514d5551dea4c79a"
+    },
+    {
+      "supplied_name": "FT54_creation_readbacks_20261206.zip",
+      "supplied_sha256": "268d821dda80d5f818e36bf4ad2438b7c3cd3ab10b093f6565e29974cb5e3480"
+    },
+    {
+      "parent_zip": "FT54_creation_readbacks_20261206.zip",
+      "original_entry": "FT54_eight_previews_20261206.zip",
+      "supplied_sha256": "02a3ca1e9e5721e6294f6f304686baafc7f948bd2ea5b0b3514d5551dea4c79a",
+      "note": "Identical complete preview archive extracted under FT-54_raw/previews; binary with original private paths not committed"
+    }
+  ],
+  "defaults_changed": false,
+  "scope": "Eight out-of-service fresh-type ynyn_physical_delta_equivalent creations/readbacks: C3D1/C3D4/C5D1/C5D4, 100 MVA 380/110 YNyn0, 50/60 Hz, seed=42, declared FT-53 branches only",
+  "counts": {
+    "previews": 8,
+    "creations": 8,
+    "final_type_field_checks": 312,
+    "added_types": 8,
+    "added_transformers": 8,
+    "added_cubicles": 16,
+    "added_switches": 16
+  },
+  "disclosures": [
+    "Inputs/capture manifests/client transcripts are client-compiled records, not immutable native audit logs. Original combined offloads retain both native JSON and client result envelopes; extracted sections remain separately labeled.",
+    "Baseline and verification preserve original hash linkage and unchanged reader dependency hashes. Preservation covers recorded fields, inventory and independently queried active physical-grid set, not every native attribute or whole-project state.",
+    "Earlier MCP bulk type readbacks omitted nt2ag, uk0tr and ur0tr; element queries omitted actual bushv/buslv links. Final independent verification fills these checks and verifies actual cubicle ownership, switch states and inventory additions.",
+    "Exactly eight types, eight transformers, sixteen cubicles and sixteen switches added; no grids/buses added or existing recorded equipment changed. Successful new objects remain out of service, not cleaned up.",
+    "Verification reports no model writes or calculations. Creation/readback is not integrated electrical-response validation; isolated FT-53 results do not certify these integrated objects.",
+    "Case-local Summary Grid is not a physical Network Data grid; eleven original calculation-relevant physical grids remain unchanged.",
+    "Preflight transcript retains rejected PSCAD requests and file-read errors; no successful PSCAD operation is claimed. Existing Case 1 activation is distinguished from creation.",
+    "Final verification console was pasted by contributor, not supplied as an original console export.",
+    "Exact configured runtime reader/helper/launcher files were not separately supplied. Local templates and explicit reconstruction comparisons are archived; any mismatches remain disclosed.",
+    "FT-53 historical evidence retains nine scenario warnings, initial empty-MAPPING_FILE launcher failure and unmatched launcher reconstruction. FT-54 does not erase those limits or certify a warning-free scenario.",
+    "Private paths are sanitized. Separately attached manifests/summary match the original ZIP entry bytes. Embedded preview ZIP is byte-identical to separately supplied preview ZIP; complete contents archived once, original binary hash retained."
+  ],
+  "unsupported": [
+    "Other branch values/ratios/seeds/ratings/mode combinations",
+    "General Table 10 or source-author physical-delta equivalence",
+    "Physical core/limb behavior",
+    "Full sampled lossy response",
+    "Tertiary thermal/current rating",
+    "Yzn",
+    "Saturation, inrush, remanence, hysteresis or RMS/EMT response",
+    "Integrated electrical-response certification"
+  ]
+}

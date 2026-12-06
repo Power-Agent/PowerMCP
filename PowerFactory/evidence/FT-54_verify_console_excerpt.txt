@@ -1,0 +1,8 @@
+Contributor-pasted verification excerpt; not an original console export.
+info - Operation Scenario    N activated.
+info - Study Case    Case 1 activated.
+info - Project    test activated.
+info - Python Script 'MCP Physical Delta Creator Verify' started
+PHYSICAL_DELTA_CREATOR_RESULT_FILE: \\<lab-host>\EES\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\PHYSICAL_DELTA_CREATOR_VERIFY_20261206T123523Z_b2ab0ca5.json
+{"success": true, "mode": "verify", "error": null}
+info - Python Script 'MCP Physical Delta Creator Verify' successfully executed
