@@ -1435,6 +1435,7 @@ class EvEMTBenchMixin:
                 "partial_table_12_mapping": database["powerfactory"].get("partial_table_12_mapping", {}),
                 "restricted_block_creation": database.get("restricted_block_creation", {}),
                 "restricted_ynyn_author_creation": database["powerfactory"].get("restricted_ynyn_author_creation", {}),
+                "restricted_ynyn_physical_delta_creation": database["powerfactory"].get("restricted_ynyn_physical_delta_creation", {}),
                 "unmapped_source_tables": database["powerfactory"][
                     "unmapped_source_tables"
                 ],
@@ -1467,6 +1468,7 @@ class EvEMTBenchMixin:
         saturation_model: str = "unchanged",
         generator_rated_power_mva: Optional[float] = None,
         high_voltage_kv: Optional[float] = None,
+        physical_delta_control: Optional[str] = None,
     ):
         block_selection = None
         if voltage_class != "Block" and (generator_rated_power_mva is not None or high_voltage_kv is not None):
@@ -1497,8 +1499,22 @@ class EvEMTBenchMixin:
                 raise RuntimeError("native_polynomial cannot be combined with a separate zero_sequence_model")
         broader_zero = zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent")
         ynyn = zero_sequence_model == "ynyn_author_equivalent"
+        physical_delta = zero_sequence_model == "ynyn_physical_delta_equivalent"
+        physical_point = None
+        if physical_delta:
+            if ((voltage_class, rated_power_mva, vector_group, clock_number, seed) != ("380/110", 100., "YNyn", 0, 42)
+                    or nominal_frequency_hz not in (50., 60.) or saturation_model != "unchanged"):
+                raise RuntimeError("Physical delta requires 100 MVA 380/110 YNyn0, 50/60 Hz, seed=42 and unchanged saturation")
+            points = {"C3D1": (3, 1.), "C3D4": (3, 4.), "C5D1": (5, 1.), "C5D4": (5, 4.)}
+            if not isinstance(physical_delta_control, str) or physical_delta_control not in points:
+                raise RuntimeError("physical_delta_control must be C3D1, C3D4, C5D1 or C5D4")
+            if r0_r1_ratio is not None or x0_x1_ratio is not None:
+                raise RuntimeError("Physical delta uses declared FT-53 branches, not author/Table 10 ratio inputs")
+            physical_point = points[physical_delta_control]
+        elif physical_delta_control is not None:
+            raise RuntimeError("physical_delta_control requires ynyn_physical_delta_equivalent")
         ynyn_point = None
-        if zero_sequence_model not in ("unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent"):
+        if zero_sequence_model not in ("unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent"):
             raise RuntimeError("Unknown zero_sequence_model; see transformer discovery for restricted modes")
         if ynyn:
             if ((voltage_class, rated_power_mva, vector_group, clock_number, seed) != ("380/110", 100., "YNyn", 0, 42)
@@ -1580,7 +1596,7 @@ class EvEMTBenchMixin:
             "pfe": sampled(rating["no_load_losses_kw"]),
             "curmg": sampled(rating["no_load_current_pct"]),
         }
-        if ynyn:
+        if ynyn or physical_delta:
             # FT-51 covers this diagnostic nameplate, not sampled no-load/loss data.
             attributes.update(uktr=15., pcutr=405., pfe=0., curmg=0.)
         item = {
@@ -1612,7 +1628,7 @@ class EvEMTBenchMixin:
             attributes.update(itrldf=0, iHyster=0, iIntDelta=0)
             item["block_voltage_selection"] = block_selection
 
-        if zero_sequence_model != "unchanged":
+        if zero_sequence_model != "unchanged" and not physical_delta:
             rules = [rule for rule in source["zero_sequence_rules"]
                      if rule["when"] == (dict(limb_count=ynyn_point[0], internal_delta=ynyn_point[1]) if ynyn
                                          else {"vector_group": "Dyn"} if vector_group == "Dyn" else {"limb_count": 3})]
@@ -1689,6 +1705,36 @@ class EvEMTBenchMixin:
                     "FT-52 eight integrated out-of-service creations/readbacks passed; recorded-field preservation only, no integrated response validation. FT-51 console retained 25 scenario warnings in a combined log; not warning-free.",
                     "Other ratios/seeds/ratings, lossy no-load response, physical core/limb, Yzn, saturation combinations and RMS/EMT remain unsupported.",
                 ]
+        if physical_delta:
+            limb, scale = physical_point
+            x1 = math.sqrt(.15**2-.00405**2)
+            h, l, t = complex(.0015, .35*x1), complex(.00255, .65*x1), scale*complex(.0009, .18)
+            measured = dict(hls=h+l-l*l/(l+t), hlo=h+t, lho=l+t)
+            measurement_attributes = {field:value for suffix,z in measured.items()
+                for field,value in (("r0pu_"+suffix,z.real),("x0pu_"+suffix,z.imag))}
+            initial = dict(nt2ph=3, frnom=nominal_frequency_hz, strn=100., utrn_h=380., utrn_l=110.,
+                tr2cn_h="YN", tr2cn_l="YN", nt2ag=0, it0mt=0, itrmt=0, itrldf=0, iHyster=0,
+                iIntDelta=0, iLimb=limb, itapch=0, r1pu=.00405, x1pu=x1, pfe=0., curmg=0.,
+                itrdr=.5, itrdl=.5, r0pu=(h+l).real, x0pu=(h+l).imag,
+                itrdr0=.0015/.00405, itrdl0=.35, zx0hl_n=abs(t)/abs(h+l), rtox0_n=t.real/t.imag)
+            item["zero_sequence"] = dict(model=zero_sequence_model, physical_delta_control=physical_delta_control,
+                physical_internal_delta=True, limb_selector=limb, delta_impedance_scale=scale,
+                source_table=None, basis="FT-53 declared passive-T native controls, NOT author Table 10 assignments",
+                branches_pu={k:dict(real=z.real,imag=z.imag) for k,z in (("hv",h),("lv",l),("tertiary",t))},
+                required_native_defaults=dict(iIntDelta=0),
+                required_units={k:"p.u." for k in measurement_attributes},
+                # Preserve the Lab per-field commit order, including enabling delta before measurements.
+                type_attribute_stages=[{k:v} for k,v in initial.items()]+[dict(iIntDelta=1)]+[{k:v} for k,v in measurement_attributes.items()],
+                type_attributes=dict({k:v for k,v in initial.items() if k not in ("itrdr0", "itrdl0")}, iIntDelta=1, **measurement_attributes),
+                derived_type_attributes=dict(ur0tr=100*(h+l).real,uk0tr=100*abs(h+l)),
+                element_attributes=dict(neutConfig=0,cgnd_h=0,cgnd_l=0,re0tr_h=0.,xe0tr_h=0.,re0tr_l=0.,xe0tr_l=0.),
+                validation="FT-53 copied-type mapping and isolated faults passed with warnings; FT-54 eight fresh out-of-service creations/readbacks passed; no integrated response validation",
+                limitations=["Four FT-53 controls only, 100 MVA 380/110 YNyn0, 50/60 Hz, seed=42, out-of-service creation.",
+                    "Native iIntDelta=1 equivalent, not author delta-sampling label, general Table 10 or physical core/limb validation.",
+                    "Fixed diagnostic nameplate uk=15%, Pcu=405 kW, pfe=curmg=0; winding resistance retained; not full sampled losses.",
+                    "FT-54 fresh-type creation/readback passed for eight out-of-service objects; no integrated calculation certification.",
+                    "FT-53 combined console retains nine scenario warnings and earlier launcher failure; exact configured scripts not supplied, launcher hash unreconciled.",
+                    "No other branches/ratings/seeds, tertiary thermal/current rating, Yzn, saturation combinations or RMS/EMT response."])
         if saturation_model == "native_polynomial":
             g = attributes["pfe"] / (1000 * attributes["strn"])
             y = attributes["curmg"] / 100
@@ -1792,6 +1838,7 @@ class EvEMTBenchMixin:
         saturation_model: str = "unchanged",
         generator_rated_power_mva: Optional[float] = None,
         high_voltage_kv: Optional[float] = None,
+        physical_delta_control: Optional[str] = None,
     ) -> dict[str, Any]:
         """Preview or create a new database-backed TypTr2 and ElmTr2."""
         voltage_class = str(voltage_class or "").strip()
@@ -1895,6 +1942,7 @@ class EvEMTBenchMixin:
                 saturation_model,
                 generator_rated_power_mva,
                 high_voltage_kv,
+                physical_delta_control,
             )
         except Exception as exc:
             return failure(str(exc))
@@ -1903,7 +1951,7 @@ class EvEMTBenchMixin:
             return failure("native_polynomial integrated testing requires out_of_service=True")
         if voltage_class == "Block" and not out_of_service:
             return failure("Block integrated testing requires out_of_service=True")
-        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent") and not out_of_service:
+        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent") and not out_of_service:
             return failure("New zero-sequence integrated testing requires out_of_service=True")
 
         confirmation_prefix = (
@@ -2130,7 +2178,9 @@ class EvEMTBenchMixin:
                         values,
                         "Transformer type",
                     )
-                created_type.WriteChangesToDb()
+                code = created_type.WriteChangesToDb()
+                if stage == "physical delta ordered input" and code not in (0, None):
+                    raise RuntimeError(f"Physical-delta type commit failed: {code}")
                 cls._verify_attributes(
                     created_type,
                     values,
@@ -2162,7 +2212,14 @@ class EvEMTBenchMixin:
                 if "required_native_defaults" in zero:
                     cls._verify_attributes(created_type, zero["required_native_defaults"],
                                            "Transformer native defaults", "before zero-sequence assignment; do not override")
-                commit_type_attributes(zero["type_attributes"], "zero sequence", direct=True)
+                for field, unit in zero.get("required_units", {}).items():
+                    if str(created_type.GetAttributeUnit(field)).strip() != unit:
+                        raise RuntimeError(f"Unverified physical-delta measurement unit: {field}")
+                if "type_attribute_stages" in zero:
+                    for stage in zero["type_attribute_stages"]:
+                        commit_type_attributes(stage, "physical delta ordered input", direct=True)
+                else:
+                    commit_type_attributes(zero["type_attributes"], "zero sequence", direct=True)
                 retained_zero_sequence = cls._verify_attributes(
                     created_type, zero["type_attributes"], "Transformer zero sequence")
                 retained_zero_derived = cls._verify_attributes(

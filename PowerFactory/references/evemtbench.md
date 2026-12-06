@@ -362,6 +362,11 @@ No calculation, success-case cleanup or failure-path rollback is claimed.
 YNyn source-assignment interpretation is resolved by the pinned author code
 and FT-50/51. Its restricted fixed diagnostic creator is documented in
 [YNyn limits](ynyn_restricted_creation.md); FT-52 verifies eight out-of-service creations/readbacks, not integrated electrical response.
+
+The separate restricted `ynyn_physical_delta_equivalent` mode requires explicit
+`physical_delta_control=C3D1/C3D4/C5D1/C5D4`, not Table 10 ratio inputs.
+FT-53 covers copied-type/isolated faults. FT-54 verifies eight fresh integrated
+creations/readbacks only, without integrated electrical-response validation. See [limits](physical_delta_restricted_creation.md).
 FT-43/48/49 engineering probes are not reclassified as author mappings. Yzn, physical internal
 delta and other rating/core cases remain disabled. The separate block option
 below does not enable any zero-sequence or saturation mapping.

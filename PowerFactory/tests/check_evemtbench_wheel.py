@@ -101,6 +101,13 @@ for label in component_types:
         if inputs["zero_sequence_model"].get("default") != "unchanged":
             raise SystemExit("installed-wheel transformer listing changed the default zero-sequence mode")
         ynyn = result.get("restricted_ynyn_author_creation", {})
+        delta = result.get("restricted_ynyn_physical_delta_creation", {})
+        if delta.get("physical_internal_delta") is not True or set(delta.get("controls", {})) != {"C3D1", "C3D4", "C5D1", "C5D4"}:
+            raise SystemExit("installed-wheel listing omitted physical-delta diagnostic controls")
+        if inputs["physical_delta_control"].get("default") is not None or not inputs["physical_delta_control"].get("nullable"):
+            raise SystemExit("installed-wheel listing changed physical-delta default")
+        if "FT-54" not in delta.get("validation", ""):
+            raise SystemExit("installed-wheel physical-delta scope omitted bounded FT-54 readback")
         if ynyn.get("physical_internal_delta") is not False or len(ynyn.get("midpoint_rows", [])) != 4:
             raise SystemExit("installed-wheel transformer listing omitted restricted YNyn scope")
         if not inputs["r0_r1_ratio"].get("nullable") or not result.get("partial_table_10_mapping"):

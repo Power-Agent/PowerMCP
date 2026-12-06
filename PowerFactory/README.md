@@ -231,3 +231,9 @@ this is not full YNyn sampling or physical core/delta support. Defaults remain
 unchanged. FT-52 verifies eight integrated out-of-service creations/readbacks;
 electrical response of those integrated objects is not validated. See
 [YNyn limits](references/ynyn_restricted_creation.md).
+
+`ynyn_physical_delta_equivalent` is a separate restricted diagnostic creator with
+four explicit FT-53 controls, native internal delta on and out-of-service creation
+only. FT-54 verifies eight fresh creations/readbacks, not integrated electrical
+response; defaults are unchanged. See
+[physical-delta restrictions](references/physical_delta_restricted_creation.md).

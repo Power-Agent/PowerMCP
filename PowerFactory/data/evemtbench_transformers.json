@@ -39,6 +39,18 @@
       "clock_number": "nt2ag"
     },
     "unmapped_source_tables": [10, 12],
+    "restricted_ynyn_physical_delta_creation": {
+      "option": "zero_sequence_model=ynyn_physical_delta_equivalent", "default": "unchanged",
+      "required_control_parameter": "physical_delta_control",
+      "controls": {"C3D1": {"limb_selector": 3, "delta_impedance_scale": 1}, "C3D4": {"limb_selector": 3, "delta_impedance_scale": 4}, "C5D1": {"limb_selector": 5, "delta_impedance_scale": 1}, "C5D4": {"limb_selector": 5, "delta_impedance_scale": 4}},
+      "voltage_class": "380/110", "rated_power_mva": 100, "vector_group": "YNyn", "clock_number": 0,
+      "nominal_frequencies_hz": [50, 60], "seed": 42, "out_of_service_required": true,
+      "physical_internal_delta": true,
+      "branches_pu": "x1=sqrt(0.15^2-0.00405^2); HV=0.0015+j*0.35*x1; LV=0.00255+j*0.65*x1; delta=scale*(0.0009+j*0.18)",
+      "fixed_positive_nameplate": {"uktr": 15, "pcutr": 405, "pfe": 0, "curmg": 0},
+      "validation": "FT-53 copied-type mapping and isolated faults passed with warnings; FT-54 eight fresh out-of-service creations/readbacks passed; no integrated response validation",
+      "limitations": "Restricted diagnostic only; native iIntDelta=1, not source-author delta label, full Table 10 or physical core/limb validation. Explicit control, no ratio inputs; unchanged saturation; no tertiary rating, sampled lossy, Yzn or RMS/EMT validation. Nine scenario warnings and launcher hash gap retained."
+    },
     "restricted_ynyn_author_creation": {
       "option": "zero_sequence_model=ynyn_author_equivalent",
       "default": "unchanged",

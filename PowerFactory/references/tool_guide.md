@@ -1011,3 +1011,9 @@ class `380/110`, 100 MVA, YNyn0, 50/60 Hz, seed=42, R0/R1=1 and explicit X0/X1
 7.5, 2.4, 55 or 3.5. Out-of-service only; fixed uk=15%, Pcu=405 kW,
 pfe=curmg=0. Sampling labels do not enable physical internal delta. Integrated
 FT-52 creator readback passed for eight out-of-service objects, not integrated electrical response. See [YNyn limits](ynyn_restricted_creation.md).
+
+Physical delta has a separate restricted mode `ynyn_physical_delta_equivalent`, requiring
+explicit `physical_delta_control=C3D1/C3D4/C5D1/C5D4`, 100 MVA 380/110 YNyn0,
+50/60 Hz, seed 42 and out-of-service creation. Omit ratios; keep saturation
+unchanged. FT-53 isolated tests passed with disclosures. FT-54 verifies eight
+fresh integrated creations/readbacks only, not electrical response. See [limits](physical_delta_restricted_creation.md).

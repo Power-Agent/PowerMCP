@@ -420,6 +420,7 @@ creator and must not be represented as a complete motor database.
 | Overhead lines/conductors | yes | sequence equivalent validated on SP1 | implemented |
 | Transformers | yes, Tables 10-12 | Table 11; restricted zero-sequence equivalents; fixed native polynomial point (FT-40/41), creator readback FT-42; restricted YNyn author-assignment midpoint mode (FT-50/51) | FT-52 eight out-of-service YNyn creations/readbacks only; physical internal delta, full core/limb and paper Table 12 unsupported; see [YNyn limits](ynyn_restricted_creation.md) |
 | Synchronous machines | yes | corrected round-rotor writable/derived time-constant creation/readback passed in FT-39 for 100 MVA / 10.5 kV, seed 42, grid 50 Hz | one out-of-service creation case; no dynamic/general-domain validation; salient profile catalog-only |
+| Physical-delta YNyn diagnostic | engineering controls, not author Table 10 | four explicit FT-53 controls, 50/60 Hz, OOS only | FT-54 eight fresh OOS creations/readbacks only, not electrical response; see [limits](physical_delta_restricted_creation.md) |
 | AC1A exciters | yes | pending | pending |
 | IBRs | yes | pending | pending |
 | Grounding systems | yes | pending | pending |
