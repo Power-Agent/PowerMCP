@@ -1,0 +1,1599 @@
+{
+  "controls": [
+    {
+      "family": "YNyn",
+      "rule_id": "YNyn:YNyn3False",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        5.0,
+        10.0
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": false,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 7.5,
+      "mag_ratio": 6.5,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 1.1245898627388566,
+      "id": "YNyn_YNyn3False_100_380_50_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "YNyn",
+      "rule_id": "YNyn:YNyn3False",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        5.0,
+        10.0
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": false,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 7.5,
+      "mag_ratio": 6.5,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 1.1245898627388566,
+      "id": "YNyn_YNyn3False_100_380_60_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "YNyn",
+      "rule_id": "YNyn:YNyn3True",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        1.8,
+        3.0
+      ],
+      "mag": [
+        1.0,
+        2.4
+      ],
+      "delta_sampling_label": true,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 2.4,
+      "mag_ratio": 1.7,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 0.3598687560764341,
+      "id": "YNyn_YNyn3True_100_380_50_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "YNyn",
+      "rule_id": "YNyn:YNyn3True",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        1.8,
+        3.0
+      ],
+      "mag": [
+        1.0,
+        2.4
+      ],
+      "delta_sampling_label": true,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 2.4,
+      "mag_ratio": 1.7,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 0.3598687560764341,
+      "id": "YNyn_YNyn3True_100_380_60_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "YNyn",
+      "rule_id": "YNyn:YNyn5False",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 5,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        10.0,
+        100.0
+      ],
+      "mag": [
+        10.0,
+        100.0
+      ],
+      "delta_sampling_label": false,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 55.0,
+      "mag_ratio": 55.0,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 8.246992326751615,
+      "id": "YNyn_YNyn5False_100_380_50_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "YNyn",
+      "rule_id": "YNyn:YNyn5False",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 5,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        10.0,
+        100.0
+      ],
+      "mag": [
+        10.0,
+        100.0
+      ],
+      "delta_sampling_label": false,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 55.0,
+      "mag_ratio": 55.0,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 8.246992326751615,
+      "id": "YNyn_YNyn5False_100_380_60_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "YNyn",
+      "rule_id": "YNyn:YNyn5True",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 5,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        2.0,
+        5.0
+      ],
+      "mag": [
+        1.0,
+        2.4
+      ],
+      "delta_sampling_label": true,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 3.5,
+      "mag_ratio": 1.7,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 0.5248086026114664,
+      "id": "YNyn_YNyn5True_100_380_50_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "YNyn",
+      "rule_id": "YNyn:YNyn5True",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 5,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        2.0,
+        5.0
+      ],
+      "mag": [
+        1.0,
+        2.4
+      ],
+      "delta_sampling_label": true,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 3.5,
+      "mag_ratio": 1.7,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 0.5248086026114664,
+      "id": "YNyn_YNyn5True_100_380_60_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "Block",
+      "rule_id": "Block:B40",
+      "sn": 40,
+      "hv": 110.0,
+      "lv": 6.3,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        1.0,
+        3.0
+      ],
+      "xr": [
+        0.85,
+        1.0
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 40,
+        "u_k": {
+          "min": 0.1,
+          "max": 0.15
+        },
+        "P_k": {
+          "min": 155,
+          "max": 160
+        },
+        "P_l": {
+          "min": 23,
+          "max": 27
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.004
+        }
+      },
+      "position": "mid",
+      "uk": 12.5,
+      "pcu": 157.5,
+      "pfe": 27.0,
+      "curmg": 0.4,
+      "r0_r1": 2.0,
+      "x0_x1": 0.925,
+      "mag_ratio": 100.0,
+      "r1": 0.0039375,
+      "x1": 0.12493796898361202,
+      "r0": 0.007875,
+      "x0": 0.11556762130984112,
+      "id": "Block_B40_40_110_50_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "Block",
+      "rule_id": "Block:B40",
+      "sn": 40,
+      "hv": 110.0,
+      "lv": 6.3,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        1.0,
+        3.0
+      ],
+      "xr": [
+        0.85,
+        1.0
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 40,
+        "u_k": {
+          "min": 0.1,
+          "max": 0.15
+        },
+        "P_k": {
+          "min": 155,
+          "max": 160
+        },
+        "P_l": {
+          "min": 23,
+          "max": 27
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.004
+        }
+      },
+      "position": "mid",
+      "uk": 12.5,
+      "pcu": 157.5,
+      "pfe": 27.0,
+      "curmg": 0.4,
+      "r0_r1": 2.0,
+      "x0_x1": 0.925,
+      "mag_ratio": 100.0,
+      "r1": 0.0039375,
+      "x1": 0.12493796898361202,
+      "r0": 0.007875,
+      "x0": 0.11556762130984112,
+      "id": "Block_B40_40_110_60_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "Block",
+      "rule_id": "Block:B200HV110",
+      "sn": 200,
+      "hv": 110.0,
+      "lv": 10.5,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        1.5,
+        2.8
+      ],
+      "xr": [
+        0.85,
+        1.0
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 200,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 560.0000000000001,
+          "max": 700.0
+        },
+        "P_l": {
+          "min": 80.0,
+          "max": 120.0
+        },
+        "I_l": {
+          "min": 0.0028,
+          "max": 0.0035
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 630.0,
+      "pfe": 120.0,
+      "curmg": 0.35000000000000003,
+      "r0_r1": 2.15,
+      "x0_x1": 0.925,
+      "mag_ratio": 100.0,
+      "r1": 0.00315,
+      "x1": 0.149966921352677,
+      "r0": 0.0067725,
+      "x0": 0.13871940225122623,
+      "id": "Block_B200HV110_200_110_50_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "Block",
+      "rule_id": "Block:B200HV110",
+      "sn": 200,
+      "hv": 110.0,
+      "lv": 10.5,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        1.5,
+        2.8
+      ],
+      "xr": [
+        0.85,
+        1.0
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 200,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 560.0000000000001,
+          "max": 700.0
+        },
+        "P_l": {
+          "min": 80.0,
+          "max": 120.0
+        },
+        "I_l": {
+          "min": 0.0028,
+          "max": 0.0035
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 630.0,
+      "pfe": 120.0,
+      "curmg": 0.35000000000000003,
+      "r0_r1": 2.15,
+      "x0_x1": 0.925,
+      "mag_ratio": 100.0,
+      "r1": 0.00315,
+      "x1": 0.149966921352677,
+      "r0": 0.0067725,
+      "x0": 0.13871940225122623,
+      "id": "Block_B200HV110_200_110_60_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "Block",
+      "rule_id": "Block:B200HV345",
+      "sn": 200,
+      "hv": 345.0,
+      "lv": 10.5,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        1.8,
+        2.0
+      ],
+      "xr": [
+        0.85,
+        0.95
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 200,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 560.0000000000001,
+          "max": 700.0
+        },
+        "P_l": {
+          "min": 80.0,
+          "max": 120.0
+        },
+        "I_l": {
+          "min": 0.0028,
+          "max": 0.0035
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 630.0,
+      "pfe": 120.0,
+      "curmg": 0.35000000000000003,
+      "r0_r1": 1.9,
+      "x0_x1": 0.8999999999999999,
+      "mag_ratio": 100.0,
+      "r1": 0.00315,
+      "x1": 0.149966921352677,
+      "r0": 0.005985,
+      "x0": 0.13497022921740928,
+      "id": "Block_B200HV345_200_345_50_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "Block",
+      "rule_id": "Block:B200HV345",
+      "sn": 200,
+      "hv": 345.0,
+      "lv": 10.5,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        1.8,
+        2.0
+      ],
+      "xr": [
+        0.85,
+        0.95
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 200,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 560.0000000000001,
+          "max": 700.0
+        },
+        "P_l": {
+          "min": 80.0,
+          "max": 120.0
+        },
+        "I_l": {
+          "min": 0.0028,
+          "max": 0.0035
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 630.0,
+      "pfe": 120.0,
+      "curmg": 0.35000000000000003,
+      "r0_r1": 1.9,
+      "x0_x1": 0.8999999999999999,
+      "mag_ratio": 100.0,
+      "r1": 0.00315,
+      "x1": 0.149966921352677,
+      "r0": 0.005985,
+      "x0": 0.13497022921740928,
+      "id": "Block_B200HV345_200_345_60_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "Block",
+      "rule_id": "Block:B800",
+      "sn": 800,
+      "hv": 345.0,
+      "lv": 21.0,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 5,
+      "frequency_hz": 50.0,
+      "rr": [
+        1.0,
+        1.1
+      ],
+      "xr": [
+        0.95,
+        1.05
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 800,
+        "u_k": {
+          "min": 0.16,
+          "max": 0.2
+        },
+        "P_k": {
+          "min": 1440.0,
+          "max": 2080.0
+        },
+        "P_l": {
+          "min": 320.0,
+          "max": 480.0
+        },
+        "I_l": {
+          "min": 0.0018,
+          "max": 0.0026
+        }
+      },
+      "position": "mid",
+      "uk": 18.0,
+      "pcu": 1760.0,
+      "pfe": 480.0,
+      "curmg": 0.26,
+      "r0_r1": 1.05,
+      "x0_x1": 1.0,
+      "mag_ratio": 100.0,
+      "r1": 0.0022,
+      "x1": 0.17998655505342614,
+      "r0": 0.0023100000000000004,
+      "x0": 0.17998655505342614,
+      "id": "Block_B800_800_345_50_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "Block",
+      "rule_id": "Block:B800",
+      "sn": 800,
+      "hv": 345.0,
+      "lv": 21.0,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 5,
+      "frequency_hz": 60.0,
+      "rr": [
+        1.0,
+        1.1
+      ],
+      "xr": [
+        0.95,
+        1.05
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 800,
+        "u_k": {
+          "min": 0.16,
+          "max": 0.2
+        },
+        "P_k": {
+          "min": 1440.0,
+          "max": 2080.0
+        },
+        "P_l": {
+          "min": 320.0,
+          "max": 480.0
+        },
+        "I_l": {
+          "min": 0.0018,
+          "max": 0.0026
+        }
+      },
+      "position": "mid",
+      "uk": 18.0,
+      "pcu": 1760.0,
+      "pfe": 480.0,
+      "curmg": 0.26,
+      "r0_r1": 1.05,
+      "x0_x1": 1.0,
+      "mag_ratio": 100.0,
+      "r1": 0.0022,
+      "x1": 0.17998655505342614,
+      "r0": 0.0023100000000000004,
+      "x0": 0.17998655505342614,
+      "id": "Block_B800_800_345_60_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "Block",
+      "rule_id": "Block:B1200",
+      "sn": 1200,
+      "hv": 345.0,
+      "lv": 27.0,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 5,
+      "frequency_hz": 50.0,
+      "rr": [
+        1.0,
+        1.1
+      ],
+      "xr": [
+        0.95,
+        1.05
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 1200,
+        "u_k": {
+          "min": 0.16,
+          "max": 0.2
+        },
+        "P_k": {
+          "min": 1680.0000000000002,
+          "max": 2640.0
+        },
+        "P_l": {
+          "min": 480.0,
+          "max": 720.0
+        },
+        "I_l": {
+          "min": 0.0014,
+          "max": 0.0022
+        }
+      },
+      "position": "mid",
+      "uk": 18.0,
+      "pcu": 2160.0,
+      "pfe": 720.0,
+      "curmg": 0.22,
+      "r0_r1": 1.05,
+      "x0_x1": 1.0,
+      "mag_ratio": 100.0,
+      "r1": 0.0018,
+      "x1": 0.17999099977498875,
+      "r0": 0.00189,
+      "x0": 0.17999099977498875,
+      "id": "Block_B1200_1200_345_50_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "Block",
+      "rule_id": "Block:B1200",
+      "sn": 1200,
+      "hv": 345.0,
+      "lv": 27.0,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 5,
+      "frequency_hz": 60.0,
+      "rr": [
+        1.0,
+        1.1
+      ],
+      "xr": [
+        0.95,
+        1.05
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 1200,
+        "u_k": {
+          "min": 0.16,
+          "max": 0.2
+        },
+        "P_k": {
+          "min": 1680.0000000000002,
+          "max": 2640.0
+        },
+        "P_l": {
+          "min": 480.0,
+          "max": 720.0
+        },
+        "I_l": {
+          "min": 0.0014,
+          "max": 0.0022
+        }
+      },
+      "position": "mid",
+      "uk": 18.0,
+      "pcu": 2160.0,
+      "pfe": 720.0,
+      "curmg": 0.22,
+      "r0_r1": 1.05,
+      "x0_x1": 1.0,
+      "mag_ratio": 100.0,
+      "r1": 0.0018,
+      "x1": 0.17999099977498875,
+      "r0": 0.00189,
+      "x0": 0.17999099977498875,
+      "id": "Block_B1200_1200_345_60_mid_loss_high",
+      "loss_sample": "high"
+    },
+    {
+      "family": "physical_delta",
+      "rule_id": "physical_delta",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        5.0,
+        10.0
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 7.5,
+      "mag_ratio": 6.5,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 1.1245898627388566,
+      "id": "physical_delta_C3D1_50_loss_high",
+      "delta_impedance_scale": 1.0,
+      "loss_sample": "high"
+    },
+    {
+      "family": "physical_delta",
+      "rule_id": "physical_delta",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        5.0,
+        10.0
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 7.5,
+      "mag_ratio": 6.5,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 1.1245898627388566,
+      "id": "physical_delta_C3D4_50_loss_high",
+      "delta_impedance_scale": 4.0,
+      "loss_sample": "high"
+    },
+    {
+      "family": "physical_delta",
+      "rule_id": "physical_delta",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        5.0,
+        10.0
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 7.5,
+      "mag_ratio": 6.5,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 1.1245898627388566,
+      "id": "physical_delta_C3D1_60_loss_high",
+      "delta_impedance_scale": 1.0,
+      "loss_sample": "high"
+    },
+    {
+      "family": "physical_delta",
+      "rule_id": "physical_delta",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        5.0,
+        10.0
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 7.5,
+      "mag_ratio": 6.5,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 1.1245898627388566,
+      "id": "physical_delta_C3D4_60_loss_high",
+      "delta_impedance_scale": 4.0,
+      "loss_sample": "high"
+    },
+    {
+      "family": "physical_delta",
+      "rule_id": "physical_delta",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 5,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        5.0,
+        10.0
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 7.5,
+      "mag_ratio": 6.5,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 1.1245898627388566,
+      "id": "physical_delta_C5D1_50_loss_high",
+      "delta_impedance_scale": 1.0,
+      "loss_sample": "high"
+    },
+    {
+      "family": "physical_delta",
+      "rule_id": "physical_delta",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 5,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        5.0,
+        10.0
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 7.5,
+      "mag_ratio": 6.5,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 1.1245898627388566,
+      "id": "physical_delta_C5D4_50_loss_high",
+      "delta_impedance_scale": 4.0,
+      "loss_sample": "high"
+    },
+    {
+      "family": "physical_delta",
+      "rule_id": "physical_delta",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 5,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        5.0,
+        10.0
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 7.5,
+      "mag_ratio": 6.5,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 1.1245898627388566,
+      "id": "physical_delta_C5D1_60_loss_high",
+      "delta_impedance_scale": 1.0,
+      "loss_sample": "high"
+    },
+    {
+      "family": "physical_delta",
+      "rule_id": "physical_delta",
+      "sn": 100,
+      "hv": 380.0,
+      "lv": 110.0,
+      "high": "YN",
+      "low": "YN",
+      "clock": 0,
+      "limbs": 5,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.95,
+        1.05
+      ],
+      "xr": [
+        5.0,
+        10.0
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 100,
+        "u_k": {
+          "min": 0.14,
+          "max": 0.16
+        },
+        "P_k": {
+          "min": 350.0,
+          "max": 460.0
+        },
+        "P_l": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "I_l": {
+          "min": 0.0035,
+          "max": 0.0046
+        }
+      },
+      "position": "mid",
+      "uk": 15.000000000000002,
+      "pcu": 405.0,
+      "pfe": 60.0,
+      "curmg": 0.45999999999999996,
+      "r0_r1": 1.0,
+      "x0_x1": 7.5,
+      "mag_ratio": 6.5,
+      "r1": 0.00405,
+      "x1": 0.14994531503184755,
+      "r0": 0.00405,
+      "x0": 1.1245898627388566,
+      "id": "physical_delta_C5D4_60_loss_high",
+      "delta_impedance_scale": 4.0,
+      "loss_sample": "high"
+    }
+  ],
+  "source": {
+    "commit": "c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad",
+    "blob": "b3893c4d3161a1725464f0b6eddd63be3c468647",
+    "sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+    "url": "https://github.com/EvEMTBench/evemtbench-dataset/blob/c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad/parameter_sampling/generate_trafo_lib.py"
+  },
+  "reference_source": {
+    "title": "PowerFactory 2026 Technical Reference: Two-Winding Transformer (3-Phase) (ElmTr2,TypTr2)",
+    "revision": "2026-02-13 Revision 2",
+    "section": "1.1.1 Figure 1.1/equations 1-15; zero-sequence/native passive-T definitions; section 4.2 Complete Short-Circuit",
+    "supplied_pdf_sha256": "bde57c883013d2fab8803f3d0b822ed0ee99d5668c2e9e849c38e0555ca9a3c7",
+    "distribution": "Reference inspected, not redistributed"
+  },
+  "source_sk_multiplier": 10.0,
+  "source_rx": 0.1,
+  "source_negative_positive_ratio": 1.0,
+  "source_c": 1.0,
+  "source_initial_voltage_controls": [
+    1.0,
+    0.97
+  ],
+  "source_zero_ratios": [
+    1.0,
+    4.0
+  ],
+  "scenarios": [
+    "baseline",
+    "source_X0_x4",
+    "fault_side_neutral_R"
+  ],
+  "neutral_resistance_pu": 0.1,
+  "planned_counts": {
+    "types": 26,
+    "source_control_rows": 168,
+    "fault_pairs": 168,
+    "load_flow_executions": 504,
+    "short_circuit_executions": 504,
+    "total_executions": 1008,
+    "loss_differential_checks": 84
+  },
+  "no_load_acceptance": {
+    "voltage": {
+      "relative": 1e-05,
+      "absolute": 1e-05
+    },
+    "current": {
+      "relative": 0.005,
+      "absolute": 1e-07
+    },
+    "power": {
+      "relative": 0.005,
+      "absolute": 2e-06
+    }
+  },
+  "fault_acceptance": {
+    "relative": 0.005,
+    "absolute_ka": 1e-05,
+    "origin": "Unchanged FT-55 absolute fault-current comparison"
+  },
+  "differential_acceptance": {
+    "relative": 0.02,
+    "absolute_ka": 1e-07,
+    "conditioning_multiple": 10.0,
+    "origin": "Predeclared incremental-current check; no post-result fitting"
+  },
+  "success_meaning": "All declared measurements completed safely, not automatically reference validation or creator support.",
+  "defaults_changed": false,
+  "creator_support_changed": false,
+  "unsupported": [
+    "Yzn",
+    "saturation/RMS/EMT combinations",
+    "physical core/limb behavior",
+    "tertiary ratings",
+    "loss endpoints and arbitrary sampled combinations",
+    "loaded faults",
+    "other ratings/seeds/ratios",
+    "unrestricted Block sizing/sampling",
+    "clock-angle/phasor certification"
+  ]
+}
