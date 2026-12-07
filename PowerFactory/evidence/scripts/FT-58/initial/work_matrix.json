@@ -1,0 +1,86 @@
+[
+  {
+    "task": "Midpoint lossy faults",
+    "state": "Lab running/pending review",
+    "entry": "FT-57 separate bundle",
+    "gate": "success AND validation_passed AND preservation/cleanup"
+  },
+  {
+    "task": "Yzn and source saturation-table native mapping",
+    "state": "candidate prepared",
+    "entry": "lab_remaining_mapping_check.py",
+    "gate": "Offline tests then interactive existing Case 1; no calculation"
+  },
+  {
+    "task": "Low-loss endpoint faults",
+    "state": "materializer prepared",
+    "entry": "prepare_fault_endpoint.py --endpoint low",
+    "gate": "Exact successful FT-57 final JSON"
+  },
+  {
+    "task": "High-loss endpoint faults",
+    "state": "materializer prepared",
+    "entry": "prepare_fault_endpoint.py --endpoint high",
+    "gate": "Exact successful FT-57 plus manual low-result review"
+  },
+  {
+    "task": "Source characteristic/RMS semantics",
+    "state": "offline audit prepared",
+    "entry": "audit_source_characteristics.py",
+    "gate": "Not a native response acceptance"
+  },
+  {
+    "task": "Yzn electrical response",
+    "state": "blocked on model equations/mapping review",
+    "entry": null,
+    "gate": "Documented zigzag independent circuit; no star/delta substitution"
+  },
+  {
+    "task": "Full Table 12 table response",
+    "state": "blocked on native table semantics/mapping review",
+    "entry": null,
+    "gate": "Freeze independent scalar vs RMS interpretation and channels"
+  },
+  {
+    "task": "Physical core/limbs",
+    "state": "unsupported",
+    "entry": null,
+    "gate": "Physical model/reference, not just iLimb readback"
+  },
+  {
+    "task": "Remanence/hysteresis/inrush",
+    "state": "unsupported",
+    "entry": null,
+    "gate": "Verified state/event metadata and independent time-domain reference"
+  },
+  {
+    "task": "Loaded and combined saturation/fault response",
+    "state": "unsupported",
+    "entry": null,
+    "gate": "Frozen loaded nonlinear sequence/time-domain reference"
+  },
+  {
+    "task": "Clock-angle phasors",
+    "state": "unsupported",
+    "entry": null,
+    "gate": "Independent complex winding matrix and verified result bases"
+  },
+  {
+    "task": "General Block sizing/sampling",
+    "state": "unsupported beyond bounded evidence",
+    "entry": null,
+    "gate": "Additional ratings/voltage pairs and cross-sample/boundary response"
+  },
+  {
+    "task": "Creator promotion",
+    "state": "not pre-enabled",
+    "entry": null,
+    "gate": "Only reviewed exact validated configurations; defaults unchanged"
+  },
+  {
+    "task": "Public evidence/status/tests/commits",
+    "state": "result-dependent",
+    "entry": "remaining_work_status.patch (documentation only)",
+    "gate": "Actual hashes, redaction/provenance, warning and capture-gap reconciliation"
+  }
+]
