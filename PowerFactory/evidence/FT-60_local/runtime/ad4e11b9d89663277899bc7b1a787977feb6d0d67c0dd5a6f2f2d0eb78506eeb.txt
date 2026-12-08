@@ -1,0 +1,84 @@
+"""Bounded filesystem-failure fixtures; no PowerFactory operations."""
+import errno
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import yr_checkpoint as writer
+
+
+def windows_error(code):
+    e=PermissionError('fixture Windows error '+str(code));e.winerror=code;return e
+
+
+class CheckpointTest(unittest.TestCase):
+    def test_approved_transient_errors_retry_then_publish_complete_json(self):
+        for code in (5,32,33):
+            with self.subTest(code=code),tempfile.TemporaryDirectory() as folder:
+                path=Path(folder)/'result.json';path.write_text('{"old":true}')
+                real=Path.replace;calls=[];audit=[]
+                def replace(temporary,dest):
+                    calls.append(1)
+                    if len(calls)<3:raise windows_error(code)
+                    return real(temporary,dest)
+                with patch.object(Path,'replace',replace),patch.object(writer.time,'sleep') as sleep:
+                    writer.checkpoint(path,dict(value=[1,2,3]),audit)
+                data=json.loads(path.read_text());self.assertEqual(data['value'],[1,2,3])
+                self.assertEqual(len(data['checkpoint_io']['retry_events']),2);self.assertEqual(len(calls),3)
+                self.assertEqual([x.args[0] for x in sleep.call_args_list],[.1,.25]);self.assertEqual(list(Path(folder).glob('*.tmp')),[])
+
+    def test_persistent_failure_has_six_attempts_and_keeps_old_json_and_tmp(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'result.json';path.write_text('{"old":true}');audit=[]
+            with patch.object(Path,'replace',side_effect=windows_error(5)) as replace,patch.object(writer.time,'sleep') as sleep:
+                with self.assertRaises(writer.CheckpointWriteError):writer.checkpoint(path,dict(value=42),audit)
+            self.assertEqual(replace.call_count,6);self.assertAlmostEqual(sum(c.args[0] for c in sleep.call_args_list),3.85)
+            self.assertEqual(path.read_text(),'{"old":true}');self.assertEqual(len(audit),6);self.assertFalse(audit[-1]['will_retry'])
+            temporary=next(Path(folder).glob('*.tmp'));self.assertEqual(json.loads(temporary.read_text())['value'],42)
+
+    def test_unapproved_errors_are_not_retried(self):
+        for error in (OSError(errno.ENOSPC,'disk full'),PermissionError(errno.EACCES,'no Windows sharing code'),windows_error(112)):
+            with tempfile.TemporaryDirectory() as folder:
+                path=Path(folder)/'result.json';path.write_text('old');audit=[]
+                with patch.object(Path,'replace',side_effect=error) as replace,patch.object(writer.time,'sleep') as sleep:
+                    with self.assertRaises(writer.CheckpointWriteError):writer.checkpoint(path,dict(value=42),audit)
+                self.assertEqual(replace.call_count,1);sleep.assert_not_called();self.assertEqual(path.read_text(),'old')
+
+    def test_nonfinite_json_never_replaces_destination(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'result.json';path.write_text('old')
+            with patch.object(Path,'replace') as replace,patch.object(writer.time,'sleep') as sleep:
+                with self.assertRaises(writer.CheckpointWriteError):writer.checkpoint(path,dict(value=float('nan')),[])
+            replace.assert_not_called();sleep.assert_not_called();self.assertEqual(path.read_text(),'old')
+
+    def test_temporary_collision_does_not_overwrite_foreign_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'result.json';path.write_text('old');foreign=path.with_name('result.json.aaaaaaaa.tmp');foreign.write_text('foreign')
+            with patch.object(writer.uuid,'uuid4',return_value=type('Id',(),{'hex':'aaaaaaaa'})()):
+                with self.assertRaises(writer.CheckpointWriteError):writer.checkpoint(path,dict(value=42),[])
+            self.assertEqual(foreign.read_text(),'foreign');self.assertEqual(path.read_text(),'old')
+
+    def test_transient_temporary_creation_error_is_bounded_and_recoverable(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'result.json';real=Path.open;calls=[]
+            def open_file(p,*args,**kwargs):
+                if p.suffix=='.tmp':
+                    calls.append(1)
+                    if len(calls)<3:raise windows_error(32)
+                return real(p,*args,**kwargs)
+            with patch.object(Path,'open',open_file),patch.object(writer.time,'sleep'):writer.checkpoint(path,dict(value=42),[])
+            self.assertEqual(json.loads(path.read_text())['value'],42);self.assertEqual(len(calls),3)
+
+    def test_emergency_is_new_exclusive_forensic_failure_not_success(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'result.json';path.write_text('old')
+            alternate=writer.emergency(path,dict(success=True,validation_passed=True,restored=True),[dict(message='lock')])
+            d=json.loads(alternate.read_text());self.assertFalse(d['success'] or d['validation_passed']);self.assertTrue(d['restored'])
+            self.assertTrue(d['final_checkpoint_failed']);self.assertEqual(path.read_text(),'old');self.assertNotEqual(alternate,path)
+
+    def test_backoff_policy_is_frozen_and_bounded(self):
+        self.assertEqual(writer.DELAYS,(0.,.1,.25,.5,1.,2.));self.assertEqual(writer.RETRY_WINERRORS,{5,32,33})
+
+
+if __name__=='__main__':unittest.main()

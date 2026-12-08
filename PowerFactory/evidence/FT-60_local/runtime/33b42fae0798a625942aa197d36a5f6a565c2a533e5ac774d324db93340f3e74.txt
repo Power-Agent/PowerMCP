@@ -1,0 +1,237 @@
+"""ComPython only: five isolated no-load solves of the failed Yzn case."""
+import hashlib
+import importlib.util
+import json
+import math
+import sys
+import time
+import uuid
+import zipfile
+from collections import Counter
+from datetime import datetime,timezone
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+BASE=HERE.parent/'yzn_lossy_short_20261207'
+FAILED=BASE/'results/YZN_LOSSY_20261207T212029Z_fadc3912.json'
+FAILED_SHA='7438b1a2b8f58ba6bd5ca153c3da80728576149b353318a70be5cad6ee6a41e8'
+BASE_MANIFEST_SHA='4b9b04dd4f901765fbcc3a8580fa0060788f634896a490ca1c097cca64f54a01'
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def base_inputs():
+    if sha(BASE/'manifest.json')!=BASE_MANIFEST_SHA:raise RuntimeError('Frozen base manifest changed')
+    manifest=json.loads((BASE/'manifest.json').read_text())
+    for filename,digest in manifest.items():
+        if sha(BASE/filename)!=digest:raise RuntimeError('Frozen base input changed: '+filename)
+    return manifest
+
+
+base_inputs()
+sys.path.insert(0,str(BASE))
+spec=importlib.util.spec_from_file_location('yza_frozen_core',BASE/'local_yzn_lossy_check.py')
+core=importlib.util.module_from_spec(spec);spec.loader.exec_module(core)
+support=core.support;ref=core.ref;name=support.name
+for mod in (support,ref,core.native,support.state_reader):
+    if Path(mod.__file__).resolve().parent!=BASE:raise RuntimeError('Cached helper from another folder; restart interactive PowerFactory')
+
+# Bus tolerances are kVA; erreq is percent. Only the fourth solve tightens erreq.
+LEVELS=(('original',.001,.1),('bus_tighter',.0001,.1),('bus_tightest',.000001,.1),
+        ('bus_and_model_tight',.000001,.00001),('original_repeat',.001,.1))
+BUS=(('HV','errlf'),('MV','allowedBusErrMv'),('LV','allowedBusErrLv'))
+SOLVER_KEYS=tuple(k for _,k in BUS)+('erreq',)
+
+
+def failed_gate():
+    if sha(FAILED)!=FAILED_SHA:raise RuntimeError('Pinned failed no-load JSON changed; preserve it')
+    d=json.loads(FAILED.read_text(encoding='utf-8-sig'))
+    if not (d['success'] is False and d['mapping_passed'] is True and d['diagnostic_completed'] is False
+        and d['phase']=='fault_Yzn5_lossy_0.16_50_low_lossy_baseline'
+        and d['executed_command_counts']==dict(ComLdf=11,ComShc=10)
+        and all(d[k] is True for k in ('restored','cleanup_ok','full_recorded_state_unchanged','strict_non_gui_recorded_state_unchanged','scripts_unchanged'))
+        and d['remaining_objects']==[] and d['native_errors_new']==[]
+        and [k for k,v in d['failed_no_load_gate']['checks'].items() if not v['passed']]==['LV_i_ka']):
+        raise RuntimeError('Failed case/safety provenance differs; no calculation')
+    c=ref.make_plan(BASE)['controls'][0]
+    if c!=d['plan']['controls'][0]:raise RuntimeError('Frozen case changed')
+    return d,c
+
+
+def solver_metadata(cmd):
+    rows=support.metadata(cmd,SOLVER_KEYS)
+    for row in rows:
+        key=row['attribute'];desc=str(row.get('description','')).casefold();value=row.get('value')
+        if not (row.get('available') and isinstance(value,(int,float)) and not isinstance(value,bool) and math.isfinite(value) and value>0):
+            raise RuntimeError('Solver control missing/nonfinite: '+key)
+        if key=='erreq':ok=row['unit'].strip()=='%' and 'model' in desc and 'equation' in desc
+        else:
+            level=next(level for level,k in BUS if k==key)
+            ok=row['unit'].strip()=='kVA' and 'bus' in desc and 'equation' in desc and '('+level.casefold()+')' in desc
+        if not ok:raise RuntimeError('Unverified solver metadata: '+key)
+    return rows
+
+
+def run(app,save):
+    r=dict(success=False,diagnostic_completed=False,validation_passed=False,phase='preflight',rows=[],execution_log=[],writes=[],
+        creation_attempts=[],owned_root_paths=[],remaining_objects=[],restored=False,cleanup_ok=False,
+        defaults_changed=False,creator_support_changed=False,archiving_deferred=True,
+        limitations=['One 160 kVA 20/0.4 kV Yzn5 50 Hz low-loss no-load case only.',
+            'No faults, RMS, EMT, sampling expansion or support promotion.',
+            'Repeated command/solver state is not certified cold-start initialization.',
+            'Tighter tolerances are solver settings, not relaxed acceptance thresholds.',
+            'Recorded equipment/input/inventory preservation does not preserve old calculation-result caches.'])
+    before=project=original_case=guard=None;roots=r['owned_root_paths'];tag='YA_'+uuid.uuid4().hex[:8]
+    try:
+        base_inputs();prior,c=failed_gate();r['failed_run']=dict(path=str(FAILED),sha256=FAILED_SHA,
+            original_verdict={k:prior[k] for k in ('success','error','phase','validation_passed')},failed_no_load_gate=prior['failed_no_load_gate'])
+        before=support.preflight(app,r);project=app.GetActiveProject();original_case=app.GetActiveStudyCase()
+        guard=support.error_guard(app,r);guard()
+        r.update(control=c,acceptance_unchanged=ref.make_plan(BASE)['acceptance'],planned_load_flows=5,planned_fault_calculations=0)
+        expected,details=ref.no_load(c,False);r.update(independent_reference=expected,reference_details=details)
+        source=[o for o in project.GetContents('*.TypTr2',1) or [] if name(o)==support.state_reader.SOURCE]
+        if len(source)!=1:raise RuntimeError('Exact existing source parent absent/ambiguous')
+        def create(owner,cls,label,root=False):return core.create_owned(owner,cls,label,root,r,guard)
+        def write(obj,values):
+            if not any(name(obj)==p or name(obj).startswith(p+'\\') for p in roots):raise RuntimeError('Refuse write outside verified owned roots')
+            support.set_values(obj,values,r['writes'],guard)
+        typ=create(source[0].GetParent(),'TypTr2',tag+'_T',True)
+        write(typ,dict(pfe=0.,curmg=c['curmg']))
+        values=dict(nt2ph=3,strn=c['sn'],frnom=c['frequency_hz'],utrn_h=c['hv'],utrn_l=c['lv'],tr2cn_h='Y',tr2cn_l='ZN',nt2ag=5,
+            it0mt=0,itrmt=0,itrldf=0,iHyster=0,iIntDelta=0,iLimb=3,itapch=0,r1pu=c['r1'],x1pu=c['x1'],r0pu=c['r0'],x0pu=c['x0'],
+            itrdr=.5,itrdl=.5,zx0hl_n=c['mag_ratio'],rtox0_n=0.)
+        write(typ,values);write(typ,dict(pfe=c['pfe']))
+        aliases=dict(gm1=c['pfe']/(1000*c['sn']),xmlin=ref.xmlin(c),uktr=c['uk'],pcutr=c['pcu'],ur0tr=100*c['r0'],uk0tr=100*math.hypot(c['r0'],c['x0']))
+        if any(not support.equal(typ.GetAttribute(k),v) for k,v in aliases.items()):raise RuntimeError('Independent no-load/type alias mapping failed')
+        r['retained_type']=support.metadata(typ,core.FIELDS);r['phase']='isolate'
+        study=app.GetProjectFolder('study',0);netdat=app.GetProjectFolder('netdat',0)
+        if study is None or netdat is None:raise RuntimeError('Existing project folders missing')
+        case=create(study,'IntCase',tag,True);core.native.command(case,'Activate')
+        for old in [o for o in app.GetCalcRelevantObjects('*.ElmNet') or [] if name(o) in support.active_grids(app)]:core.native.command(old,'Deactivate')
+        grid=create(netdat,'ElmNet',tag,True);write(grid,dict(frnom=c['frequency_hz']));core.native.command(grid,'Activate')
+        def isolated():
+            if (name(app.GetActiveProject())!=support.state_reader.PROJECT or name(app.GetActiveStudyCase())!=name(case)
+                or app.GetActiveScenario() is not None or support.active_grids(app)!=[name(grid)]):raise RuntimeError('Isolation lost; do not calculate existing equipment')
+            guard()
+        isolated()
+        buses={side:create(grid,'ElmTerm',side) for side in ('HV','LV')}
+        for side,kv in (('HV',c['hv']),('LV',c['lv'])):write(buses[side],dict(uknom=kv,outserv=0))
+        def cub(bus,label):
+            obj=create(bus,'StaCubic',label);switch=create(obj,'StaSwitch','Switch');write(switch,dict(aUsage='cbk',on_off=1));return obj
+        tr=create(grid,'ElmTr2','Yzn no-load');write(tr,dict(outserv=0,typ_id=typ,bushv=cub(buses['HV'],'Transformer'),buslv=cub(buses['LV'],'Transformer'),
+            neutConfig=0,cgnd_h=1,cgnd_l=0,re0tr_h=0.,xe0tr_h=0.,re0tr_l=0.,xe0tr_l=0.,nntap=typ.GetAttribute('nntap0')))
+        supply=create(grid,'ElmXnet','HV reference supply');write(supply,dict(bus1=cub(buses['HV'],'Supply'),bustp='SL',outserv=0,usetp=1.,
+            snss=10*c['sn'],snssmin=10*c['sn'],rntxn=.1,rntxnmin=.1,z2tz1=1.,r0tx0=.1,x0tx1=1.))
+        # Native load flow uses the declared slack voltage; no short-circuit command exists.
+        r['retained_element']=support.metadata(tr,('typ_id','bushv','buslv','outserv','neutConfig','cgnd_h','cgnd_l','re0tr_l','xe0tr_l','nntap'))
+        r['retained_supply']=support.metadata(supply,('bus1','bustp','outserv','usetp','snss','snssmin','rntxn','rntxnmin','x0tx1','r0tx0','z2tz1'))
+        cmd=create(case,'ComLdf','Owned accuracy check');write(cmd,dict(iopt_net=0,iopt_at=0,iopt_pq=0))
+        r['solver_original_metadata']=solver_metadata(cmd)
+        for label,bus,model in LEVELS:
+            r['phase']=label;isolated();row=dict(label=label,requested=dict(errlf=bus,allowedBusErrMv=bus,allowedBusErrLv=bus,erreq=model),channels=[])
+            r['rows'].append(row);save(r);write(cmd,row['requested']);row['retained_solver']=solver_metadata(cmd)
+            for entry in row['retained_solver']:
+                if not math.isclose(entry['value'],row['requested'][entry['attribute']],rel_tol=1e-6,abs_tol=0.):raise RuntimeError('Solver setting clamped/changed; no calculation')
+            if cmd.GetParent()!=case or any(cmd.GetAttribute(k)!=0 for k in ('iopt_net','iopt_at','iopt_pq')):raise RuntimeError('Owned command settings changed')
+            retained=support.metadata(typ,core.FIELDS)
+            if retained!=r['retained_type']:raise RuntimeError('Type inputs changed between accuracy levels')
+            isolated();entry=dict(number=len(r['execution_log'])+1,class_name='ComLdf',command=name(cmd),phase=label,
+                settings=row['retained_solver'],started_at_utc=datetime.now(timezone.utc).isoformat())
+            r['execution_log'].append(entry);save(r);start=time.monotonic()
+            try:
+                code=cmd.Execute();entry['native_return']=code
+                if code not in (0,None):raise RuntimeError('Native no-load calculation failed: '+str(code))
+                isolated()
+            finally:entry['elapsed_seconds']=time.monotonic()-start
+            measured={}
+            for side,port in (('HV','bushv'),('LV','buslv')):
+                measured[side+'_u_pu']=core.read(buses[side],'m:u','p.u.',row['channels'])
+                for field,suffix,unit in (('I','i_ka','kA'),('P','p_mw','MW'),('Q','q_mvar','Mvar')):
+                    measured[side+'_'+suffix]=core.read(tr,'m:'+field+':'+port,unit,row['channels'])
+            measured['p_loss_mw']=measured['HV_p_mw']+measured['LV_p_mw'];measured['q_loss_mvar']=measured['HV_q_mvar']+measured['LV_q_mvar']
+            row.update(actual=measured,reference=expected,checks=ref.compare_no_load(measured,expected))
+            row['all_reference_checks_passed']=all(v['passed'] for v in row['checks'].values())
+            row['LV_residual_A']=1000*measured['LV_i_ka'];save(r)
+            app.PrintPlain('YZN_SOLVER_ACCURACY_PROGRESS: '+str(len(r['rows']))+'/5 '+label+' LV residual='+str(row['LV_residual_A'])+' A')
+        r['diagnostic_completed']=True;r['phase']='completed'
+        r['assessment']=dict(original_passed=r['rows'][0]['all_reference_checks_passed'],repeat_original_passed=r['rows'][-1]['all_reference_checks_passed'],
+            tighter_settings_passing=[row['label'] for row in r['rows'][1:-1] if row['all_reference_checks_passed']],
+            explanation='Diagnostic comparison only; do not infer full-batch validation or fit physical parameters. Original repeat may retain a tighter previous solution.')
+    except Exception as exc:r['error']=str(exc)
+    finally:
+        errors=[]
+        if before is not None:
+            try:
+                if name(app.GetActiveStudyCase())!=support.state_reader.CASE:core.native.command(original_case,'Activate')
+                if (name(app.GetActiveProject())!=support.state_reader.PROJECT or name(app.GetActiveStudyCase())!=support.state_reader.CASE
+                    or name(app.GetActiveScenario())!=(None if before['scenario'] is None else before['scenario']['path'])
+                    or support.active_grids(app)!=before['active_physical_grids']):raise RuntimeError('Original context/grid set not restored; retain owned objects')
+                r['restored']=True
+            except Exception as exc:errors.append('Restoration: '+str(exc))
+            if r['restored']:
+                for path in sorted(roots,key=lambda p:0 if p.endswith('.ElmNet') else 1 if p.endswith('.IntCase') else 2):
+                    try:
+                        for obj in [o for o in project.GetContents('*',1) or [] if name(o)==path]:
+                            if path.endswith('.TypTr2') and any(name(t.GetAttribute('typ_id'))==path for t in project.GetContents('*.ElmTr2',1) or []):raise RuntimeError('Retain referenced owned type')
+                            core.native.command(obj,'Delete')
+                    except Exception as exc:errors.append(path+': '+str(exc))
+            try:
+                after=support.state_reader.snapshot(app);r['existing_after']=after
+                a={o['path']:o for o in before['objects']};b={o['path']:o for o in after['objects']}
+                r['remaining_objects']=sorted((b.keys()-a.keys()-support.GUI_PATHS)|(set(roots)&b.keys()))
+                r['inventory_changes']=dict(added=sorted(b.keys()-a.keys()),removed=sorted(a.keys()-b.keys()),changed=sorted(k for k in a.keys()&b.keys() if a[k]!=b[k]))
+                r['full_recorded_state_unchanged']=before==after
+                r['strict_non_gui_recorded_state_unchanged']=support.projected(before)==support.projected(after)
+                r['cleanup_ok']=bool(r['restored'] and not errors and not r['remaining_objects'] and r['strict_non_gui_recorded_state_unchanged'])
+            except Exception as exc:errors.append('Preservation: '+str(exc));r['cleanup_ok']=False
+        if guard is not None:
+            try:guard()
+            except Exception as exc:errors.append('Native final check: '+str(exc))
+        r['cleanup_errors']=errors;r['executed_command_counts']=dict(Counter(e['class_name'] for e in r['execution_log']))
+        try:r['failed_json_preserved']=sha(FAILED)==FAILED_SHA
+        except Exception:r['failed_json_preserved']=False
+        r['success']=bool(r['diagnostic_completed'] and len(r['execution_log'])==5 and r['cleanup_ok'] and not errors and not r.get('error') and r['failed_json_preserved'])
+        save(r)
+    return r
+
+
+def inputs():
+    manifest=json.loads((HERE/'manifest.json').read_text());base=base_inputs()
+    result={str((HERE/n).relative_to(HERE.parent)):digest for n,digest in manifest.items()}
+    result.update({str((BASE/n).relative_to(HERE.parent)):digest for n,digest in base.items()})
+    result[str((BASE/'manifest.json').relative_to(HERE.parent))]=BASE_MANIFEST_SHA
+    result[str((HERE/'manifest.json').relative_to(HERE.parent))]=sha(HERE/'manifest.json')
+    for filename,digest in result.items():
+        if sha(HERE.parent/filename)!=digest:raise RuntimeError('Input hash mismatch: '+filename)
+    return result
+
+
+def main():
+    hashes=inputs()
+    import powerfactory
+    app=powerfactory.GetApplication()
+    if app is None:raise RuntimeError('Use the existing interactive PowerFactory session')
+    folder=HERE/'results';folder.mkdir(exist_ok=True)
+    stem='YZN_SOLVER_ACCURACY_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]
+    output=folder/(stem+'.json');archive=folder/(stem+'_scripts.zip')
+    with output.open('x',encoding='utf-8') as stream:stream.write('{"success":false,"status":"Started, incomplete"}\n')
+    def save(r):support.checkpoint(output,dict(r,script_sha256_before=hashes,private_raw_capture=True,repository_archiving_deferred=True,updated_at_utc=datetime.now(timezone.utc).isoformat()))
+    r=run(app,save);r['script_sha256_after']={}
+    for filename in hashes:
+        try:r['script_sha256_after'][filename]=sha(HERE.parent/filename)
+        except Exception as exc:r['script_sha256_after'][filename]=dict(read_error=str(exc))
+    r['scripts_unchanged']=hashes==r['script_sha256_after']
+    if not r['scripts_unchanged']:r.update(success=False,error='Inputs changed during diagnostic')
+    try:
+        with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED) as z:
+            for filename in hashes:z.write(HERE.parent/filename,filename)
+        with zipfile.ZipFile(archive) as z:
+            if set(z.namelist())!={Path(n).as_posix() for n in hashes}:raise RuntimeError('Scripts ZIP inventory differs')
+            for filename,digest in hashes.items():
+                if hashlib.sha256(z.read(Path(filename).as_posix())).hexdigest()!=digest:raise RuntimeError('Scripts ZIP hash mismatch: '+filename)
+        r.update(scripts_zip=str(archive),scripts_zip_sha256=sha(archive))
+    except Exception as exc:r.update(success=False,scripts_zip_error=str(exc))
+    save(r);app.PrintPlain('YZN_SOLVER_ACCURACY_RESULT_FILE: '+str(output));app.PrintPlain('YZN_SOLVER_ACCURACY_SCRIPTS_ZIP: '+str(archive))
+    app.PrintPlain(json.dumps({k:r.get(k) for k in ('success','diagnostic_completed','validation_passed','error','executed_command_counts','restored','cleanup_ok','remaining_objects','strict_non_gui_recorded_state_unchanged','scripts_unchanged')}))
+
+
+if __name__=='__main__':main()

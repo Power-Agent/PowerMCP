@@ -1,0 +1,118 @@
+BOUNDED YZN PARAMETER-CORNER VALIDATION - LOCAL SP4 PC - ARCHIVING DEFERRED
+
+This new folder does not modify any earlier scripts, successes or failed runs.
+Its gate pins the successful 12-profile/400-command full lossy Yzn result and
+matching runtime/ZIP. That result is a prerequisite, NOT proof these new corners
+pass. No creator, catalog, default or repository change is included.
+
+1. OFFLINE TESTS - ORDINARY POWERSHELL OR VS CODE POWERSHELL, NOT COMPYTHON
+
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_corners_20261207'
+    $python = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\work\ci-fix-venv\Scripts\python.exe'
+    & $python -B -m unittest test_yzn_corner_batch -v
+    if ($LASTEXITCODE -ne 0) { throw 'Corner tests failed. Do not run PowerFactory.' }
+}
+
+Expected: 19 tests, OK. Fake-native tests do not replace native validation.
+
+2. EXISTING INTERACTIVE POWERFACTORY SESSION
+
+Stop only powerFactoryUnified if running. Save unrelated work.
+Keep existing \<user>.IntUser\test.IntPrj -> Study Cases -> Case 1 active.
+Do not alter grids/scenario N, buses, types, elements or original solver settings.
+Do not create a ComPython object or clear native error history.
+The preceding batch restored/cleaned successfully: do not rerun cleanup or any
+earlier validation. Do not run concurrent calculations or edit equipment.
+
+Reuse Local Read-Only Check. Set External Script to:
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_corners_20261207\local_yzn_corner_batch.py
+Keep Interface Version 2. Execute ONCE. Never run yc_core.py, yc_reference.py
+or test_*.py directly in ComPython.
+Keep sibling yzn_lossy_short_20261207 and yzn_lossy_accurate_20261207 folders and
+their results/ZIPs unchanged; earlier local qualified-state prerequisites are
+also required. No restart is normally needed: yc_ modules have unique names.
+If an origin/hash/state/solver gate fails, stop and send the report; do not bypass.
+
+3. EXACT FROZEN DESIGN (plan.json)
+
+32 no-load linear lossy Yzn5 profiles = 8 corners x 2 ratings x 2 frequencies.
+Ratings: 160/250 kVA, 20/.4 kV. Frequencies: 50/60 Hz. Clock 5; limb selector 3.
+Eight rows use independent binary A,B,C and these source-bound endpoints:
+  A: copper loss P_k
+  B: R0/R1 ratio (.45 or .54)
+  C: X0/X1 ratio (.07 or .11)
+  D=A xor B: iron loss P_l
+  E=A xor C: excitation I_l
+  F=B xor C: short-circuit voltage u_k
+0=min and 1=max from the pinned author source, not measured/fitted outputs.
+All eight A/B/C triples are tested. Every pair of coded factors occurs at all
+four endpoint combinations. This is a strength-two selected-corner design,
+NOT the full five/six-variable Cartesian set or interaction identification.
+
+Source values:
+  160 kVA: u_k=4% fixed; P_k=2.35/3.10 kW; P_l=.375/.460 kW; I_l=1.1/1.7%.
+  250 kVA: u_k=4/6%; P_k=2.75/4.20 kW; P_l=.425/.650 kW; I_l=1.1/1.7%.
+R1=P_k/(1000*Sn); X1=sqrt((u_k/100)^2-R1^2), Sn in MVA.
+R0=(R0/R1)*R1, X0=(X0/X1)*X1. HV magnetizing ratio=6.5 at baseline.
+Nonphysical combinations are rejected offline; acceptance is not weakened.
+
+For every profile: lossless baseline, then the same six lossy scenarios:
+baseline, source-X0 x4, HV magnetizing ratios 3 and 10, LV neutral R and X.
+All source-only controls, full no-load T-circuit gates before each fault,
+independent sequence fault references and conditioned increments are retained.
+An independent phase-domain Ohm-network/nodal solver checks the analytical
+references offline at every new declared corner, rather than fitting PF results.
+
+Counts: 32 mappings, 32 source controls, 224 fault pairs, 480 ComLdf and 480
+ComShc = 960 explicit commands, 128 conditioned increments and 192 decoupling
+checks. There are 448 full no-load gates within the fault pairs, plus source
+controls. Watch YZN_CORNER_MAPPING_PROGRESS 1/32..32/32 and YZN_CORNER_PROGRESS
+1/32..32/32, ending at 960/960 commands. This is larger than the previous batch;
+no fixed completion-time promise is made. Do not forcibly close PowerFactory
+while progress/calculation messages continue.
+
+4. UNCHANGED NUMERICAL AND SAFETY RULES
+
+Only owned temporary ComLdf HV/MV/LV bus-error controls use .0001 kVA (or a
+stricter native default). Native units/metadata/readbacks are checked before
+each command. Model equations remain .1% READ-ONLY, never written.
+All original comparison tolerances remain unchanged, including LV no-load
+current absolute 1e-7 kA = .100 mA; no parameter fitting or result-based rescaling.
+Native errors, failed no-load gates, unknown channels, clamped settings or lost
+isolation stop the run; comparisons are not silently discarded.
+
+Existing equipment inputs stay read-only. Only short-named verified new types,
+a temporary network and temporary study case are created. Original project,
+case/scenario/physical-grid set is restored and owned objects cleaned. Existing
+equipment/inventory is compared before/after. Unverified new identities are
+retained for review and reported, never automatically adopted/deleted.
+Old native result caches may be invalidated; they are not claimed preserved.
+
+5. OUTPUTS - RETURN FOR REVIEW, DO NOT ARCHIVE YET
+
+The script prints YZN_CORNER_BATCH_RESULT_FILE and YZN_CORNER_BATCH_SCRIPTS_ZIP.
+Both use unique names under this new folder/results. JSON contains the full
+frozen plan, factor bits and source provenance, references/equations, native
+version, prior result gate, measurements and channel metadata, retained type/
+element/source/solver settings, command returns/timing, error history, complete
+recorded before/after inventories/state, creation/write audit and cleanup.
+Every new/frozen runtime input has before/after SHA-256; the exact scripts ZIP
+inventory and content are verified, and its own SHA-256 is recorded.
+
+Require ALL true: success, mapping_passed, diagnostic_completed, validation_passed,
+restored, cleanup_ok, strict_non_gui_recorded_state_unchanged, scripts_unchanged,
+previous_batch_unchanged. Require remaining_objects=[] and native_errors_new=[].
+actual_counts must equal planned_counts. Preserve full_recorded_state_unchanged
+separately; only the specifically qualified GUI tab identities are scoped out,
+never equipment/state changes. success alone does not certify comparisons.
+
+Return the final JSON, matching scripts ZIP and complete PowerFactory console.
+Preserve both scenario warnings and explicitly disclose any capture limits.
+Keep all raw artifacts untouched. If any safety or reference check fails, stop
+and return the outputs; do not delete objects or rerun automatically.
+No archiving, sanitization, Git operation or creator/default change follows.
+Even a pass certifies only these declared no-load linear corners, not continuous
+ranges, every cross-combination, loaded/unbalanced operation, additional ratings/
+voltages/vector groups, phasors, physical core/limbs, RMS/EMT or saturation.

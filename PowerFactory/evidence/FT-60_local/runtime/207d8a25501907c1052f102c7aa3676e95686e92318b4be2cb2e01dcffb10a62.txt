@@ -1,0 +1,319 @@
+"""Ordinary Python only: independent synthetic signals and owned-object fake API."""
+import copy
+import fnmatch
+import json
+import math
+import sys
+import types
+import unittest
+from unittest.mock import patch
+import local_table12_staged as probe
+import table12_reference as ref
+
+
+def independent_current(psi,c,mode):
+    # Log/exp knee derivation is algebraically distinct from curve.current.
+    if mode==0:return psi/c['xmlin_reference']
+    if mode==2:
+        k=c['ksat'];knee=(k+1)/k*c['psi0'];xm=c['xmlin_reference'];xa=c['xmair']
+        internal=knee*math.exp(-math.log((xm/xa-1)/(k+1))/k)
+        peak=knee/xm*(1+(knee/internal)**k)
+        x=abs(psi);i=x/xm*(1+(x/internal)**k) if x<=knee else peak+(x-knee)/xa
+        return math.copysign(i,psi)
+    # Search segments directly, not the runtime's bisect implementation.
+    x=abs(psi)/math.sqrt(2);ys,xs=c['satcur'],c['satflux'];i=len(xs)-2
+    for j in range(len(xs)-1):
+        if x<=xs[j+1]:i=j;break
+    return math.copysign(math.sqrt(2)*(ys[i]+(x-xs[i])*(ys[i+1]-ys[i])/(xs[i+1]-xs[i])),psi)
+
+
+def synthetic(c,mode,dt,voltage=1.6,omit_loss=False,wrong_base=False):
+    rows=[];omega=2*math.pi*c['frequency_hz'];gm=c['pfe']/(1000*c['sn'])
+    for i in range(round(ref.STOP/dt)+1):
+        t=i*dt;row=[t];common=.002*math.sin(3*omega*t)
+        for phase in range(3):
+            angle=omega*t+phase*2*math.pi/3;flux=math.sqrt(2)*voltage*math.sin(angle)
+            raw_voltage=math.sqrt(2)*voltage*math.cos(angle)+.006*math.cos(3*omega*t)
+            reactive=independent_current(flux,c,mode)
+            if wrong_base and mode==3:reactive=ref.table_current(flux,c['satcur'],c['satflux'])
+            row.extend([flux+common,reactive+(0 if omit_loss else gm*raw_voltage)])
+        rows.append(row)
+    return rows
+
+
+class Node:
+    def __init__(self,w,parent,cls,label):
+        self.w,self.parent,self.cls,self.label=w,parent,cls,label
+        self.values={};self.deleted=False;self.channels=[];self.trace=[];w.objects.append(self)
+        if cls=='TypTr2':
+            self.values=dict(nt2ph=3,strn=20.,frnom=60.,utrn_h=110.,utrn_l=20.,tr2cn_h='YN',tr2cn_l='D',nt2ag=11,
+                uktr=11.,pcutr=112.5,pfe=14.55,curmg=.422,r1pu=.00405,x1pu=.11,r0pu=.00405,x0pu=.11,itrmt=0,itrldf=0,iLimb=3,
+                iIntDelta=0,iHyster=0,it0mt=0,itapch=0,psi0=1.225,ksat=15,xmair=.15,itrdr=.5,itrdl=.5,nntap0=0,
+                satcur=[],satflux=[],iInterPol=1,smoothfac=10.)
+        if cls=='ComInc':self.values=dict(dtemt=50e-6,dtgrd=.01,p_ldf=None)
+        if cls=='ComLdf':self.values=dict(errlf=1.,allowedBusErrMv=1.,allowedBusErrLv=.01,erreq=.1)
+    def GetFullName(self):return probe.state_reader.PROJECT if self.cls=='IntPrj' else self.parent.GetFullName()+'\\'+self.label+'.'+self.cls
+    def GetClassName(self):return self.cls
+    def GetParent(self):return self.parent
+    def __dir__(self):return sorted(set(object.__dir__(self))|set(self.values))
+    def HasAttribute(self,key):return key=='loc_name' or key in self.values or (self.cls=='TypTr2' and key in ('xmlin','gm1'))
+    def GetContents(self,pattern,recursive=0):
+        return [o for o in self.w.objects if not o.deleted and o is not self and fnmatch.fnmatch(o.label+'.'+o.cls,pattern)
+            and (o.GetFullName().startswith(self.GetFullName()+'\\') if recursive else o.parent is self)]
+    def CreateObject(self,cls,label):self.w.creates+=1;return Node(self.w,self,cls,label)
+    def GetAttribute(self,key):
+        if key=='loc_name':return self.label
+        if key=='gm1':return self.values['pfe']/(1000*self.values['strn'])
+        if key=='xmlin':return 1/math.sqrt((self.values['curmg']/100)**2-self.GetAttribute('gm1')**2)
+        return self.values[key]
+    def SetAttribute(self,key,value):
+        if self in self.w.originals:raise AssertionError('Original input write')
+        if self.cls=='TypTr2' and key in ('satcur','satflux'):
+            self.w.table_write_modes.append(self.values['itrmt'])
+            if self.w.clamp_table:value=list(value[:-1])
+            if self.w.table_error:self.w.errors.append('injected table error')
+        self.values[key]=value
+        return 0
+    def WriteChangesToDb(self):return 0
+    def GetAttributeUnit(self,key):
+        if key.startswith(('c:psim_','c:im_')):return 'kA' if self.w.bad_channel else 'p.u.'
+        if not self.HasAttribute(key) and key not in ('snss','uknom'):raise AttributeError(key)
+        if key in ('strn','snss','snssmin'):return 'MVA'
+        if key in ('utrn_h','utrn_l','uknom'):return 'kV'
+        if key=='frnom':return 'Hz'
+        if key=='pfe':return 'kW'
+        if key in ('curmg','smoothfac'):return '%'
+        if key in ('errlf','allowedBusErrMv','allowedBusErrLv'):return 'kVA'
+        if key in ('xmlin','xmair','r1pu','x1pu','satcur','satflux'):return 'p.u.'
+        if key in ('dtemt','dtgrd'):return 's'
+        return ' '
+    def GetAttributeDescription(self,key):
+        if key.startswith('c:psim_'):return 'Magnetising Flux'
+        if key.startswith('c:im_'):return 'Magnetising Current'
+        if not self.HasAttribute(key):raise AttributeError(key)
+        if key=='dtemt':return 'Integration step size: Electromagnetic transients' if not self.w.missing_step else 'unverified'
+        if key=='dtgrd':return 'Electromechanical integration step size'
+        if key=='satcur':return 'Magnetising Reactance: Current (peak)'
+        if key=='satflux':return 'Magnetising Reactance: Flux (peak)'
+        if key=='iInterPol':return 'Magnetising Reactance: Interpolation:spline:piecewise linear'
+        if key in ('errlf','allowedBusErrMv','allowedBusErrLv'):
+            return 'Max. acceptable load flow error: Bus Equations ('+{'errlf':'HV','allowedBusErrMv':'MV','allowedBusErrLv':'LV'}[key]+')'
+        return 'Name' if key=='loc_name' else key
+    def GetAttributeType(self,key):
+        if key.startswith(('c:psim_','c:im_')):return 2
+        raise AttributeError(key)
+    def Activate(self):
+        if self.cls=='IntCase':
+            self.w.case=self;self.w.grids=[self.w.original_grid] if self is self.w.original_case else []
+            self.w.scenario=self.w.original_scenario if self is self.w.original_case else None
+        elif self.cls=='ElmNet':self.w.grids.append(self)
+        return 0
+    def Deactivate(self):
+        assert self.w.case is not self.w.original_case
+        self.w.grids.remove(self);return 0
+    def Delete(self):
+        if self in self.w.originals:raise AssertionError('Original deletion')
+        if self.w.fail_grid_delete and self.cls=='ElmNet':return 1
+        for o in [self]+self.GetContents('*',1):o.deleted=True
+        return 0
+    def Execute(self):
+        assert self.w.case is not self.w.original_case and self.w.grids!=[self.w.original_grid] and self.w.scenario is None
+        self.w.executions.append(self.cls)
+        if self.w.fail_execute:return 1
+        if self.cls!='ComSim':return 0
+        if self.w.fail_sim:return 1
+        grid=self.w.grids[0];tr=grid.GetContents('*.ElmTr2',1)[0];typ=tr.values['typ_id'];inc=self.parent.GetContents('*.ComInc')[0]
+        supply=grid.GetContents('*.ElmXnet',1)[0];mode=typ.values['itrmt'];hz=typ.values['frnom']
+        controls=ref.make_plan(probe.HERE)['controls']
+        c=next(c for c in controls if c['frequency_hz']==hz and math.isclose(c['psi0'],typ.values['psi0']))
+        observed_mode=0 if self.w.ignore_table and mode==3 else mode
+        inc.values['p_resvar'].trace=synthetic(c,observed_mode,inc.values['dtemt'],supply.values['usetp'])
+        if self.w.lose_isolation:self.w.grids.append(self.w.original_grid)
+        return 0
+    def AddVariable(self,tr,channel):self.channels.append(channel);return 0
+    def Clear(self):self.trace=[];return 0
+    def Load(self):return 0
+    def Release(self):return 0
+    def FindColumn(self,tr,channel):return self.channels.index(channel) if channel in self.channels else -1
+    def GetNumberOfRows(self):return len(self.trace)
+    def GetValue(self,i,col):return (0,self.trace[i][0 if col==-1 else col+1])
+
+
+class World:
+    def __init__(self):
+        self.objects=[];self.originals=[];self.creates=0;self.executions=[];self.table_write_modes=[];self.errors=['old retained error']
+        self.clamp_table=self.table_error=self.bad_channel=self.missing_step=self.fail_execute=self.fail_sim=self.fail_grid_delete=self.ignore_table=self.lose_isolation=False
+        self.project=Node(self,None,'IntPrj','test');model=Node(self,self.project,'IntPrjfolder','Network Model')
+        self.netdat=Node(self,model,'IntPrjfolder','Network Data');self.study=Node(self,self.project,'IntPrjfolder','Study Cases')
+        self.original_case=Node(self,self.study,'IntCase','Case 1');self.original_grid=Node(self,self.netdat,'ElmNet','Original')
+        self.original_grid.values['frnom']=50.
+        self.original_scenario=Node(self,self.project,'IntScenario','N');parent=self.project
+        for label in ('Library','Equipment Type Library','Transformer Types'):parent=Node(self,parent,'IntPrjfolder',label)
+        self.source=Node(self,parent,'TypTr2','EvEMTBench Test Type 110-20')
+        self.case=self.original_case;self.grids=[self.original_grid];self.scenario=self.original_scenario;self.originals=list(self.objects)
+    def GetActiveProject(self):return self.project
+    def GetActiveStudyCase(self):return self.case
+    def GetActiveScenario(self):return self.scenario
+    def GetProjectFolder(self,kind,create=0):
+        assert create==0
+        return {'study':self.study,'netdat':self.netdat}[kind]
+    def GetCalcRelevantObjects(self,pattern):return list(self.grids)
+    def ResetCalculation(self):assert self.case is not self.original_case;return 0
+    def GetOutputWindow(self):return types.SimpleNamespace(Flush=lambda:None,GetContent=lambda category:list(self.errors))
+    def PrintPlain(self,text):pass
+
+
+class Table12Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):cls.plan=ref.make_plan(probe.HERE)
+    def run_world(self,w):
+        def preflight(app,report):
+            before=probe.state_reader.snapshot(app);report['existing_before']=before;report['preflight_passed']=True;return before
+        pf=types.SimpleNamespace(OutputWindow=types.SimpleNamespace(MessageType=types.SimpleNamespace(Error=42)))
+        with patch.object(probe,'preflight',side_effect=preflight),patch.dict(sys.modules,{'powerfactory':pf}):return probe.run(w,lambda report:None)
+
+    def test_plan_is_frozen_and_has_32_emt_runs(self):
+        self.assertEqual(self.plan,json.loads((probe.HERE/'plan.json').read_text()))
+        self.assertEqual(self.plan['planned_counts']['total_emt_runs'],32)
+        self.assertEqual(self.plan['source']['blob'],'b3893c4d3161a1725464f0b6eddd63be3c468647')
+
+    def test_table_knots_oddness_and_last_segment_continuation(self):
+        c=self.plan['controls'][0]
+        for x,y in zip(c['satflux'],c['satcur']):self.assertAlmostEqual(ref.table_current(x,c['satcur'],c['satflux']),y)
+        for x in (.2,1.15,1.24,1.7):
+            self.assertAlmostEqual(ref.table_current(-x,c['satcur'],c['satflux']),-ref.table_current(x,c['satcur'],c['satflux']))
+        slope=(c['satcur'][-1]-c['satcur'][-2])/(c['satflux'][-1]-c['satflux'][-2])
+        self.assertAlmostEqual(ref.table_current(1.7,c['satcur'],c['satflux']),c['satcur'][-1]+.2*slope)
+
+    def test_table_is_scalar_recipe_not_rms_integral(self):
+        c=self.plan['controls'][0];xm=c['xmlin_reference']
+        self.assertEqual(c['satflux'][:2],[0.,1.11])
+        self.assertAlmostEqual(c['satcur'][1],1.11/xm)
+        rms=ref.curve.sinusoidal_rms(1.35,xm,c['xmair'],c['psi0'],2048)
+        self.assertNotAlmostEqual(rms,ref.curve.current(1.35,xm,c['xmair'],c['psi0']),places=4)
+
+    def test_polynomial_against_independent_log_exp_evaluator(self):
+        for c in self.plan['controls']:
+            for flux in (-3.,-1.3,0.,.9,1.25,2.4):self.assertAlmostEqual(ref.nonlinear(flux,c,2),independent_current(flux,c,2),places=11)
+
+    def test_peak_base_conversion_is_fixed_not_fitted(self):
+        c=self.plan['controls'][0];psi=math.sqrt(2)*1.3
+        self.assertAlmostEqual(ref.nonlinear(psi,c,3),math.sqrt(2)*ref.table_current(1.3,c['satcur'],c['satflux']))
+        self.assertNotAlmostEqual(ref.nonlinear(psi,c,3),ref.table_current(psi,c['satcur'],c['satflux']))
+
+    def test_reference_passes_all_modes_frequencies_and_steps(self):
+        for c in self.plan['controls'][::3]:
+            for mode in (0,2,3):
+                for dt in ref.STEPS:
+                    with self.subTest(id=c['id'],mode=mode,dt=dt):
+                        analysis=ref.analyze(synthetic(c,mode,dt),c,mode,dt)
+                        self.assertTrue(analysis['reference_passed'])
+                        self.assertEqual(analysis['saturation_exercised'],mode!=0)
+
+    def test_wrong_table_base_and_omitted_iron_loss_fail(self):
+        c=self.plan['controls'][0]
+        for changes in (dict(wrong_base=True),dict(omit_loss=True)):
+            self.assertFalse(ref.analyze(synthetic(c,3,ref.STEPS[0],**changes),c,3,ref.STEPS[0])['reference_passed'])
+
+    def test_incomplete_or_undersampled_trace_rejected(self):
+        c=self.plan['controls'][0];trace=synthetic(c,3,ref.STEPS[0])
+        for bad in (trace[:-3],trace[::2],trace[::-1]):
+            with self.assertRaises(ValueError):ref.analyze(bad,c,3,ref.STEPS[0])
+
+    def test_full_workflow_maps_before_calculating_and_preserves_originals(self):
+        w=World();report=self.run_world(w)
+        self.assertTrue(report['success'],report.get('error'))
+        self.assertTrue(report['mapping_passed'] and report['linear_controls_passed'] and report['validation_passed'])
+        self.assertEqual(report['actual_counts'],self.plan['planned_counts'])
+        self.assertEqual(len(report['rows']),32)
+        self.assertEqual(w.table_write_modes,[0]*12)
+        self.assertTrue(report['full_recorded_state_unchanged'] and report['strict_non_gui_recorded_state_unchanged'])
+        self.assertEqual(report['existing_before'],report['existing_after'])
+        self.assertTrue(report['cleanup_ok']);self.assertEqual(report['remaining_objects'],[])
+        self.assertEqual(report['native_errors_before'],['old retained error']);self.assertEqual(report['native_errors_new'],[])
+        json.dumps(report,allow_nan=False)
+
+    def test_mapping_clamp_or_native_error_blocks_all_calculations(self):
+        for flag in ('clamp_table','table_error'):
+            w=World();setattr(w,flag,True);r=self.run_world(w)
+            self.assertFalse(r['success'] or r['mapping_passed'])
+            self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_missing_step_metadata_blocks_emt_initialization(self):
+        w=World();w.missing_step=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_missing_result_channels_blocks_all_simulations(self):
+        w=World();w.bad_channel=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertNotIn('ComSim',w.executions);self.assertTrue(r['cleanup_ok'])
+
+    def test_calculation_failure_stops_and_cleans(self):
+        w=World();w.fail_execute=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(len(w.executions),1);self.assertTrue(r['cleanup_ok'])
+
+    def test_delete_failure_retains_referenced_type(self):
+        w=World();w.fail_sim=True;w.fail_grid_delete=True;r=self.run_world(w)
+        self.assertFalse(r['success'] or r['cleanup_ok'])
+        self.assertTrue(any(p.endswith('.TypTr2') for p in r['remaining_objects']))
+
+    def test_ignored_native_table_does_not_pass_nonlinear_gate(self):
+        w=World();w.ignore_table=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertTrue(r['linear_controls_passed']);self.assertTrue(r['cleanup_ok'])
+        self.assertIn('Independent EMT',r['error'])
+
+    def test_lost_isolation_stops_and_restores_context(self):
+        w=World();w.lose_isolation=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions.count('ComSim'),1);self.assertTrue(r['restored'] and r['cleanup_ok'])
+
+    def test_preflight_failure_creates_nothing(self):
+        w=World()
+        with patch.object(probe,'preflight',side_effect=RuntimeError('wrong state')):r=probe.run(w,lambda report:None)
+        self.assertFalse(r['success']);self.assertEqual(w.creates,0);self.assertEqual(w.executions,[])
+
+    def test_invalid_table_rejected_without_writes(self):
+        w=World();typ=w.source;c=copy.deepcopy(self.plan['controls'][0]);c['satflux'][4]=float('nan')
+        with self.assertRaises(ValueError):probe.table_write(typ,c,[],lambda:None)
+
+    def test_scoped_projection_keeps_equipment_changes_strict(self):
+        w=World();before=probe.state_reader.snapshot(w);after=copy.deepcopy(before)
+        row=next(r for r in after['objects'] if r['class_name']=='TypTr2');row['attributes']['pfe']['value']+=1
+        self.assertNotEqual(probe.projected(before),probe.projected(after))
+
+    def test_manifest_covers_all_fixed_inputs(self):
+        import hashlib
+        manifest=json.loads((probe.HERE/'manifest.json').read_text())
+        files={p.name for p in probe.HERE.iterdir() if p.is_file()}-{'manifest.json'}
+        self.assertEqual(set(manifest),files)
+        for filename,digest in manifest.items():self.assertEqual(hashlib.sha256((probe.HERE/filename).read_bytes()).hexdigest(),digest)
+
+    def test_real_preflight_matches_hash_verified_scoped_sp4_state(self):
+        prior=json.loads(probe.PREREQUISITES['SP4_run'][0].read_text())
+        state=prior['existing_after']['scoped_snapshot'];env=prior['local_preflight']['environment'];report={}
+        with patch.dict(sys.modules,{'powerfactory':types.SimpleNamespace()}), \
+             patch.object(probe.state_reader,'environment',return_value=env), \
+             patch.object(probe.state_reader,'snapshot',return_value=state):
+            self.assertEqual(probe.preflight(object(),report),state)
+        self.assertTrue(report['preflight_passed'])
+        self.assertFalse(report['prior_SP4_original_verdict']['success'])
+
+    def test_corrupted_prerequisite_gate_is_not_bypassed(self):
+        prerequisites=copy.deepcopy(probe.PREREQUISITES)
+        prerequisites['SP4_run']=(prerequisites['SP4_run'][0],'0'*64)
+        with patch.dict(sys.modules,{'powerfactory':types.SimpleNamespace()}),patch.object(probe,'PREREQUISITES',prerequisites):
+            with self.assertRaisesRegex(RuntimeError,'hash mismatch'):probe.preflight(object(),{})
+
+    def test_gui_exception_is_limited_to_known_identities(self):
+        w=World();before=probe.state_reader.snapshot(w);after=copy.deepcopy(before)
+        record=dict(path=probe.GUI_PARENT+r'\Docked Tab Group.SetTabgroup',parent=probe.GUI_PARENT,class_name='SetTabgroup',
+            attributes={'loc_name':dict(available=True,value='Docked Tab Group',unit=' ',description='Name')})
+        after['objects'].append(record);after['object_count']+=1;after['class_counts']['SetTabgroup']=1
+        self.assertEqual(probe.projected(before),probe.projected(after))
+        record['path']=probe.GUI_PARENT+r'\Unknown.SetTabgroup';record['attributes']['loc_name']['value']='Unknown'
+        self.assertNotEqual(probe.projected(before),probe.projected(after))
+
+    def test_refinement_requires_both_declared_steps(self):
+        c=self.plan['controls'][0]
+        with self.assertRaisesRegex(ValueError,'refinement'):ref.refinement([dict(control=c,mode=3,voltage_pu=1.6,dt_s=ref.STEPS[0])])
+
+
+if __name__=='__main__':unittest.main()

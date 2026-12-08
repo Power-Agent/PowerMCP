@@ -1,0 +1,140 @@
+"""ComPython: delete ONLY the one hash-pinned, unchanged, unused failed-run type."""
+import json
+import sys
+import uuid
+from datetime import datetime,timezone
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import yz2_support as support
+
+FAILED=HERE.parent/'yzn_lossy_20261207/results/YZN_LOSSY_20261207T210353Z_ad44f9b8.json'
+FAILED_SHA='10a865473dcb900910927d58b2f5e6efed5590966acd4cb8ab470137438604f2'
+PARENT=support.state_reader.PROJECT+r'\Library.IntPrjfolder\Equipment Type Library.IntPrjfolder\Transformer Types.IntPrjfolder'
+TARGET=PARENT+r'\MCP Yzn Lossy ad27d3aa Yzn5_lossy_0.16_5.TypTr2'
+REQUESTED=PARENT+r'\MCP Yzn Lossy ad27d3aa Yzn5_lossy_0.16_50_low.TypTr2'
+
+
+def load_failure():
+    if support.sha(FAILED)!=FAILED_SHA:raise RuntimeError('Original failed JSON hash mismatch; no deletion allowed')
+    d=json.loads(FAILED.read_text(encoding='utf-8-sig'))
+    if not (d['success'] is False and d['mapping_passed'] is False and d['phase']=='mapping'
+        and d['execution_log']==[] and d['mapping_rows']==[] and d['owned_root_paths']==[REQUESTED]
+        and d['all_inventory_changes']==dict(added=[TARGET],removed=[],changed=[])):
+        raise RuntimeError('Failed-run provenance/inventory does not match the one approved leftover')
+    before={r['path']:r for r in d['existing_before']['objects']};after={r['path']:r for r in d['existing_after']['objects']}
+    if TARGET in before or set(after)-set(before)!={TARGET} or set(before)-set(after) or any(before[k]!=after[k] for k in before):
+        raise RuntimeError('Recorded ownership proof differs; no deletion allowed')
+    record=after[TARGET]
+    if record['class_name']!='TypTr2' or record['parent']!=PARENT:raise RuntimeError('Recorded target class/parent differs')
+    return d,record
+
+
+def reverse_references(target,project):
+    # Fail closed if either native reference API is unavailable or ambiguous.
+    has=target.HasReferences()
+    if not isinstance(has,(int,bool)):raise RuntimeError('Unknown native HasReferences return shape')
+    refs=target.GetReferences('*',1,1)
+    if not isinstance(refs,(list,tuple)) or not all(hasattr(o,'GetFullName') for o in refs):
+        raise RuntimeError('Unknown native GetReferences return shape')
+    paths=sorted(support.name(o) for o in refs)
+    local=[]
+    for obj in project.GetContents('*',1) or []:
+        if obj.HasAttribute('typ_id') and support.name(obj.GetAttribute('typ_id'))==TARGET:local.append(support.name(obj))
+    return dict(native_has_references=int(has),native_reference_paths=paths,
+        query=dict(filter='*',include_subsets=1,include_hidden_objects=1),project_typ_id_users=sorted(local),
+        unused=(has==0 and not paths and not local))
+
+
+def run(app,save):
+    report=dict(success=False,mode='Delete only the exact approved unchanged unused leftover, otherwise stop',
+        target=TARGET,deletion_performed=False,delete_calls=0,calculations_run=False,
+        equipment_input_writes_performed=False,activation_performed=False,defaults_changed=False,creator_support_changed=False,
+        failed_json_sha256=FAILED_SHA,failed_json_preserved=False,
+        original_cleanup_flag_not_overwritten=True,
+        correction='Original cleanup_ok=true/remaining_objects=[] omitted the shortened new type; those raw fields remain unchanged and are not accepted as proof of cleanup')
+    before=None;guard=None
+    try:
+        d,record=load_failure()
+        report['original_failed_verdict']={k:d.get(k) for k in ('success','validation_passed','cleanup_ok','remaining_objects','full_recorded_state_unchanged')}
+        if support.name(app.GetActiveProject())!=support.state_reader.PROJECT or support.name(app.GetActiveStudyCase())!=support.state_reader.CASE:
+            raise RuntimeError('Keep existing <user>/test -> Case 1 active; cleanup never activates anything')
+        import powerfactory
+        env=support.state_reader.environment(app,powerfactory);report['environment']=env
+        binary=env.get('powerfactory_binary',{})
+        if not (env.get('version_verified') and binary.get('verified') and binary.get('file_version_numbers')==[26,0,6,0]
+            and binary.get('product_version_numbers')==[26,0,6,26035] and any(s.get('FileDescription')=='PowerFactory 2026 SP4 (x64)' for s in binary.get('strings',[]))
+            and Path(env.get('host_process_image','')).name.casefold()=='powerfactory.exe'):
+            raise RuntimeError('Expected interactive qualified SP4 build')
+        before=support.state_reader.snapshot(app);report['before']=before
+        rows={r['path']:r for r in before['objects']};project=app.GetActiveProject()
+        guard=support.error_guard(app,report);guard()
+        if TARGET not in rows:
+            if support.projected(before)!=support.projected(d['existing_before']):raise RuntimeError('Target absent but other recorded state differs; do not assume recovery')
+            report.update(already_absent=True,preflight_passed=True)
+        else:
+            if rows[TARGET]!=record or support.projected(before)!=support.projected(d['existing_after']):
+                raise RuntimeError('Target or another recorded input/inventory changed since failure; no deletion')
+            matches=[o for o in project.GetContents('*.TypTr2',1) or [] if support.name(o)==TARGET]
+            if len(matches)!=1:raise RuntimeError('Exact target absent/ambiguous; no substitution')
+            target=matches[0]
+            if target.GetClassName()!='TypTr2' or support.name(target.GetParent())!=PARENT:raise RuntimeError('Live target class/parent mismatch')
+            if target.GetContents('*',1):raise RuntimeError('Target has children not covered by approval; no deletion')
+            report['reference_check']=reverse_references(target,project)
+            if not report['reference_check']['unused']:raise RuntimeError('Target has native/project references; retain it')
+            report['preflight_passed']=True;save(report)
+            # Recheck recorded state and references immediately before the sole delete.
+            fresh=support.state_reader.snapshot(app)
+            if support.projected(fresh)!=support.projected(before):raise RuntimeError('Concurrent recorded-state change; no deletion')
+            report['final_reference_check']=reverse_references(target,project)
+            if not report['final_reference_check']['unused']:raise RuntimeError('Target acquired a reference; retain it')
+            guard()
+            if support.name(target)!=TARGET or target.GetClassName()!='TypTr2' or support.name(target.GetParent())!=PARENT:
+                raise RuntimeError('Target identity changed; no deletion')
+            report['delete_calls']=1
+            code=target.Delete();report['native_delete_return']=code
+            if code not in (0,None):raise RuntimeError('Exact target Delete failed: '+str(code))
+            report['deletion_performed']=True;guard()
+        after=support.state_reader.snapshot(app);report['after']=after
+        a={r['path']:r for r in before['objects']};b={r['path']:r for r in after['objects']}
+        report['inventory_changes']=dict(added=sorted(b.keys()-a.keys()),removed=sorted(a.keys()-b.keys()),changed=sorted(k for k in a.keys()&b.keys() if a[k]!=b[k]))
+        report['target_absent']=TARGET not in b
+        report['qualified_recorded_state_restored']=support.projected(after)==support.projected(d['existing_before'])
+        report['only_approved_non_gui_removal']=all(p in support.GUI_PATHS for p in report['inventory_changes']['added']) and all(p==TARGET or p in support.GUI_PATHS for p in report['inventory_changes']['removed']) and not report['inventory_changes']['changed']
+        report['success']=bool(report['target_absent'] and report['qualified_recorded_state_restored'] and report['only_approved_non_gui_removal'])
+    except Exception as exc:report['error']=str(exc)
+    finally:
+        if before is not None and 'after' not in report:
+            try:report['after']=support.state_reader.snapshot(app)
+            except Exception as exc:report['after_read_error']=str(exc)
+        if 'after' in report:report['target_absent']=TARGET not in {r['path'] for r in report['after']['objects']}
+        if guard is not None:
+            try:guard()
+            except Exception as exc:report.update(success=False,native_final_error_check=str(exc))
+        try:report['failed_json_preserved']=support.sha(FAILED)==FAILED_SHA
+        except Exception as exc:report['failed_json_read_error']=str(exc)
+        report['success']=report['success'] and report['failed_json_preserved']
+        save(report)
+    return report
+
+
+def main():
+    import powerfactory
+    manifest=json.loads((HERE/'manifest.json').read_text())
+    for filename,digest in manifest.items():
+        if support.sha(HERE/filename)!=digest:raise RuntimeError('Fixed bundle hash mismatch: '+filename)
+    app=powerfactory.GetApplication()
+    if app is None:raise RuntimeError('Run in the existing interactive PowerFactory session')
+    folder=HERE/'results';folder.mkdir(exist_ok=True)
+    output=folder/('YZN_EXACT_LEFTOVER_CLEANUP_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]+'.json')
+    with output.open('x',encoding='utf-8') as stream:stream.write('{"success":false,"status":"Started, incomplete"}\n')
+    def save(report):support.checkpoint(output,dict(report,script_sha256_before=manifest,private_raw_capture=True,repository_archiving_deferred=True))
+    report=run(app,save)
+    report['script_sha256_after']={filename:support.sha(HERE/filename) for filename in manifest}
+    report['scripts_unchanged']=manifest==report['script_sha256_after']
+    report['success']=report['success'] and report['scripts_unchanged'];save(report)
+    app.PrintPlain('YZN_EXACT_LEFTOVER_CLEANUP_RESULT_FILE: '+str(output))
+    app.PrintPlain(json.dumps({k:report.get(k) for k in ('success','deletion_performed','already_absent','delete_calls','target_absent','qualified_recorded_state_restored','failed_json_preserved','error')}))
+
+
+if __name__=='__main__':main()

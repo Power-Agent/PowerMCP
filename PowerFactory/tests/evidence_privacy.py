@@ -24,6 +24,8 @@ def unredacted_identities(data):
                 share = match.group(2).casefold()
                 if value.endswith(('.intuser', '.intprjfolder')):
                     continue  # Native object paths/fragments are not UNC hosts.
+                if value == 'lib.intlibrary' and share == 'dynamics':
+                    continue  # Exact global native library root, not a network host.
                 if value in ('<lab-host>', '<host>') or (value == '<user>' and share.endswith('.intprj')):
                     continue
             elif value == '<user>':

@@ -1,0 +1,115 @@
+BOUNDED LOADED LINEAR YZN - LOCAL SP4 PC - ARCHIVING DEFERRED
+
+New bundle; earlier scripts, successes, failures and raw artifacts stay unchanged.
+Only balanced steady-state voltage magnitudes, signed terminal P/Q, current
+magnitudes, losses and voltage regulation are tested. No loaded faults, winding
+phasor/clock-angle, unbalanced, RMS/EMT or saturation certification is included.
+
+1. OFFLINE TESTS - ORDINARY POWERSHELL OR VS CODE POWERSHELL, NOT COMPYTHON
+
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_loaded_20261207'
+    $python = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\work\ci-fix-venv\Scripts\python.exe'
+    & $python -B -m unittest test_yzn_loaded_batch -v
+    if ($LASTEXITCODE -ne 0) { throw 'Loaded tests failed. Do not run PowerFactory.' }
+}
+
+Expected: 15 tests, OK. Fake-native tests are not native validation.
+
+2. EXISTING INTERACTIVE POWERFACTORY SESSION
+
+Stop only powerFactoryUnified if running. Save unrelated work.
+Keep \<user>.IntUser\test.IntPrj -> Study Cases -> Case 1 active.
+Do not alter grids/scenario N, existing equipment, types or command settings.
+Do not clear native error history, import projects or manually delete objects.
+The preceding corner batch restored/cleaned successfully; do NOT rerun cleanup.
+
+Reuse Local Read-Only Check. Set External Script to:
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_loaded_20261207\local_yzn_loaded_batch.py
+Keep Interface Version 2. Execute ONCE. Never run yl_core.py, yl_reference.py
+or test_*.py directly in ComPython. No restart is normally required; yl_ module
+names are new. A cache-origin/hash/state mismatch must stop, never be bypassed.
+
+Keep sibling yzn_lossy_short_20261207 and yzn_corners_20261207, their manifests,
+results/ZIPs and earlier qualified-state prerequisites unchanged. The successful
+960-command corner result and ZIP are pinned before new creation. Its validation
+does not imply this loaded test passes. Do not run other operations meanwhile.
+
+3. FROZEN LOADED PLAN (plan.json)
+
+The same 32 source-bound corner profiles: Yzn5, 160/250 kVA, 20/.4 kV, 50/60 Hz,
+same selected endpoints of P_k, P_l, excitation, R0/R1, X0/X1 and source u_k.
+Both directions are tested: HV-fed with LV load; LV-fed with HV load.
+Each direction uses loading 0, .25, .75 pu of rated apparent power, power factor
+.95 lagging. For loading L: P=L*Sn*.95 MW, Q=L*Sn*sqrt(1-.95^2) Mvar.
+Source TERMINAL voltage is 1 pu, fixed tap, half leakage splits and unchanged
+linear shunt/loss inputs. The unused supply and load are explicitly out of service.
+Fresh loads must have native PQ input mode, no load type, scale=1, and verified
+MW/Mvar input units. An unexpected mode is recorded and stops before calculation;
+no guessed enumeration/model change is used to bypass it.
+
+192 balanced ComLdf executions = 32 profiles x 2 supply directions x 3 loadings.
+There are 32 mappings, 192 result rows and 128 loaded voltage-regulation checks.
+No ComShc, ComInc or ComSim is created/executed (the preexisting Complete-method
+template may only be read as part of retained prerequisites).
+Watch YZN_LOADED_MAPPING_PROGRESS 1/32..32/32 and YZN_LOADED_PROGRESS 1/32..32/32,
+ending at 192/192 load flows. Full JSON checkpoints/native output also take time;
+no fixed completion-time promise is made. Do not force-close an advancing run.
+
+4. REFERENCES AND UNCHANGED NUMERICAL RULES
+
+The frozen independent constant-PQ T-circuit computes voltage/current magnitudes,
+signed terminal powers (positive into transformer) and losses from DECLARED
+inputs, not native measured voltages. It uses a Thevenin reduction and verifies
+KVL and copper/iron/reactive power balance. All 192 references are independently
+cross-checked offline by a separate iterative two-node nodal circuit solver.
+Receiving-terminal P/Q are negative demand in transformer sign convention.
+Voltage regulation is receiving no-load magnitude minus loaded magnitude in pu.
+No phase-angle/vector-group rotation claim follows from these magnitude checks.
+
+Temporary HV/MV/LV solver bus controls remain .0001 kVA, or stricter native
+defaults. Model-equation control erreq remains .1% READ-ONLY, never written.
+Solver metadata/units/readbacks and model invariance are checked before every
+solve. Existing model/default/creator settings are not changed.
+Acceptance is unchanged from the passed no-load/T-circuit tests:
+  Voltage: relative 1e-5 and absolute 1e-5 pu.
+  Current: relative .005 and absolute 1e-7 kA (zero-current limit .100 mA).
+  Active/reactive powers and losses: relative .005, absolute 2e-6 MW/Mvar.
+  Voltage-regulation difference: same voltage relative/absolute 1e-5 thresholds.
+No tolerance relaxation, parameter fitting or result-based phase/base adjustment.
+Any failed reference/regulation check stops; native errors or isolation failures
+also stop and trigger restoration/owned cleanup. Preserve failed outputs.
+
+5. EQUIPMENT SAFETY AND OUTPUTS
+
+All existing equipment inputs remain read-only. Only short-named verified new
+types, a temporary case/network, transformer, two alternating supplies and two
+loads are created. Only these owned objects are written/deleted. The original
+project/case/scenario/physical-grid set is restored and recorded input/inventory
+snapshots compared. Unverified creations are retained/reported, never adopted.
+Old calculation-result caches can be invalidated; they are not claimed preserved.
+
+The script prints YZN_LOADED_BATCH_RESULT_FILE and YZN_LOADED_BATCH_SCRIPTS_ZIP.
+Unique outputs go into this new folder/results. JSON includes the native version,
+pinned prior corner proof, complete plan and reference details, input/channel
+metadata, each signed measurement/check, load/supply/type readbacks, solver/model
+metadata, command return/timing, before/after recorded state/inventory, creation/
+write audit, native errors and restoration/cleanup. It records SHA-256 of every
+new/frozen runtime input before/after; ZIP contents/inventory are hash-verified
+and the ZIP's own SHA-256 is saved.
+
+Require ALL true: success, mapping_passed, diagnostic_completed, validation_passed,
+restored, cleanup_ok, strict_non_gui_recorded_state_unchanged, scripts_unchanged,
+previous_batch_unchanged. Require remaining_objects=[] and native_errors_new=[].
+actual_counts must equal planned_counts. Preserve full_recorded_state_unchanged
+separately; only previously qualified exact GUI tab identities are scoped out,
+never equipment or other state changes. success alone does not certify comparisons.
+
+Return the final JSON, matching scripts ZIP and complete PowerFactory console,
+including both scenario warnings and any capture gaps. Keep private raw artifacts
+untouched. No archiving, sanitization, Git operation or creator/default promotion.
+If any check fails, stop and send outputs; do not delete objects or retry blindly.
+Even a pass certifies only these declared balanced loaded linear cases; continuous
+loading ranges, other power factors, faults/unbalance, phasors, thermal sizing,
+physical core/limbs, saturation and RMS/EMT remain unsupported.

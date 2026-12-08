@@ -1,0 +1,83 @@
+LOSSY YZN SHORT-NAME FIX - LOCAL PC ONLY - 2026-12-07
+
+The original yzn_lossy_20261207 folder, scripts and failed JSON are untouched.
+The failed JSON's cleanup_ok=true and remaining_objects=[] were misleading:
+the 45-character requested type label was shortened to 40 characters and was
+not included in requested-name cleanup. The failed verdict remains preserved.
+Its SHA-256 is 10a865473dcb900910927d58b2f5e6efed5590966acd4cb8ab470137438604f2.
+
+New temporary labels are ASCII, at most 32 characters, independent of case IDs.
+Only exact newly created identities become owned. Unverified identities are
+never written/deleted automatically; all new non-GUI objects are accounted for.
+cleanup_ok now also requires restored strict recorded equipment/state.
+The scientific plan, independent references and acceptance tolerances are unchanged.
+Defaults/creator support remain unchanged. No new configurations are supported.
+
+1. OFFLINE TESTS - VS CODE POWERSHELL OR ORDINARY POWERSHELL, NOT COMPYTHON
+
+Run this entire block. It performs no PowerFactory operations:
+
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_lossy_short_20261207'
+    $python = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\work\ci-fix-venv\Scripts\python.exe'
+    & $python -B -m unittest test_yzn_lossy test_yzn_cleanup -v
+    if ($LASTEXITCODE -ne 0) { throw 'Offline tests failed. Do not clean up or rerun.' }
+}
+
+Expected: 48 tests, OK. Fake-native tests are not native validation.
+
+2. CLEANUP FIRST - ONLY THE APPROVED UNUSED TYPE
+
+Stop only powerFactoryUnified if it is running. Do not run any other diagnostic.
+Keep the existing interactive PowerFactory 2026 SP4 session at:
+  Project: \<user>.IntUser\test.IntPrj
+  Case: \<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\Case 1.IntCase
+Keep the grids, scenario and existing equipment as they were. Save unrelated
+work. Do not enable anything, alter parameters, clear native errors, or delete
+objects manually. Do not create a new ComPython object: reuse Local Read-Only Check.
+
+Set its External Script to:
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_lossy_short_20261207\local_yzn_leftover_cleanup.py
+Use Interface Version 2. Execute ONCE.
+
+The sole approved deletion target is:
+\<user>.IntUser\test.IntPrj\Library.IntPrjfolder\Equipment Type Library.IntPrjfolder\Transformer Types.IntPrjfolder\MCP Yzn Lossy ad27d3aa Yzn5_lossy_0.16_5.TypTr2
+
+The script pins the failed JSON, checks the exact target's recorded attributes,
+all other recorded state, native references including hidden/subset references,
+project typ_id references and absence of children. It repeats state/reference
+checks before deleting. Any mismatch or unavailable reference API STOPS it.
+No substitution, broad unused-type deletion, activation or calculation is used.
+If the type is already absent, it accepts that only if recorded state is restored.
+
+Find the printed YZN_EXACT_LEFTOVER_CLEANUP_RESULT_FILE in this folder's results.
+Require ALL of these true in its final JSON:
+  success, target_absent, qualified_recorded_state_restored,
+  failed_json_preserved, scripts_unchanged
+delete_calls must be 1 (or 0 with already_absent=true).
+If any check fails: STOP and return this cleanup JSON and console. Do not force
+deletion or run validation. The script does not delete any other object.
+
+3. RERUN ONLY AFTER SUCCESSFUL CLEANUP
+
+In the SAME existing ComPython object, change only External Script to:
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_lossy_short_20261207\local_yzn_lossy_check.py
+Keep Interface Version 2. Execute ONCE. Never run test_*.py in PowerFactory.
+The new yz2_ helper names isolate this version from the old cached modules.
+If it explicitly reports a cached-helper mismatch, stop and return the report;
+do not bypass the origin check.
+
+This reruns the same 12-sample isolated lossy Yzn plan, 400 calculation commands
+(200 load flows and 200 short-circuit calculations), no EMT/RMS simulation.
+The temporary types/network/study case are the only created equipment; the
+original project equipment is not modified. The script verifies recorded state
+and inventory after restoration/cleanup. Do not edit/run other scripts meanwhile.
+
+Return the new validation JSON and cleanup JSON plus the complete console output,
+including both scenario warnings and any capture limits. Keep the original
+failed JSON unchanged. New outputs use unique names in this new folder/results.
+Require success, mapping_passed, diagnostic_completed, validation_passed,
+restored, cleanup_ok, strict_non_gui_recorded_state_unchanged, scripts_unchanged
+and remaining_objects=[] before treating this bounded diagnostic as validated.
+No archiving, commit/push, creator/default changes or broader support is included.

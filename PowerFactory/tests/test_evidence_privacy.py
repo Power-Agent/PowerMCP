@@ -13,6 +13,7 @@ class EvidencePrivacyTest(unittest.TestCase):
                    r'\\<host>\share\results', 'https://github.com/example/project',
                    r're.sub(pattern, r"\g<1><user>.IntUser", value)',
                    r'\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder',
+                   r'\\Lib.IntLibrary\\Dynamics\\model.BlkDef',
                    r'\\u0027DataObject\\u0027 object has no attribute \\u0027outserv\\u0027']
         for sample in samples:
             self.assertEqual(unredacted_identities(sample), [])
@@ -46,6 +47,11 @@ class EvidencePrivacyTest(unittest.TestCase):
                        r'\\<fixture-host-17>\share\results'):
             self.assertTrue(unredacted_identities(sample))
 
+    def test_native_library_exception_does_not_allow_arbitrary_hosts(self):
+        for sample in (r'\\fixture-host-17.IntLibrary\Dynamics\results',
+                       r'\\Lib.IntLibrary\private-share\results'):
+            self.assertTrue(unredacted_identities(sample))
+
     def test_failure_messages_do_not_republish_the_identity(self):
         with self.assertRaises(AssertionError) as error:
             assert_sanitized_evidence(self, r'C:\Users\fixture-account-17\results')
@@ -55,7 +61,7 @@ class EvidencePrivacyTest(unittest.TestCase):
     def test_current_transformer_evidence_corpus_remains_redacted(self):
         evidence = Path(__file__).resolve().parents[1] / 'evidence'
         files = set()
-        for number in range(40, 56):
+        for number in range(40, 61):
             files.update(p for p in evidence.glob(f'FT-{number}*') if p.is_file())
             for folder in evidence.glob(f'FT-{number}*'):
                 if folder.is_dir():

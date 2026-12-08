@@ -1,0 +1,224 @@
+"""Offline, run-specific assessment. Never imports PowerFactory or rewrites evidence."""
+import hashlib
+import json
+import math
+import re
+import uuid
+import zipfile
+from collections import Counter
+from datetime import datetime,timezone
+from pathlib import Path
+import fault_reference
+import linear_reference
+
+HERE=Path(__file__).resolve().parent
+STEM='SP4_QUALIFICATION_20261207T194943Z_592a305b'
+RAW_HASHES={STEM+'.json':'ee929c9aa4d71c250239a8b3132a3b7d1911bd12e2e4fbea6ab77f293f64874b',
+ STEM+'_scripts.zip':'202848270bc79fd3562e6ce14f9df95b0ccbdbd11e87defdeacdbd2e2511a2bd',
+ 'SP4_console_pasted_capture.txt':'8f42c133af09d21c2705c4bc8447ee35362732ad03d9d3f3b58eba77a5301988'}
+PROJECT=r'\<user>.IntUser\test.IntPrj'
+CASE=PROJECT+r'\Study Cases.IntPrjfolder\Case 1.IntCase'
+GUI_PARENT=CASE+r'\Graphics Board.SetDesktop'
+REMOVED={GUI_PARENT+'\\'+name+'.SetTabgroup' for name in ('Docked Tab Group (1)','Floating Tab Group (1)')}
+ADDED={GUI_PARENT+r'\Docked Tab Group.SetTabgroup'}
+TOLERANCES=dict(voltage=dict(relative=1e-5,absolute=1e-5),
+ current=dict(relative=.005,absolute=1e-7),power=dict(relative=.005,absolute=2e-6))
+COUNTS=dict(types=6,source_control_rows=40,fault_pairs=40,load_flow_executions=120,
+ short_circuit_executions=120,total_executions=240,loss_differential_checks=20)
+WARNING='warn - The operation scenario data is incomplete (see operation scenario report for details).'
+
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def close(actual,expected,relative,absolute):
+    return all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) for v in (actual,expected)) and math.isclose(actual,expected,rel_tol=relative,abs_tol=absolute)
+
+
+def snapshot_index(snapshot):
+    rows=snapshot['objects'];index={r['path']:r for r in rows}
+    if len(index)!=len(rows) or snapshot['object_count']!=len(rows):raise ValueError('Inventory count/identity mismatch')
+    if snapshot['class_counts']!=dict(Counter(r['class_name'] for r in rows)):raise ValueError('Class-count mismatch')
+    if snapshot['attribute_read_errors']:raise ValueError('Recorded-state read errors')
+    return index
+
+
+def scoped_state(before,after):
+    a,b=before['scoped_snapshot'],after['scoped_snapshot']
+    aa,bb=snapshot_index(a),snapshot_index(b)
+    added=sorted(bb.keys()-aa.keys());removed=sorted(aa.keys()-bb.keys())
+    changed=sorted(k for k in aa.keys()&bb.keys() if aa[k]!=bb[k])
+    gui=[aa[k] for k in removed]+[bb[k] for k in added]
+    def layout_record(r):
+        label=r['path'].rsplit('\\',1)[-1].removesuffix('.SetTabgroup')
+        return (set(r)=={'path','class_name','parent','attributes'} and r['class_name']=='SetTabgroup'
+            and r['parent']==GUI_PARENT and set(r['attributes'])=={'loc_name'}
+            and r['attributes']['loc_name']==dict(available=True,value=label,unit=' ',description='Name'))
+    allowed=set(added)==ADDED and set(removed)==REMOVED and all(layout_record(r) for r in gui)
+    metadata={k for k in a.keys()|b.keys() if k not in ('objects','object_count','class_counts')}
+    same_context=all(a.get(k)==b.get(k) for k in metadata)
+    same_wrapper={k:v for k,v in before.items() if k!='scoped_snapshot'}=={k:v for k,v in after.items() if k!='scoped_snapshot'}
+    strict=allowed and not changed and same_context and same_wrapper
+    return dict(strict_non_gui_recorded_state_unchanged=strict,only_exact_observed_gui_inventory_changes=allowed,
+        added=added,removed=removed,changed_surviving_objects=changed,
+        gui_records=gui,before_object_count=len(aa),after_object_count=len(bb),
+        all_snapshot_context_equal=same_context,outer_context_equal=same_wrapper,
+        exception='Only these exact three Case 1 Graphics Board SetTabgroup identities; no other GUI or equipment exclusion')
+
+
+def channel_checks(channels):
+    return bool(channels) and all(c.get('unit')==c['expected_unit'] and math.isfinite(c['value']) and not c.get('error') for c in channels)
+
+
+def accuracy_checks(readbacks):
+    keys={'HV':'errlf','MV':'allowedBusErrMv','LV':'allowedBusErrLv'}
+    return set(readbacks)==set(keys) and all(r['attribute']==keys[level] and r['unit']=='kVA'
+        and 0<r['value']<=.001*(1+1e-6) for level,r in readbacks.items())
+
+
+def electrical_checks(d,plan):
+    checks={};cases=d['cases']
+    checks['frozen_plan_and_unchanged_tolerances']=d['plan']==plan and d['tolerances']==TOLERANCES and plan['no_load_acceptance']==TOLERANCES and plan['planned_counts']==COUNTS
+    checks['case_control_sequence']=len(cases)==6 and [c['control'] for c in cases]==plan['controls']
+    checks['fault_acceptance_unchanged']=plan['fault_acceptance']['relative']==.005 and plan['fault_acceptance']['absolute_ka']==1e-5
+    checks['increment_acceptance_unchanged']=plan['differential_acceptance']['relative']==.02 and plan['differential_acceptance']['absolute_ka']==1e-7 and plan['differential_acceptance']['conditioning_multiple']==10.
+    source_count=fault_count=diff_count=no_load_count=0
+    source_ok=fault_ok=load_ok=diff_ok=structure_ok=accuracy_ok=True
+    worst=dict(fault_absolute_error_ka=0.,no_load_voltage_absolute_error_pu=0.,no_load_current_absolute_error_ka=0.,no_load_power_absolute_error=0.)
+    for case in cases:
+        c=case['control'];sides=('HV','LV') if c['low']=='YN' else ('HV',)
+        source_count+=len(case['source_controls']);fault_count+=len(case['rows']);diff_count+=len(case['loss_differentials'])
+        expected_sources={('LV' if s=='HV' else 'HV',k,v) for s in sides for k in ('3psc','spgf') for v in (1.,.97)}
+        actual_sources=[(r['supply_side'],r['kind'],r['source_voltage_pu']) for r in case['source_controls']]
+        structure_ok &= len(actual_sources)==len(expected_sources) and set(actual_sources)==expected_sources
+        for r in case['source_controls']:
+            kv=c['hv'] if r['supply_side']=='HV' else c['lv']
+            expected=r['source_voltage_pu']*10*c['sn']/(math.sqrt(3)*kv)
+            source_ok &= r['passed'] is True and close(r['actual_ka'],expected,.005,1e-5) and close(r['expected_ka'],expected,1e-12,1e-12) and close(r['prefault_u_pu'],r['source_voltage_pu'],1e-5,1e-5) and channel_checks(r['channels'])
+            accuracy_ok &= accuracy_checks(r['solver_accuracy_readbacks'])
+        expected_rows={(s,True,'baseline') for s in sides}|{(s,False,t) for s in sides for t in plan['scenarios']}
+        actual_rows=[(r['fault_side'],r['lossless_control'],r['scenario']) for r in case['rows']]
+        structure_ok &= len(actual_rows)==len(expected_rows) and set(actual_rows)==expected_rows
+        for r in case['rows']:
+            side=r['fault_side'];supply='LV' if side=='HV' else 'HV'
+            ratio=4. if r['scenario']=='source_X0_x4' else 1.
+            rh=.1*c['hv']**2/c['sn'] if r['scenario']=='fault_side_neutral_R' and side=='HV' else 0.
+            rl=.1*c['lv']**2/c['sn'] if r['scenario']=='fault_side_neutral_R' and side=='LV' else 0.
+            structure_ok &= r['source_x0_ratio']==ratio and r['neutral_h_ohm']==rh and r['neutral_l_ohm']==rl
+            expected,_=fault_reference.reference(c,side,r['lossless_control'],ratio,rh,rl)
+            fault_ok &= r['reference_passed'] is True and set(r['actual'])==set(expected) and set(r['checks'])==set(expected) and channel_checks(r['channels'])
+            for key,value in expected.items():
+                fault_ok &= close(r['reference'][key],value,1e-12,1e-12) and close(r['actual'][key],value,.005,1e-5) and r['checks'][key]['passed'] is True
+                worst['fault_absolute_error_ka']=max(worst['fault_absolute_error_ka'],abs(r['actual'][key]-value))
+            fault_ok &= close(3*r['actual']['hv_I0_ka' if side=='HV' else 'lv_I0_ka'],r['actual']['earth_fault_ka'],.005,1e-5)
+            accuracy_ok &= accuracy_checks(r['solver_accuracy_readbacks'])
+            control=dict(c,pfe=0.,curmg=0.) if r['lossless_control'] else c
+            load_reference,_=linear_reference.reference(control,supply,0.)
+            for name in ('no_load_before_3psc','no_load_before_spgf'):
+                no_load_count+=1;entry=r[name]
+                load_ok &= set(entry['actual'])==set(load_reference) and set(entry['checks'])==set(load_reference)
+                for key,value in load_reference.items():
+                    group='voltage' if key.endswith('_u_pu') else 'current' if key.endswith('_i_ka') else 'power'
+                    t=TOLERANCES[group]
+                    load_ok &= close(entry['reference'][key],value,1e-12,1e-12) and close(entry['actual'][key],value,t['relative'],t['absolute']) and entry['checks'][key]['passed'] is True
+                    metric={'voltage':'no_load_voltage_absolute_error_pu','current':'no_load_current_absolute_error_ka','power':'no_load_power_absolute_error'}[group]
+                    worst[metric]=max(worst[metric],abs(entry['actual'][key]-value))
+        expected_diffs={(s,k) for s in sides for k in ('three_phase_ka','earth_fault_ka')}
+        actual_diffs=[(r['fault_side'],r['channel']) for r in case['loss_differentials']]
+        structure_ok &= len(actual_diffs)==len(expected_diffs) and set(actual_diffs)==expected_diffs
+        for r in case['loss_differentials']:
+            side,key=r['fault_side'],r['channel']
+            zero=next(v for v in case['rows'] if v['lossless_control'] and v['fault_side']==side)
+            loss=next(v for v in case['rows'] if not v['lossless_control'] and v['fault_side']==side and v['scenario']=='baseline')
+            a,_=fault_reference.reference(c,side,True);b,_=fault_reference.reference(c,side,False)
+            expected=b[key]-a[key];actual=loss['actual'][key]-zero['actual'][key]
+            diff_ok &= r['conditioned'] is True and r['passed'] is True and abs(expected)>=1e-6 and close(actual,expected,.02,1e-7) and close(r['reference_change_ka'],expected,1e-12,1e-12) and close(r['measured_change_ka'],actual,1e-12,1e-12)
+        structure_ok &= case['measurements_completed'] is True and case['reference_passed'] is True
+    checks.update(complete_unique_measurement_structure=bool(structure_ok),source_voltage_controls=bool(source_ok),
+        independent_fault_reference=bool(fault_ok),independent_no_load_reference=bool(load_ok),
+        conditioned_loss_differentials=bool(diff_ok),all_row_solver_accuracy_checks=bool(accuracy_ok))
+    log=d['execution_log'];classes=Counter(e['class_name'] for e in log)
+    checks['execution_counts_and_native_returns']=len(log)==240 and [e['number'] for e in log]==list(range(1,241)) and classes=={'ComLdf':120,'ComShc':120} and all(e.get('native_return') in (0,None) and 'native_return' in e and not e.get('error') and math.isfinite(e['elapsed_seconds']) and e['elapsed_seconds']>=0 for e in log)
+    checks['all_command_inputs_verified']=all((e['inputs']['iopt_mde']==3 and e['inputs']['Rf']==0 and e['inputs']['Xf']==0 and e['inputs']['iopt_allbus']==0 and e['inputs']['iopt_shc'] in ('3psc','spgf')) if e['class_name']=='ComShc' else (e['inputs']['iopt_net']==0 and e['inputs']['iopt_at']==0 and e['inputs']['iopt_pq']==0 and all(0<e['inputs'][k]<=.001*(1+1e-6) for k in ('errlf','allowedBusErrMv','allowedBusErrLv'))) for e in log)
+    computed=dict(types=len(cases),source_control_rows=source_count,fault_pairs=fault_count,load_flow_executions=classes['ComLdf'],short_circuit_executions=classes['ComShc'],total_executions=len(log),loss_differential_checks=diff_count)
+    checks['computed_counts_match']=computed==COUNTS and d['actual_counts']==COUNTS and no_load_count==80 and d['calculation_executions']==240 and d['command_counts']=={'ComLdf':120,'ComShc':120}
+    return checks,dict(counts=computed,no_load_checks=no_load_count,worst_absolute_errors=worst)
+
+
+def assess(d,console,plan):
+    report=dict(assessment_type='Separate offline scoped SP4 assessment; NOT a replacement native verdict',
+        original_verdict={k:d.get(k) for k in ('success','validation_passed','diagnostic_completed','phase','error','existing_recorded_fields_and_inventory_unchanged')},
+        native_verdict_overridden=False,powerfactory_called=False,calculations_rerun=False,
+        defaults_changed=False,creator_support_changed=False,scoped_assessment_passed=False,
+        raw_artifacts_must_remain_unchanged=True,checks={},
+        limitations=['Only the six fixed profiles/240 commands on the recorded SP4 build; no general version or creator certification.',
+            'Only exact observed tab-group identities are excepted; every other recorded input/inventory/context remains strict.',
+            'Recorded native fields only, not hidden/unavailable attributes, cached results or a backup.',
+            'Console is a supplied pasted capture, not proof of the complete unfiltered output-window history.',
+            'Both operation-scenario warnings remain unresolved and disclosed; no warning-free claim.',
+            'Yzn, other ratings/ratios/loss samples, unrestricted Block sampling/sizing, loaded faults, physical core/limb/tertiary ratings, phasor clock response, full Table 12 saturation, RMS/EMT combinations, inrush, remanence and hysteresis remain unvalidated/unsupported.'])
+    checks=report['checks']
+    try:
+        checks['original_failed_verdict_retained']=d['success'] is False and d['validation_passed'] is False and d['existing_recorded_fields_and_inventory_unchanged'] is False and d['diagnostic_completed'] is True and d['phase']=='completed' and d.get('error') is None
+        report['state_assessment']=scoped_state(d['existing_before'],d['existing_after'])
+        checks['strict_equipment_and_non_gui_state']=report['state_assessment']['strict_non_gui_recorded_state_unchanged']
+        checks['restoration_cleanup']=d['restored'] is True and d['cleanup_ok'] is True and d['remaining_objects']==[] and d['cleanup_errors']==[]
+        checks['no_new_native_errors']=d['native_errors_new']==[] and d['native_error_checks']==482 and not d.get('native_error_final_check_error')
+        checks['script_hashes_stable']=d['scripts_unchanged'] is True and d['script_sha256']==d['script_sha256_after']
+        checks['defaults_and_support_unchanged']=d['defaults_changed'] is False and d['creator_support_changed'] is False
+        checks['solver_accuracy_preflight_and_guards']=d['solver_accuracy_preflight_passed'] is True and d['solver_accuracy_guard_checks']==240 and d['solver_accuracy_target_kva']==.001
+        env=d['local_preflight']['environment'];binary=env['powerfactory_binary']
+        checks['pinned_sp4_build']=env['version_verified'] is True and binary['verified'] is True and binary['file_version_numbers']==[26,0,6,0] and binary['product_version_numbers']==[26,0,6,26035] and any(s.get('FileDescription')=='PowerFactory 2026 SP4 (x64)' for s in binary['strings'])
+        checks['pinned_imported_baseline']=d['local_preflight']['imported_snapshot_matches'] is True and d['local_preflight']['local_baseline_sha256']=='44826dfc6d5ee3e61a0991a9b39b515590ecb2663b2c2ac5f90ea2a2b938c85b'
+        checks['exact_original_context']=d['existing_before']['project']==PROJECT and d['existing_before']['case']==CASE
+        reference_checks,summary=electrical_checks(d,plan);checks.update(reference_checks);report['electrical_assessment']=summary
+        lines=console.splitlines();warnings=[s for s in lines if re.match(r'^warn\s*-',s)]
+        report['console_assessment']=dict(warnings=warnings,warning_count=len(warnings),
+            error_lines=[s for s in lines if re.match(r'^err\s*-',s)],
+            successful_load_flows=lines.count('info - Load flow calculation successful.'),
+            successful_short_circuits=lines.count('info - Short-circuit calculation successfully executed.'),
+            capture_type='User-provided pasted console text, retained byte-for-byte; completeness beyond this capture is not asserted')
+        checks['both_scenario_warnings_preserved']=warnings==[WARNING,WARNING]
+        checks['console_execution_counts_and_no_errors']=report['console_assessment']['successful_load_flows']==120 and report['console_assessment']['successful_short_circuits']==120 and report['console_assessment']['error_lines']==[] and 'SP4_QUALIFICATION_PROGRESS: 6/6 profiles, 240/240 command executions' in lines
+        report['scoped_assessment_passed']=all(checks.values())
+    except Exception as exc:report['assessment_error']=str(exc)
+    report['failed_checks']=[key for key,passed in checks.items() if not passed]
+    report['conclusion']='Bounded electrical/reference and strict non-GUI recorded-state checks pass, with exact GUI-layout changes disclosed; original verdict remains failed.' if report['scoped_assessment_passed'] else 'Scoped assessment not accepted; review failed checks/errors without changing raw evidence.'
+    return report
+
+
+def main():
+    raw=HERE/'raw'
+    for name,digest in RAW_HASHES.items():
+        if sha(raw/name)!=digest:raise RuntimeError('Pinned raw artifact hash mismatch: '+name)
+    d=json.loads((raw/(STEM+'.json')).read_text(encoding='utf-8-sig'))
+    plan=json.loads((HERE/'frozen_plan.json').read_text(encoding='utf-8'))
+    archive=raw/(STEM+'_scripts.zip')
+    if sha(archive)!=d['configured_scripts_zip_sha256']:raise RuntimeError('Raw JSON/ZIP hash mismatch')
+    with zipfile.ZipFile(archive) as z:
+        expected=set(d['script_sha256'])|{'bundle_manifest.json','runtime_manifest.json'}
+        if set(z.namelist())!=expected or len(z.namelist())!=len(expected) or z.testzip() is not None:raise RuntimeError('Runtime ZIP inventory/CRC mismatch')
+        if json.loads(z.read('runtime_manifest.json'))!=d['script_sha256'] or json.loads(z.read('bundle_manifest.json'))!=d['script_sha256']:raise RuntimeError('Runtime manifests differ')
+        for name,digest in d['script_sha256'].items():
+            if hashlib.sha256(z.read(name)).hexdigest()!=digest:raise RuntimeError('Archived runtime hash mismatch: '+name)
+        baseline=json.loads(z.read('local_baseline.json'))
+        if hashlib.sha256(z.read('local_baseline.json')).hexdigest()!='44826dfc6d5ee3e61a0991a9b39b515590ecb2663b2c2ac5f90ea2a2b938c85b' or d['existing_before']['scoped_snapshot']!=baseline['after']:
+            raise RuntimeError('Original pre-run snapshot does not match pinned imported baseline')
+        for local,original in (('linear_reference.py','lab_lossy_linear_reference.py'),('fault_reference.py','lab_lossy_fault_reference.py'),('frozen_plan.json','lossy_fault_validation_plan.json')):
+            if (HERE/local).read_bytes()!=z.read(original):raise RuntimeError('Assessment reference/plan differs from pinned runtime: '+local)
+    report=assess(d,(raw/'SP4_console_pasted_capture.txt').read_text(encoding='utf-8-sig'),plan)
+    report.update(raw_sha256_before=RAW_HASHES,raw_sha256_after={n:sha(raw/n) for n in RAW_HASHES},
+        runtime_zip_all_hashes_verified=True,assessment_script_sha256=sha(__file__),
+        assessment_reference_sha256={n:sha(HERE/n) for n in ('linear_reference.py','fault_reference.py','frozen_plan.json')},
+        created_at_utc=datetime.now(timezone.utc).isoformat())
+    report['raw_artifacts_unchanged']=report['raw_sha256_before']==report['raw_sha256_after']
+    report['scoped_assessment_passed'] &= report['raw_artifacts_unchanged']
+    folder=HERE/'results';folder.mkdir(exist_ok=True)
+    path=folder/('SP4_SCOPED_ASSESSMENT_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]+'.json')
+    with path.open('x',encoding='utf-8') as stream:json.dump(report,stream,indent=2,ensure_ascii=False,allow_nan=False);stream.write('\n')
+    print(path)
+    print(json.dumps({k:report[k] for k in ('scoped_assessment_passed','original_verdict','raw_artifacts_unchanged','failed_checks')}))
+    if not report['scoped_assessment_passed']:raise SystemExit(1)
+
+
+if __name__=='__main__':main()

@@ -1,0 +1,84 @@
+info - Activating Project    test...
+warn - The operation scenario data is incomplete (see operation scenario report for details).
+info - Operation Scenario    N activated.
+info - Study Case    Case 1 activated.
+info - Project    test activated.
+info - Python Script 'Local Read-Only Check' started
+info - Study Case    Case 1 deactivated.
+info - Study Case    YA_9b94d701 activated.
+info - Element '   HV reference supply' is local reference in separated area of '   HV'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+YZN_SOLVER_ACCURACY_PROGRESS: 1/5 original LV residual=0.00027290911114639596 A
+info - Element '   HV reference supply' is local reference in separated area of '   HV'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Load flow iteration: 2
+info - Newton-Raphson converged with 2 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+YZN_SOLVER_ACCURACY_PROGRESS: 2/5 bus_tighter LV residual=1.5873722672618886e-05 A
+info - Element '   HV reference supply' is local reference in separated area of '   HV'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Load flow iteration: 2
+info - Newton-Raphson converged with 2 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+YZN_SOLVER_ACCURACY_PROGRESS: 3/5 bus_tightest LV residual=1.5873722672618886e-05 A
+info - Element '   HV reference supply' is local reference in separated area of '   HV'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Load flow iteration: 2
+info - Newton-Raphson converged with 2 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+YZN_SOLVER_ACCURACY_PROGRESS: 4/5 bus_and_model_tight LV residual=1.5873722672618886e-05 A
+info - Element '   HV reference supply' is local reference in separated area of '   HV'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+YZN_SOLVER_ACCURACY_PROGRESS: 5/5 original_repeat LV residual=0.00027290911114639596 A
+info - Study Case    YA_9b94d701 deactivated.
+warn - The operation scenario data is incomplete (see operation scenario report for details).
+info - Operation Scenario    N activated.
+info - Study Case    Case 1 activated.
+YZN_SOLVER_ACCURACY_RESULT_FILE: C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_solver_accuracy_20261207\results\YZN_SOLVER_ACCURACY_20261207T212816Z_9ed1b392.json
+YZN_SOLVER_ACCURACY_SCRIPTS_ZIP: C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_solver_accuracy_20261207\results\YZN_SOLVER_ACCURACY_20261207T212816Z_9ed1b392_scripts.zip
+{"success": true, "diagnostic_completed": true, "validation_passed": false, "error": null, "executed_command_counts": {"ComLdf": 5}, "restored": true, "cleanup_ok": true, "remaining_objects": [], "strict_non_gui_recorded_state_unchanged": true, "scripts_unchanged": true}
+info - Python Script 'Local Read-Only Check' successfully executed

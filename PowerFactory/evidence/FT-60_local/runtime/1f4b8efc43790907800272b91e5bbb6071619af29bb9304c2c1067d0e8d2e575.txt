@@ -1,0 +1,135 @@
+LOCAL SP4 QUALIFICATION — 2026-12-07
+
+1. Ordinary PowerShell (NOT ComPython)
+
+Run the following block in this PC's VS Code PowerShell terminal. No .ps1
+extractor, execution-policy change, account substitution, or Lab drive is needed.
+
+& {
+    $ErrorActionPreference = 'Stop'
+    $folder = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\sp4_qualification_20261207'
+    $python = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\work\ci-fix-venv\Scripts\python.exe'
+    Set-Location -LiteralPath $folder
+    $manifest = Get-Content -LiteralPath '.\bundle_manifest.json' -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($entry in $manifest.PSObject.Properties) {
+        $actual = (Get-FileHash -LiteralPath (Join-Path $folder $entry.Name) -Algorithm SHA256).Hash
+        if ($actual -ne $entry.Value) { throw ('Bundle hash mismatch: ' + $entry.Name) }
+    }
+    & $python -B -m unittest test_sp4_qualification test_local_read_only_baseline -v
+    if ($LASTEXITCODE -ne 0) { throw 'Offline tests failed. Do not run PowerFactory qualification.' }
+}
+
+Expected: 38 tests, OK. The ordinary Python tests use fake native objects and
+independent nodal networks. They do NOT launch PowerFactory or qualify SP4.
+
+2. Prepare the existing interactive PowerFactory session
+
+- Save work. Stop only powerFactoryUnified if it is running; do not call PSCAD.
+- Close and reopen interactive PowerFactory to discard cached Python helpers
+  from earlier folders. Do this before the run, never while a calculation runs.
+- Activate the existing \<user>.IntUser\test.IntPrj and its existing Case 1.
+- The pinned baseline expects scenario N and the same eleven active physical
+  grids. Do not manually change grids, bus/equipment states, types, commands,
+  solver settings or result selections. Do not create a replacement project.
+- Reuse the EXISTING ComPython object named Local Read-Only Check, without
+  renaming it or adding another launcher. It is under Library -> Scripts.
+  Set its External Script to the exact file below and keep Interface Version 2:
+
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\sp4_qualification_20261207\local_sp4_qualification.py
+
+Only local_sp4_qualification.py is the qualification entry point. Never select
+test_*.py or one of the historical/helper lab_*.py files as External Script.
+No <user> placeholder needs replacement. Do not edit any bundled file.
+
+The manual launcher selection occurs BEFORE the diagnostic's before-snapshot.
+The pinned baseline records this launcher's identity and Interface Version 2;
+its native filename attribute was unavailable. The script does not claim to
+verify an unavailable external-script filename through the native API.
+If the exact pinned recorded baseline differs, the script stops before creation.
+Preserve the failure JSON and ask for review; do not relax the gate or rerun blindly.
+
+3. Execute once in ComPython
+
+Run Local Read-Only Check once with the External Script above. Do not interact
+with the project or let MCP/another script write to it during the run.
+The temporary case is named MCP Lossy <random 8 hex characters>. Only its owned
+grid, equipment and types are configured. Original grids are excluded from this
+temporary case's calculations; their original Case 1 state is checked/restored.
+
+The frozen six-profile plan performs 240 command executions: 120 load flows,
+120 Complete-method short circuits; forty source controls, forty fault pairs
+and twenty loss-differential checks. There are six profile progress messages.
+No reliable wall-clock estimate is assumed. Per-command start/end UTC times
+and elapsed seconds are retained in JSON. If messages/progress continue, allow
+completion. If it errors, stop and send the resulting files; do not rerun or
+manually delete temporary objects before reviewing cleanup information.
+
+Temporary solver bus-equation controls must be metadata-verified for all HV/MV/LV
+levels and tightened to at most 0.001 kVA; a stricter native default is retained.
+Existing commands and the existing method-3 template are read-only.
+Acceptance is unchanged: no-load U 1e-5 relative/1e-5 pu absolute; I 0.005
+relative/1e-7 kA absolute; P/Q 0.005 relative/2e-6 MW/Mvar absolute. Fault I uses
+0.005 relative/1e-5 kA absolute. Incremental I uses 0.02 relative/1e-7 kA absolute,
+with a predeclared ten-times-absolute conditioning gate. No parameter fitting.
+
+4. Preserve the final artifacts — no automatic second run
+
+The output window prints:
+SP4_QUALIFICATION_RESULT_FILE: ...\lab_results\SP4_QUALIFICATION_<UTC>_<id>.json
+SP4_QUALIFICATION_SCRIPTS_ZIP: ...\lab_results\SP4_QUALIFICATION_<UTC>_<id>_scripts.zip
+
+Return that final JSON, its MATCHING scripts ZIP, and the complete PowerFactory
+output-window console saved as SP4_qualification_console.txt. Select all/copy the
+output window into a UTF-8 text file without clearing it or rerunning the test.
+Include old/native warnings and errors. If the output is filtered, starts late,
+or is truncated, say exactly what is missing; do not call it a complete capture.
+
+JSON retains raw local identities, both full declared input/inventory snapshots,
+the exact environment, native result units/descriptions/values, analytical inputs
+and outputs, comparisons, native error history, execution log, restoration and
+cleanup results. It is a private diagnostic report, not a native solver export.
+Every bundle input has a SHA-256 before/after; the matching runtime ZIP has its
+own SHA-256 in JSON. ZIP includes the private pinned baseline and manifest.
+
+Expected final checks (all must pass before interpretation):
+success=true; diagnostic_completed=true; validation_passed=true;
+calculation_executions=240; solver_accuracy_guard_checks=240;
+restored=true; cleanup_ok=true; remaining_objects=[];
+existing_recorded_fields_and_inventory_unchanged=true;
+scripts_unchanged=true; native_errors_new=[].
+success alone means safe measurement completion, not reference acceptance.
+
+Do not commit/push this private raw bundle or outputs. No creator/catalog/default
+changes are included. Review and sanitize evidence separately before publication.
+
+5. Scope and references
+
+- 100 MVA 380/110 kV YNyn0 author-equivalent three-limb/no-author-delta label;
+  100 MVA 380/110 kV YNyn0 fixed passive internal-delta scale-1 equivalent;
+  40 MVA 110/6.3 kV YNd11 Block; each at 50 and 60 Hz, fixed midpoint losses.
+- Author table is parsed as literal AST data, never executed; its pinned Git blob
+  and SHA-256 are in the plan. Author delta-sampling labels are NOT physical windings.
+- Positive/negative linear T-circuit no-load reference plus separate sequence
+  fault-network reduction use declared inputs, never measured-current fitting.
+  Offline tests cross-check these closed forms against an independent nodal solve.
+- Technical reference: PowerFactory 2026 ElmTr2/TypTr2, 2026-02-13 Revision 2,
+  Figure 1.1/equations 1–15 and section 4.2 (Complete method, full linear shunt).
+  Previously inspected PDF SHA-256 and exact author source URL are in the plan;
+  copyrighted reference PDF is not redistributed.
+- Source-only controls use 1.0/0.97 pu, Sk=10*Sn, c=1, R/X=0.1, Z2=Z1.
+  Faults test both YNyn sides and Block's star side, lossless/lossy baseline,
+  source X0 x4 and fault-side neutral R=0.1 pu. The delta blocks external Z0
+  in the Block reference. Phasor/clock angle is not certified by magnitudes.
+
+This is bounded qualification on the verified SP4 build (file 26.0.6.0,
+product numeric 26.0.6.26035, description PowerFactory 2026 SP4 (x64)); do not
+infer a service pack from numeric version alone. It does not certify every SP1
+result on SP4, the production creator, or arbitrary other builds/profiles.
+
+Yzn, additional rating/ratio/loss combinations, unrestricted Block sampling or
+sizing, loaded faults, physical core/limb and tertiary ratings, phase-angle/
+clock response, full Table 12 saturation/sampling, RMS/EMT combinations, inrush,
+remanence and hysteresis remain unvalidated/unsupported. Existing recorded
+fields/inventories are checked, not every hidden attribute. Native result caches
+can be invalidated by isolated calculations even though original equipment inputs
+remain unchanged. Existing warning history is retained, not cleared or fitted away.
