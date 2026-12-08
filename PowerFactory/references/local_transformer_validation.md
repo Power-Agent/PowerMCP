@@ -267,3 +267,37 @@ context matched after every fixture, with zero native errors. The full
 inventory differs only by the excluded Case 1 docked tab group. The console
 gained 84 entries of the existing incomplete-operation-scenario warning and no
 new warning text. See [batch provenance](../evidence/FT-60_combined_local_batch/provenance.json).
+
+## Local Block zero-sequence and fault-impedance batch
+
+One launch ran 20 fresh creator-built fixtures, 40 cases and 60 commands, and
+every case passed with zero native errors.
+
+| Part | Fixtures | Cases | Passed |
+| --- | ---: | --- | ---: |
+| Block, LV-fed, faults on the earthed HV side | 16 | SLG at Rf 0.02 pu and bolted LLG | 32 |
+| Fault-impedance convention at Rf 0.1 pu | 4 | LL and LLG | 8 |
+
+The creator writes no Block zero-sequence data, so each Block type keeps the
+PowerFactory fresh-type defaults. Every fixture read them back before any
+calculation and matched the frozen basis: R0 = 0, X0 = 0.03 pu, a 0.9 HV
+leakage share, `zx0hl_n = 100`, a connected HV star and zero neutral
+impedance. All 32 Block faults matched only the reference that retains the
+prefault delta load admittance, at worst 9.4e-6 of tolerance. X0 is about a
+quarter of X1, which is atypical for a YNd unit transformer with a delta
+winding. A pass therefore shows that PowerFactory responds correctly to these
+defaults. It does not validate Block zero-sequence physics.
+
+The fault-impedance cases used the Dyn5, YNd11, YNyn author-equivalent and
+physical-delta profiles at 50 Hz. For `2psc`, PowerFactory applies the fault
+impedance once between the faulted phases. For `2pgf`, it applies it in each
+faulted phase with the junction bolted to earth. Each convention matched
+uniquely in all four fixtures, and the rejected candidates missed by 13 to 256
+times the tolerance. The convention is identified at one fault impedance on
+four profiles.
+
+The gated 5,272-entry inventory and the original study context matched after
+every fixture. The full inventory differs only by the excluded Case 1 docked
+tab group. The console gained 20 entries of the existing
+incomplete-operation-scenario warning and no new warning text. See
+[batch provenance](../evidence/FT-60_block_rf_local_batch/provenance.json).
