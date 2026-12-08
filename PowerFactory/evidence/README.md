@@ -1,5 +1,14 @@
 # PowerFactory MCP supporting evidence
 
+Current local follow-up: [FT-60 SP4/Yzn status](../references/local_transformer_validation.md)
+and [complete sanitized provenance/results](FT-60_local/provenance.json).
+The original SP4 failure, separate scoped assessment, EMT licence stop, type-name
+truncation, exact cleanup, no-load solver diagnostic, loaded input-mode and
+checkpoint failures remain distinct. Bounded lossless/lossy/corner fault checks
+and a fresh 192-solve balanced loaded Yzn run passed; no creator/default changes
+or full Table 10/Table 12/continuous-range claims follow. Historical sections
+below describe their original evidence stage and are not rewritten as later passes.
+
 Latest follow-up records:
 
 - [FT-42](FT-42_integrated_saturation_creation_lab_pc.txt): unified restricted native saturation creation and independent readback, with [compiled JSON](FT-42_integrated_saturation_creation_lab_pc.json), sanitized [pasted preview](FT-42_preview_pasted_response.txt)/[creation](FT-42_creation_pasted_response.txt) and [provenance](FT-42_provenance.json). Transformer/buses retained out of service; no calculation on the created transformer; original preview-text defect and capture gaps disclosed.

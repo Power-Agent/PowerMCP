@@ -10,6 +10,11 @@ FT-42 records integrated creator creation/readback without simulation; see [scop
 
 ## Architecture
 
+For subsequent bounded local SP4/Yzn electrical-response evidence and its retained
+failures, warnings, GUI-only scope and capture gaps, see
+[FT-60 validation status](references/local_transformer_validation.md).
+This evidence does not add a Yzn creator option or change defaults.
+
 ```text
 Claude / AI assistant
         │ MCP protocol
