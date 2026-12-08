@@ -1,0 +1,124 @@
+{
+  "base_commit": "250c0ea9b44e27b55b2ae1bb75a847511c261294",
+  "classification": "Bounded local creator-built unbalanced LF, LL, LLG and reverse-feed fault validation on PowerFactory 2026 SP4",
+  "native_result": "native_result.json",
+  "archive_policy": "Byte-for-byte copies of the frozen matrix, reference, freeze and skip scripts, skip manifest and both runners. Both native results are archived with only the PowerFactory user segment and the runtime folder replaced; raw and archived hashes are recorded.",
+  "archive_sha256": {
+    "combined_freeze.py": "cf0c2f0f0559e8022caa41d30b1221d1ed6e8dede8d1519814ac9e47f4d9fbe3",
+    "combined_frozen.json": "90b2b3009baa036fd320de140bf0f2a6ed772ca05e692019677d0cf36bc2d49b",
+    "combined_reference.py": "4f14a19431ab3cef077de49bb464a1d7f50ada159fd55b63120d6cf479bbbffb",
+    "combined_skip_freeze.py": "86ea64bf5f3b926843bda12ebb0f66746325795c6420735a2590fa6e6d0e2201",
+    "combined_skip_v2.json": "34d30b67e1be07a7ac38fb97819bd265d3247626cb41c559b39c1a5b3d9615a0",
+    "combined_validation.py": "a96994779aa625f67e4d9e28a8cc3c0b00e17a4123aff6f72b1e78ba0620b2a8",
+    "combined_validation_v2.py": "8933d3fc19f3bdf8f7c89ec7adaa1055bdbe5c49b5d1e6dcbd54a075bb293d5b",
+    "launch1_native_result.json": "20e6842e62b0d59a98664c4cf764910e5f50780c324ea9ec373f3d0b1163f691",
+    "native_result.json": "78328e04adf2d1e6bc7c5bed45f2dbf4696e3f3fe80b5cd1d00930e800bad929"
+  },
+  "sanitisation": {
+    "launch1_native_result.json": {
+      "raw_sha256": "92282d5abec5ab4590eecfc00534a615931e8b560d36479b33647ae8d6cb31da",
+      "archived_sha256": "20e6842e62b0d59a98664c4cf764910e5f50780c324ea9ec373f3d0b1163f691",
+      "replacements": {
+        "user_segment": 42,
+        "runtime_folder": 4,
+        "rule": "PowerFactory user segment -> <user>; runtime folder -> <runtime>"
+      }
+    },
+    "native_result.json": {
+      "raw_sha256": "08929f16457ba9e7dffc8420e4f134d71a3b634b7a538f95023d4c7cfd8f8509",
+      "archived_sha256": "78328e04adf2d1e6bc7c5bed45f2dbf4696e3f3fe80b5cd1d00930e800bad929",
+      "replacements": {
+        "user_segment": 172,
+        "runtime_folder": 0,
+        "rule": "PowerFactory user segment -> <user>; runtime folder -> <runtime>"
+      }
+    }
+  },
+  "dependencies_archived_elsewhere": {
+    "../FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_validation.py": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+    "../FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_reference.py": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726"
+  },
+  "private_artifact_sha256": {
+    "launch1_before_inventory_json": "9e97e998a59e71a46378c2b46b6b78a9a9966494a28a2d14fe304241c49817cf",
+    "launch1_after_inventory_json": "9e97e998a59e71a46378c2b46b6b78a9a9966494a28a2d14fe304241c49817cf",
+    "launch1_native_journal_ndjson": "65bc5a904c3caab4c9ff2dcbea45a8c8541e836c88ed92178529953f835a1b0f",
+    "launch2_before_inventory_json": "11e34854f7fb00557c4599a808dc8333efcedd326923a002c54e0ad949bc83d7",
+    "launch2_after_inventory_json": "9e97e998a59e71a46378c2b46b6b78a9a9966494a28a2d14fe304241c49817cf",
+    "launch2_native_journal_ndjson": "d2b98c0ab6b0828cdc2a71baae4f96b2a287892f5cc80eecd5fe53bd00cddc19",
+    "launch1_configured_launcher_py": "d2180ebb20953489df87d18508c0f0afc9f565d267ae78e98e48267612c07c01",
+    "launch2_configured_launcher_py": "018c0a7970689f0d7986f5ba1361a884305f1fedaadac12bd96520074dc498b0"
+  },
+  "inventory": {
+    "recorded_objects": 5272,
+    "gated_before_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+    "gated_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+    "full_inventory_unchanged": false,
+    "full_difference": "Only the excluded Case 1 Graphics Board docked tab group, rebuilt as 'Docked Tab Group (1)'.",
+    "gate_policy": "Pass/fail inventory comparison excludes only SetTabgroup objects whose parent is <original study case>\\Graphics Board.SetDesktop; excluded entries are recorded.",
+    "scope": "Recorded inventory and selected fields only. Raw inventories, journals and launchers remain private."
+  },
+  "console_capture_scope": "PowerFactory warning and error categories",
+  "warnings": {
+    "before": 1,
+    "after": 85,
+    "distinct_after": [
+      "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+    ]
+  },
+  "native_errors": {
+    "before": 0,
+    "after": 0
+  },
+  "launch2": {
+    "fixtures": 84,
+    "native_commands": 236,
+    "skipped_cases": 12,
+    "cases_run_passed": {
+      "LF_forward": {
+        "run": 42,
+        "passed": 42
+      },
+      "LF_reverse": {
+        "run": 42,
+        "passed": 42
+      },
+      "LLG_forward": {
+        "run": 26,
+        "passed": 26
+      },
+      "LLG_reverse": {
+        "run": 16,
+        "passed": 16
+      },
+      "LL_forward": {
+        "run": 42,
+        "passed": 42
+      },
+      "LL_reverse": {
+        "run": 42,
+        "passed": 42
+      },
+      "SLG_reverse": {
+        "run": 13,
+        "passed": 13
+      },
+      "UNB_forward": {
+        "run": 13,
+        "passed": 13
+      }
+    },
+    "scoring_change": "Launch 2 scores LL and LLG on m:Ikss:B and m:Ikss:C plus terminal I0, against the unchanged frozen predictions (LL: fault_current_ka for both faulted phases; LLG: phase_b_ka and phase_c_ka). Chosen after launch 1 showed fault-bus m:Ikss = 0.0 for 2psc and 2pgf; no predicted value is changed."
+  },
+  "failed_attempt_preserved": {
+    "path": "launch1_native_result.json",
+    "success": false,
+    "stopped_after": "N05-60-F",
+    "fixtures": 19,
+    "scope": "Stopped on the native error 'The selected licence appears to be temporarily unavailable.' LL and LLG verdicts are false because fault-bus m:Ikss reads 0.0 for 2psc and 2pgf. Its passed UNB and reverse SLG cases are the 12 skipped in launch 2."
+  },
+  "findings": [
+    "Unbalanced LF represents the feed slack by its short-circuit impedance in negative and zero sequence (22 of 22).",
+    "Complete-method LL, LLG and SLG faults match only the retained delta load admittance, except N06-50-R and N06-60-R reverse SLG, where both load treatments fall within tolerance.",
+    "For 2psc and 2pgf, fault-bus m:Ikss and m:Ikss:A read 0.0; fault currents are in m:Ikss:B and m:Ikss:C."
+  ]
+}

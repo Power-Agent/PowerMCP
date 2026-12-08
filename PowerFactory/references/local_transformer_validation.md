@@ -219,3 +219,51 @@ fixture on a leftover serializer call. The second passed N01-50 electrically,
 then stopped when the strict inventory gate saw PowerFactory rebuild a Case 1
 docked tab group. Its verdict stays false, and the later launch did not resume
 or splice it. See [batch provenance](../evidence/FT-60_non_yzn_local_batch/provenance.json).
+
+## Local unbalanced, LL, LLG and reverse-feed batch
+
+A frozen matrix of 84 fresh creator-built fixtures covered the 38 non-Yzn
+profiles above and four Yzn5 profiles (`Yzn5_0.16_50_mid`, `Yzn5_0.16_60_mid`,
+`Yzn5_0.25_50_mid`, `Yzn5_0.25_60_mid`). Each profile was built once
+forward-fed and once reverse-fed. Independent sequence-network references were
+frozen before any native run. Before freezing, they reproduced the archived
+forward SLG predictions and all 55 archived Yzn5 unbalanced phasor sets within
+tolerance.
+
+| Case | Forward | Reverse | Passed |
+| --- | ---: | ---: | ---: |
+| Loaded load flow | 42 | 42 | 84 |
+| Single-phase constant-impedance unbalanced load flow | 22 | | 22 |
+| Bolted LL fault | 42 | 42 | 84 |
+| Bolted LLG fault | 26 | 16 | 42 |
+| SLG fault, Rf 0.02 pu | | 16 | 16 |
+
+The forward load flows repeat validated cases and serve only as the
+Complete-method prefault. The unbalanced cases compare voltage and current
+phasors on both terminals, which checks the Dyn5 and YNd11 phase shifts. Block
+is limited to load flow and LL faults because its zero-sequence grounding has
+no independent reference. The largest recorded errors were 1.6e-5 of tolerance
+for faults and 1.1e-3 of tolerance for unbalanced phasors.
+
+All 22 unbalanced cases matched a feed slack represented by its short-circuit
+impedance in negative and zero sequence, and none matched an ideal slack. All
+Complete-method faults matched only the reference that retains the prefault
+delta load admittance. The exceptions are N06-50-R and N06-60-R (YNyn,
+X0/X1 = 55, reverse SLG), where both load treatments fall within tolerance. For
+`2psc` and `2pgf`, the fault-bus `m:Ikss` and `m:Ikss:A` read 0.0, and the
+fault currents are in `m:Ikss:B` and `m:Ikss:C`. How `Rf` applies to
+two-phase-to-earth faults remains unqualified, so LL and LLG faults are bolted.
+
+The first launch stopped after 19 fixtures on the native error "The selected
+licence appears to be temporarily unavailable." Its LL and LLG verdicts are
+false because it scored the fault-bus `m:Ikss`. The second launch scored
+`m:Ikss:B/C` and terminal I0 against the unchanged frozen predictions. That
+channel was chosen after the first launch, and it skipped the 12 cases that
+the first launch passed. The first launch is retained as a failed record and
+was not spliced into the second.
+
+In the second launch, the gated 5,272-entry inventory and the original study
+context matched after every fixture, with zero native errors. The full
+inventory differs only by the excluded Case 1 docked tab group. The console
+gained 84 entries of the existing incomplete-operation-scenario warning and no
+new warning text. See [batch provenance](../evidence/FT-60_combined_local_batch/provenance.json).

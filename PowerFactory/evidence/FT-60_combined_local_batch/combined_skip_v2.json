@@ -1,0 +1,112 @@
+{
+  "frozen_at_utc": "2026-12-08T11:29:29.651768+00:00",
+  "matrix_sha256": "90b2b3009baa036fd320de140bf0f2a6ed772ca05e692019677d0cf36bc2d49b",
+  "launch1": {
+    "name": "combined_batch_20261208T112404Z_e81c370c",
+    "result_sha256": "92282d5abec5ab4590eecfc00534a615931e8b560d36479b33647ae8d6cb31da",
+    "journal_sha256": "65bc5a904c3caab4c9ff2dcbea45a8c8541e836c88ed92178529953f835a1b0f",
+    "runner_sha256": "a96994779aa625f67e4d9e28a8cc3c0b00e17a4123aff6f72b1e78ba0620b2a8",
+    "verdict": false,
+    "stop": "Native licence error during N05-60-F unbalanced LF; 19 of 84 fixtures recorded."
+  },
+  "policy": "Skip only cases whose launch-1 verdict passed (UNB and reverse SLG). LL and LLG failed under the frozen fault-bus m:Ikss channel and are rerun in full; launch-1 verdicts stay false.",
+  "scoring_change": "Launch 2 scores LL and LLG on m:Ikss:B and m:Ikss:C plus terminal I0, against the unchanged frozen predictions (LL: fault_current_ka for both faulted phases; LLG: phase_b_ka and phase_c_ka). Chosen after launch 1 showed fault-bus m:Ikss = 0.0 for 2psc and 2pgf; no predicted value is changed.",
+  "skipped": [
+    {
+      "fixture": "N01-50-F",
+      "case": "UNB",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "source_impedance"
+      ]
+    },
+    {
+      "fixture": "N01-60-F",
+      "case": "UNB",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "source_impedance"
+      ]
+    },
+    {
+      "fixture": "N02-50-F",
+      "case": "UNB",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "source_impedance"
+      ]
+    },
+    {
+      "fixture": "N02-60-F",
+      "case": "UNB",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "source_impedance"
+      ]
+    },
+    {
+      "fixture": "N03-50-F",
+      "case": "UNB",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "source_impedance"
+      ]
+    },
+    {
+      "fixture": "N03-60-F",
+      "case": "UNB",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "source_impedance"
+      ]
+    },
+    {
+      "fixture": "N04-50-F",
+      "case": "UNB",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "source_impedance"
+      ]
+    },
+    {
+      "fixture": "N04-50-R",
+      "case": "SLG",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "retained_delta_load"
+      ]
+    },
+    {
+      "fixture": "N04-60-F",
+      "case": "UNB",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "source_impedance"
+      ]
+    },
+    {
+      "fixture": "N04-60-R",
+      "case": "SLG",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "retained_delta_load"
+      ]
+    },
+    {
+      "fixture": "N05-50-F",
+      "case": "UNB",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "source_impedance"
+      ]
+    },
+    {
+      "fixture": "N05-50-R",
+      "case": "SLG",
+      "evidence": "combined_batch_20261208T112404Z_e81c370c_result.json",
+      "passed_under": [
+        "retained_delta_load"
+      ]
+    }
+  ]
+}
