@@ -1434,6 +1434,7 @@ class EvEMTBenchMixin:
                 "partial_table_10_mapping": database["powerfactory"].get("partial_table_10_mapping", {}),
                 "partial_table_12_mapping": database["powerfactory"].get("partial_table_12_mapping", {}),
                 "restricted_block_creation": database.get("restricted_block_creation", {}),
+                "restricted_yzn_creation": database["powerfactory"]["restricted_yzn_creation"],
                 "restricted_ynyn_author_creation": database["powerfactory"].get("restricted_ynyn_author_creation", {}),
                 "restricted_ynyn_physical_delta_creation": database["powerfactory"].get("restricted_ynyn_physical_delta_creation", {}),
                 "unmapped_source_tables": database["powerfactory"][
@@ -1469,7 +1470,16 @@ class EvEMTBenchMixin:
         generator_rated_power_mva: Optional[float] = None,
         high_voltage_kv: Optional[float] = None,
         physical_delta_control: Optional[str] = None,
+        yzn_profile: Optional[str] = None,
     ):
+        yzn = zero_sequence_model == "yzn_ft60"
+        if yzn:
+            if ((voltage_class, vector_group, clock_number, seed) != ("20/0.4", "Yzn", 5, 0)
+                    or saturation_model != "unchanged" or r0_r1_ratio is not None
+                    or x0_x1_ratio is not None):
+                raise RuntimeError("yzn_ft60 requires 20/0.4 kV Yzn5, seed=0, unchanged saturation and no ratio overrides")
+        elif yzn_profile is not None:
+            raise RuntimeError("yzn_profile requires zero_sequence_model=yzn_ft60")
         block_selection = None
         if voltage_class != "Block" and (generator_rated_power_mva is not None or high_voltage_kv is not None):
             raise RuntimeError("generator_rated_power_mva and high_voltage_kv are only valid for Block")
@@ -1514,7 +1524,7 @@ class EvEMTBenchMixin:
         elif physical_delta_control is not None:
             raise RuntimeError("physical_delta_control requires ynyn_physical_delta_equivalent")
         ynyn_point = None
-        if zero_sequence_model not in ("unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent"):
+        if zero_sequence_model not in ("unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent", "yzn_ft60"):
             raise RuntimeError("Unknown zero_sequence_model; see transformer discovery for restricted modes")
         if ynyn:
             if ((voltage_class, rated_power_mva, vector_group, clock_number, seed) != ("380/110", 100., "YNyn", 0, 42)
@@ -1541,6 +1551,11 @@ class EvEMTBenchMixin:
                     or nominal_frequency_hz not in (50.0, 60.0)):
                 raise RuntimeError("ynd11_equivalent supports only 20 MVA 110/20 kV 50 or 60 Hz YNd11")
         database = cls._load_evemtbench_database()
+        if yzn:
+            profiles = database["powerfactory"]["restricted_yzn_creation"]["profiles"]
+            profile = profiles.get(yzn_profile) if isinstance(yzn_profile, str) else None
+            if profile is None or (rated_power_mva, nominal_frequency_hz) != (profile["sn"], profile["frequency_hz"]):
+                raise RuntimeError("yzn_profile must identify an exact FT-60 row matching rating and frequency")
         source = (dict(database["restricted_block_creation"], high_voltage_kv=float(high_voltage_kv),
                        low_voltage_kv=block_selection["low_voltage_kv"])
                   if block_selection else database["classes"][voltage_class])
@@ -1596,6 +1611,9 @@ class EvEMTBenchMixin:
             "pfe": sampled(rating["no_load_losses_kw"]),
             "curmg": sampled(rating["no_load_current_pct"]),
         }
+        if yzn:
+            attributes.update(uktr=profile["uk"], pcutr=profile["pcu"], pfe=profile["pfe"],
+                              curmg=profile["curmg"], itrldf=0, iHyster=0, iIntDelta=0, iLimb=3, itapch=0)
         if ynyn or physical_delta:
             # FT-51 covers this diagnostic nameplate, not sampled no-load/loss data.
             attributes.update(uktr=15., pcutr=405., pfe=0., curmg=0.)
@@ -1628,7 +1646,23 @@ class EvEMTBenchMixin:
             attributes.update(itrldf=0, iHyster=0, iIntDelta=0)
             item["block_voltage_selection"] = block_selection
 
-        if zero_sequence_model != "unchanged" and not physical_delta:
+        if yzn:
+            r1 = profile["pcu"] / (1000 * rated_power_mva)
+            x1 = math.sqrt((profile["uk"] / 100)**2 - r1**2)
+            r0, x0 = r1 * profile["r0_r1"], x1 * profile["x0_x1"]
+            derived = dict(ur0tr=100 * r0, uk0tr=100 * math.hypot(r0, x0))
+            if profile["curmg"]:
+                g = profile["pfe"] / (1000 * rated_power_mva)
+                derived.update(gm1=g, xmlin=1 / math.sqrt((profile["curmg"] / 100)**2 - g**2))
+            item["zero_sequence"] = dict(
+                model=zero_sequence_model, yzn_profile=yzn_profile, validation="FT-60 native diagnostic row",
+                required_native_defaults=dict(itrdr0=0.9, itrdl0=0.9),
+                type_attributes=dict(r0pu=r0, x0pu=x0, zx0hl_n=profile["mag_ratio"], rtox0_n=0.),
+                derived_type_attributes=derived,
+                element_attributes=dict(neutConfig=0, cgnd_h=1, cgnd_l=0,
+                                        re0tr_h=0., xe0tr_h=0., re0tr_l=0., xe0tr_l=0., nntap=0),
+            )
+        if zero_sequence_model != "unchanged" and not (physical_delta or yzn):
             rules = [rule for rule in source["zero_sequence_rules"]
                      if rule["when"] == (dict(limb_count=ynyn_point[0], internal_delta=ynyn_point[1]) if ynyn
                                          else {"vector_group": "Dyn"} if vector_group == "Dyn" else {"limb_count": 3})]
@@ -1839,6 +1873,7 @@ class EvEMTBenchMixin:
         generator_rated_power_mva: Optional[float] = None,
         high_voltage_kv: Optional[float] = None,
         physical_delta_control: Optional[str] = None,
+        yzn_profile: Optional[str] = None,
     ) -> dict[str, Any]:
         """Preview or create a new database-backed TypTr2 and ElmTr2."""
         voltage_class = str(voltage_class or "").strip()
@@ -1943,6 +1978,7 @@ class EvEMTBenchMixin:
                 generator_rated_power_mva,
                 high_voltage_kv,
                 physical_delta_control,
+                yzn_profile,
             )
         except Exception as exc:
             return failure(str(exc))
@@ -1951,9 +1987,10 @@ class EvEMTBenchMixin:
             return failure("native_polynomial integrated testing requires out_of_service=True")
         if voltage_class == "Block" and not out_of_service:
             return failure("Block integrated testing requires out_of_service=True")
-        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent") and not out_of_service:
+        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent", "yzn_ft60") and not out_of_service:
             return failure("New zero-sequence integrated testing requires out_of_service=True")
 
+        yzn = zero_sequence_model == "yzn_ft60"
         confirmation_prefix = (
             f"CREATE {transformer_name} WITH {type_name} {voltage_class} "
             f"{rated_power:g}MVA {vector_group}{clock_number} "
@@ -1996,6 +2033,8 @@ class EvEMTBenchMixin:
                 )
 
             grid = cls._select_grid(app, grid_name)
+            if yzn and float(grid.GetAttribute("frnom")) != nominal_frequency:
+                raise RuntimeError("FT-60 Yzn requires the selected grid frequency to match the profile")
             if cls._find_named_contents(
                 grid,
                 transformer_name,
@@ -2128,8 +2167,10 @@ class EvEMTBenchMixin:
                 "tr2cn_l",
                 "nt2ag",
             }
-            if voltage_class == "Block":
+            if voltage_class == "Block" or yzn:
                 structural_names.update(("itrldf", "iHyster", "iIntDelta"))
+            if yzn:
+                structural_names.update(("iLimb", "itapch"))
             structural = {
                 name: value
                 for name, value in attributes.items()
@@ -2179,8 +2220,11 @@ class EvEMTBenchMixin:
                         "Transformer type",
                     )
                 code = created_type.WriteChangesToDb()
-                if stage == "physical delta ordered input" and code not in (0, None):
-                    raise RuntimeError(f"Physical-delta type commit failed: {code}")
+                if code not in (0, None):
+                    if yzn:
+                        raise RuntimeError(f"Transformer type commit failed at {stage}: {code}")
+                    if stage == "physical delta ordered input":
+                        raise RuntimeError(f"Physical-delta type commit failed: {code}")
                 cls._verify_attributes(
                     created_type,
                     values,
@@ -2190,7 +2234,12 @@ class EvEMTBenchMixin:
 
             commit_type_attributes(structural, "structural")
             commit_type_attributes(nameplate, "nameplate")
-            commit_type_attributes(performance, "performance", direct=True)
+            if yzn:
+                # The FT-60 mapping writes excitation with iron loss zero, then restores iron loss.
+                commit_type_attributes(dict(performance, pfe=0.), "linear performance", direct=True)
+                commit_type_attributes({"pfe": performance["pfe"]}, "iron loss", direct=True)
+            else:
+                commit_type_attributes(performance, "performance", direct=True)
             cls._verify_attributes(
                 created_type,
                 {
@@ -2258,6 +2307,7 @@ class EvEMTBenchMixin:
                 grid_name,
                 attributes=element_attributes,
                 connection_attributes=("bushv", "buslv"),
+                start_out_of_service=yzn,
             )
 
             result.update({
@@ -2288,14 +2338,13 @@ class EvEMTBenchMixin:
                     return failure(str(exc), rolled_back=False, type_created=True,
                                    remaining_type=type_name, remaining_transformer=survivors[0].GetFullName(),
                                    item=item)
-            return failure(
-                str(exc),
-                **cls._rollback_equipment_type(
-                    equipment_folder, created_type, created_type_folder,
-                    type_name, "TypTr2", "Transformer Types",
-                ),
-                item=item,
+            rollback = cls._rollback_equipment_type(
+                equipment_folder, created_type, created_type_folder,
+                type_name, "TypTr2", "Transformer Types",
             )
+            if yzn and getattr(exc, "connection_rolled_back", None) is False:
+                rollback["rolled_back"] = False
+            return failure(str(exc), **rollback, item=item)
 
     @classmethod
     def create_evemtbench_line(

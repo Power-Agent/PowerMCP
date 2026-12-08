@@ -100,6 +100,11 @@ for label in component_types:
             raise SystemExit("installed-wheel transformer saturation status omitted integrated readback")
         if inputs["zero_sequence_model"].get("default") != "unchanged":
             raise SystemExit("installed-wheel transformer listing changed the default zero-sequence mode")
+        yzn = result.get("restricted_yzn_creation", {})
+        if yzn.get("option") != "zero_sequence_model=yzn_ft60" or len(yzn.get("profiles", {})) != 56:
+            raise SystemExit("installed-wheel listing omitted the 56 FT-60 Yzn profiles")
+        if inputs["yzn_profile"].get("default") is not None or not inputs["yzn_profile"].get("nullable"):
+            raise SystemExit("installed-wheel listing omitted the optional Yzn profile input")
         ynyn = result.get("restricted_ynyn_author_creation", {})
         delta = result.get("restricted_ynyn_physical_delta_creation", {})
         if delta.get("physical_internal_delta") is not True or set(delta.get("controls", {})) != {"C3D1", "C3D4", "C5D1", "C5D4"}:
