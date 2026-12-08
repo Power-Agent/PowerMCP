@@ -376,9 +376,12 @@ The separate restricted `ynyn_physical_delta_equivalent` mode requires explicit
 `physical_delta_control=C3D1/C3D4/C5D1/C5D4`, not Table 10 ratio inputs.
 FT-53 covers copied-type/isolated faults. FT-54 verifies eight fresh integrated
 creations/readbacks only, without integrated electrical-response validation. See [limits](physical_delta_restricted_creation.md).
-FT-43/48/49 engineering probes are not reclassified as author mappings. Yzn, physical internal
-delta and other rating/core cases remain disabled. The separate block option
-below does not enable any zero-sequence or saturation mapping.
+FT-43/48/49 engineering probes are not reclassified as author mappings. Yzn and physical
+internal delta are available only through their restricted opt-ins, `yzn_ft60` and
+`ynyn_physical_delta_equivalent`. Other rating and core cases remain disabled. The
+separate block option below does not enable any zero-sequence or saturation mapping.
+Every restricted opt-in except the older `ynd11_equivalent` requires out-of-service
+creation into a grid at the planned frequency.
 Updated plans require fresh preview/confirmation tokens; do not reuse old ones.
 
 ## Restricted block voltage selection

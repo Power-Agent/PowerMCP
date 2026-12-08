@@ -385,8 +385,15 @@ each value is checked immediately and again after the database write. If element
 creation fails, the new type, element, cubicles, and switches are rolled back.
 
 Full Table 10 core/limb and Table 12 saturation mappings remain unsupported.
-The restricted zero-sequence equivalent below is an opt-in exception. The
-`Block` class remains catalog-only. The caller must explicitly choose a clock
+The restricted opt-ins are exceptions. They are the zero-sequence equivalents
+(`ynd11_equivalent`, `dyn5_equivalent`, `ynd11_25_equivalent`,
+`ynyn_author_equivalent`, `ynyn_physical_delta_equivalent` and `yzn_ft60`),
+the `native_polynomial` saturation point and the bounded `voltage_class="Block"`
+option. Unrestricted Block sampling remains catalog-only. Every restricted opt-in
+except the older `ynd11_equivalent` requires out-of-service creation into a grid
+at the planned frequency. See
+[restricted block voltage selection](evemtbench.md#restricted-block-voltage-selection).
+The caller must explicitly choose a clock
 number because Table 11 specifies vector-group families rather than one clock
 number for every generated transformer.
 

@@ -13,7 +13,7 @@ FT-42 records integrated creator creation/readback without simulation; see [scop
 For subsequent bounded local SP4/Yzn electrical-response evidence and its retained
 failures, warnings, GUI-only scope and capture gaps, see
 [FT-60 validation status](references/local_transformer_validation.md).
-This evidence does not add a Yzn creator option or change defaults.
+The restricted `yzn_ft60` creator option below is backed by that evidence. Defaults are unchanged.
 
 ```text
 Claude / AI assistant
@@ -242,3 +242,9 @@ four explicit FT-53 controls, native internal delta on and out-of-service creati
 only. FT-54 verifies eight fresh creations/readbacks, not integrated electrical
 response; defaults are unchanged. See
 [physical-delta restrictions](references/physical_delta_restricted_creation.md).
+
+Yzn5 has a restricted opt-in, `zero_sequence_model="yzn_ft60"` with an exact
+`yzn_profile` ID from the 56 FT-60 rows (160 or 250 kVA, 20/0.4 kV, 50/60 Hz).
+It requires out-of-service creation into a grid at the profile frequency, and
+defaults are unchanged. See
+[FT-60 validation status](references/local_transformer_validation.md).

@@ -3,6 +3,7 @@ import json
 import unittest
 from pathlib import Path
 from evidence_privacy import assert_sanitized_evidence, unredacted_identities
+from test_transformer_mapping_sequence_evidence import scan_bytes
 
 
 class EvidencePrivacyTest(unittest.TestCase):
@@ -58,14 +59,30 @@ class EvidencePrivacyTest(unittest.TestCase):
         self.assertNotIn('fixture-account-17', str(error.exception))
         self.assertIn('user directory', str(error.exception))
 
-    def test_current_transformer_evidence_corpus_remains_redacted(self):
+    def test_spaced_project_accounts_are_rejected(self):
+        for sample in (r'\fixture account 17.IntUser\test.IntPrj', r'\\fixture account 17.IntUser\test.IntPrj'):
+            self.assertTrue(unredacted_identities(sample))
+        self.assertEqual(unredacted_identities(r'\<user>.IntUser\test.IntPrj'), [])
+
+    def test_unc_host_after_escaped_newline_is_rejected(self):
+        for prefix in ('line one\n', 'cell\t', 'end\r'):
+            sample = json.dumps({'log': prefix + r'\\fixture-host-17\share\results'})
+            self.assertTrue(unredacted_identities(sample), sample)
+
+    def test_user_directory_on_placeholder_share_is_rejected(self):
+        for sample in (r'\\<lab-host>\EES\Studenten\fixture-account-17\results',
+                       r'\\<host>\share\Users\fixture-account-17\results',
+                       json.dumps({'path': r'\\<lab-host>\EES\Studenten\fixture-account-17\results'})):
+            self.assertTrue(unredacted_identities(sample), sample)
+        self.assertEqual(unredacted_identities(r'\\<lab-host>\EES\Studenten\<user>\results'), [])
+
+    def test_current_evidence_corpus_remains_redacted(self):
         evidence = Path(__file__).resolve().parents[1] / 'evidence'
-        files = set()
-        for number in range(40, 61):
-            files.update(p for p in evidence.glob(f'FT-{number}*') if p.is_file())
-            for folder in evidence.glob(f'FT-{number}*'):
-                if folder.is_dir():
-                    files.update(p for p in folder.rglob('*') if p.is_file())
-        self.assertGreater(len(files), 200)
+        # Every archived file, including evidence/scripts and FT-01 onwards; local bytecode is not evidence.
+        files = [p for p in evidence.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+        self.assertGreater(len(files), 700)
         for path in sorted(files):
-            self.assertEqual(unredacted_identities(path.read_bytes()), [], path.name)
+            relative = path.relative_to(evidence).as_posix()
+            # FT-58 records one exact escaped-CRLF literal normalisation; it fails if that literal changes.
+            data = scan_bytes(relative, path.read_bytes())
+            self.assertEqual(unredacted_identities(data), [], relative)
