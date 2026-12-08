@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "calculation_commands": 0,
+  "fixture_created": false,
+  "stage": "before inventory JSON serialization",
+  "native_console_excerpt": "AttributeError: module non_yzn_reference has no attribute encode_phasor",
+  "inventory_partial_file_bytes": 0
+}

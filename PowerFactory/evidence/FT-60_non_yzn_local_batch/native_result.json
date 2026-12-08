@@ -1,0 +1,4936 @@
+{
+  "success": true,
+  "runner_sha256": "e25726c75a2c66d4264505cf33da16ef3d82ce0d6242f35f914078b390f5e1e0",
+  "matrix_sha256": "dc292b213c175b903c3508cc1f493fef534dd121d47d81426ddd6c918ae4bfb9",
+  "reference_sha256": "70ccaf1623604a6b82dc754d9f484a61e8f6659e73870894d4580b5798df9c53",
+  "inventory_before_count": 5272,
+  "inventory_before_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+  "full_inventory_before_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+  "gate_policy": "Pass/fail inventory comparison excludes only SetTabgroup objects whose parent is <original study case>\\Graphics Board.SetDesktop; excluded entries are recorded.",
+  "ignored_tabgroup_entries_before": [
+    "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+    "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+  ],
+  "capture_scope": "PowerFactory warning and error categories",
+  "warnings_before": [
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+  ],
+  "errors_before": [],
+  "rows": [
+    {
+      "profile": "N01-50",
+      "family": "Dyn5",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_l": 0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 0.4000000059604645,
+        "frnom": 50.0,
+        "utrn_h": 20.0,
+        "utrn_l": 0.4000000059604645,
+        "r1pu": 0.009759432636201382,
+        "x1pu": 0.05187854543328285,
+        "pfe": 0.6980090141296387,
+        "curmg": 1.0116050243377686,
+        "gm1": 0.001745022600516677,
+        "xmlin": 100.35722351074219,
+        "r0pu": 0.014639148488640785,
+        "x0pu": 0.05058157444000244,
+        "tr2cn_h": "D",
+        "tr2cn_l": "YN",
+        "nt2ag": 5.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 3,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0,
+        "ur0tr": 1.4639148712158203,
+        "uk0tr": 5.2657389640808105,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9863790845927058,
+            "expected": 0.9863790848721748,
+            "absolute_error": 2.7946900349462567e-10,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 0.14730746427075658,
+            "expected": 0.14730745355955963,
+            "absolute_error": 1.0711196957169378e-08,
+            "tolerance": 0.0007365372677977982,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 0.08050303321659458,
+            "expected": 0.0805030326913505,
+            "absolute_error": 5.252440704595074e-10,
+            "tolerance": 0.0004025151634567525,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -0.1459415654805899,
+            "expected": -0.1459415548609904,
+            "absolute_error": 1.0619599505323762e-08,
+            "tolerance": 0.000729707774304952,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -0.07297077738874523,
+            "expected": -0.0729707774304952,
+            "absolute_error": 4.174996459660463e-11,
+            "tolerance": 0.000364853887152476,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.0013658987901666864,
+            "expected": 0.0013658986985692345,
+            "absolute_error": 9.15974518456153e-11,
+            "tolerance": 6.8294934928461725e-06,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 4.7064244524736685,
+              "expected": 4.7064243181890735,
+              "absolute_error": 1.342845949992011e-07,
+              "tolerance": 0.02353212159094537,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 1.5688081501929907,
+              "expected": 1.5688081060630246,
+              "absolute_error": 4.412996612579434e-08,
+              "tolerance": 0.007844040530315123,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 4.7064244524736685,
+              "expected": 4.605177065693222,
+              "absolute_error": 0.10124738678044665,
+              "tolerance": 0.023025885328466108,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 1.5688081501929907,
+              "expected": 1.5350590218977407,
+              "absolute_error": 0.03374912829525001,
+              "tolerance": 0.007675295109488703,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N01-60",
+      "family": "Dyn5",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_l": 0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 0.4000000059604645,
+        "frnom": 60.0,
+        "utrn_h": 20.0,
+        "utrn_l": 0.4000000059604645,
+        "r1pu": 0.009759432636201382,
+        "x1pu": 0.05187854543328285,
+        "pfe": 0.6980090141296387,
+        "curmg": 1.0116050243377686,
+        "gm1": 0.001745022600516677,
+        "xmlin": 100.35722351074219,
+        "r0pu": 0.014639148488640785,
+        "x0pu": 0.05058157444000244,
+        "tr2cn_h": "D",
+        "tr2cn_l": "YN",
+        "nt2ag": 5.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 3,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0,
+        "ur0tr": 1.4639148712158203,
+        "uk0tr": 5.2657389640808105,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9863790845927058,
+            "expected": 0.9863790848721748,
+            "absolute_error": 2.7946900349462567e-10,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 0.14730746427075658,
+            "expected": 0.14730745355955963,
+            "absolute_error": 1.0711196957169378e-08,
+            "tolerance": 0.0007365372677977982,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 0.08050303321659458,
+            "expected": 0.0805030326913505,
+            "absolute_error": 5.252440704595074e-10,
+            "tolerance": 0.0004025151634567525,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -0.1459415654805899,
+            "expected": -0.1459415548609904,
+            "absolute_error": 1.0619599505323762e-08,
+            "tolerance": 0.000729707774304952,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -0.07297077738874523,
+            "expected": -0.0729707774304952,
+            "absolute_error": 4.174996459660463e-11,
+            "tolerance": 0.000364853887152476,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.0013658987901666864,
+            "expected": 0.0013658986985692345,
+            "absolute_error": 9.15974518456153e-11,
+            "tolerance": 6.8294934928461725e-06,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 4.7064244524736685,
+              "expected": 4.7064243181890735,
+              "absolute_error": 1.342845949992011e-07,
+              "tolerance": 0.02353212159094537,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 1.5688081501929907,
+              "expected": 1.5688081060630246,
+              "absolute_error": 4.412996612579434e-08,
+              "tolerance": 0.007844040530315123,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 4.7064244524736685,
+              "expected": 4.605177065693222,
+              "absolute_error": 0.10124738678044665,
+              "tolerance": 0.023025885328466108,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 1.5688081501929907,
+              "expected": 1.5350590218977407,
+              "absolute_error": 0.03374912829525001,
+              "tolerance": 0.007675295109488703,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N02-50",
+      "family": "YNd11",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0
+      },
+      "type_readback": {
+        "strn": 20.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 20.0,
+        "r1pu": 0.004756252747029066,
+        "x1pu": 0.11268821358680725,
+        "pfe": 14.55005931854248,
+        "curmg": 0.42232099175453186,
+        "gm1": 0.0007275029784068465,
+        "xmlin": 240.3801727294922,
+        "r0pu": 0.01022594328969717,
+        "x0pu": 0.10423660278320312,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0,
+        "ur0tr": 1.0225943326950073,
+        "uk0tr": 10.473699569702148
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9765737771342313,
+            "expected": 0.976573777735994,
+            "absolute_error": 6.017626397181175e-10,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 7.18297167064899,
+            "expected": 7.182971668809671,
+            "absolute_error": 1.8393189193943726e-09,
+            "tolerance": 0.03591485834404835,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 4.0377699327592325,
+            "expected": 4.0377699318739,
+            "absolute_error": 8.85332696043406e-10,
+            "tolerance": 0.0201888496593695,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -7.152722576584316,
+            "expected": -7.152722575211628,
+            "absolute_error": 1.3726877412523208e-09,
+            "tolerance": 0.03576361287605814,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -3.576361279538896,
+            "expected": -3.576361287605814,
+            "absolute_error": 8.066918244509225e-09,
+            "tolerance": 0.01788180643802907,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.030249094064673798,
+            "expected": 0.03024909359804262,
+            "absolute_error": 4.666311781420518e-10,
+            "tolerance": 0.00015124546799021312,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 0.5894794461683649,
+              "expected": 0.5894794504877736,
+              "absolute_error": 4.31940871958858e-09,
+              "tolerance": 0.002947397252438868,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.19649314872168322,
+              "expected": 0.19649315016259122,
+              "absolute_error": 1.4409080040245215e-09,
+              "tolerance": 0.0009824657508129562,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 0.5894794461683649,
+              "expected": 0.5719279165429414,
+              "absolute_error": 0.0175515296254235,
+              "tolerance": 0.002859639582714707,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.19649314872168322,
+              "expected": 0.19064263884764712,
+              "absolute_error": 0.005850509874036097,
+              "tolerance": 0.0009532131942382356,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N02-60",
+      "family": "YNd11",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0
+      },
+      "type_readback": {
+        "strn": 20.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 20.0,
+        "r1pu": 0.004756252747029066,
+        "x1pu": 0.11268821358680725,
+        "pfe": 14.55005931854248,
+        "curmg": 0.42232099175453186,
+        "gm1": 0.0007275029784068465,
+        "xmlin": 240.3801727294922,
+        "r0pu": 0.01022594328969717,
+        "x0pu": 0.10423660278320312,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0,
+        "ur0tr": 1.0225943326950073,
+        "uk0tr": 10.473699569702148
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9765737771342313,
+            "expected": 0.976573777735994,
+            "absolute_error": 6.017626397181175e-10,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 7.18297167064899,
+            "expected": 7.182971668809671,
+            "absolute_error": 1.8393189193943726e-09,
+            "tolerance": 0.03591485834404835,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 4.0377699327592325,
+            "expected": 4.0377699318739,
+            "absolute_error": 8.85332696043406e-10,
+            "tolerance": 0.0201888496593695,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -7.152722576584316,
+            "expected": -7.152722575211628,
+            "absolute_error": 1.3726877412523208e-09,
+            "tolerance": 0.03576361287605814,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -3.576361279538896,
+            "expected": -3.576361287605814,
+            "absolute_error": 8.066918244509225e-09,
+            "tolerance": 0.01788180643802907,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.030249094064673798,
+            "expected": 0.03024909359804262,
+            "absolute_error": 4.666311781420518e-10,
+            "tolerance": 0.00015124546799021312,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 0.5894794461683649,
+              "expected": 0.5894794504877736,
+              "absolute_error": 4.31940871958858e-09,
+              "tolerance": 0.002947397252438868,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.19649314872168322,
+              "expected": 0.19649315016259122,
+              "absolute_error": 1.4409080040245215e-09,
+              "tolerance": 0.0009824657508129562,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 0.5894794461683649,
+              "expected": 0.5719279165429414,
+              "absolute_error": 0.0175515296254235,
+              "tolerance": 0.002859639582714707,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.19649314872168322,
+              "expected": 0.19064263884764712,
+              "absolute_error": 0.005850509874036097,
+              "tolerance": 0.0009532131942382356,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N03-50",
+      "family": "YNd11-25",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0
+      },
+      "type_readback": {
+        "strn": 25.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 20.0,
+        "r1pu": 0.004405002109706402,
+        "x1pu": 0.11270248889923096,
+        "pfe": 16.825088500976562,
+        "curmg": 0.42232099175453186,
+        "gm1": 0.0006730035529471934,
+        "xmlin": 239.85183715820312,
+        "r0pu": 0.00947075430303812,
+        "x0pu": 0.10424980521202087,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 3,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0,
+        "ur0tr": 0.9470754265785217,
+        "uk0tr": 10.467910766601562,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9766937825837856,
+            "expected": 0.9766937831509848,
+            "absolute_error": 5.671991765154871e-10,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 8.978105435583625,
+            "expected": 8.978105435578202,
+            "absolute_error": 5.423217430688965e-12,
+            "tolerance": 0.044890527177891014,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 5.0486738237727025,
+            "expected": 5.048673822525511,
+            "absolute_error": 1.247191683262372e-09,
+            "tolerance": 0.025243369112627555,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -8.943100743920247,
+            "expected": -8.943100744179215,
+            "absolute_error": 2.589679581888049e-10,
+            "tolerance": 0.044715503720896076,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -4.4715503623175135,
+            "expected": -4.471550372089608,
+            "absolute_error": 9.772094244908658e-09,
+            "tolerance": 0.022357751860448038,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.03500469166337794,
+            "expected": 0.035004691398986765,
+            "absolute_error": 2.643911756194939e-10,
+            "tolerance": 0.00017502345699493382,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 0.7372355239505525,
+              "expected": 0.737235516756129,
+              "absolute_error": 7.194423501388769e-09,
+              "tolerance": 0.003686177583780645,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.24574517464916007,
+              "expected": 0.245745172252043,
+              "absolute_error": 2.3971170604042413e-09,
+              "tolerance": 0.001228725861260215,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 0.7372355239505525,
+              "expected": 0.7153004539601,
+              "absolute_error": 0.02193506999045247,
+              "tolerance": 0.0035765022698005,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.24574517464916007,
+              "expected": 0.2384334846533667,
+              "absolute_error": 0.0073116899957933745,
+              "tolerance": 0.0011921674232668335,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N03-60",
+      "family": "YNd11-25",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0
+      },
+      "type_readback": {
+        "strn": 25.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 20.0,
+        "r1pu": 0.004405002109706402,
+        "x1pu": 0.11270248889923096,
+        "pfe": 16.825088500976562,
+        "curmg": 0.42232099175453186,
+        "gm1": 0.0006730035529471934,
+        "xmlin": 239.85183715820312,
+        "r0pu": 0.00947075430303812,
+        "x0pu": 0.10424980521202087,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 3,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0,
+        "ur0tr": 0.9470754265785217,
+        "uk0tr": 10.467910766601562,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9766937825837856,
+            "expected": 0.9766937831509848,
+            "absolute_error": 5.671991765154871e-10,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 8.978105435583625,
+            "expected": 8.978105435578202,
+            "absolute_error": 5.423217430688965e-12,
+            "tolerance": 0.044890527177891014,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 5.0486738237727025,
+            "expected": 5.048673822525511,
+            "absolute_error": 1.247191683262372e-09,
+            "tolerance": 0.025243369112627555,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -8.943100743920247,
+            "expected": -8.943100744179215,
+            "absolute_error": 2.589679581888049e-10,
+            "tolerance": 0.044715503720896076,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -4.4715503623175135,
+            "expected": -4.471550372089608,
+            "absolute_error": 9.772094244908658e-09,
+            "tolerance": 0.022357751860448038,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.03500469166337794,
+            "expected": 0.035004691398986765,
+            "absolute_error": 2.643911756194939e-10,
+            "tolerance": 0.00017502345699493382,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 0.7372355239505525,
+              "expected": 0.737235516756129,
+              "absolute_error": 7.194423501388769e-09,
+              "tolerance": 0.003686177583780645,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.24574517464916007,
+              "expected": 0.245745172252043,
+              "absolute_error": 2.3971170604042413e-09,
+              "tolerance": 0.001228725861260215,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 0.7372355239505525,
+              "expected": 0.7153004539601,
+              "absolute_error": 0.02193506999045247,
+              "tolerance": 0.0035765022698005,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.24574517464916007,
+              "expected": 0.2384334846533667,
+              "absolute_error": 0.0073116899957933745,
+              "tolerance": 0.0011921674232668335,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N04-50",
+      "family": "YNyn",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 50.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 1.1245899200439453,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 3,
+        "itapch": 0,
+        "zx0hl_n": 6.5,
+        "rtox0_n": 0.0,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 112.459716796875,
+        "itrdr0": 0.8999999761581421,
+        "itrdl0": 0.8999999761581421,
+        "itrdr0_lv": 0.10000002384185791,
+        "itrdl0_lv": 0.10000002384185791
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 0.983974874722928,
+              "expected": 0.9839749002685677,
+              "absolute_error": 2.554563971468582e-08,
+              "tolerance": 0.004919874501342839,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.08241216673536912,
+              "expected": 0.08241216853773126,
+              "absolute_error": 1.80236213453977e-09,
+              "tolerance": 0.0004120608426886563,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.3279916249072586,
+              "expected": 0.3279916334228559,
+              "absolute_error": 8.515597338387693e-09,
+              "tolerance": 0.0016399581671142796,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 0.983974874722928,
+              "expected": 0.9668868027640517,
+              "absolute_error": 0.017088071958876294,
+              "tolerance": 0.004834434013820259,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.08241216673536912,
+              "expected": 0.08098096620609965,
+              "absolute_error": 0.001431200529269469,
+              "tolerance": 0.00040490483103049825,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.3279916249072586,
+              "expected": 0.32229560092135057,
+              "absolute_error": 0.005696023985908016,
+              "tolerance": 0.0016114780046067529,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N04-60",
+      "family": "YNyn",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 60.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 1.1245899200439453,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 3,
+        "itapch": 0,
+        "zx0hl_n": 6.5,
+        "rtox0_n": 0.0,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 112.459716796875,
+        "itrdr0": 0.8999999761581421,
+        "itrdl0": 0.8999999761581421,
+        "itrdr0_lv": 0.10000002384185791,
+        "itrdl0_lv": 0.10000002384185791
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 0.983974874722928,
+              "expected": 0.9839749002685677,
+              "absolute_error": 2.554563971468582e-08,
+              "tolerance": 0.004919874501342839,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.08241216673536912,
+              "expected": 0.08241216853773126,
+              "absolute_error": 1.80236213453977e-09,
+              "tolerance": 0.0004120608426886563,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.3279916249072586,
+              "expected": 0.3279916334228559,
+              "absolute_error": 8.515597338387693e-09,
+              "tolerance": 0.0016399581671142796,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 0.983974874722928,
+              "expected": 0.9668868027640517,
+              "absolute_error": 0.017088071958876294,
+              "tolerance": 0.004834434013820259,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.08241216673536912,
+              "expected": 0.08098096620609965,
+              "absolute_error": 0.001431200529269469,
+              "tolerance": 0.00040490483103049825,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.3279916249072586,
+              "expected": 0.32229560092135057,
+              "absolute_error": 0.005696023985908016,
+              "tolerance": 0.0016114780046067529,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N05-50",
+      "family": "YNyn",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 50.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.35986873507499695,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 3,
+        "itapch": 0,
+        "zx0hl_n": 1.7000000476837158,
+        "rtox0_n": 0.0,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 35.98915481567383,
+        "itrdr0": 0.8999999761581421,
+        "itrdl0": 0.8999999761581421,
+        "itrdr0_lv": 0.10000002384185791,
+        "itrdl0_lv": 0.10000002384185791
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 1.9930194453205354,
+              "expected": 1.993019452898388,
+              "absolute_error": 7.577852567663967e-09,
+              "tolerance": 0.00996509726449194,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.11364693216236946,
+              "expected": 0.11364693019808118,
+              "absolute_error": 1.9642882737036516e-09,
+              "tolerance": 0.0005682346509904059,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.6643398151064688,
+              "expected": 0.664339817632796,
+              "absolute_error": 2.5263272585007712e-09,
+              "tolerance": 0.0033216990881639805,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 1.9930194453205354,
+              "expected": 1.931325266640045,
+              "absolute_error": 0.06169417868049054,
+              "tolerance": 0.009656626333200224,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.11364693216236946,
+              "expected": 0.11012897412939707,
+              "absolute_error": 0.0035179580329723903,
+              "tolerance": 0.0005506448706469854,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.6643398151064688,
+              "expected": 0.643775088880015,
+              "absolute_error": 0.020564726226453778,
+              "tolerance": 0.0032188754444000753,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N05-60",
+      "family": "YNyn",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 60.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.35986873507499695,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 3,
+        "itapch": 0,
+        "zx0hl_n": 1.7000000476837158,
+        "rtox0_n": 0.0,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 35.98915481567383,
+        "itrdr0": 0.8999999761581421,
+        "itrdl0": 0.8999999761581421,
+        "itrdr0_lv": 0.10000002384185791,
+        "itrdl0_lv": 0.10000002384185791
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 1.9930194453205354,
+              "expected": 1.993019452898388,
+              "absolute_error": 7.577852567663967e-09,
+              "tolerance": 0.00996509726449194,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.11364693216236946,
+              "expected": 0.11364693019808118,
+              "absolute_error": 1.9642882737036516e-09,
+              "tolerance": 0.0005682346509904059,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.6643398151064688,
+              "expected": 0.664339817632796,
+              "absolute_error": 2.5263272585007712e-09,
+              "tolerance": 0.0033216990881639805,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 1.9930194453205354,
+              "expected": 1.931325266640045,
+              "absolute_error": 0.06169417868049054,
+              "tolerance": 0.009656626333200224,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.11364693216236946,
+              "expected": 0.11012897412939707,
+              "absolute_error": 0.0035179580329723903,
+              "tolerance": 0.0005506448706469854,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.6643398151064688,
+              "expected": 0.643775088880015,
+              "absolute_error": 0.020564726226453778,
+              "tolerance": 0.0032188754444000753,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N06-50",
+      "family": "YNyn",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 50.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 8.246992111206055,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 5,
+        "itapch": 0,
+        "zx0hl_n": 55.0,
+        "rtox0_n": 0.0,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 824.6992797851562,
+        "itrdr0": 0.8999999761581421,
+        "itrdl0": 0.8999999761581421,
+        "itrdr0_lv": 0.10000002384185791,
+        "itrdl0_lv": 0.10000002384185791
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 0.17565806282276739,
+              "expected": 0.1756580580356514,
+              "absolute_error": 4.78711598139725e-09,
+              "tolerance": 0.0008782902901782571,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.01667297416672757,
+              "expected": 0.0166729737052153,
+              "absolute_error": 4.6151226937296563e-10,
+              "tolerance": 8.336486852607651e-05,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.05855268760750188,
+              "expected": 0.05855268601188379,
+              "absolute_error": 1.595618089045292e-09,
+              "tolerance": 0.000292763430059419,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 0.17565806282276739,
+              "expected": 0.17505552262000856,
+              "absolute_error": 0.0006025402027588223,
+              "tolerance": 0.0008752776131000428,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.01667297416672757,
+              "expected": 0.01661578272147213,
+              "absolute_error": 5.719144525543826e-05,
+              "tolerance": 8.307891360736066e-05,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.05855268760750188,
+              "expected": 0.05835184087333619,
+              "absolute_error": 0.0002008467341656911,
+              "tolerance": 0.00029175920436668096,
+              "passed": true
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load",
+          "omitted_incremental_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N06-60",
+      "family": "YNyn",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 60.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 8.246992111206055,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 5,
+        "itapch": 0,
+        "zx0hl_n": 55.0,
+        "rtox0_n": 0.0,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 824.6992797851562,
+        "itrdr0": 0.8999999761581421,
+        "itrdl0": 0.8999999761581421,
+        "itrdr0_lv": 0.10000002384185791,
+        "itrdl0_lv": 0.10000002384185791
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 0.17565806282276739,
+              "expected": 0.1756580580356514,
+              "absolute_error": 4.78711598139725e-09,
+              "tolerance": 0.0008782902901782571,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.01667297416672757,
+              "expected": 0.0166729737052153,
+              "absolute_error": 4.6151226937296563e-10,
+              "tolerance": 8.336486852607651e-05,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.05855268760750188,
+              "expected": 0.05855268601188379,
+              "absolute_error": 1.595618089045292e-09,
+              "tolerance": 0.000292763430059419,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 0.17565806282276739,
+              "expected": 0.17505552262000856,
+              "absolute_error": 0.0006025402027588223,
+              "tolerance": 0.0008752776131000428,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.01667297416672757,
+              "expected": 0.01661578272147213,
+              "absolute_error": 5.719144525543826e-05,
+              "tolerance": 8.307891360736066e-05,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.05855268760750188,
+              "expected": 0.05835184087333619,
+              "absolute_error": 0.0002008467341656911,
+              "tolerance": 0.00029175920436668096,
+              "passed": true
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load",
+          "omitted_incremental_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N07-50",
+      "family": "YNyn",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 50.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.5248085856437683,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 5,
+        "itapch": 0,
+        "zx0hl_n": 1.7000000476837158,
+        "rtox0_n": 0.0,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 52.482421875,
+        "itrdr0": 0.8999999761581421,
+        "itrdl0": 0.8999999761581421,
+        "itrdr0_lv": 0.10000002384185791,
+        "itrdl0_lv": 0.10000002384185791
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 1.7363113368872347,
+              "expected": 1.7363113269591126,
+              "absolute_error": 9.928122102209613e-09,
+              "tolerance": 0.008681556634795563,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.10209600622645795,
+              "expected": 0.10209600370560257,
+              "absolute_error": 2.520855385546028e-09,
+              "tolerance": 0.0005104800185280129,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.5787704456287314,
+              "expected": 0.5787704423197042,
+              "absolute_error": 3.309027163389544e-09,
+              "tolerance": 0.002893852211598521,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 1.7363113368872347,
+              "expected": 1.6878300918312745,
+              "absolute_error": 0.04848124505596019,
+              "tolerance": 0.008439150459156372,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.10209600622645795,
+              "expected": 0.0992452820150791,
+              "absolute_error": 0.002850724211378858,
+              "tolerance": 0.0004962264100753955,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.5787704456287314,
+              "expected": 0.5626100306104248,
+              "absolute_error": 0.016160415018306562,
+              "tolerance": 0.002813050153052124,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N07-60",
+      "family": "YNyn",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 60.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.5248085856437683,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 5,
+        "itapch": 0,
+        "zx0hl_n": 1.7000000476837158,
+        "rtox0_n": 0.0,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 52.482421875,
+        "itrdr0": 0.8999999761581421,
+        "itrdl0": 0.8999999761581421,
+        "itrdr0_lv": 0.10000002384185791,
+        "itrdl0_lv": 0.10000002384185791
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 1.7363113368872347,
+              "expected": 1.7363113269591126,
+              "absolute_error": 9.928122102209613e-09,
+              "tolerance": 0.008681556634795563,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.10209600622645795,
+              "expected": 0.10209600370560257,
+              "absolute_error": 2.520855385546028e-09,
+              "tolerance": 0.0005104800185280129,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.5787704456287314,
+              "expected": 0.5787704423197042,
+              "absolute_error": 3.309027163389544e-09,
+              "tolerance": 0.002893852211598521,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 1.7363113368872347,
+              "expected": 1.6878300918312745,
+              "absolute_error": 0.04848124505596019,
+              "tolerance": 0.008439150459156372,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.10209600622645795,
+              "expected": 0.0992452820150791,
+              "absolute_error": 0.002850724211378858,
+              "tolerance": 0.0004962264100753955,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.5787704456287314,
+              "expected": 0.5626100306104248,
+              "absolute_error": 0.016160415018306562,
+              "tolerance": 0.002813050153052124,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N08-50",
+      "family": "Physical delta",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 50.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "nt2ph": 3,
+        "it0mt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 1,
+        "iLimb": 3,
+        "itapch": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.14994533360004425,
+        "zx0hl_n": 1.2000147104263306,
+        "rtox0_n": 0.005000000353902578,
+        "r0pu_hls": 0.00268414500169456,
+        "x0pu_hls": 0.11571560055017471,
+        "r0pu_hlo": 0.002400000113993883,
+        "x0pu_hlo": 0.23248083889484406,
+        "r0pu_lho": 0.003449999960139394,
+        "x0pu_lho": 0.27746444940567017,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 15.000001907348633
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 2.306946095069355,
+              "expected": 2.306946152325567,
+              "absolute_error": 5.7256212215861524e-08,
+              "tolerance": 0.011534730761627835,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.12061046063808749,
+              "expected": 0.12061046674004194,
+              "absolute_error": 6.10195445560624e-09,
+              "tolerance": 0.0006030523337002097,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.768982031689269,
+              "expected": 0.7689820507751891,
+              "absolute_error": 1.9085920066608253e-08,
+              "tolerance": 0.0038449102538759454,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 2.306946095069355,
+              "expected": 2.2281140986263996,
+              "absolute_error": 0.07883199644295535,
+              "tolerance": 0.011140570493131998,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.12061046063808749,
+              "expected": 0.11648901345811426,
+              "absolute_error": 0.004121447179973231,
+              "tolerance": 0.0005824450672905713,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.768982031689269,
+              "expected": 0.7427046995421331,
+              "absolute_error": 0.0262773321471359,
+              "tolerance": 0.003713523497710666,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N08-60",
+      "family": "Physical delta",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 60.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "nt2ph": 3,
+        "it0mt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 1,
+        "iLimb": 3,
+        "itapch": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.14994533360004425,
+        "zx0hl_n": 1.2000147104263306,
+        "rtox0_n": 0.005000000353902578,
+        "r0pu_hls": 0.00268414500169456,
+        "x0pu_hls": 0.11571560055017471,
+        "r0pu_hlo": 0.002400000113993883,
+        "x0pu_hlo": 0.23248083889484406,
+        "r0pu_lho": 0.003449999960139394,
+        "x0pu_lho": 0.27746444940567017,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 15.000001907348633
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 2.306946095069355,
+              "expected": 2.306946152325567,
+              "absolute_error": 5.7256212215861524e-08,
+              "tolerance": 0.011534730761627835,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.12061046063808749,
+              "expected": 0.12061046674004194,
+              "absolute_error": 6.10195445560624e-09,
+              "tolerance": 0.0006030523337002097,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.768982031689269,
+              "expected": 0.7689820507751891,
+              "absolute_error": 1.9085920066608253e-08,
+              "tolerance": 0.0038449102538759454,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 2.306946095069355,
+              "expected": 2.2281140986263996,
+              "absolute_error": 0.07883199644295535,
+              "tolerance": 0.011140570493131998,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.12061046063808749,
+              "expected": 0.11648901345811426,
+              "absolute_error": 0.004121447179973231,
+              "tolerance": 0.0005824450672905713,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.768982031689269,
+              "expected": 0.7427046995421331,
+              "absolute_error": 0.0262773321471359,
+              "tolerance": 0.003713523497710666,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N09-50",
+      "family": "Physical delta",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 50.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "nt2ph": 3,
+        "it0mt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 1,
+        "iLimb": 3,
+        "itapch": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.14994533360004425,
+        "zx0hl_n": 4.8000593185424805,
+        "rtox0_n": 0.004999999888241291,
+        "r0pu_hls": 0.0035293318796902895,
+        "x0pu_hls": 0.13832888007164001,
+        "r0pu_hlo": 0.0050999997183680534,
+        "x0pu_hlo": 0.772480845451355,
+        "r0pu_lho": 0.006150000263005495,
+        "x0pu_lho": 0.8174645304679871,
+        "ur0tr": 0.4050000309944153,
+        "uk0tr": 15.000001907348633
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 2.1659568215545346,
+              "expected": 2.1659569113968757,
+              "absolute_error": 8.984234112219269e-08,
+              "tolerance": 0.010829784556984379,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.17254488642348803,
+              "expected": 0.17254488422185688,
+              "absolute_error": 2.2016311551631418e-09,
+              "tolerance": 0.0008627244211092844,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.7219856071840136,
+              "expected": 0.7219856371322919,
+              "absolute_error": 2.994827830171687e-08,
+              "tolerance": 0.00360992818566146,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 2.1659568215545346,
+              "expected": 2.0957961782735546,
+              "absolute_error": 0.07016064328098004,
+              "tolerance": 0.010478980891367774,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.17254488642348803,
+              "expected": 0.166955726141202,
+              "absolute_error": 0.0055891602822860376,
+              "tolerance": 0.00083477863070601,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.7219856071840136,
+              "expected": 0.6985987260911848,
+              "absolute_error": 0.023386881092828826,
+              "tolerance": 0.003492993630455924,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N09-60",
+      "family": "Physical delta",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 60.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "nt2ph": 3,
+        "it0mt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 1,
+        "iLimb": 3,
+        "itapch": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.14994533360004425,
+        "zx0hl_n": 4.8000593185424805,
+        "rtox0_n": 0.004999999888241291,
+        "r0pu_hls": 0.0035293318796902895,
+        "x0pu_hls": 0.13832888007164001,
+        "r0pu_hlo": 0.0050999997183680534,
+        "x0pu_hlo": 0.772480845451355,
+        "r0pu_lho": 0.006150000263005495,
+        "x0pu_lho": 0.8174645304679871,
+        "ur0tr": 0.4050000309944153,
+        "uk0tr": 15.000001907348633
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 2.1659568215545346,
+              "expected": 2.1659569113968757,
+              "absolute_error": 8.984234112219269e-08,
+              "tolerance": 0.010829784556984379,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.17254488642348803,
+              "expected": 0.17254488422185688,
+              "absolute_error": 2.2016311551631418e-09,
+              "tolerance": 0.0008627244211092844,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.7219856071840136,
+              "expected": 0.7219856371322919,
+              "absolute_error": 2.994827830171687e-08,
+              "tolerance": 0.00360992818566146,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 2.1659568215545346,
+              "expected": 2.0957961782735546,
+              "absolute_error": 0.07016064328098004,
+              "tolerance": 0.010478980891367774,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.17254488642348803,
+              "expected": 0.166955726141202,
+              "absolute_error": 0.0055891602822860376,
+              "tolerance": 0.00083477863070601,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.7219856071840136,
+              "expected": 0.6985987260911848,
+              "absolute_error": 0.023386881092828826,
+              "tolerance": 0.003492993630455924,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N10-50",
+      "family": "Physical delta",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 50.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "nt2ph": 3,
+        "it0mt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 1,
+        "iLimb": 5,
+        "itapch": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.14994533360004425,
+        "zx0hl_n": 1.2000147104263306,
+        "rtox0_n": 0.005000000353902578,
+        "r0pu_hls": 0.00268414500169456,
+        "x0pu_hls": 0.11571560055017471,
+        "r0pu_hlo": 0.002400000113993883,
+        "x0pu_hlo": 0.23248083889484406,
+        "r0pu_lho": 0.003449999960139394,
+        "x0pu_lho": 0.27746444940567017,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 15.000001907348633
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 2.306946095069355,
+              "expected": 2.306946152325567,
+              "absolute_error": 5.7256212215861524e-08,
+              "tolerance": 0.011534730761627835,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.12061046063808749,
+              "expected": 0.12061046674004194,
+              "absolute_error": 6.10195445560624e-09,
+              "tolerance": 0.0006030523337002097,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.768982031689269,
+              "expected": 0.7689820507751891,
+              "absolute_error": 1.9085920066608253e-08,
+              "tolerance": 0.0038449102538759454,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 2.306946095069355,
+              "expected": 2.2281140986263996,
+              "absolute_error": 0.07883199644295535,
+              "tolerance": 0.011140570493131998,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.12061046063808749,
+              "expected": 0.11648901345811426,
+              "absolute_error": 0.004121447179973231,
+              "tolerance": 0.0005824450672905713,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.768982031689269,
+              "expected": 0.7427046995421331,
+              "absolute_error": 0.0262773321471359,
+              "tolerance": 0.003713523497710666,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N10-60",
+      "family": "Physical delta",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 60.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "nt2ph": 3,
+        "it0mt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 1,
+        "iLimb": 5,
+        "itapch": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.14994533360004425,
+        "zx0hl_n": 1.2000147104263306,
+        "rtox0_n": 0.005000000353902578,
+        "r0pu_hls": 0.00268414500169456,
+        "x0pu_hls": 0.11571560055017471,
+        "r0pu_hlo": 0.002400000113993883,
+        "x0pu_hlo": 0.23248083889484406,
+        "r0pu_lho": 0.003449999960139394,
+        "x0pu_lho": 0.27746444940567017,
+        "ur0tr": 0.4050000011920929,
+        "uk0tr": 15.000001907348633
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 2.306946095069355,
+              "expected": 2.306946152325567,
+              "absolute_error": 5.7256212215861524e-08,
+              "tolerance": 0.011534730761627835,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.12061046063808749,
+              "expected": 0.12061046674004194,
+              "absolute_error": 6.10195445560624e-09,
+              "tolerance": 0.0006030523337002097,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.768982031689269,
+              "expected": 0.7689820507751891,
+              "absolute_error": 1.9085920066608253e-08,
+              "tolerance": 0.0038449102538759454,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 2.306946095069355,
+              "expected": 2.2281140986263996,
+              "absolute_error": 0.07883199644295535,
+              "tolerance": 0.011140570493131998,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.12061046063808749,
+              "expected": 0.11648901345811426,
+              "absolute_error": 0.004121447179973231,
+              "tolerance": 0.0005824450672905713,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.768982031689269,
+              "expected": 0.7427046995421331,
+              "absolute_error": 0.0262773321471359,
+              "tolerance": 0.003713523497710666,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N11-50",
+      "family": "Physical delta",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 50.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "nt2ph": 3,
+        "it0mt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 1,
+        "iLimb": 5,
+        "itapch": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.14994533360004425,
+        "zx0hl_n": 4.8000593185424805,
+        "rtox0_n": 0.004999999888241291,
+        "r0pu_hls": 0.0035293318796902895,
+        "x0pu_hls": 0.13832888007164001,
+        "r0pu_hlo": 0.0050999997183680534,
+        "x0pu_hlo": 0.772480845451355,
+        "r0pu_lho": 0.006150000263005495,
+        "x0pu_lho": 0.8174645304679871,
+        "ur0tr": 0.4050000309944153,
+        "uk0tr": 15.000001907348633
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 2.1659568215545346,
+              "expected": 2.1659569113968757,
+              "absolute_error": 8.984234112219269e-08,
+              "tolerance": 0.010829784556984379,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.17254488642348803,
+              "expected": 0.17254488422185688,
+              "absolute_error": 2.2016311551631418e-09,
+              "tolerance": 0.0008627244211092844,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.7219856071840136,
+              "expected": 0.7219856371322919,
+              "absolute_error": 2.994827830171687e-08,
+              "tolerance": 0.00360992818566146,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 2.1659568215545346,
+              "expected": 2.0957961782735546,
+              "absolute_error": 0.07016064328098004,
+              "tolerance": 0.010478980891367774,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.17254488642348803,
+              "expected": 0.166955726141202,
+              "absolute_error": 0.0055891602822860376,
+              "tolerance": 0.00083477863070601,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.7219856071840136,
+              "expected": 0.6985987260911848,
+              "absolute_error": 0.023386881092828826,
+              "tolerance": 0.003492993630455924,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N11-60",
+      "family": "Physical delta",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 100.0,
+        "frnom": 60.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "r1pu": 0.004050000105053186,
+        "x1pu": 0.14994531869888306,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "itrmt": 0,
+        "nt2ph": 3,
+        "it0mt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 1,
+        "iLimb": 5,
+        "itapch": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 0.14994533360004425,
+        "zx0hl_n": 4.8000593185424805,
+        "rtox0_n": 0.004999999888241291,
+        "r0pu_hls": 0.0035293318796902895,
+        "x0pu_hls": 0.13832888007164001,
+        "r0pu_hlo": 0.0050999997183680534,
+        "x0pu_hlo": 0.772480845451355,
+        "r0pu_lho": 0.006150000263005495,
+        "x0pu_lho": 0.8174645304679871,
+        "ur0tr": 0.4050000309944153,
+        "uk0tr": 15.000001907348633
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698130141570328,
+            "expected": 0.9698130153583652,
+            "absolute_error": 1.2013323669179954e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 35.33710627499845,
+            "expected": 35.33710635037569,
+            "absolute_error": 7.53772440020839e-08,
+            "tolerance": 0.17668553175187846,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 20.114102332790615,
+            "expected": 20.114102282895,
+            "absolute_error": 4.9895614750994355e-08,
+            "tolerance": 0.10057051141447501,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -35.27014810140899,
+            "expected": -35.27014817844317,
+            "absolute_error": 7.703417992388495e-08,
+            "tolerance": 0.17635074089221586,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -17.635074045531518,
+            "expected": -17.635074089221586,
+            "absolute_error": 4.369006845195145e-08,
+            "tolerance": 0.08817537044610793,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.06695817358945533,
+            "expected": 0.0669581719325194,
+            "absolute_error": 1.6569359218010504e-09,
+            "tolerance": 0.00033479085966259703,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 2.1659568215545346,
+              "expected": 2.1659569113968757,
+              "absolute_error": 8.984234112219269e-08,
+              "tolerance": 0.010829784556984379,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.17254488642348803,
+              "expected": 0.17254488422185688,
+              "absolute_error": 2.2016311551631418e-09,
+              "tolerance": 0.0008627244211092844,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.7219856071840136,
+              "expected": 0.7219856371322919,
+              "absolute_error": 2.994827830171687e-08,
+              "tolerance": 0.00360992818566146,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 2.1659568215545346,
+              "expected": 2.0957961782735546,
+              "absolute_error": 0.07016064328098004,
+              "tolerance": 0.010478980891367774,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.17254488642348803,
+              "expected": 0.166955726141202,
+              "absolute_error": 0.0055891602822860376,
+              "tolerance": 0.00083477863070601,
+              "passed": false
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 0.7219856071840136,
+              "expected": 0.6985987260911848,
+              "absolute_error": 0.023386881092828826,
+              "tolerance": 0.003492993630455924,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N12-50",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 40.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 6.300000190734863,
+        "r1pu": 0.003937500063329935,
+        "x1pu": 0.12493795901536942,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "gm1": 0.0006249999860301614,
+        "xmlin": 270.4493713378906,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9744925419913727,
+            "expected": 0.9744925405109154,
+            "absolute_error": 1.4804573122972897e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 14.295321242603364,
+            "expected": 14.295321189446215,
+            "absolute_error": 5.3157149793037206e-08,
+            "tolerance": 0.07147660594723107,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 8.105171925197794,
+            "expected": 8.105171965393488,
+            "absolute_error": 4.019569388447053e-08,
+            "tolerance": 0.04052585982696744,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -14.244535725270957,
+            "expected": -14.244535672671269,
+            "absolute_error": 5.25996881606261e-08,
+            "tolerance": 0.07122267836335634,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -7.12226784326698,
+            "expected": -7.122267836335634,
+            "absolute_error": 6.931345275518197e-09,
+            "tolerance": 0.03561133918167817,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.05078551733240744,
+            "expected": 0.050785516774945805,
+            "absolute_error": 5.574616324111048e-10,
+            "tolerance": 0.00025392758387472904,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N12-60",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 40.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 6.300000190734863,
+        "r1pu": 0.003937500063329935,
+        "x1pu": 0.12493795901536942,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "gm1": 0.0006249999860301614,
+        "xmlin": 270.4493713378906,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9744925419913727,
+            "expected": 0.9744925405109154,
+            "absolute_error": 1.4804573122972897e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 14.295321242603364,
+            "expected": 14.295321189446215,
+            "absolute_error": 5.3157149793037206e-08,
+            "tolerance": 0.07147660594723107,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 8.105171925197794,
+            "expected": 8.105171965393488,
+            "absolute_error": 4.019569388447053e-08,
+            "tolerance": 0.04052585982696744,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -14.244535725270957,
+            "expected": -14.244535672671269,
+            "absolute_error": 5.25996881606261e-08,
+            "tolerance": 0.07122267836335634,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -7.12226784326698,
+            "expected": -7.122267836335634,
+            "absolute_error": 6.931345275518197e-09,
+            "tolerance": 0.03561133918167817,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.05078551733240744,
+            "expected": 0.050785516774945805,
+            "absolute_error": 5.574616324111048e-10,
+            "tolerance": 0.00025392758387472904,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N13-50",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 40.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 6.300000190734863,
+        "r1pu": 0.003937500063329935,
+        "x1pu": 0.12493795901536942,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "gm1": 0.0006249999860301614,
+        "xmlin": 270.4493713378906,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9744925419913727,
+            "expected": 0.9744925405109154,
+            "absolute_error": 1.4804573122972897e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 14.295321242603364,
+            "expected": 14.295321189446215,
+            "absolute_error": 5.3157149793037206e-08,
+            "tolerance": 0.07147660594723107,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 8.105171925197794,
+            "expected": 8.105171965393488,
+            "absolute_error": 4.019569388447053e-08,
+            "tolerance": 0.04052585982696744,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -14.244535725270957,
+            "expected": -14.244535672671269,
+            "absolute_error": 5.25996881606261e-08,
+            "tolerance": 0.07122267836335634,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -7.12226784326698,
+            "expected": -7.122267836335634,
+            "absolute_error": 6.931345275518197e-09,
+            "tolerance": 0.03561133918167817,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.05078551733240744,
+            "expected": 0.050785516774945805,
+            "absolute_error": 5.574616324111048e-10,
+            "tolerance": 0.00025392758387472904,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N13-60",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 40.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 6.300000190734863,
+        "r1pu": 0.003937500063329935,
+        "x1pu": 0.12493795901536942,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "gm1": 0.0006249999860301614,
+        "xmlin": 270.4493713378906,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9744925419913727,
+            "expected": 0.9744925405109154,
+            "absolute_error": 1.4804573122972897e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 14.295321242603364,
+            "expected": 14.295321189446215,
+            "absolute_error": 5.3157149793037206e-08,
+            "tolerance": 0.07147660594723107,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 8.105171925197794,
+            "expected": 8.105171965393488,
+            "absolute_error": 4.019569388447053e-08,
+            "tolerance": 0.04052585982696744,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -14.244535725270957,
+            "expected": -14.244535672671269,
+            "absolute_error": 5.25996881606261e-08,
+            "tolerance": 0.07122267836335634,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -7.12226784326698,
+            "expected": -7.122267836335634,
+            "absolute_error": 6.931345275518197e-09,
+            "tolerance": 0.03561133918167817,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.05078551733240744,
+            "expected": 0.050785516774945805,
+            "absolute_error": 5.574616324111048e-10,
+            "tolerance": 0.00025392758387472904,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N14-50",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 200.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 10.5,
+        "r1pu": 0.0031500000040978193,
+        "x1pu": 0.14996692538261414,
+        "pfe": 100.0,
+        "curmg": 0.3149999976158142,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 321.5367736816406,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698930882692747,
+            "expected": 0.9698930894430687,
+            "absolute_error": 1.1737940619482856e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 70.75352218715284,
+            "expected": 70.75352234783081,
+            "absolute_error": 1.606779704843575e-07,
+            "tolerance": 0.35376761173915405,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 40.8614559688512,
+            "expected": 40.86145587235938,
+            "absolute_error": 9.649182430848668e-08,
+            "tolerance": 0.2043072793617969,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -70.551945210786,
+            "expected": -70.55194537120654,
+            "absolute_error": 1.6042054085119162e-07,
+            "tolerance": 0.35275972685603274,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -35.275972600219085,
+            "expected": -35.27597268560327,
+            "absolute_error": 8.538418683201598e-08,
+            "tolerance": 0.17637986342801637,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.20157697636683736,
+            "expected": 0.201576976624267,
+            "absolute_error": 2.574296331658843e-10,
+            "tolerance": 0.0010078848831213349,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N14-60",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 200.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 10.5,
+        "r1pu": 0.0031500000040978193,
+        "x1pu": 0.14996692538261414,
+        "pfe": 100.0,
+        "curmg": 0.3149999976158142,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 321.5367736816406,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698930882692747,
+            "expected": 0.9698930894430687,
+            "absolute_error": 1.1737940619482856e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 70.75352218715284,
+            "expected": 70.75352234783081,
+            "absolute_error": 1.606779704843575e-07,
+            "tolerance": 0.35376761173915405,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 40.8614559688512,
+            "expected": 40.86145587235938,
+            "absolute_error": 9.649182430848668e-08,
+            "tolerance": 0.2043072793617969,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -70.551945210786,
+            "expected": -70.55194537120654,
+            "absolute_error": 1.6042054085119162e-07,
+            "tolerance": 0.35275972685603274,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -35.275972600219085,
+            "expected": -35.27597268560327,
+            "absolute_error": 8.538418683201598e-08,
+            "tolerance": 0.17637986342801637,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.20157697636683736,
+            "expected": 0.201576976624267,
+            "absolute_error": 2.574296331658843e-10,
+            "tolerance": 0.0010078848831213349,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N15-50",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 200.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 10.5,
+        "r1pu": 0.0031500000040978193,
+        "x1pu": 0.14996692538261414,
+        "pfe": 100.0,
+        "curmg": 0.3149999976158142,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 321.5367736816406,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698930882692747,
+            "expected": 0.9698930894430687,
+            "absolute_error": 1.1737940619482856e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 70.75352218715284,
+            "expected": 70.75352234783081,
+            "absolute_error": 1.606779704843575e-07,
+            "tolerance": 0.35376761173915405,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 40.8614559688512,
+            "expected": 40.86145587235938,
+            "absolute_error": 9.649182430848668e-08,
+            "tolerance": 0.2043072793617969,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -70.551945210786,
+            "expected": -70.55194537120654,
+            "absolute_error": 1.6042054085119162e-07,
+            "tolerance": 0.35275972685603274,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -35.275972600219085,
+            "expected": -35.27597268560327,
+            "absolute_error": 8.538418683201598e-08,
+            "tolerance": 0.17637986342801637,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.20157697636683736,
+            "expected": 0.201576976624267,
+            "absolute_error": 2.574296331658843e-10,
+            "tolerance": 0.0010078848831213349,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N15-60",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 200.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 10.5,
+        "r1pu": 0.0031500000040978193,
+        "x1pu": 0.14996692538261414,
+        "pfe": 100.0,
+        "curmg": 0.3149999976158142,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 321.5367736816406,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698930882692747,
+            "expected": 0.9698930894430687,
+            "absolute_error": 1.1737940619482856e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 70.75352218715284,
+            "expected": 70.75352234783081,
+            "absolute_error": 1.606779704843575e-07,
+            "tolerance": 0.35376761173915405,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 40.8614559688512,
+            "expected": 40.86145587235938,
+            "absolute_error": 9.649182430848668e-08,
+            "tolerance": 0.2043072793617969,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -70.551945210786,
+            "expected": -70.55194537120654,
+            "absolute_error": 1.6042054085119162e-07,
+            "tolerance": 0.35275972685603274,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -35.275972600219085,
+            "expected": -35.27597268560327,
+            "absolute_error": 8.538418683201598e-08,
+            "tolerance": 0.17637986342801637,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.20157697636683736,
+            "expected": 0.201576976624267,
+            "absolute_error": 2.574296331658843e-10,
+            "tolerance": 0.0010078848831213349,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N16-50",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 800.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 21.0,
+        "r1pu": 0.002199999988079071,
+        "x1pu": 0.17998656630516052,
+        "pfe": 400.0,
+        "curmg": 0.2199999988079071,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 466.7600402832031,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9643730486744015,
+            "expected": 0.9643730500905702,
+            "absolute_error": 1.416168626811043e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 279.6787577833236,
+            "expected": 279.6787585935338,
+            "absolute_error": 8.102102242446563e-07,
+            "tolerance": 1.398393792967669,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 164.77672332622365,
+            "expected": 164.77672287573623,
+            "absolute_error": 4.504874198119069e-07,
+            "tolerance": 0.8238836143786812,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -279.0046131130981,
+            "expected": -279.0046139222968,
+            "absolute_error": 8.091986956060282e-07,
+            "tolerance": 1.395023069611484,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -139.50230655143395,
+            "expected": -139.5023069611484,
+            "absolute_error": 4.0971445969262277e-07,
+            "tolerance": 0.697511534805742,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.6741446702254734,
+            "expected": 0.6741446712370021,
+            "absolute_error": 1.0115286386280786e-09,
+            "tolerance": 0.0033707233561850103,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N16-60",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 800.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 21.0,
+        "r1pu": 0.002199999988079071,
+        "x1pu": 0.17998656630516052,
+        "pfe": 400.0,
+        "curmg": 0.2199999988079071,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 466.7600402832031,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9643730486744015,
+            "expected": 0.9643730500905702,
+            "absolute_error": 1.416168626811043e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 279.6787577833236,
+            "expected": 279.6787585935338,
+            "absolute_error": 8.102102242446563e-07,
+            "tolerance": 1.398393792967669,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 164.77672332622365,
+            "expected": 164.77672287573623,
+            "absolute_error": 4.504874198119069e-07,
+            "tolerance": 0.8238836143786812,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -279.0046131130981,
+            "expected": -279.0046139222968,
+            "absolute_error": 8.091986956060282e-07,
+            "tolerance": 1.395023069611484,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -139.50230655143395,
+            "expected": -139.5023069611484,
+            "absolute_error": 4.0971445969262277e-07,
+            "tolerance": 0.697511534805742,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.6741446702254734,
+            "expected": 0.6741446712370021,
+            "absolute_error": 1.0115286386280786e-09,
+            "tolerance": 0.0033707233561850103,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N17-50",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 800.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 21.0,
+        "r1pu": 0.002199999988079071,
+        "x1pu": 0.17998656630516052,
+        "pfe": 400.0,
+        "curmg": 0.2199999988079071,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 466.7600402832031,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9643730486744015,
+            "expected": 0.9643730500905702,
+            "absolute_error": 1.416168626811043e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 279.6787577833236,
+            "expected": 279.6787585935338,
+            "absolute_error": 8.102102242446563e-07,
+            "tolerance": 1.398393792967669,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 164.77672332622365,
+            "expected": 164.77672287573623,
+            "absolute_error": 4.504874198119069e-07,
+            "tolerance": 0.8238836143786812,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -279.0046131130981,
+            "expected": -279.0046139222968,
+            "absolute_error": 8.091986956060282e-07,
+            "tolerance": 1.395023069611484,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -139.50230655143395,
+            "expected": -139.5023069611484,
+            "absolute_error": 4.0971445969262277e-07,
+            "tolerance": 0.697511534805742,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.6741446702254734,
+            "expected": 0.6741446712370021,
+            "absolute_error": 1.0115286386280786e-09,
+            "tolerance": 0.0033707233561850103,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N17-60",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 800.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 21.0,
+        "r1pu": 0.002199999988079071,
+        "x1pu": 0.17998656630516052,
+        "pfe": 400.0,
+        "curmg": 0.2199999988079071,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 466.7600402832031,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9643730486744015,
+            "expected": 0.9643730500905702,
+            "absolute_error": 1.416168626811043e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 279.6787577833236,
+            "expected": 279.6787585935338,
+            "absolute_error": 8.102102242446563e-07,
+            "tolerance": 1.398393792967669,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 164.77672332622365,
+            "expected": 164.77672287573623,
+            "absolute_error": 4.504874198119069e-07,
+            "tolerance": 0.8238836143786812,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -279.0046131130981,
+            "expected": -279.0046139222968,
+            "absolute_error": 8.091986956060282e-07,
+            "tolerance": 1.395023069611484,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -139.50230655143395,
+            "expected": -139.5023069611484,
+            "absolute_error": 4.0971445969262277e-07,
+            "tolerance": 0.697511534805742,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.6741446702254734,
+            "expected": 0.6741446712370021,
+            "absolute_error": 1.0115286386280786e-09,
+            "tolerance": 0.0033707233561850103,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N18-50",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 1200.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 27.0,
+        "r1pu": 0.0017999999690800905,
+        "x1pu": 0.1799909919500351,
+        "pfe": 600.0,
+        "curmg": 0.18000000715255737,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 578.3148803710938,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9645421615623834,
+            "expected": 0.964542163016549,
+            "absolute_error": 1.4541656767619315e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 419.58625255931383,
+            "expected": 419.58625379595264,
+            "absolute_error": 1.2366388091322733e-06,
+            "tolerance": 2.0979312689797633,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 246.7573287102175,
+            "expected": 246.75732794747736,
+            "absolute_error": 7.627401430454483e-07,
+            "tolerance": 1.233786639737387,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -418.6537116543794,
+            "expected": -418.6537129064893,
+            "absolute_error": 1.2521099392870383e-06,
+            "tolerance": 2.0932685645324467,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -209.32685582207336,
+            "expected": -209.32685645324466,
+            "absolute_error": 6.311713036666333e-07,
+            "tolerance": 1.0466342822662233,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.9325409049344557,
+            "expected": 0.9325408894633256,
+            "absolute_error": 1.5471130154764978e-08,
+            "tolerance": 0.004662704447316628,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N18-60",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 1200.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 27.0,
+        "r1pu": 0.0017999999690800905,
+        "x1pu": 0.1799909919500351,
+        "pfe": 600.0,
+        "curmg": 0.18000000715255737,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 578.3148803710938,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9645421615623834,
+            "expected": 0.964542163016549,
+            "absolute_error": 1.4541656767619315e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 419.58625255931383,
+            "expected": 419.58625379595264,
+            "absolute_error": 1.2366388091322733e-06,
+            "tolerance": 2.0979312689797633,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 246.7573287102175,
+            "expected": 246.75732794747736,
+            "absolute_error": 7.627401430454483e-07,
+            "tolerance": 1.233786639737387,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -418.6537116543794,
+            "expected": -418.6537129064893,
+            "absolute_error": 1.2521099392870383e-06,
+            "tolerance": 2.0932685645324467,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -209.32685582207336,
+            "expected": -209.32685645324466,
+            "absolute_error": 6.311713036666333e-07,
+            "tolerance": 1.0466342822662233,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.9325409049344557,
+            "expected": 0.9325408894633256,
+            "absolute_error": 1.5471130154764978e-08,
+            "tolerance": 0.004662704447316628,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N19-50",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 1200.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 27.0,
+        "r1pu": 0.0017999999690800905,
+        "x1pu": 0.1799909919500351,
+        "pfe": 600.0,
+        "curmg": 0.18000000715255737,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 578.3148803710938,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9645421615623834,
+            "expected": 0.964542163016549,
+            "absolute_error": 1.4541656767619315e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 419.58625255931383,
+            "expected": 419.58625379595264,
+            "absolute_error": 1.2366388091322733e-06,
+            "tolerance": 2.0979312689797633,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 246.7573287102175,
+            "expected": 246.75732794747736,
+            "absolute_error": 7.627401430454483e-07,
+            "tolerance": 1.233786639737387,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -418.6537116543794,
+            "expected": -418.6537129064893,
+            "absolute_error": 1.2521099392870383e-06,
+            "tolerance": 2.0932685645324467,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -209.32685582207336,
+            "expected": -209.32685645324466,
+            "absolute_error": 6.311713036666333e-07,
+            "tolerance": 1.0466342822662233,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.9325409049344557,
+            "expected": 0.9325408894633256,
+            "absolute_error": 1.5471130154764978e-08,
+            "tolerance": 0.004662704447316628,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "profile": "N19-60",
+      "family": "Block",
+      "commands": [
+        "ComLdf:loaded"
+      ],
+      "inventory_passed": true,
+      "element_readback": {
+        "outserv": 1
+      },
+      "type_readback": {
+        "strn": 1200.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 27.0,
+        "r1pu": 0.0017999999690800905,
+        "x1pu": 0.1799909919500351,
+        "pfe": 600.0,
+        "curmg": 0.18000000715255737,
+        "gm1": 0.0005000000237487257,
+        "xmlin": 578.3148803710938,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrmt": 0
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9645421615623834,
+            "expected": 0.964542163016549,
+            "absolute_error": 1.4541656767619315e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 419.58625255931383,
+            "expected": 419.58625379595264,
+            "absolute_error": 1.2366388091322733e-06,
+            "tolerance": 2.0979312689797633,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 246.7573287102175,
+            "expected": 246.75732794747736,
+            "absolute_error": 7.627401430454483e-07,
+            "tolerance": 1.233786639737387,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -418.6537116543794,
+            "expected": -418.6537129064893,
+            "absolute_error": 1.2521099392870383e-06,
+            "tolerance": 2.0932685645324467,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -209.32685582207336,
+            "expected": -209.32685645324466,
+            "absolute_error": 6.311713036666333e-07,
+            "tolerance": 1.0466342822662233,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.9325409049344557,
+            "expected": 0.9325408894633256,
+            "absolute_error": 1.5471130154764978e-08,
+            "tolerance": 0.004662704447316628,
+            "passed": true
+          }
+        }
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+      ],
+      "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    }
+  ],
+  "inventory_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+  "full_inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+  "ignored_tabgroup_entries_after": [
+    "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Docked Tab Group (1).SetTabgroup",
+    "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Floating Tab Group (1).SetTabgroup"
+  ],
+  "full_inventory_unchanged": true,
+  "context_restored": true,
+  "inventory_passed": true,
+  "warnings_after": [
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+  ],
+  "errors_after": []
+}

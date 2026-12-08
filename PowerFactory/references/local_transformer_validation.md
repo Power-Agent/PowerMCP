@@ -170,3 +170,52 @@ above. Other unbalance and fault conditions, reverse-feed integrated cases,
 continuous parameter coverage, and time-domain behavior remain outside the
 batch. The creator allowlist and defaults stay fixed. Table 12 remains
 mapping-only because the local EMT licence blocked initialization.
+
+## Local non-Yzn creator electrical-response batch
+
+One PowerFactory 2026 SP4 launch evaluated a frozen matrix of 38 fresh
+creator-built fixtures across the existing restricted non-Yzn creator paths at
+50 and 60 Hz. Each fixture used the creator's preview and confirmation path,
+ran one loaded AC load flow and, for the 22 restricted zero-sequence fixtures,
+one grounded-side Complete-method single-line-to-ground fault. The batch ran
+60 commands.
+
+| Creator path | Fixtures | Faults | Passed |
+| --- | ---: | ---: | ---: |
+| Dyn5 0.4 MVA, 20/0.4 kV | 2 | 2 | 2 |
+| YNd11 20 MVA, 110/20 kV | 2 | 2 | 2 |
+| YNd11 25 MVA, 110/20 kV | 2 | 2 | 2 |
+| YNyn author-equivalent, X0/X1 7.5, 2.4, 55, 3.5 | 8 | 8 | 8 |
+| YNyn physical delta, C3D1, C3D4, C5D1, C5D4 | 8 | 8 | 8 |
+| Block, 40/200/800/1200 MVA, 110 or 345 kV HV | 16 | 0 | 16 |
+
+The largest recorded errors against the frozen references were 1.5e-9 pu for
+voltage, 7.3e-8 relative for terminal P/Q, 1.3e-7 kA for fault current and
+4.4e-8 kA for terminal zero-sequence current. Loading is a balanced delta
+constant-impedance load at 0.375 + j0.1875 pu on the receiving side, with a
+source of 10 times nameplate MVA and a fault resistance of 0.02 pu. YNd11 is
+LV-fed with the fault on the HV side, and all other paths are HV-fed. The
+independent references are linear T-networks built from the creator's frozen
+inputs. In 20 of 22 faults only the reference that retains the delta load
+admittance matched. In N06-50 and N06-60 (YNyn, X0/X1 = 55) both load
+treatments fell within tolerance, so those two cases do not separate them.
+
+The physical-delta references use the creator's declared FT-53 passive-T
+controls. A pass shows that PowerFactory's loaded response matches that
+equivalent circuit, not that it matches a physical transformer. Only
+winding-terminal zero-sequence current is checked because internal delta current
+has no qualified native channel. Block fixtures ran load flow only, and Block
+ground faults remain unvalidated.
+
+The full 5,272-entry recorded inventory and the original active study context
+were identical before and after the batch, with zero native errors. The console
+gained 38 entries of the existing incomplete-operation-scenario warning and no
+new warning text. The pass/fail gate excludes only `SetTabgroup` objects
+directly under the original study case's Graphics Board and records every
+excluded entry. The excluded entries were the same before and after.
+
+Two earlier attempts remain failed records. The first stopped before any
+fixture on a leftover serializer call. The second passed N01-50 electrically,
+then stopped when the strict inventory gate saw PowerFactory rebuild a Case 1
+docked tab group. Its verdict stays false, and the later launch did not resume
+or splice it. See [batch provenance](../evidence/FT-60_non_yzn_local_batch/provenance.json).
