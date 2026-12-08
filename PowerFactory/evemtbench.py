@@ -1913,7 +1913,7 @@ class EvEMTBenchMixin:
         if voltage_class not in database["classes"] and voltage_class != "Block":
             return failure(
                 "voltage_class must be one of: "
-                + ", ".join(database["classes"])
+                + ", ".join(list(database["classes"]) + ["Block"])
             )
         for field_name, value in (
             ("transformer_name", transformer_name),
@@ -1991,6 +1991,13 @@ class EvEMTBenchMixin:
             return failure("New zero-sequence integrated testing requires out_of_service=True")
 
         yzn = zero_sequence_model == "yzn_ft60"
+        # Opt-in restricted modes promise out-of-service creation into a grid at the planned frequency.
+        restricted_opt_in = (
+            saturation_model == "native_polynomial"
+            or voltage_class == "Block"
+            or zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent",
+                                       "ynyn_physical_delta_equivalent", "yzn_ft60")
+        )
         confirmation_prefix = (
             f"CREATE {transformer_name} WITH {type_name} {voltage_class} "
             f"{rated_power:g}MVA {vector_group}{clock_number} "
@@ -2033,8 +2040,15 @@ class EvEMTBenchMixin:
                 )
 
             grid = cls._select_grid(app, grid_name)
-            if yzn and float(grid.GetAttribute("frnom")) != nominal_frequency:
-                raise RuntimeError("FT-60 Yzn requires the selected grid frequency to match the profile")
+            if restricted_opt_in:
+                grid_frequency = float(grid.GetAttribute("frnom"))
+                if grid_frequency != nominal_frequency:
+                    if yzn:
+                        raise RuntimeError("FT-60 Yzn requires the selected grid frequency to match the profile")
+                    raise RuntimeError(
+                        f"Restricted creation requires the selected grid frequency ({grid_frequency:g} Hz) "
+                        f"to match the planned {nominal_frequency:g} Hz"
+                    )
             if cls._find_named_contents(
                 grid,
                 transformer_name,
@@ -2067,15 +2081,21 @@ class EvEMTBenchMixin:
                         f"expected {expected:g} kV for {voltage_class}"
                     )
 
+            type_destination = {
+                "equipment_folder": equipment_folder.GetFullName(),
+                "type_folder": type_folder.GetFullName() if type_folder is not None else None,
+                "create_folder": type_folder is None,
+            }
+            # Zero-sequence modes already bind the destination inside the item; keep their tokens unchanged.
+            separate_destination = {}
             if "zero_sequence" in item:
-                item["zero_sequence"]["type_destination"] = {
-                    "equipment_folder": equipment_folder.GetFullName(),
-                    "type_folder": type_folder.GetFullName() if type_folder is not None else None,
-                    "create_folder": type_folder is None,
-                }
+                item["zero_sequence"]["type_destination"] = type_destination
+            else:
+                separate_destination = {"type_destination": type_destination}
             required_confirmation = cls._creation_confirmation_token(
                 confirmation_prefix,
                 {
+                    **separate_destination,
                     "component": "transformer",
                     "catalog_id": database["catalog_id"],
                     "resolved_item": item,
@@ -2307,7 +2327,7 @@ class EvEMTBenchMixin:
                 grid_name,
                 attributes=element_attributes,
                 connection_attributes=("bushv", "buslv"),
-                start_out_of_service=yzn,
+                start_out_of_service=restricted_opt_in,
             )
 
             result.update({
@@ -2332,17 +2352,27 @@ class EvEMTBenchMixin:
             return result
 
         except Exception as exc:
+            connection_rolled_back = getattr(exc, "connection_rolled_back", None)
             if created_type is not None and grid is not None:
-                survivors = cls._find_named_contents(grid, transformer_name, "ElmTr2")
+                try:
+                    survivors = cls._find_named_contents(grid, transformer_name, "ElmTr2")
+                except Exception as lookup_exc:
+                    # Cannot prove the element is gone, so keep the type it may reference.
+                    return failure(f"{exc} | survivor lookup failed: {lookup_exc}", rolled_back=False,
+                                   type_created=True, remaining_type=type_name, item=item)
                 if survivors:
-                    return failure(str(exc), rolled_back=False, type_created=True,
+                    return failure(str(exc), rolled_back=False, type_created=True, transformer_created=True,
                                    remaining_type=type_name, remaining_transformer=survivors[0].GetFullName(),
                                    item=item)
+                if connection_rolled_back is False:
+                    # The element or a cubicle survived under another identity; keep the type.
+                    return failure(str(exc), rolled_back=False, type_created=True,
+                                   remaining_type=type_name, item=item)
             rollback = cls._rollback_equipment_type(
                 equipment_folder, created_type, created_type_folder,
                 type_name, "TypTr2", "Transformer Types",
             )
-            if yzn and getattr(exc, "connection_rolled_back", None) is False:
+            if connection_rolled_back is False:
                 rollback["rolled_back"] = False
             return failure(str(exc), **rollback, item=item)
 

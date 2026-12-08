@@ -11,6 +11,7 @@ import test_transformer_saturation_creator as saturation_fixtures
 class BlockCreatorTest(unittest.TestCase):
     network = fixtures.EvEMTBenchTransformerTest.network
     call = fixtures.EvEMTBenchTransformerTest.call
+    direct = fixtures.EvEMTBenchTransformerTest.direct
     transformer_types = staticmethod(fixtures.EvEMTBenchTransformerTest.transformer_types)
     setUp = saturation_fixtures.SaturationCreatorTest.setUp
 
@@ -56,15 +57,23 @@ class BlockCreatorTest(unittest.TestCase):
                         self.assertEqual(tr.GetAttribute("cgnd_h"), 1)
 
     def test_invalid_controls_rejected_before_connection(self):
+        pairs = "Block supports only FT-46 voltage pairs"
+        cases = ((dict(generator_rated_power_mva=None), "explicit finite generator_rated_power_mva"),
+                 (dict(high_voltage_kv=None), "explicit high_voltage_kv=110 or 345"),
+                 (dict(generator_rated_power_mva=True), "explicit finite generator_rated_power_mva"),
+                 (dict(high_voltage_kv=True), "explicit high_voltage_kv=110 or 345"),
+                 (dict(generator_rated_power_mva=41), pairs), (dict(high_voltage_kv=380), "explicit high_voltage_kv=110 or 345"),
+                 (dict(rated_power_mva=50), pairs), (dict(seed=0), pairs), (dict(clock_number=5), pairs),
+                 (dict(vector_group="YNyn"), pairs), (dict(out_of_service=False), "requires out_of_service=True"),
+                 (dict(zero_sequence_model="ynd11_equivalent"), "unchanged zero-sequence and saturation modes"),
+                 (dict(saturation_model="native_polynomial"), "unchanged zero-sequence and saturation modes"))
+        # Call the creator directly under this patch: a removed check would reach the mocked connection.
         with patch.object(agent_module.DIgSILENTAgent, "_get_application") as connect:
-            for changes in (dict(generator_rated_power_mva=None), dict(high_voltage_kv=None),
-                            dict(generator_rated_power_mva=True), dict(high_voltage_kv=True),
-                            dict(generator_rated_power_mva=41), dict(high_voltage_kv=380),
-                            dict(rated_power_mva=50), dict(seed=0), dict(clock_number=5),
-                            dict(vector_group="YNyn"), dict(out_of_service=False),
-                            dict(zero_sequence_model="ynd11_equivalent"), dict(saturation_model="native_polynomial")):
-                result = self.call(None, **self.options(**changes))
-                self.assertFalse(result["success"], result)
+            for changes, message in cases:
+                with self.subTest(changes=changes):
+                    result = self.direct(**self.options(**changes))
+                    self.assertFalse(result["success"], result)
+                    self.assertIn(message, result["message"])
             connect.assert_not_called()
 
     def test_generator_rating_separate_and_confirmation_bound(self):
@@ -86,8 +95,9 @@ class BlockCreatorTest(unittest.TestCase):
         self.assertNotIn("block_voltage_selection", default["item"])
         with patch.object(agent_module.DIgSILENTAgent, "_get_application") as connect:
             for changes in (dict(generator_rated_power_mva=40.), dict(high_voltage_kv=110.)):
-                result = self.call(None, **changes)
+                result = self.direct(**changes)
                 self.assertFalse(result["success"])
+                self.assertIn("only valid for Block", result["message"])
             connect.assert_not_called()
 
     def test_readback_failure_rolls_back(self):
@@ -131,20 +141,27 @@ class BlockCreatorTest(unittest.TestCase):
 
     def test_partial_element_rollback_preserves_block_type(self):
         folder, grid, high, low, app = self.network(110., 6.3)
-        grid.reject_attribute = "outserv"
         preview = self.call(app, **self.options())
         create = fixtures.FakeObject.CreateObject
+        commit = fixtures.FakeObject.WriteChangesToDb
         def cannot_delete(parent, class_name, name):
             obj = create(parent, class_name, name)
             if class_name == "ElmTr2":
                 obj.delete_fails = True
             return obj
-        with patch.object(fixtures.FakeObject, "CreateObject", cannot_delete):
+        def element_commit_fails(obj):
+            # Fails at the final element commit, after the type and outserv=1 were written.
+            return 1 if obj.class_name == "ElmTr2" else commit(obj)
+        with patch.object(fixtures.FakeObject, "CreateObject", cannot_delete), \
+                patch.object(fixtures.FakeObject, "WriteChangesToDb", element_commit_fails):
             result = self.call(app, confirmation=preview["confirmation_required"], **self.options())
         self.assertFalse(result["success"])
         self.assertFalse(result["rolled_back"], result)
         self.assertTrue(result["type_created"])
+        self.assertTrue(result["transformer_created"])
         self.assertEqual(len(grid["ElmTr2"]), 1)
-        self.assertEqual(result["remaining_transformer"], grid["ElmTr2"][0].GetFullName())
+        survivor = grid["ElmTr2"][0]
+        self.assertEqual(result["remaining_transformer"], survivor.GetFullName())
         self.assertEqual(len(self.transformer_types(folder)), 1)
-        self.assertIs(grid["ElmTr2"][0].GetAttribute("typ_id"), self.transformer_types(folder)[0])
+        self.assertIs(survivor.GetAttribute("typ_id"), self.transformer_types(folder)[0])
+        self.assertEqual(survivor.GetAttribute("outserv"), 1)

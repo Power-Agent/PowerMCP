@@ -18,6 +18,7 @@ POINTS = (
 class BroaderZeroCreatorTest(unittest.TestCase):
     network = fixtures.EvEMTBenchTransformerTest.network
     call = fixtures.EvEMTBenchTransformerTest.call
+    direct = fixtures.EvEMTBenchTransformerTest.direct
     transformer_types = staticmethod(fixtures.EvEMTBenchTransformerTest.transformer_types)
     def setUp(self):
         saturation_fixtures.SaturationCreatorTest.setUp(self)
@@ -65,17 +66,24 @@ class BroaderZeroCreatorTest(unittest.TestCase):
 
     def test_reject_unsupported_before_connect(self):
         agent = agent_module.DIgSILENTAgent
+        scope = "require the advertised FT-44 rating/vector/clock"
+        ratios = "require explicit FT-44 midpoint ratios"
+        cases = ((dict(seed=43), scope), (dict(out_of_service=False), "requires out_of_service=True"),
+                 (dict(clock_number=0), scope), (dict(rated_power_mva=40), scope),
+                 (dict(nominal_frequency_hz=55), "nominal_frequency_hz must be 50 or 60"),
+                 (dict(r0_r1_ratio=True), ratios), (dict(r0_r1_ratio=float("nan")), ratios),
+                 (dict(r0_r1_ratio=1.6), ratios), (dict(x0_x1_ratio=None), ratios),
+                 (dict(saturation_model="native_polynomial"), "native_polynomial supports only"))
         for point in POINTS:
+            # Call the creator directly under this patch: a removed check would reach the mocked connection.
             with patch.object(agent, "_get_application") as connect:
-                for change in (dict(seed=43), dict(out_of_service=False), dict(clock_number=0),
-                               dict(rated_power_mva=40), dict(nominal_frequency_hz=55),
-                               dict(r0_r1_ratio=True), dict(r0_r1_ratio=float("nan")),
-                               dict(r0_r1_ratio=1.6), dict(x0_x1_ratio=None),
-                               dict(saturation_model="native_polynomial")):
-                    options = dict(point, out_of_service=True)
-                    options.update(change)
-                    result = self.call(None, **options)
-                    self.assertFalse(result["success"], result)
+                for change, message in cases:
+                    with self.subTest(point=point["zero_sequence_model"], change=change):
+                        options = dict(point, out_of_service=True)
+                        options.update(change)
+                        result = self.direct(**options)
+                        self.assertFalse(result["success"], result)
+                        self.assertIn(message, result["message"])
                 connect.assert_not_called()
 
     def test_lv_grounding_failure_rolls_back(self):
