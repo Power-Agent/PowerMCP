@@ -1,0 +1,121 @@
+"""Offline native fixtures and frozen independent-reference checks."""
+import copy
+import json
+import math
+import sys
+import types
+import unittest
+import tempfile
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+import local_yzn_solver_accuracy as diagnostic
+from test_yzn_lossy import World,Node
+
+
+class AccuracyTest(unittest.TestCase):
+    def run_world(self,w,mode='accuracy'):
+        def preflight(app,r):
+            state=diagnostic.support.state_reader.snapshot(app);r['existing_before']=state;return state
+        old_description=Node.GetAttributeDescription;old_execute=Node.Execute;old_unit=Node.GetAttributeUnit
+        def description(obj,key):
+            if obj.cls=='ComLdf' and key=='erreq':return 'Max. Acceptable Load Flow Error: Model Equations'
+            return old_description(obj,key)
+        def unit(obj,key):return '%' if obj.cls=='ComLdf' and key=='erreq' else old_unit(obj,key)
+        def execute(obj):
+            self.assertEqual(obj.cls,'ComLdf','No faults or dynamic calculations permitted')
+            code=old_execute(obj)
+            if code==0 and (mode=='persistent' or (mode=='accuracy' and obj.values['errlf']>=.001)):
+                tr=w.grids[0].GetContents('*.ElmTr2',1)[0];tr.values['m:I:buslv']=2.7290911114639596e-7
+            return code
+        pf=types.SimpleNamespace(OutputWindow=types.SimpleNamespace(MessageType=types.SimpleNamespace(Error=42)))
+        with patch.object(diagnostic.support,'preflight',side_effect=preflight),patch.object(Node,'GetAttributeDescription',description),patch.object(Node,'GetAttributeUnit',unit),patch.object(Node,'Execute',execute),patch.dict(sys.modules,{'powerfactory':pf}):
+            return diagnostic.run(w,lambda r:None)
+
+    def test_five_isolated_solves_and_cleanup(self):
+        w=World();r=self.run_world(w)
+        self.assertTrue(r['success'],r.get('error'));self.assertEqual(w.executions,['ComLdf']*5)
+        self.assertTrue(r['cleanup_ok'] and r['full_recorded_state_unchanged'] and r['failed_json_preserved'])
+        self.assertEqual(r['remaining_objects'],[])
+        self.assertEqual(r['assessment']['tighter_settings_passing'],['bus_tighter','bus_tightest','bus_and_model_tight'])
+        self.assertFalse(r['assessment']['original_passed'] or r['assessment']['repeat_original_passed'] or r['validation_passed'])
+        self.assertTrue(all(len(n)<=32 for n in w.requested_labels))
+
+    def test_persistent_mismatch_is_completed_diagnostic_not_validation(self):
+        r=self.run_world(World(),'persistent')
+        self.assertTrue(r['success']);self.assertEqual(r['assessment']['tighter_settings_passing'],[])
+        self.assertFalse(r['validation_passed'])
+
+    def test_solver_metadata_missing_blocks_all_calculations(self):
+        w=World();w.missing_mv=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_clamped_solver_setting_blocks_next_calculation(self):
+        old=Node.SetAttribute
+        def clamp(obj,key,value):
+            if obj.cls=='ComLdf' and key=='errlf' and value<.001:value=.001
+            return old(obj,key,value)
+        w=World()
+        with patch.object(Node,'SetAttribute',clamp):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,['ComLdf']);self.assertTrue(r['cleanup_ok'])
+
+    def test_execute_failure_stops_and_cleans(self):
+        w=World();w.fail_execute=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(len(w.executions),1);self.assertTrue(r['cleanup_ok'])
+
+    def test_isolation_loss_stops_further_calculations(self):
+        w=World();w.lose_isolation=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(len(w.executions),1);self.assertTrue(r['cleanup_ok'])
+
+    def test_leftover_grid_cannot_claim_clean(self):
+        w=World();w.fail_grid_delete=True;r=self.run_world(w)
+        self.assertFalse(r['success'] or r['cleanup_ok']);self.assertTrue(r['remaining_objects'])
+
+    def test_native_truncation_not_adopted_or_hidden(self):
+        w=World();w.truncate_to=10;r=self.run_world(w)
+        self.assertFalse(r['success'] or r['cleanup_ok']);self.assertTrue(r['remaining_objects']);self.assertEqual(w.executions,[])
+
+    def test_acceptance_and_physical_case_unchanged(self):
+        prior,c=diagnostic.failed_gate();r=self.run_world(World())
+        self.assertEqual(r['control'],prior['plan']['controls'][0]);self.assertEqual(r['acceptance_unchanged'],prior['plan']['acceptance'])
+        self.assertEqual(r['acceptance_unchanged']['no_load']['current']['absolute'],1e-7)
+        for key,value in prior['failed_no_load_gate']['reference'].items():
+            self.assertTrue(math.isclose(r['independent_reference'][key],value,rel_tol=1e-12,abs_tol=1e-15))
+
+    def test_failed_json_hash_mismatch_blocks_creation(self):
+        w=World()
+        with patch.object(diagnostic,'FAILED_SHA','wrong'):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.creates,0)
+
+    def test_new_native_error_stops_and_cleans(self):
+        w=World();w.native_error=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_original_state_change_cannot_claim_clean(self):
+        real=diagnostic.support.state_reader.snapshot;calls=[]
+        def snapshot(app):
+            state=real(app);calls.append(1)
+            if len(calls)>1:state['scenario']=None
+            return state
+        with patch.object(diagnostic.support.state_reader,'snapshot',side_effect=snapshot):r=self.run_world(World())
+        self.assertFalse(r['success'] or r['cleanup_ok'])
+
+    def test_frozen_local_manifest_and_dependency_hashes(self):
+        manifest=json.loads((diagnostic.HERE/'manifest.json').read_text())
+        files={p.name for p in diagnostic.HERE.iterdir() if p.is_file()}-{'manifest.json'}
+        self.assertEqual(files,set(manifest));self.assertTrue(diagnostic.inputs())
+
+    def test_complete_json_and_exact_scripts_zip_without_native_run(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);here=root/'bundle';here.mkdir();source=root/'fixture.py';source.write_text('# fixture\n')
+            hashes={'fixture.py':diagnostic.sha(source)}
+            app=types.SimpleNamespace(PrintPlain=lambda text:None)
+            with patch.object(diagnostic,'HERE',here),patch.object(diagnostic,'inputs',return_value=hashes),patch.object(diagnostic,'run',return_value=dict(success=True,diagnostic_completed=True)),patch.dict(sys.modules,{'powerfactory':types.SimpleNamespace(GetApplication=lambda:app)}):
+                diagnostic.main()
+            data=json.loads(next((here/'results').glob('*.json')).read_text())
+            self.assertTrue(data['success'] and data['scripts_unchanged']);self.assertEqual(data['script_sha256_before'],hashes)
+            self.assertEqual(data['script_sha256_after'],hashes)
+            with zipfile.ZipFile(data['scripts_zip']) as z:self.assertEqual(z.read('fixture.py'),source.read_bytes())
+
+
+if __name__=='__main__':unittest.main()

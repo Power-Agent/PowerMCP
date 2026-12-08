@@ -1,0 +1,97 @@
+{
+  "base_commit": "4ebc54030f9aec2e4872fee7757495007f014e53",
+  "classification": "Bounded local creator-built non-Yzn loaded load flow and grounded-side SLG fault validation on PowerFactory 2026 SP4",
+  "native_result": "native_result.json",
+  "archive_policy": "Byte-for-byte copies of the frozen matrix, reference, freeze and runner sources, the failed v1 result and the startup stop record. native_result.json is the v2 result with only the PowerFactory user path segment replaced by <user>; its raw and archived hashes are both recorded.",
+  "archive_sha256": {
+    "native_result.json": "90217cab85427c2dcc5304dc0707bc3ce62cc6b85f9154380b5002918d9e55d5",
+    "non_yzn_freeze.py": "87d93f7541db7aa00c9c63b4256ee46316095cf635be87d39198ba7c438dfc76",
+    "non_yzn_frozen.json": "dc292b213c175b903c3508cc1f493fef534dd121d47d81426ddd6c918ae4bfb9",
+    "non_yzn_reference.py": "70ccaf1623604a6b82dc754d9f484a61e8f6659e73870894d4580b5798df9c53",
+    "non_yzn_validation.py": "6a7732c0dfae2f1abe3de2b8360069563648176124bbb02c1ef8521b8b6cb224",
+    "non_yzn_validation_v2.py": "e25726c75a2c66d4264505cf33da16ef3d82ce0d6242f35f914078b390f5e1e0",
+    "startup_stop.json": "c19134e8d40e5c434d7a9ded7e518604b56bc51fda87cdaebb7801e5472c3794",
+    "v1_native_result.json": "13477716a62bba5183585db5ead0b3046a5a370b79c2de17c5ac11a5ce057220"
+  },
+  "sanitisation": {
+    "file": "native_result.json",
+    "raw_sha256": "3c983144e4caa19f697d0e113ad5e40dd71ce29f20829c3fc913a4d6fa5fcf4c",
+    "archived_sha256": "90217cab85427c2dcc5304dc0707bc3ce62cc6b85f9154380b5002918d9e55d5",
+    "replacement": "user segment of PowerFactory object paths -> <user>",
+    "replacements": 80
+  },
+  "dependencies_archived_elsewhere": {
+    "../FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_validation.py": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+    "../FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_reference.py": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726"
+  },
+  "frozen_inputs_checked_at_launch": {
+    "catalog_sha256": "144c9a4595395cbe99de67d1e8a679af67766de4cd49ae6c426dfc579c73fd12",
+    "creator_sha256": "16868b83dbf018fdbb35b106b3019f9e6a39f0852407567dfa56b660f9bedefb",
+    "prior_evidence_sha256": {
+      "FT-45_provenance.json": "b465218120a604dd872e6888a54329833e91b3f8d329344e86f3191452646f7a",
+      "FT-47_provenance.json": "d09adcaa7d06d2e675d6fa81b0f2f15f90e8574bdfb5f8243c60e98dc5b6b536",
+      "FT-52_provenance.json": "16f628a51f1d4c8cc708f93e35d15ed497f569249e553b9c5e37f4cafa2efd42",
+      "FT-54_provenance.json": "47f509868856d647dc07807bb5022151cd27b9fb69fa3afe71afb20ec32c8ee8",
+      "FT-55_table10_linear_block_lab_pc.json": "7992b5b0ac4f371b3616d120f8f8c7a5839291cdcb6b612d8cd484745eedf3c5",
+      "FT-57_lossy_fault_response_lab_pc.json": "cc2e65db73a952c68a6da342ad13dc67c1470a00b0316ab2f9d411aa2abe52a9",
+      "FT-59_low_loss_fault_lab_pc.json": "8482ff9caded0a73544c9917deb7e7d8eed4c1e28dc70d7f78f8926cf0b87f25",
+      "FT-59_high_loss_fault_lab_pc.json": "80ecc02894d4fb1fd0176d9baf794e2d2586f421dc34af340e7ad1d259ceffda",
+      "FT-60_yzn_local_batch/native_result.json": "c576b4ca22dc87e741688e1b8d27a67eb140dc11392b631f5cdb3a4a87c9f0f8",
+      "FT-60_yzn_creator/yzn_creator_native_result.json": "d17d742da57cca9871a0104d44d0c005d06e08eb56899f2324f6f62fc6dd9d03"
+    }
+  },
+  "private_artifact_sha256": {
+    "v2_before_inventory_json": "9e97e998a59e71a46378c2b46b6b78a9a9966494a28a2d14fe304241c49817cf",
+    "v2_after_inventory_json": "9e97e998a59e71a46378c2b46b6b78a9a9966494a28a2d14fe304241c49817cf",
+    "v2_native_journal_ndjson": "8777352227ca450394993a67e88dbcd41681a73dc9d08eb7e872e405d5e72db3",
+    "v2_configured_launcher_py": "3c9b3b79df583d24afb6eed05d10c7a69c20d5bc9eaa587a92053fdb2bcb077a",
+    "v1_before_inventory_json": "11e34854f7fb00557c4599a808dc8333efcedd326923a002c54e0ad949bc83d7",
+    "v1_after_inventory_json": "9e97e998a59e71a46378c2b46b6b78a9a9966494a28a2d14fe304241c49817cf",
+    "v1_native_journal_ndjson": "83ab83851803f66486c01681dd2ea302cfa6449dfd6de3d5db3907272790e085",
+    "v1_configured_launcher_py": "85e99758bd196c8777acd3ed00d01cb4906cd818e86757d5ca92d9c47216e9c3",
+    "startup_empty_inventory_json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "inventory": {
+    "recorded_objects": 5272,
+    "gated_before_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+    "gated_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+    "full_before_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+    "full_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+    "full_inventory_unchanged": true,
+    "gate_policy": "Pass/fail inventory comparison excludes only SetTabgroup objects whose parent is <original study case>\\Graphics Board.SetDesktop; excluded entries are recorded.",
+    "scope": "Recorded inventory and selected fields only. Raw inventories and the workstation-specific launchers remain private."
+  },
+  "console_capture_scope": "PowerFactory warning and error categories",
+  "warnings": {
+    "before": 3,
+    "after": 41,
+    "distinct_after": [
+      "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+    ]
+  },
+  "native_errors": {
+    "before": 0,
+    "after": 0
+  },
+  "failed_attempts_preserved": {
+    "startup_stop": {
+      "path": "startup_stop.json",
+      "success": false,
+      "scope": "Stopped before the initial inventory write on a leftover serializer call; no fixture or calculation."
+    },
+    "v1": {
+      "path": "v1_native_result.json",
+      "success": false,
+      "stopped_after": "N01-50",
+      "scope": "N01-50 passed its electrical checks; the strict inventory gate failed on a rebuilt Case 1 Graphics Board docked tab group, so the batch stopped. The verdict remains false."
+    }
+  },
+  "native_profile_fixtures": 38,
+  "native_commands": 60,
+  "fault_cases": 22,
+  "retained_delta_load_only_matches": 20,
+  "both_load_models_within_tolerance": [
+    "N06-50",
+    "N06-60"
+  ]
+}

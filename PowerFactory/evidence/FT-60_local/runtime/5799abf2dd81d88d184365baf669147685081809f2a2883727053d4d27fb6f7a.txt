@@ -1,0 +1,147 @@
+ISOLATED LOSSY Yzn VALIDATION - THIS PC ONLY
+
+Existing <user>/test -> existing Case 1, PowerFactory 2026 SP4.
+No EMT/RMS simulation, equipment enabling, repository archiving, commit or push.
+Keep the passing linear Yzn result and earlier licence-blocked Table 12 result
+unchanged. Both are pinned read-only prerequisites, along with the prior SP4
+qualification/assessment. No username replacement is needed.
+
+1. Run this block in ordinary PowerShell / the VS Code terminal, NOT ComPython:
+
+& {
+    $ErrorActionPreference = 'Stop'
+    $python = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\work\ci-fix-venv\Scripts\python.exe'
+    Set-Location -LiteralPath 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_lossy_20261207'
+    & $python -B -m unittest test_yzn_lossy -v
+    if ($LASTEXITCODE -ne 0) { throw 'Offline tests failed. Do not run native lossy Yzn validation.' }
+}
+
+Expected: 28 tests, OK. Fake-native ownership/cleanup tests and separate nodal
+references run in ordinary Python; they do not launch or qualify PowerFactory.
+
+2. In your EXISTING interactive PowerFactory session:
+
+- Save unrelated work and stop powerFactoryUnified if running. Do not call PSCAD.
+- Keep/activate existing <user>/test -> Case 1, scenario N, and the same original
+  physical-grid set. Do not recreate any grid/bus or enable existing equipment.
+- Reuse EXISTING ComPython Local Read-Only Check without renaming it.
+  Select this EXACT External Script and keep Interface Version 2:
+
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_lossy_20261207\local_yzn_lossy_check.py
+
+ONLY local_yzn_lossy_check.py is the entry point. Never select test_*.py,
+yzl_native.py, yzl_state.py, or the author generator text. Do not edit bundle
+files. No .ps1 extractor, execution-policy change or ZIP extraction is needed.
+Helper names are new; restart PowerFactory only if a cached-helper error says so.
+
+3. Execute once; do not interact with the project or run other scripts meanwhile.
+
+Preflight verifies the exact target/build, qualified recorded state, existing
+method-3 Complete template, prior result hashes and the successful linear Yzn
+gate. The original failed SP4/Table 12 verdicts remain unchanged. The only GUI
+exception is the same three previously reviewed tab-group identities; every
+other recorded input/inventory/context is checked strictly.
+
+Stage A maps twelve owned temporary types, with no calculations until all pass.
+It checks native parameter/alias retention and independent gm/xmlin. Safe write
+order prevents an invalid transient pfe/curmg pair: clear conductance first when
+disabling losses, restore excitation before iron losses when enabling them.
+
+Stage B creates one owned MCP Yzn Lossy <random> temporary case/grid and an
+isolated no-load Yzn transformer. It verifies source/Complete-method controls
+with the transformer out of service, once per rating/frequency. For EVERY loss
+sample, calculate a lossless fault baseline first, then its six lossy scenarios.
+Independent no-load T-circuit checks precede EVERY 3-phase and SLG calculation.
+
+Frozen workload: 12 mappings, 32 source controls, 84 fault pairs, 168 no-load
+T-circuit gates, 48 conditioned increment checks and 72 decoupling checks.
+There are 400 explicit commands: 200 ComLdf and 200 ComShc. No ComInc/ComSim is
+created/executed, and no EMT licence workaround is attempted.
+Progress prints YZN_LOSSY_MAPPING_PROGRESS 1/12..12/12, followed by
+YZN_LOSSY_PROGRESS 1/12..12/12 profiles and up to 400 commands. Timings are saved;
+no fixed wall-clock duration is assumed.
+
+All input writes apply only to owned temporary objects. Isolation, source and
+command settings are rechecked around every calculation. Owned HV/MV/LV solver
+bus-equation limits are metadata-verified and at most 0.001 kVA; a stricter native
+default stays stricter. Original settings/commands are never edited.
+
+Native errors, source functional failures, missing/wrong-unit channels, no-load
+T-circuit mismatches, failed lossless controls, lost isolation or invalid 3I0
+identity stop further calculations and trigger safe restoration/cleanup. Lossy
+fault-reference/increment/decoupling mismatches are retained; remaining bounded
+measurements may complete, but validation_passed stays false. Never fit inputs,
+substitute measured voltages in the reference or loosen acceptance tolerances.
+
+4. Return the final JSON and console; archiving stays deferred.
+
+Output window prints:
+YZN_LOSSY_RESULT_FILE: ...\yzn_lossy_20261207\results\YZN_LOSSY_<UTC>_<id>.json
+
+Return that FINAL JSON and the console from script start through final summary,
+including ALL warnings/errors. Save the console as UTF-8 text under results/.
+Prior EMT licence errors are retained as prior history, not cleared or mistaken
+for new errors. Disclose a filtered, late-starting or truncated console capture.
+Do not rerun for a nicer capture, edit the JSON, or delete partial/failure output.
+
+JSON is compactly formatted but complete: original full recorded before/after
+state, all GUI changes, input plan/provenance, owned writes/readbacks, command
+inputs/native returns/timings, source controls, every measured U/I/P/Q and fault
+channel with units/descriptions/raw values, independently calculated references,
+error checks, loss/neutral increments, decoupling, native error history, input
+hashes before/after and restoration/cleanup. New filenames are unique and
+checkpointed locally. No scripts ZIP or repository evidence package is produced.
+
+Require success=true AND validation_passed=true, diagnostic_completed=true,
+mapping_passed=true, counts equal planned_counts, scripts_unchanged=true,
+restored=true, cleanup_ok=true, remaining_objects=[], no NEW native errors, and
+strict_non_gui_recorded_state_unchanged=true. success alone means safe completed
+measurements, not numerical validation. Full recorded-state comparison and all
+GUI differences are also reported without overwriting earlier verdicts.
+If any check fails, preserve output and stop; do not manually delete retained
+objects or rerun before review.
+
+INDEPENDENT REFERENCE / ACCEPTANCE
+
+- 160/250 kVA, 20/0.4 kV Yzn5, three-limb selectors, 50/60 Hz. Author positive
+  leakage and Table 10 zero ratios stay at midpoints. Correlated pfe/curmg low,
+  midpoint and high samples give twelve controls; these are not every crossed
+  sample or exact reproduction of the author's RNG stream. Source is pinned by
+  Git commit/blob/URL/hash and parsed as literal AST data, never executed.
+- Lossless baseline: pfe=curmg=0 only on the owned test type; winding resistance
+  retained. Lossy cases restore the declared author no-load values exactly.
+- Six lossy scenarios: baseline, source X0 x4, HV magnetising ratio 3, ratio 10,
+  LV neutral R=0.1 pu and LV neutral X=0.1 pu. The local zigzag LV zero circuit
+  remains decoupled from HV source zero sequence and HV magnetising impedance.
+- Positive/negative sequence use the FULL linear T circuit: y=g-j*b,
+  g=pfe/(1000*Sn), b=sqrt((curmg/100)^2-g^2), z_half=(r1+j*x1)/2,
+  zs=0.1*(0.1+j)/sqrt(1.01). Declared slack TERMINAL voltage is 1 pu,
+  Vprefault=1/(1+z_half*y), Z1=Z2=z_half+(z_half+zs)/(1+(z_half+zs)*y).
+  Z0=r0+j*x0+3*(Rn_pu+j*Xn_pu), with no HV source-Z0/magnetising transfer.
+  Ik3=abs(Vprefault/Z1)*Ib, Ikg=3*abs(Vprefault/(Z1+Z2+Z0))*Ib,
+  LV I0=Ikg/3 and HV I0=0, Ib=Sn/(sqrt(3)*LV_kV).
+- No-load U/I/P/Q and losses are calculated independently from the T circuit;
+  the fault formulas use declared inputs, NEVER measured-voltage/current fitting.
+  Offline tests cross-check closed forms against separate KCL nodal networks and
+  phase-domain impedance matrices in Ohms/kV, with explicit physical shunts.
+- Reference: supplied PowerFactory 2026 ElmTr2/TypTr2, 2026-02-13 Rev 2,
+  section 1.1.1/Figure 1.1, section 4.2 (Complete full shunt model), and section
+  8.2.4/Figure 8.3, printed p.59 (zigzag zero-sequence decoupling). Its inspected
+  hash/sections are recorded in the plan; the copyrighted PDF is not redistributed.
+- UNCHANGED acceptance: fault currents relative 0.005 / absolute 1e-5 kA;
+  no-load voltage 1e-5 / 1e-5 pu, current 0.005 / 1e-7 kA,
+  power 0.005 / 2e-6 MW or Mvar. Lossless-to-lossy 3-phase/SLG increments and
+  neutral earth-fault increments use relative 0.02 / absolute 1e-7 kA with
+  expected increment >=1e-6 kA. Decoupling invariance uses 1e-5 kA absolute.
+  Small loss effects may pass the absolute fault threshold; no-load and
+  conditioned increment gates independently prevent zero-loss false acceptance.
+
+This is bounded linear no-load lossy Yzn validation, not loaded, continuous-range,
+every loss/impedance combination, clock-angle/phasor, physical core/limb/tertiary,
+saturation, RMS/EMT, inrush, remanence or hysteresis certification. Those and other
+unvalidated cases remain unsupported. Defaults/catalog/creator support stay
+unchanged even if this diagnostic passes. Table 12 EMT remains licence-blocked.
+Recorded state checks do not cover every hidden/unavailable attribute or result
+cache; cached results can be invalidated. Prior/new scenario warnings remain
+disclosed, not cleared or treated as solved. Raw paths/results are private;
+do not publish or commit them. Repository archiving remains deferred.

@@ -1,0 +1,118 @@
+"""ComPython entry: the frozen 400-command Yzn plan with tighter bus controls."""
+import hashlib
+import json
+import sys
+import uuid
+import zipfile
+from datetime import datetime,timezone
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+BASE=HERE.parent/'yzn_lossy_short_20261207'
+DIAGNOSTIC=HERE.parent/'yzn_solver_accuracy_20261207/results/YZN_SOLVER_ACCURACY_20261207T212816Z_9ed1b392.json'
+DIAGNOSTIC_SHA='c1dadfa7ce6d3ca2d10eb5d7ce9b9b4dcc32c7ad05e649955056361af3bfa6fe'
+BASE_MANIFEST_SHA='4b9b04dd4f901765fbcc3a8580fa0060788f634896a490ca1c097cca64f54a01'
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def base_inputs():
+    if sha(BASE/'manifest.json')!=BASE_MANIFEST_SHA:raise RuntimeError('Frozen base manifest changed')
+    manifest=json.loads((BASE/'manifest.json').read_text())
+    for filename,digest in manifest.items():
+        if sha(BASE/filename)!=digest:raise RuntimeError('Frozen base input changed: '+filename)
+    return manifest
+
+
+base_inputs()
+sys.path.insert(0,str(HERE))
+import ya_batch_core as core
+if Path(core.__file__).resolve()!=HERE/'ya_batch_core.py':raise RuntimeError('Cached batch from another folder; restart interactive PowerFactory')
+for mod in (core.support,core.ref,core.native,core.support.state_reader):
+    if Path(mod.__file__).resolve().parent!=BASE:raise RuntimeError('Cached base helper from another folder; restart interactive PowerFactory')
+
+
+def qualification():
+    if sha(DIAGNOSTIC)!=DIAGNOSTIC_SHA:raise RuntimeError('Solver-accuracy diagnostic JSON changed; preserve it')
+    d=json.loads(DIAGNOSTIC.read_text(encoding='utf-8-sig'))
+    if not (all(d.get(k) is True for k in ('success','diagnostic_completed','restored','cleanup_ok','full_recorded_state_unchanged',
+        'strict_non_gui_recorded_state_unchanged','scripts_unchanged','failed_json_preserved'))
+        and d.get('validation_passed') is False and d['remaining_objects']==[] and d['native_errors_new']==[]
+        and d['executed_command_counts']==dict(ComLdf=5) and len(d['rows'])==5
+        and [row['label'] for row in d['rows']]==['original','bus_tighter','bus_tightest','bus_and_model_tight','original_repeat']):
+        raise RuntimeError('Solver diagnostic completion/preservation gate differs; no creation')
+    row=d['rows'][1]
+    expected=dict(errlf=.0001,allowedBusErrMv=.0001,allowedBusErrLv=.0001,erreq=.1)
+    if not (row['requested']==expected and row['all_reference_checks_passed'] is True
+        and all(check['passed'] is True for check in row['checks'].values())):raise RuntimeError('Qualified bus-only setting did not pass all unchanged checks')
+    retained={v['attribute']:v for v in row['retained_solver']}
+    if set(retained)!=set(expected):raise RuntimeError('Qualified solver metadata missing')
+    for key,value in expected.items():
+        if not core.math.isclose(retained[key]['value'],value,rel_tol=1e-6,abs_tol=0.):raise RuntimeError('Qualified solver readback differs')
+    plan=core.ref.make_plan(BASE)
+    if d['control']!=plan['controls'][0] or d['acceptance_unchanged']!=plan['acceptance']:raise RuntimeError('Physical case or acceptance differs')
+    if sha(Path(d['scripts_zip']))!=d['scripts_zip_sha256']:raise RuntimeError('Solver diagnostic scripts ZIP changed')
+    # Never rewrite or override either failed run's verdict.
+    return dict(json_path=str(DIAGNOSTIC),json_sha256=DIAGNOSTIC_SHA,diagnostic_not_full_validation=True,
+        qualified_bus_kva=.0001,model_equation_percent_read_only=.1,
+        original_failed_run=d['failed_run'],all_accuracy_rows=d['rows'],diagnostic_assessment=d['assessment'],
+        scripts_zip=d['scripts_zip'],scripts_zip_sha256=d['scripts_zip_sha256'])
+
+
+def run(app,save):
+    try:evidence=qualification()
+    except Exception as exc:
+        r=dict(success=False,diagnostic_completed=False,validation_passed=False,phase='solver_evidence_preflight',error=str(exc),
+            calculations_run=False,model_writes_performed=False,executed_command_counts={},remaining_objects=[],
+            cleanup_required=False,creator_support_changed=False,defaults_changed=False)
+        save(r);return r
+    def capture(r):save(dict(r,solver_accuracy_qualification=evidence,repository_archiving_deferred=True))
+    r=core.run(app,capture);r['solver_accuracy_qualification']=evidence
+    if 'limitations' in r:r['limitations']=list(r['limitations'])+['Tighter bus-only solver controls are qualified for one diagnostic case; this run must independently pass the entire bounded plan. No broader support is enabled.']
+    save(r);return r
+
+
+def inputs():
+    local=json.loads((HERE/'manifest.json').read_text());base=base_inputs()
+    paths={str((HERE/n).relative_to(HERE.parent)):digest for n,digest in local.items()}
+    paths.update({str((BASE/n).relative_to(HERE.parent)):digest for n,digest in base.items()})
+    paths[str((BASE/'manifest.json').relative_to(HERE.parent))]=BASE_MANIFEST_SHA
+    paths[str((HERE/'manifest.json').relative_to(HERE.parent))]=sha(HERE/'manifest.json')
+    for filename,digest in paths.items():
+        if sha(HERE.parent/filename)!=digest:raise RuntimeError('Input hash mismatch: '+filename)
+    return paths
+
+
+def main():
+    hashes=inputs()
+    import powerfactory
+    app=powerfactory.GetApplication()
+    if app is None:raise RuntimeError('Use the existing interactive PowerFactory session')
+    folder=HERE/'results';folder.mkdir(exist_ok=True)
+    stem='YZN_LOSSY_ACCURATE_BATCH_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]
+    output=folder/(stem+'.json');archive=folder/(stem+'_scripts.zip')
+    with output.open('x',encoding='utf-8') as stream:stream.write('{"success":false,"status":"Started, incomplete"}\n')
+    started=datetime.now(timezone.utc).isoformat()
+    def save(r):core.support.checkpoint(output,dict(r,script_sha256_before=hashes,started_at_utc=started,
+        updated_at_utc=datetime.now(timezone.utc).isoformat(),private_raw_capture=True,repository_archiving_deferred=True))
+    r=run(app,save);r['script_sha256_after']={}
+    for filename in hashes:
+        try:r['script_sha256_after'][filename]=sha(HERE.parent/filename)
+        except Exception as exc:r['script_sha256_after'][filename]=dict(read_error=str(exc))
+    r['scripts_unchanged']=hashes==r['script_sha256_after']
+    try:r['solver_evidence_unchanged']=sha(DIAGNOSTIC)==DIAGNOSTIC_SHA
+    except Exception:r['solver_evidence_unchanged']=False
+    if not r['scripts_unchanged'] or not r['solver_evidence_unchanged']:r.update(success=False,validation_passed=False,error='Inputs/evidence changed during batch')
+    try:
+        with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED) as z:
+            for filename in hashes:z.write(HERE.parent/filename,filename)
+        with zipfile.ZipFile(archive) as z:
+            if set(z.namelist())!={Path(n).as_posix() for n in hashes}:raise RuntimeError('Scripts ZIP inventory differs')
+            for filename,digest in hashes.items():
+                if hashlib.sha256(z.read(Path(filename).as_posix())).hexdigest()!=digest:raise RuntimeError('Scripts ZIP hash mismatch: '+filename)
+        r.update(scripts_zip=str(archive),scripts_zip_sha256=sha(archive))
+    except Exception as exc:r.update(success=False,validation_passed=False,scripts_zip_error=str(exc))
+    save(r);app.PrintPlain('YZN_LOSSY_ACCURATE_BATCH_RESULT_FILE: '+str(output));app.PrintPlain('YZN_LOSSY_ACCURATE_BATCH_SCRIPTS_ZIP: '+str(archive))
+    app.PrintPlain(json.dumps({k:r.get(k) for k in ('success','mapping_passed','diagnostic_completed','validation_passed','error','phase',
+        'executed_command_counts','restored','cleanup_ok','remaining_objects','full_recorded_state_unchanged','strict_non_gui_recorded_state_unchanged','scripts_unchanged')}))
+
+
+if __name__=='__main__':main()

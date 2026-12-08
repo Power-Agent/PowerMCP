@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "name": "test",
+  "full_name": "\\<user>.IntUser\\test.IntPrj"
+}

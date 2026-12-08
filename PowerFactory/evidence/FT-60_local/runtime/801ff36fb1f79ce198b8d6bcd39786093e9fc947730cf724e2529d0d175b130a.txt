@@ -1,0 +1,247 @@
+"""Ordinary Python only. Independent nodal reference and failure-path tests."""
+import copy
+import hashlib
+import json
+import math
+import sys
+import tempfile
+import types
+import unittest
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+import lab_lossy_fault_response_check as runner
+import test_lab_lossy_fault_response_check as fixture
+import sp4_local_support as local
+import test_local_read_only_baseline as readonly_fixture
+
+
+def world():
+    w=fixture.world()
+    original=w.GetProjectFolder
+    w.GetProjectFolder=lambda kind,create=0:original(kind)
+    return w
+
+
+class QualificationTest(unittest.TestCase):
+    def execute(self,w,error_after=None,**changes):
+        checks=[]
+        def watch(app,report):
+            report.update(native_errors_before=['old retained error'],native_errors_new=[],native_error_checks=0)
+            def guard():
+                checks.append(1)
+                report['native_error_checks']+=1
+                if error_after is not None and report['calculation_executions']>=error_after:
+                    report['native_errors_new']=['new error']
+                    raise RuntimeError('New native errors')
+            return guard
+        def preflight(app,audit):
+            if changes.get('preflight_failure'):raise RuntimeError('Baseline mismatch')
+            audit.update(local_baseline_sha256=local.BASELINE_HASH,environment={'fixture':True})
+        with patch.object(local.baseline,'PROJECT',w.project.GetFullName()), \
+             patch.object(local,'preflight',side_effect=preflight), \
+             patch.object(local,'error_guard',side_effect=watch), \
+             patch.object(runner,'state',side_effect=runner.base.state):
+            result=runner.run(w,lambda _:None)
+        return result
+
+    def test_six_profiles_and_fixed_counts(self):
+        p=runner.plan.make_plan(runner.HERE)
+        self.assertEqual(p,json.loads((runner.HERE/'lossy_fault_validation_plan.json').read_text()))
+        self.assertEqual(len(p['controls']),6)
+        self.assertEqual({c['frequency_hz'] for c in p['controls']},{50.,60.})
+        self.assertEqual({c['family'] for c in p['controls']},{'YNyn','physical_delta','Block'})
+        self.assertEqual(p['planned_counts']['total_executions'],240)
+        self.assertEqual(p['no_load_acceptance'],runner.base.TOLERANCES)
+        self.assertEqual(p['fault_acceptance']['relative'],.005)
+        self.assertEqual(p['fault_acceptance']['absolute_ka'],1e-5)
+
+    def test_references_against_independent_nodal_network(self):
+        for c in runner.plan.make_plan(runner.HERE)['controls']:
+            for side in ('HV','LV') if c['low']=='YN' else ('HV',):
+                for lossless,ratio,rh,rl in ((True,1.,0.,0.),(False,1.,0.,0.),(False,4.,0.,0.),
+                    (False,1.,.1*c['hv']**2/c['sn'] if side=='HV' else 0.,.1*c['lv']**2/c['sn'] if side=='LV' else 0.)):
+                    a,_=runner.analytical.reference(c,side,lossless,ratio,rh,rl)
+                    b=fixture.nodal_fault(c,side,lossless,ratio,rh,rl)
+                    for key in a:self.assertTrue(math.isclose(a[key],b[key],rel_tol=1e-11,abs_tol=1e-11))
+                for lossless in (True,False):
+                    control=dict(c,pfe=0.,curmg=0.) if lossless else c
+                    a,_=runner.base.analytical.reference(control,side,0.)
+                    b=fixture.fixture.nodal_solution(control,side,0.)
+                    for key in a:self.assertTrue(math.isclose(a[key],b[key],rel_tol=1e-9,abs_tol=1e-9))
+                a,_=runner.analytical.reference(c,side,True)
+                b,_=runner.analytical.reference(c,side,False)
+                for key in ('three_phase_ka','earth_fault_ka'):self.assertGreater(abs(a[key]-b[key]),1e-6)
+
+    def test_full_workflow_240_commands_preserves_originals(self):
+        r=self.execute(world())
+        self.assertTrue(r['success'],r.get('error'))
+        self.assertTrue(r['validation_passed'] and r['diagnostic_completed'])
+        self.assertEqual(r['calculation_executions'],240)
+        self.assertEqual(r['actual_counts'],r['plan']['planned_counts'])
+        self.assertEqual(r['solver_accuracy_guard_checks'],240)
+        self.assertEqual(len(r['execution_log']),240)
+        self.assertTrue(all(e['native_return']==0 for e in r['execution_log']))
+        self.assertEqual(r['existing_before'],r['existing_after'])
+        self.assertTrue(r['restored'] and r['cleanup_ok'])
+        self.assertEqual(r['remaining_objects'],[])
+        self.assertFalse(r['defaults_changed'] or r['creator_support_changed'])
+        json.dumps(r,allow_nan=False)
+
+    def test_preflight_failure_creates_nothing(self):
+        w=world();r=self.execute(w,preflight_failure=True)
+        self.assertFalse(r['success']);self.assertEqual(w.creates,0)
+        self.assertEqual(r['calculation_executions'],0)
+
+    def test_missing_mv_metadata_runs_no_calculations_and_cleans(self):
+        w=world();w.metadata_ok=False;r=self.execute(w)
+        self.assertFalse(r['success']);self.assertEqual(r['calculation_executions'],0)
+        self.assertTrue(r['cleanup_ok'])
+
+    def test_changed_solver_accuracy_blocks_next_execution(self):
+        native=fixture.Node.Execute
+        def altered(command):
+            code=native(command)
+            if command.cls=='ComLdf':command.values['allowedBusErrMv']=1.
+            return code
+        with patch.object(fixture.Node,'Execute',altered):r=self.execute(world())
+        self.assertFalse(r['success']);self.assertEqual(r['calculation_executions'],1)
+        self.assertIn('solver accuracy changed',r['error'])
+        self.assertTrue(r['cleanup_ok'])
+
+    def test_lost_grid_isolation_blocks_next_execution(self):
+        native=fixture.Node.Execute
+        def altered(command):
+            code=native(command)
+            command.w.grids.append(command.w.original_grid)
+            return code
+        with patch.object(fixture.Node,'Execute',altered):r=self.execute(world())
+        self.assertFalse(r['success']);self.assertEqual(r['calculation_executions'],1)
+        self.assertIn('Isolation lost',r['error'])
+        self.assertTrue(r['cleanup_ok'])
+
+    def test_native_error_after_calculation_stops_and_cleans(self):
+        r=self.execute(world(),error_after=1)
+        self.assertFalse(r['success'] or r['validation_passed'])
+        self.assertEqual(r['calculation_executions'],1)
+        self.assertEqual(r['native_errors_new'],['new error'])
+        self.assertTrue(r['cleanup_ok'])
+
+    def test_calculation_failure_stops_and_cleans(self):
+        w=world();w.fail_execute=True;r=self.execute(w)
+        self.assertFalse(r['success']);self.assertEqual(r['calculation_executions'],1)
+        self.assertTrue(r['cleanup_ok'])
+
+    def test_delete_failure_retains_referenced_types(self):
+        w=world();w.fail_grid_delete=True;w.fail_execute=True;r=self.execute(w)
+        self.assertFalse(r['success'] or r['cleanup_ok'])
+        self.assertTrue(any(p.endswith('.TypTr2') for p in r['remaining_objects']))
+
+    def test_source_voltage_control_cannot_be_ignored(self):
+        w=world();w.ignore_source_voltage=True;r=self.execute(w)
+        self.assertFalse(r['success'] or r['validation_passed'])
+        self.assertIn('initial-voltage control failed',r['error'])
+        self.assertTrue(r['cleanup_ok'])
+
+    def test_lossy_mismatch_retained_not_fitted(self):
+        w=world();w.lossy_bias=True;r=self.execute(w)
+        self.assertTrue(r['success'] and r['diagnostic_completed'],r.get('error'))
+        self.assertFalse(r['validation_passed'])
+        self.assertTrue(r['cleanup_ok'])
+
+    def test_wrong_result_unit_stops_before_fault_interpretation(self):
+        w=world();w.bad_channel=True;r=self.execute(w)
+        self.assertFalse(r['success']);self.assertTrue(r['cleanup_ok'])
+        self.assertIn('result channel unavailable',r['error'])
+
+    def test_pinned_baseline_and_wrong_hash(self):
+        self.assertTrue(local.load_baseline()['success'])
+        with patch.object(local,'BASELINE_HASH','0'*64):
+            with self.assertRaisesRegex(RuntimeError,'hash mismatch'):local.load_baseline()
+
+    def test_wrong_version_rejected(self):
+        env=copy.deepcopy(local.load_baseline()['environment'])
+        local.verify_environment(env)
+        env['powerfactory_binary']['file_version_numbers']=[26,0,1,0]
+        with self.assertRaisesRegex(RuntimeError,'SP4'):local.verify_environment(env)
+
+    def test_external_python_rejected(self):
+        env=copy.deepcopy(local.load_baseline()['environment'])
+        env['host_process_image']='C:/Python/python.exe'
+        with self.assertRaisesRegex(RuntimeError,'interactive'):local.verify_environment(env)
+
+    def test_snapshot_change_is_not_silently_ignored(self):
+        a=local.load_baseline()['after'];b=copy.deepcopy(a)
+        local.verify_snapshot(a,b)
+        b['objects'][0]['attributes']['loc_name']['value']='changed'
+        with self.assertRaisesRegex(RuntimeError,'differ'):local.verify_snapshot(a,b)
+
+    def test_real_preflight_checks_current_complete_readonly_inventory(self):
+        w=readonly_fixture.World()
+        prior=local.load_baseline()
+        prior['after']=local.baseline.snapshot(w)
+        pf=types.SimpleNamespace(__file__='native fixture')
+        with patch.dict(sys.modules,{'powerfactory':pf}),patch.object(local,'load_baseline',return_value=prior), \
+             patch.object(local.baseline,'environment',return_value=prior['environment']):
+            self.assertTrue(local.preflight(w)['imported_snapshot_matches'])
+            w.switch.values['on_off']=0
+            with self.assertRaisesRegex(RuntimeError,'differ'):local.preflight(w)
+
+    def test_error_history_is_retained_and_unknown_shapes_fail(self):
+        history=['old']
+        window=types.SimpleNamespace(Flush=lambda:None,GetContent=lambda category:list(history))
+        pf=types.SimpleNamespace(OutputWindow=types.SimpleNamespace(MessageType=types.SimpleNamespace(Error=42)))
+        app=types.SimpleNamespace(GetOutputWindow=lambda:window)
+        report={}
+        with patch.dict(sys.modules,{'powerfactory':pf}):
+            guard=local.error_guard(app,report);guard()
+            self.assertEqual(report['native_errors_before'],['old'])
+            history.append('new')
+            with self.assertRaisesRegex(RuntimeError,'New native errors'):guard()
+            history[:]=[]
+            with self.assertRaisesRegex(RuntimeError,'cleared/reordered'):guard()
+            window.GetContent=lambda category:'unknown'
+            with self.assertRaisesRegex(RuntimeError,'return shape'):local.errors(app)
+
+    def test_checkpoint_roundtrip_keeps_raw_identity_and_all_rows(self):
+        data=dict(project=local.baseline.PROJECT,rows=[dict(value=i) for i in range(240)])
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'result.json'
+            runner.base.batch.write_checkpoint(path,data)
+            self.assertEqual(json.loads(path.read_text()),data)
+            self.assertEqual(list(Path(folder).glob('*.tmp')),[])
+
+    def test_manifest_covers_complete_bundle_inputs(self):
+        manifest=json.loads((runner.HERE/'bundle_manifest.json').read_text())
+        files={p.name for p in runner.HERE.iterdir() if p.is_file()}-{'bundle_manifest.json'}
+        self.assertEqual(set(manifest),files)
+        for name,digest in manifest.items():
+            self.assertEqual(hashlib.sha256((runner.HERE/name).read_bytes()).hexdigest(),digest,name)
+
+    def test_main_saves_complete_json_and_matching_runtime_zip(self):
+        with tempfile.TemporaryDirectory() as folder:
+            here=Path(folder)
+            source=b'fixture input\n'
+            (here/'fixture.txt').write_bytes(source)
+            manifest={'fixture.txt':hashlib.sha256(source).hexdigest()}
+            (here/'bundle_manifest.json').write_text(json.dumps(manifest))
+            app=types.SimpleNamespace(PrintPlain=lambda text:None)
+            pf=types.SimpleNamespace(GetApplication=lambda:app)
+            result=dict(success=True,diagnostic_completed=True,validation_passed=True,
+                project=local.baseline.PROJECT,rows=[dict(number=i) for i in range(240)])
+            def simulated(app,save):save(result);return result
+            with patch.dict(sys.modules,{'powerfactory':pf}),patch.object(runner,'HERE',here), \
+                 patch.object(runner,'run',side_effect=simulated):runner.main()
+            output=next((here/'lab_results').glob('*.json'))
+            report=json.loads(output.read_text())
+            self.assertEqual(report['rows'],result['rows'])
+            self.assertEqual(report['project'],local.baseline.PROJECT)
+            self.assertTrue(report['scripts_unchanged'] and report['private_raw_capture'])
+            archive=output.parent/report['configured_scripts_zip']
+            self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(),report['configured_scripts_zip_sha256'])
+            with zipfile.ZipFile(archive) as z:
+                self.assertEqual(z.read('fixture.txt'),source)
+                self.assertEqual(json.loads(z.read('runtime_manifest.json')),report['script_sha256'])
+
+
+if __name__=='__main__':unittest.main()

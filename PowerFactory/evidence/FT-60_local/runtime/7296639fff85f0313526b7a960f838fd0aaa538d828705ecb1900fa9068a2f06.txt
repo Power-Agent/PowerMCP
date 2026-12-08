@@ -1,0 +1,6 @@
+{
+  "local_yzn_lossy_accurate_batch.py": "6cf55df4564be39087ba8b28258a0f2458213545892c32c947ff3ae39def0d4d",
+  "RUN_STEPS.txt": "a0a6e619b510ec745c689ca58ee31ec25322d27c95c1f5e6bf52bbe0364bca48",
+  "test_yzn_lossy_accurate_batch.py": "71b42f3a70604e16b5f839d595d33480b7b0e9601d629a0d747131f1dcc78fad",
+  "ya_batch_core.py": "67d02af618c986487d9527477a55053b14d1008e9cccf6ad719819e0eb2dd541"
+}

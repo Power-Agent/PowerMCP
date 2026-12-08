@@ -1,0 +1,90 @@
+{
+  "stage": "FT-61",
+  "base_commit": "24bb680f4b5abba4ffef6b194d7cce9966554d19",
+  "classification": "Lab-PC Table 12 domain-corner native EMT saturation characteristic check (contributor-supplied run)",
+  "archived_hash_basis": "Raw bytes as archived; the .gitattributes file keeps these files unconverted",
+  "archived_files": {
+    "lab_table12_emt_corner_check.py": "05ba470c493bb3e6bcab10bddbedd246a8bc3408039f34a65f5fa41b5d242e81",
+    "lab_table12_emt_corner_check_v2.py": "e803379c3572a5d92bf70182288e59aa5a77acfca3f708b92685ff2e59f20a8e",
+    "launch1_result.json": "a7ad453aa253490453ef94c0f7df1773ca877731358e96cf223728304969e2d6",
+    "launch2_output_window.txt": "c5e0ef9fa2a6392565ff0609caafba3dd27972904e2e04bf477ca79c69a97b36",
+    "native_result.json": "d7605b7d18f63cbf4e4d76e749d964a02b07ce9e04cc9a06664eeb7853a9aca3",
+    "table12_freeze.py": "66ce549a9dd037591388172c62ce11ddc3393b9d3ec1f6b75aa0512302b0ef4f",
+    "table12_frozen.json": "18279430bd9cc3bb0db654fdd5ba00906e0781baf9d75283ea5445fc885c00a6"
+  },
+  "supplied_files": {
+    "launch1_result.json": {
+      "supplied_name": "TABLE12_EMT_20261208T153201Z_e58bf177.json",
+      "supplied_sha256": "a7ad453aa253490453ef94c0f7df1773ca877731358e96cf223728304969e2d6",
+      "archived_sha256": "a7ad453aa253490453ef94c0f7df1773ca877731358e96cf223728304969e2d6",
+      "changes": "none"
+    },
+    "native_result.json": {
+      "supplied_name": "TABLE12_EMT_V2_20261208T153552Z_cff36c20.json",
+      "supplied_sha256": "d7605b7d18f63cbf4e4d76e749d964a02b07ce9e04cc9a06664eeb7853a9aca3",
+      "archived_sha256": "d7605b7d18f63cbf4e4d76e749d964a02b07ce9e04cc9a06664eeb7853a9aca3",
+      "changes": "none"
+    },
+    "launch2_output_window.txt": {
+      "supplied_sha256": "9249485883576ca4281e03432d17a356568020d276f7cd8343753207035ab6e7",
+      "archived_sha256": "c5e0ef9fa2a6392565ff0609caafba3dd27972904e2e04bf477ca79c69a97b36",
+      "changes": "PowerFactory user, lab host and personal folder segments replaced"
+    }
+  },
+  "script_as_run": {
+    "launch2_supplied_sha256": "a0608f1705f77b94906fb17fd850b3963f736022a24cfb0e2f6c2b679ba74f1a",
+    "equals_archived_v2_after_project_placeholder": true,
+    "archived_v2_sha256": "e803379c3572a5d92bf70182288e59aa5a77acfca3f708b92685ff2e59f20a8e",
+    "launch1_script_sha256": "de8aef802ee274548a5e540164cb8725777ec44c3189738832cbe42f825444d3",
+    "launch1_script_note": "Launch 1 used lab_table12_emt_corner_check.py with the lab PROJECT line; that as-run file was not supplied, so its hash is recorded but not reconciled."
+  },
+  "base_harness": {
+    "path": "scripts/lab_transformer_emt_lossy_saturation_check.py",
+    "sha256": "a70c353a97a9720ea5b4a7d925521250402356745a93d9cd9e44d3660f40500d",
+    "unchanged": [
+      "reference_current",
+      "derivative",
+      "tolerances",
+      "FT-40 flux projection"
+    ]
+  },
+  "launch1": {
+    "file": "launch1_result.json",
+    "success": false,
+    "error": "Copy identity mismatch; no type writes attempted",
+    "calculations_run": false,
+    "cause": "Temporary type label exceeded PowerFactory's 40-character limit; identity check stopped before any type write."
+  },
+  "launch2": {
+    "file": "native_result.json",
+    "success": true,
+    "emt_runs": 32,
+    "simulations_in_log": 32,
+    "warnings_or_errors_in_log": 0,
+    "restored": true,
+    "cleanup_ok": true,
+    "existing_types_unchanged": true,
+    "worst_error_over_allowed": {
+      "lossless_0.8": 1.6531675044741461e-06,
+      "lossless_1.6": 8.55939884326629e-09,
+      "lossy_0.8": 0.1101190131814787,
+      "loss_branch_0.8": 0.4189771308042105,
+      "lossy_1.6": 0.0011373564216702028,
+      "loss_branch_1.6": 0.8101334373691906
+    },
+    "saturation_exercised_at_1_6_pu": "16 of 16"
+  },
+  "disclosures": [
+    "Row ids are not unique: 'lossless' and 'lossy' both abbreviate to 'loss'. Each row carries its full frozen spec; every (spec, voltage) pair occurs exactly once. The report's type_labels map kept only the lossy labels.",
+    "Characteristic consistency check on one transformer, not an independent time-domain solution.",
+    "The FT-40 flux projection and raw-flux branch-voltage inference are carried over; 50 Hz extends them as hypotheses.",
+    "No creator, default or supported-configuration change."
+  ],
+  "unsupported": [
+    "other transformers, vector groups, five-limb, YNyn, internal delta",
+    "inrush, remanence, hysteresis",
+    "loaded operation",
+    "complete paper piecewise characteristic",
+    "Table 12 sampler or creator support"
+  ]
+}

@@ -1,0 +1,898 @@
+{
+  "classification": "Bounded unloaded linear Complete-method LOW/HIGH fault endpoints; independent offline reference reproduction, no engine rerun",
+  "defaults_changed": false,
+  "creator_support_changed": false,
+  "archived_files": [
+    {
+      "path": "FT-59_low_loss_fault_lab_pc.json",
+      "supplied_sha256": "e8b110b59a29b1a7bbda6e09316932da87503cf6ad511e1919f098f2f81d85c3",
+      "archived_sha256": "8482ff9caded0a73544c9917deb7e7d8eed4c1e28dc70d7f78f8926cf0b87f25",
+      "supplied_name": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553.json",
+      "source_kind": "complete supplied final JSON",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_lossy_linear_response_check.py",
+      "supplied_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "archived_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_lossy_linear_response_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_lossy_linear_plan.py",
+      "supplied_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "archived_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_lossy_linear_plan.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_lossy_linear_reference.py",
+      "supplied_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "archived_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_lossy_linear_reference.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_table10_linear_block_check.py",
+      "supplied_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "archived_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_table10_linear_block_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_linear_transformer_plan.py",
+      "supplied_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "archived_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_linear_transformer_plan.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_transformer_zero_sequence_mapping_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_transformer_earth_fault_reference_check.py",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_transformer_earth_fault_reference_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_ynyn_physical_delta_check.py",
+      "supplied_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "archived_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_ynyn_physical_delta_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_ynyn_internal_delta_mapping_check.py",
+      "supplied_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_ynyn_internal_delta_mapping_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/evemtbench_author_generate_trafo_lib.py.txt",
+      "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "evemtbench_author_generate_trafo_lib.py.txt",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lossy_linear_validation_plan.json",
+      "supplied_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "archived_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lossy_linear_validation_plan.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_lossy_config.json",
+      "supplied_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+      "archived_sha256": "6d4168fb9e6e8ffc0196cb9087375798de2f6d6f1f6e4110e7dea2467593b9f8",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_lossy_config.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_lossy_linear_accurate_batch.py",
+      "supplied_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+      "archived_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_lossy_linear_accurate_batch.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+      "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/original_lab_lossy_linear_response_check.py.txt",
+      "supplied_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "archived_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "original_lab_lossy_linear_response_check.py.txt",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lossy_accuracy_core_changes.patch",
+      "supplied_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "archived_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lossy_accuracy_core_changes.patch",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_lossy_fault_response_check.py",
+      "supplied_sha256": "126ab1f06e1d8bdc00c437a434a671d1a12c1b567263c1a3fcd38bf08871bb1b",
+      "archived_sha256": "d2b37ad1d433e0a4b12742f457f6a9e896e8ce73f3d8bd9cd87232ffddf2266b",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_lossy_fault_response_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_lossy_fault_reference.py",
+      "supplied_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+      "archived_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_lossy_fault_reference.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lab_lossy_fault_plan.py",
+      "supplied_sha256": "0f155d1587cbd6ae2bbc19260bfecb11083bf0032cc7eaba1dcd5b7182063998",
+      "archived_sha256": "4dddf5b5178e1a4063a125dfe661e9835eedbed3387a6b939ca41f63f80bf258",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lab_lossy_fault_plan.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/lossy_fault_validation_plan.json",
+      "supplied_sha256": "5f415a88cdc4bab1654f57ab8714aace285ace9e60ffaf33842bf1fbaecaa029",
+      "archived_sha256": "5021747a0d936d2b2f1097b6bbc4d1c33527f903602c53ab7cc60178b39cfc0c",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "lossy_fault_validation_plan.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+      "supplied_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+      "archived_sha256": "c652289240b958eccf3ff1f667d4ae43083648fcbedd47e36ac41bfb75d76754",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/FT57_prerequisite.json",
+      "supplied_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
+      "archived_sha256": "cc2e65db73a952c68a6da342ad13dc67c1470a00b0316ab2f9d411aa2abe52a9",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "FT57_prerequisite.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/endpoint_source_changes.json",
+      "supplied_sha256": "12c105d604ee6f3b816beef7952c68e8df2f1c04ef60454b366745952cd3dc3a",
+      "archived_sha256": "12c105d604ee6f3b816beef7952c68e8df2f1c04ef60454b366745952cd3dc3a",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "endpoint_source_changes.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/fault_bundle_manifest.json",
+      "supplied_sha256": "e44f3f44ebbfddd4295ff10e806b9df04c6fd2fc608eb3ca836a510c3689a063",
+      "archived_sha256": "e44f3f44ebbfddd4295ff10e806b9df04c6fd2fc608eb3ca836a510c3689a063",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "fault_bundle_manifest.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "scripts/FT-59/low/runtime_manifest.json",
+      "supplied_sha256": "8d0f777cad0a5d733669b10e835fc48e7e00cef06e59913f359b111e909b5cfc",
+      "archived_sha256": "ec3ae6d1caa83d24000c53f69e4e888ea805e022c61389229a65ccae7fd92f99",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "original_entry": "runtime_manifest.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "low"
+    },
+    {
+      "path": "FT-59_low_loss_console_report_lab_pc.txt",
+      "supplied_sha256": "6d1e2361b861acc0d06f39a674235e1df6b884fb27a522d8f1332c66e7acfb84",
+      "archived_sha256": "704dd14ea9d63a1abe75b7ed4da1388caf38ac69023f63d505514a4dc5382359",
+      "supplied_name": "log (1).txt",
+      "source_kind": "supplied short-circuit report/progress/summary export, not complete native message history",
+      "attempt": "low"
+    },
+    {
+      "path": "FT-59_high_loss_fault_lab_pc.json",
+      "supplied_sha256": "ed4294116b26ee96dd13f5e4c01c1509f6fa00ab2b441aa31b65b7ac4c71228c",
+      "archived_sha256": "80ecc02894d4fb1fd0176d9baf794e2d2586f421dc34af340e7ad1d259ceffda",
+      "supplied_name": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192.json",
+      "source_kind": "complete supplied final JSON",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_lossy_linear_response_check.py",
+      "supplied_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "archived_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_lossy_linear_response_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_lossy_linear_plan.py",
+      "supplied_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "archived_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_lossy_linear_plan.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_lossy_linear_reference.py",
+      "supplied_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "archived_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_lossy_linear_reference.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_table10_linear_block_check.py",
+      "supplied_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "archived_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_table10_linear_block_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_linear_transformer_plan.py",
+      "supplied_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "archived_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_linear_transformer_plan.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_transformer_zero_sequence_mapping_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_transformer_earth_fault_reference_check.py",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_transformer_earth_fault_reference_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_ynyn_physical_delta_check.py",
+      "supplied_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "archived_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_ynyn_physical_delta_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_ynyn_internal_delta_mapping_check.py",
+      "supplied_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_ynyn_internal_delta_mapping_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/evemtbench_author_generate_trafo_lib.py.txt",
+      "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "evemtbench_author_generate_trafo_lib.py.txt",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lossy_linear_validation_plan.json",
+      "supplied_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "archived_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lossy_linear_validation_plan.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_lossy_config.json",
+      "supplied_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+      "archived_sha256": "6d4168fb9e6e8ffc0196cb9087375798de2f6d6f1f6e4110e7dea2467593b9f8",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_lossy_config.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_lossy_linear_accurate_batch.py",
+      "supplied_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+      "archived_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_lossy_linear_accurate_batch.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+      "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/original_lab_lossy_linear_response_check.py.txt",
+      "supplied_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "archived_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "original_lab_lossy_linear_response_check.py.txt",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lossy_accuracy_core_changes.patch",
+      "supplied_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "archived_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lossy_accuracy_core_changes.patch",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_lossy_fault_response_check.py",
+      "supplied_sha256": "3c7b48790b7693eb27add9cd4b3667362c9f5a50ee840cc9d21f5aabfac37ef5",
+      "archived_sha256": "3c7b48790b7693eb27add9cd4b3667362c9f5a50ee840cc9d21f5aabfac37ef5",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_lossy_fault_response_check.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_lossy_fault_reference.py",
+      "supplied_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+      "archived_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_lossy_fault_reference.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lab_lossy_fault_plan.py",
+      "supplied_sha256": "a8a806be73953dfb2ffa8d8ac6ff5b6f7d9521e12ad1325bc38b338283b3a840",
+      "archived_sha256": "a6dbb9dce280117bd261a1413051334f909614f60c5121d7ea654e06343b6a58",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lab_lossy_fault_plan.py",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/lossy_fault_validation_plan.json",
+      "supplied_sha256": "8d685ea0a1d07b7dd398fac40a6d85d64d4983c5465e73ad315a76ebd27757eb",
+      "archived_sha256": "1b5b736b26220a38f9de025a0e074f0d305135f19409def702ae2590ee39e04e",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "lossy_fault_validation_plan.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+      "supplied_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+      "archived_sha256": "c652289240b958eccf3ff1f667d4ae43083648fcbedd47e36ac41bfb75d76754",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/FT57_prerequisite.json",
+      "supplied_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
+      "archived_sha256": "cc2e65db73a952c68a6da342ad13dc67c1470a00b0316ab2f9d411aa2abe52a9",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "FT57_prerequisite.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/endpoint_source_changes.json",
+      "supplied_sha256": "34e17145b9fc04e0eb91223c82be121aa85d9b25aece378fb78da788480eb91e",
+      "archived_sha256": "34e17145b9fc04e0eb91223c82be121aa85d9b25aece378fb78da788480eb91e",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "endpoint_source_changes.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/LOW_prerequisite.json",
+      "supplied_sha256": "e8b110b59a29b1a7bbda6e09316932da87503cf6ad511e1919f098f2f81d85c3",
+      "archived_sha256": "8482ff9caded0a73544c9917deb7e7d8eed4c1e28dc70d7f78f8926cf0b87f25",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "LOW_prerequisite.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/fault_bundle_manifest.json",
+      "supplied_sha256": "b1612b60e1437be092e07e076ef423be92285d5899d6c2dd66adf75458171ef0",
+      "archived_sha256": "b1612b60e1437be092e07e076ef423be92285d5899d6c2dd66adf75458171ef0",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "fault_bundle_manifest.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "scripts/FT-59/high/runtime_manifest.json",
+      "supplied_sha256": "e30794a4b9b134f9d5a7e263787dd68918d73a776daa58b407931f64d05da186",
+      "archived_sha256": "87c691dc327ebffe061763dd99a678a1e31d3ba8f29d2cde7c6f70e002c2a9bb",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "original_entry": "runtime_manifest.json",
+      "source_kind": "complete supplied configured runtime ZIP text entry",
+      "attempt": "high"
+    },
+    {
+      "path": "FT-59_high_loss_console_report_lab_pc.txt",
+      "supplied_sha256": "87c63d6d456b4ba078d10371d538ec45edae7c193c47e9f6226f941f1c77dc96",
+      "archived_sha256": "3fa7885ce6d5e8d51374ed546b722eca2ba35440c114cf747528762f86b8f46f",
+      "supplied_name": "log (2).txt",
+      "source_kind": "supplied short-circuit report/progress/summary export, not complete native message history",
+      "attempt": "high"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "low",
+      "result_path": "FT-59_low_loss_fault_lab_pc.json",
+      "console_path": "FT-59_low_loss_console_report_lab_pc.txt",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
+      "supplied_zip_sha256": "b92a82e75707b5d11211167c57a8124ec9ff637c9a3714efd24ae0745c7abfeb",
+      "prepared_bundle_sha256": "fc3ca508df2ca5d3c8d487ee00882d4f62d5dd2403b51483add107e9f4c4a0e7",
+      "entry_count": 25,
+      "all_entries_archived": true,
+      "runtime_hash_reconciliation": [
+        {
+          "name": "lab_lossy_linear_response_check.py",
+          "recorded_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "supplied_entry_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "prepared_entry_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_plan.py",
+          "recorded_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "supplied_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "prepared_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_reference.py",
+          "recorded_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "supplied_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "prepared_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "matches": true
+        },
+        {
+          "name": "lab_table10_linear_block_check.py",
+          "recorded_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "supplied_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "prepared_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "matches": true
+        },
+        {
+          "name": "lab_linear_transformer_plan.py",
+          "recorded_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "supplied_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "prepared_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_zero_sequence_mapping_check.py",
+          "recorded_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "supplied_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "prepared_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_earth_fault_reference_check.py",
+          "recorded_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "supplied_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "prepared_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_physical_delta_check.py",
+          "recorded_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "supplied_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "prepared_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_internal_delta_mapping_check.py",
+          "recorded_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "supplied_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "prepared_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "matches": true
+        },
+        {
+          "name": "evemtbench_author_generate_trafo_lib.py.txt",
+          "recorded_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "supplied_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "prepared_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "matches": true
+        },
+        {
+          "name": "lossy_linear_validation_plan.json",
+          "recorded_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "supplied_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "prepared_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_config.json",
+          "recorded_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "supplied_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "prepared_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_accurate_batch.py",
+          "recorded_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "supplied_entry_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "prepared_entry_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "matches": true
+        },
+        {
+          "name": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+          "recorded_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "supplied_entry_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "prepared_entry_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "matches": true
+        },
+        {
+          "name": "original_lab_lossy_linear_response_check.py.txt",
+          "recorded_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "supplied_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "prepared_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "matches": true
+        },
+        {
+          "name": "lossy_accuracy_core_changes.patch",
+          "recorded_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "supplied_entry_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "prepared_entry_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_fault_response_check.py",
+          "recorded_sha256": "126ab1f06e1d8bdc00c437a434a671d1a12c1b567263c1a3fcd38bf08871bb1b",
+          "supplied_entry_sha256": "126ab1f06e1d8bdc00c437a434a671d1a12c1b567263c1a3fcd38bf08871bb1b",
+          "prepared_entry_sha256": "126ab1f06e1d8bdc00c437a434a671d1a12c1b567263c1a3fcd38bf08871bb1b",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_fault_reference.py",
+          "recorded_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "supplied_entry_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "prepared_entry_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_fault_plan.py",
+          "recorded_sha256": "0f155d1587cbd6ae2bbc19260bfecb11083bf0032cc7eaba1dcd5b7182063998",
+          "supplied_entry_sha256": "0f155d1587cbd6ae2bbc19260bfecb11083bf0032cc7eaba1dcd5b7182063998",
+          "prepared_entry_sha256": "0f155d1587cbd6ae2bbc19260bfecb11083bf0032cc7eaba1dcd5b7182063998",
+          "matches": true
+        },
+        {
+          "name": "lossy_fault_validation_plan.json",
+          "recorded_sha256": "5f415a88cdc4bab1654f57ab8714aace285ace9e60ffaf33842bf1fbaecaa029",
+          "supplied_entry_sha256": "5f415a88cdc4bab1654f57ab8714aace285ace9e60ffaf33842bf1fbaecaa029",
+          "prepared_entry_sha256": "5f415a88cdc4bab1654f57ab8714aace285ace9e60ffaf33842bf1fbaecaa029",
+          "matches": true
+        },
+        {
+          "name": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+          "recorded_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "supplied_entry_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "prepared_entry_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "matches": true
+        },
+        {
+          "name": "FT57_prerequisite.json",
+          "recorded_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
+          "supplied_entry_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
+          "prepared_entry_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
+          "matches": true
+        },
+        {
+          "name": "endpoint_source_changes.json",
+          "recorded_sha256": "12c105d604ee6f3b816beef7952c68e8df2f1c04ef60454b366745952cd3dc3a",
+          "supplied_entry_sha256": "12c105d604ee6f3b816beef7952c68e8df2f1c04ef60454b366745952cd3dc3a",
+          "prepared_entry_sha256": "12c105d604ee6f3b816beef7952c68e8df2f1c04ef60454b366745952cd3dc3a",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "attempt": "high",
+      "result_path": "FT-59_high_loss_fault_lab_pc.json",
+      "console_path": "FT-59_high_loss_console_report_lab_pc.txt",
+      "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
+      "supplied_zip_sha256": "bd73e74af37a0f59fa41e1c496fc70d96f1322148332d5d54c445ea1174385dc",
+      "prepared_bundle_sha256": "fb9e0ecb73c1e8639f0b861827d1479036b2a31c3510b3fdb92dc30b076df44e",
+      "entry_count": 26,
+      "all_entries_archived": true,
+      "runtime_hash_reconciliation": [
+        {
+          "name": "lab_lossy_linear_response_check.py",
+          "recorded_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "supplied_entry_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "prepared_entry_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_plan.py",
+          "recorded_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "supplied_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "prepared_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_reference.py",
+          "recorded_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "supplied_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "prepared_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "matches": true
+        },
+        {
+          "name": "lab_table10_linear_block_check.py",
+          "recorded_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "supplied_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "prepared_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "matches": true
+        },
+        {
+          "name": "lab_linear_transformer_plan.py",
+          "recorded_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "supplied_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "prepared_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_zero_sequence_mapping_check.py",
+          "recorded_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "supplied_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "prepared_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "matches": true
+        },
+        {
+          "name": "lab_transformer_earth_fault_reference_check.py",
+          "recorded_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "supplied_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "prepared_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_physical_delta_check.py",
+          "recorded_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "supplied_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "prepared_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "matches": true
+        },
+        {
+          "name": "lab_ynyn_internal_delta_mapping_check.py",
+          "recorded_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "supplied_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "prepared_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "matches": true
+        },
+        {
+          "name": "evemtbench_author_generate_trafo_lib.py.txt",
+          "recorded_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "supplied_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "prepared_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "matches": true
+        },
+        {
+          "name": "lossy_linear_validation_plan.json",
+          "recorded_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "supplied_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "prepared_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_config.json",
+          "recorded_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "supplied_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "prepared_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_linear_accurate_batch.py",
+          "recorded_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "supplied_entry_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "prepared_entry_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "matches": true
+        },
+        {
+          "name": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+          "recorded_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "supplied_entry_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "prepared_entry_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "matches": true
+        },
+        {
+          "name": "original_lab_lossy_linear_response_check.py.txt",
+          "recorded_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "supplied_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "prepared_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "matches": true
+        },
+        {
+          "name": "lossy_accuracy_core_changes.patch",
+          "recorded_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "supplied_entry_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "prepared_entry_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_fault_response_check.py",
+          "recorded_sha256": "3c7b48790b7693eb27add9cd4b3667362c9f5a50ee840cc9d21f5aabfac37ef5",
+          "supplied_entry_sha256": "3c7b48790b7693eb27add9cd4b3667362c9f5a50ee840cc9d21f5aabfac37ef5",
+          "prepared_entry_sha256": "3c7b48790b7693eb27add9cd4b3667362c9f5a50ee840cc9d21f5aabfac37ef5",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_fault_reference.py",
+          "recorded_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "supplied_entry_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "prepared_entry_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "matches": true
+        },
+        {
+          "name": "lab_lossy_fault_plan.py",
+          "recorded_sha256": "a8a806be73953dfb2ffa8d8ac6ff5b6f7d9521e12ad1325bc38b338283b3a840",
+          "supplied_entry_sha256": "a8a806be73953dfb2ffa8d8ac6ff5b6f7d9521e12ad1325bc38b338283b3a840",
+          "prepared_entry_sha256": "a8a806be73953dfb2ffa8d8ac6ff5b6f7d9521e12ad1325bc38b338283b3a840",
+          "matches": true
+        },
+        {
+          "name": "lossy_fault_validation_plan.json",
+          "recorded_sha256": "8d685ea0a1d07b7dd398fac40a6d85d64d4983c5465e73ad315a76ebd27757eb",
+          "supplied_entry_sha256": "8d685ea0a1d07b7dd398fac40a6d85d64d4983c5465e73ad315a76ebd27757eb",
+          "prepared_entry_sha256": "8d685ea0a1d07b7dd398fac40a6d85d64d4983c5465e73ad315a76ebd27757eb",
+          "matches": true
+        },
+        {
+          "name": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+          "recorded_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "supplied_entry_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "prepared_entry_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "matches": true
+        },
+        {
+          "name": "FT57_prerequisite.json",
+          "recorded_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
+          "supplied_entry_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
+          "prepared_entry_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
+          "matches": true
+        },
+        {
+          "name": "endpoint_source_changes.json",
+          "recorded_sha256": "34e17145b9fc04e0eb91223c82be121aa85d9b25aece378fb78da788480eb91e",
+          "supplied_entry_sha256": "34e17145b9fc04e0eb91223c82be121aa85d9b25aece378fb78da788480eb91e",
+          "prepared_entry_sha256": "34e17145b9fc04e0eb91223c82be121aa85d9b25aece378fb78da788480eb91e",
+          "matches": true
+        },
+        {
+          "name": "LOW_prerequisite.json",
+          "recorded_sha256": "e8b110b59a29b1a7bbda6e09316932da87503cf6ad511e1919f098f2f81d85c3",
+          "supplied_entry_sha256": "e8b110b59a29b1a7bbda6e09316932da87503cf6ad511e1919f098f2f81d85c3",
+          "prepared_entry_sha256": "e8b110b59a29b1a7bbda6e09316932da87503cf6ad511e1919f098f2f81d85c3",
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "preserved_whitespace": [
+    {
+      "path": "PowerFactory/evidence/scripts/FT-59/low/lossy_accuracy_core_changes.patch",
+      "sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "reason": "Preserve exact historical inspection-text whitespace/EOF or captured diff context; no production/test/global waiver"
+    },
+    {
+      "path": "PowerFactory/evidence/scripts/FT-59/high/lossy_accuracy_core_changes.patch",
+      "sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "reason": "Preserve exact historical inspection-text whitespace/EOF or captured diff context; no production/test/global waiver"
+    }
+  ],
+  "console_capture_limits": "Both supplied exports contain 504 rounded short-circuit reports, 26 progress messages and final paths/summary, but omit native load-flow, activation/restoration, scenario-warning and script start/finish message categories. They do not establish warning-free/error-free complete native histories.",
+  "disclosures": [
+    "Both endpoints retain success=true, diagnostic_completed=true and validation_passed=true for the declared fixed cases only. Each has 26 profiles, 504 load flows plus 504 Complete short-circuit executions, 168 source controls, 168 fault pairs and 84 incremental-loss checks.",
+    "Together the two new runs contain 2016 command executions, 336 source controls, 336 fault pairs and 168 incremental-loss comparisons. FT-57 midpoint evidence remains separate and unchanged.",
+    "Independent nodal tests reproduce 1344 raw fault-current comparisons and 672 no-load gates at unchanged acceptance tolerances. Rounded native report tables are corroborating output, not numerical acceptance inputs.",
+    "LOW uses source-table minima of pfe/curmg together; HIGH uses their maxima together. Leakage, ratios, source controls, fixed neutral resistances and reference assumptions are unchanged. This is not arbitrary cross-sampling, source RNG reproduction or unrestricted ratings.",
+    "Fault tolerance remains relative 0.005 / absolute 1e-5 kA. Incremental-loss tolerance remains relative 0.02 / absolute 1e-7 kA with unchanged ten-times-floor conditioning. No measured transformer voltage/current is fitted into a reference.",
+    "All 2016 temporary HV/MV/LV solver accuracy guards passed. Only owned temporary commands are tightened; existing command settings, model-equation erreq and production defaults are unchanged.",
+    "Exact successful FT-57 raw JSON is pinned in both runs. HIGH additionally pins the accepted raw LOW JSON. All 47 recorded runtime hashes match supplied ZIP bytes and prepared bundles before sanitization.",
+    "Every supplied ZIP text entry is retained, including embedded earlier JSONs, source-change records and both runtime/bundle manifests. Prepared manifests also name four LOW and five HIGH offline test/instruction files absent from the supplied runtime ZIPs; these are not claimed supplied or reconstructed.",
+    "Each log contains 252 three-phase and 252 single-phase-to-ground reports, all 26 progress messages, actual output paths and final JSON summary. Both exports omit native load-flow, activation/restoration, scenario-warning and script start/finish message categories.",
+    "No warning/error lines appear in these report-style exports, but this does not prove a warning-free/error-free full native console. Missing categories are not reconstructed; restoration/preservation claims rely on scoped native state recorded in JSON.",
+    "Before/after recorded fields, inventories, selected command settings and context match within both runs and between LOW and HIGH; not every native attribute/cache is certified. No owned objects remain; cached results may invalidate.",
+    "Original ZIP binaries are not committed because they include private configured paths. Identity redaction, LF normalization and JSON pretty printing alter archive hashes; original raw manifests/hash claims remain unchanged and explicitly reconciled.",
+    "Archived scripts are inspection artifacts, not byte-identical executable configured scripts. Tests never import or execute uploaded Lab scripts or connect to PowerFactory.",
+    "This is unloaded linear fundamental-frequency Complete-method magnitude validation, not loaded/nonlinear faults, physical core/winding certification, phasor certification or integrated creator electrical-response validation.",
+    "Author delta-sampling labels remain distinct from physical delta winding construction. Fixed native physical-delta equivalents do not establish physical tertiary rating or author physical-winding equivalence.",
+    "Historical FT-56/FT-57/FT-58 failures, 324 mapping conversion errors, warnings and console capture gaps are preserved separately and not reclassified by these passing endpoints.",
+    "No creator/catalog/default, equipment, calculation, supported-configuration or Git-history change is performed by this evidence-only archive."
+  ],
+  "unsupported": [
+    "Yzn electrical response",
+    "complete Table 12/RMS/EMT response equivalence",
+    "loaded/nonlinear combined faults",
+    "arbitrary loss/impedance cross-sampling",
+    "physical core/limb behavior",
+    "inrush/remanence/hysteresis",
+    "unrestricted Block sizing/sampling",
+    "clock-angle/phasor certification",
+    "untested ratings/seeds/ratios/combinations",
+    "tertiary ratings",
+    "integrated creator electrical-response certification"
+  ]
+}

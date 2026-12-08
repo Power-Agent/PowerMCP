@@ -1,0 +1,22 @@
+{
+  "component_type": "transformer",
+  "parameters": {
+    "voltage_class": "380/110",
+    "rated_power_mva": 100.0,
+    "nominal_frequency_hz": 60,
+    "vector_group": "YNyn",
+    "clock_number": 0,
+    "seed": 42,
+    "out_of_service": true,
+    "zero_sequence_model": "ynyn_physical_delta_equivalent",
+    "physical_delta_control": "C3D1",
+    "saturation_model": "unchanged",
+    "transformer_name": "MCP PD C3D1 60",
+    "type_name": "MCP PD Type C3D1 60",
+    "grid_name": "MCP YNyn Creator 60Hz",
+    "high_voltage_bus_name": "MCP YNyn HV 380 60",
+    "low_voltage_bus_name": "MCP YNyn LV 110 60",
+    "confirmation": "",
+    "open_digsilent": false
+  }
+}

@@ -1,0 +1,55 @@
+CORRECTED MAPPING CANDIDATE - no response validation or support change.
+
+1. Keep the previous RemainingTransformerPrep_20261206 folder, original JSON,
+   scripts ZIP and console untouched. No edits to that folder or old manifests.
+   Copy 0224-mapping-sequenced-lab.zip and 0225-extract-mapping-sequenced.ps1 to:
+   Z:\Studenten\<user>\PowerMCP\PowerFactory
+
+2. Ordinary PowerShell (NOT ComPython):
+   & 'Z:\Studenten\<user>\PowerMCP\PowerFactory\0225-extract-mapping-sequenced.ps1'
+   $python = 'C:\Users\<user>\AppData\Local\PowerMCP\Venv\Scripts\python.exe'
+   Set-Location -LiteralPath "$env:LOCALAPPDATA\PowerMCP\LabRuns\MappingSequenced_20261207"
+   & $python -B -m unittest test_lab_mapping_sequenced -v
+   if ($LASTEXITCODE -ne 0) { throw 'Offline tests failed. Do not run mapping.' }
+
+3. Save work, stop only powerFactoryUnified and restart interactive PowerFactory.
+   Manually activate existing test / Case 1. Do not change any equipment or setting.
+   No other operations or output-window clear/filter changes during this run.
+   The native error monitor reads filtered output messages and flushes buffers;
+   it does NOT clear the output window or alter global write-cache options.
+
+4. ComPython name: MCP Sequenced Transformer Mapping
+   External Script, Interface Version 2. Exact script path:
+   C:\Users\<user>\AppData\Local\PowerMCP\LabRuns\MappingSequenced_20261207\lab_mapping_sequenced.py
+   Never select a test_*.py file. Run ONCE, not alongside another diagnostic.
+
+5. Same 170 temporary TYPE-only cases; zero calculations or case/grid activation.
+   Both current/flux arrays and interpolation settings are written in linear mode,
+   committed/read back together, then table mode is selected/committed/read back.
+   Any newly emitted native error stops acceptance even when write methods return
+   None/0. If the output error-list API is unavailable, stop before creating types.
+   Existing old error messages are not erased or reclassified as new errors.
+
+6. Send the JSON, matching _scripts.zip and complete console export from:
+   C:\Users\<user>\AppData\Local\PowerMCP\LabRuns\MappingSequenced_20261207\lab_results
+   Filenames start MAPPING_SEQUENCED_. Preserve progress/final paths/summary and
+   every warning/error. If anything is missing, disclose the gap; do not reconstruct.
+
+If native errors recur, do not bypass the gate, change points, enable write caching
+or repeatedly rerun. Send the saved artifacts. Original failed attempt is retained
+as a prerequisite with its 324 conversion errors and safe cleanup explicitly noted.
+
+This verifies error-free type mapping/readback only. validation_passed remains false
+because no electrical response is tested. Defaults and creator support stay unchanged;
+Yzn electrical/core behavior, complete Table 12 response, RMS/EMT combinations,
+inrush/remanence/hysteresis and other unvalidated configurations remain unsupported.
+No repository patch, commit, push or FT-57 rerun is involved in this corrected run.
+This is a PRIVATE Lab handoff: configured prerequisites and original-attempt text
+can contain Lab account/path information. Do not publish this ZIP as evidence.
+Any public archive must separately redact identities and reconcile original hashes.
+
+API basis for the new error monitor: PowerFactory Python Function Reference,
+Application.GetOutputWindow and OutputWindow.Flush/GetContent(MessageType.Error).
+The monitor checks the actual runtime API and stops if unavailable; no numeric enum
+or error-message-text pattern is guessed. Matching public API declarations:
+https://github.com/Energinet-SimTools/MTB/blob/main/powerfactory.pyi

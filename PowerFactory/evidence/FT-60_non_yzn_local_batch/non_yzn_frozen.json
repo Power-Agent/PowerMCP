@@ -1,0 +1,2158 @@
+{
+  "frozen_at_utc": "2026-12-08T10:15:55.417130+00:00",
+  "scope": "38 new creator-built fixtures. One loaded flow each, with one grounded-side Complete-method SLG fault for the 22 restricted zero-sequence fixtures.",
+  "excluded": "Successful Yzn matrix, prior out-of-service readbacks, previous unloaded diagnostic faults and Block fault/sizing claims.",
+  "tolerances": {
+    "voltage_abs_pu": 1e-05,
+    "power_abs": 2e-06,
+    "power_relative": 0.005,
+    "current_abs_ka": 1e-07,
+    "current_relative": 0.005
+  },
+  "loading": {
+    "p_pu": 0.375,
+    "q_pu": 0.1875,
+    "model": "balanced delta constant impedance",
+    "fault_resistance_pu": 0.02,
+    "source_mva_over_transformer": 10
+  },
+  "catalog_sha256": "144c9a4595395cbe99de67d1e8a679af67766de4cd49ae6c426dfc579c73fd12",
+  "creator_sha256": "16868b83dbf018fdbb35b106b3019f9e6a39f0852407567dfa56b660f9bedefb",
+  "reference_sha256": "70ccaf1623604a6b82dc754d9f484a61e8f6659e73870894d4580b5798df9c53",
+  "prior_evidence_sha256": {
+    "FT-45_provenance.json": "b465218120a604dd872e6888a54329833e91b3f8d329344e86f3191452646f7a",
+    "FT-47_provenance.json": "d09adcaa7d06d2e675d6fa81b0f2f15f90e8574bdfb5f8243c60e98dc5b6b536",
+    "FT-52_provenance.json": "16f628a51f1d4c8cc708f93e35d15ed497f569249e553b9c5e37f4cafa2efd42",
+    "FT-54_provenance.json": "47f509868856d647dc07807bb5022151cd27b9fb69fa3afe71afb20ec32c8ee8",
+    "FT-55_table10_linear_block_lab_pc.json": "7992b5b0ac4f371b3616d120f8f8c7a5839291cdcb6b612d8cd484745eedf3c5",
+    "FT-57_lossy_fault_response_lab_pc.json": "cc2e65db73a952c68a6da342ad13dc67c1470a00b0316ab2f9d411aa2abe52a9",
+    "FT-59_low_loss_fault_lab_pc.json": "8482ff9caded0a73544c9917deb7e7d8eed4c1e28dc70d7f78f8926cf0b87f25",
+    "FT-59_high_loss_fault_lab_pc.json": "80ecc02894d4fb1fd0176d9baf794e2d2586f421dc34af340e7ad1d259ceffda",
+    "FT-60_yzn_local_batch/native_result.json": "c576b4ca22dc87e741688e1b8d27a67eb140dc11392b631f5cdb3a4a87c9f0f8",
+    "FT-60_yzn_creator/yzn_creator_native_result.json": "d17d742da57cca9871a0104d44d0c005d06e08eb56899f2324f6f62fc6dd9d03"
+  },
+  "rows": [
+    {
+      "id": "N01-50",
+      "family": "Dyn5",
+      "options": {
+        "voltage_class": "20/0.4",
+        "rated_power_mva": 0.4,
+        "vector_group": "Dyn",
+        "clock_number": 5,
+        "seed": 42,
+        "zero_sequence_model": "dyn5_equivalent",
+        "r0_r1_ratio": 1.5,
+        "x0_x1_ratio": 0.975,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 0.4,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 20.0,
+        "low_voltage_kv": 0.4,
+        "short_circuit_voltage_pct": 5.278854,
+        "winding_losses_kw": 3.903773,
+        "no_load_losses_kw": 0.698009,
+        "no_load_current_pct": 1.011605
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 0.4,
+          "frnom": 50.0,
+          "utrn_h": 20.0,
+          "utrn_l": 0.4,
+          "r1pu": 0.0097594325,
+          "x1pu": 0.051878545012457165,
+          "pfe": 0.698009,
+          "curmg": 1.011605,
+          "gm1": 0.0017450224999999999,
+          "xmlin": 100.35722300929187,
+          "r0pu": 0.01463914875,
+          "x0pu": 0.05058158138714573
+        },
+        "load_flow": {
+          "voltage_pu": 0.9863790848721748,
+          "p_feed_mw": 0.14730745355955963,
+          "q_feed_mvar": 0.0805030326913505,
+          "p_receiving_mw": -0.1459415548609904,
+          "q_receiving_mvar": -0.0729707774304952,
+          "p_loss_mw": 0.0013658986985692345
+        },
+        "fault_side": "LV",
+        "rf_ohm": 0.008,
+        "retained_delta_load": {
+          "fault_current_ka": 4.7064243181890735,
+          "transformer_hv_i0_ka": 0.0,
+          "transformer_lv_i0_ka": 1.5688081060630246
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 4.605177065693222,
+          "transformer_hv_i0_ka": 0.0,
+          "transformer_lv_i0_ka": 1.5350590218977407
+        }
+      }
+    },
+    {
+      "id": "N01-60",
+      "family": "Dyn5",
+      "options": {
+        "voltage_class": "20/0.4",
+        "rated_power_mva": 0.4,
+        "vector_group": "Dyn",
+        "clock_number": 5,
+        "seed": 42,
+        "zero_sequence_model": "dyn5_equivalent",
+        "r0_r1_ratio": 1.5,
+        "x0_x1_ratio": 0.975,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 0.4,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 20.0,
+        "low_voltage_kv": 0.4,
+        "short_circuit_voltage_pct": 5.278854,
+        "winding_losses_kw": 3.903773,
+        "no_load_losses_kw": 0.698009,
+        "no_load_current_pct": 1.011605
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 0.4,
+          "frnom": 60.0,
+          "utrn_h": 20.0,
+          "utrn_l": 0.4,
+          "r1pu": 0.0097594325,
+          "x1pu": 0.051878545012457165,
+          "pfe": 0.698009,
+          "curmg": 1.011605,
+          "gm1": 0.0017450224999999999,
+          "xmlin": 100.35722300929187,
+          "r0pu": 0.01463914875,
+          "x0pu": 0.05058158138714573
+        },
+        "load_flow": {
+          "voltage_pu": 0.9863790848721748,
+          "p_feed_mw": 0.14730745355955963,
+          "q_feed_mvar": 0.0805030326913505,
+          "p_receiving_mw": -0.1459415548609904,
+          "q_receiving_mvar": -0.0729707774304952,
+          "p_loss_mw": 0.0013658986985692345
+        },
+        "fault_side": "LV",
+        "rf_ohm": 0.008,
+        "retained_delta_load": {
+          "fault_current_ka": 4.7064243181890735,
+          "transformer_hv_i0_ka": 0.0,
+          "transformer_lv_i0_ka": 1.5688081060630246
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 4.605177065693222,
+          "transformer_hv_i0_ka": 0.0,
+          "transformer_lv_i0_ka": 1.5350590218977407
+        }
+      }
+    },
+    {
+      "id": "N02-50",
+      "family": "YNd11",
+      "options": {
+        "voltage_class": "110/20",
+        "rated_power_mva": 20.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "ynd11_equivalent",
+        "r0_r1_ratio": 2.15,
+        "x0_x1_ratio": 0.925,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 20.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 20.0,
+        "short_circuit_voltage_pct": 11.278854,
+        "winding_losses_kw": 95.125054,
+        "no_load_losses_kw": 14.550059,
+        "no_load_current_pct": 0.422321
+      },
+      "expected": {
+        "feed": "LV",
+        "receiving": "HV",
+        "type_expected": {
+          "strn": 20.0,
+          "frnom": 50.0,
+          "utrn_h": 110.0,
+          "utrn_l": 20.0,
+          "r1pu": 0.0047562527000000005,
+          "x1pu": 0.11268821063263602,
+          "pfe": 14.550059,
+          "curmg": 0.422321,
+          "gm1": 0.00072750295,
+          "xmlin": 240.3801555123397,
+          "r0pu": 0.010225943305,
+          "x0pu": 0.10423659483518832
+        },
+        "load_flow": {
+          "voltage_pu": 0.976573777735994,
+          "p_feed_mw": 7.182971668809671,
+          "q_feed_mvar": 4.0377699318739,
+          "p_receiving_mw": -7.152722575211628,
+          "q_receiving_mvar": -3.576361287605814,
+          "p_loss_mw": 0.03024909359804262
+        },
+        "fault_side": "HV",
+        "rf_ohm": 12.1,
+        "retained_delta_load": {
+          "fault_current_ka": 0.5894794504877736,
+          "transformer_hv_i0_ka": 0.19649315016259122,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 0.5719279165429414,
+          "transformer_hv_i0_ka": 0.19064263884764712,
+          "transformer_lv_i0_ka": 0.0
+        }
+      }
+    },
+    {
+      "id": "N02-60",
+      "family": "YNd11",
+      "options": {
+        "voltage_class": "110/20",
+        "rated_power_mva": 20.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "ynd11_equivalent",
+        "r0_r1_ratio": 2.15,
+        "x0_x1_ratio": 0.925,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 20.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 20.0,
+        "short_circuit_voltage_pct": 11.278854,
+        "winding_losses_kw": 95.125054,
+        "no_load_losses_kw": 14.550059,
+        "no_load_current_pct": 0.422321
+      },
+      "expected": {
+        "feed": "LV",
+        "receiving": "HV",
+        "type_expected": {
+          "strn": 20.0,
+          "frnom": 60.0,
+          "utrn_h": 110.0,
+          "utrn_l": 20.0,
+          "r1pu": 0.0047562527000000005,
+          "x1pu": 0.11268821063263602,
+          "pfe": 14.550059,
+          "curmg": 0.422321,
+          "gm1": 0.00072750295,
+          "xmlin": 240.3801555123397,
+          "r0pu": 0.010225943305,
+          "x0pu": 0.10423659483518832
+        },
+        "load_flow": {
+          "voltage_pu": 0.976573777735994,
+          "p_feed_mw": 7.182971668809671,
+          "q_feed_mvar": 4.0377699318739,
+          "p_receiving_mw": -7.152722575211628,
+          "q_receiving_mvar": -3.576361287605814,
+          "p_loss_mw": 0.03024909359804262
+        },
+        "fault_side": "HV",
+        "rf_ohm": 12.1,
+        "retained_delta_load": {
+          "fault_current_ka": 0.5894794504877736,
+          "transformer_hv_i0_ka": 0.19649315016259122,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 0.5719279165429414,
+          "transformer_hv_i0_ka": 0.19064263884764712,
+          "transformer_lv_i0_ka": 0.0
+        }
+      }
+    },
+    {
+      "id": "N03-50",
+      "family": "YNd11-25",
+      "options": {
+        "voltage_class": "110/20",
+        "rated_power_mva": 25.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "ynd11_25_equivalent",
+        "r0_r1_ratio": 2.15,
+        "x0_x1_ratio": 0.925,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 25.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 20.0,
+        "short_circuit_voltage_pct": 11.278854,
+        "winding_losses_kw": 110.125054,
+        "no_load_losses_kw": 16.825088,
+        "no_load_current_pct": 0.422321
+      },
+      "expected": {
+        "feed": "LV",
+        "receiving": "HV",
+        "type_expected": {
+          "strn": 25.0,
+          "frnom": 50.0,
+          "utrn_h": 110.0,
+          "utrn_l": 20.0,
+          "r1pu": 0.00440500216,
+          "x1pu": 0.1127024876003276,
+          "pfe": 16.825088,
+          "curmg": 0.422321,
+          "gm1": 0.00067300352,
+          "xmlin": 239.85182065090555,
+          "r0pu": 0.009470754644,
+          "x0pu": 0.10424980103030303
+        },
+        "load_flow": {
+          "voltage_pu": 0.9766937831509848,
+          "p_feed_mw": 8.978105435578202,
+          "q_feed_mvar": 5.048673822525511,
+          "p_receiving_mw": -8.943100744179215,
+          "q_receiving_mvar": -4.471550372089608,
+          "p_loss_mw": 0.035004691398986765
+        },
+        "fault_side": "HV",
+        "rf_ohm": 9.68,
+        "retained_delta_load": {
+          "fault_current_ka": 0.737235516756129,
+          "transformer_hv_i0_ka": 0.245745172252043,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 0.7153004539601,
+          "transformer_hv_i0_ka": 0.2384334846533667,
+          "transformer_lv_i0_ka": 0.0
+        }
+      }
+    },
+    {
+      "id": "N03-60",
+      "family": "YNd11-25",
+      "options": {
+        "voltage_class": "110/20",
+        "rated_power_mva": 25.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "ynd11_25_equivalent",
+        "r0_r1_ratio": 2.15,
+        "x0_x1_ratio": 0.925,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 25.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 20.0,
+        "short_circuit_voltage_pct": 11.278854,
+        "winding_losses_kw": 110.125054,
+        "no_load_losses_kw": 16.825088,
+        "no_load_current_pct": 0.422321
+      },
+      "expected": {
+        "feed": "LV",
+        "receiving": "HV",
+        "type_expected": {
+          "strn": 25.0,
+          "frnom": 60.0,
+          "utrn_h": 110.0,
+          "utrn_l": 20.0,
+          "r1pu": 0.00440500216,
+          "x1pu": 0.1127024876003276,
+          "pfe": 16.825088,
+          "curmg": 0.422321,
+          "gm1": 0.00067300352,
+          "xmlin": 239.85182065090555,
+          "r0pu": 0.009470754644,
+          "x0pu": 0.10424980103030303
+        },
+        "load_flow": {
+          "voltage_pu": 0.9766937831509848,
+          "p_feed_mw": 8.978105435578202,
+          "q_feed_mvar": 5.048673822525511,
+          "p_receiving_mw": -8.943100744179215,
+          "q_receiving_mvar": -4.471550372089608,
+          "p_loss_mw": 0.035004691398986765
+        },
+        "fault_side": "HV",
+        "rf_ohm": 9.68,
+        "retained_delta_load": {
+          "fault_current_ka": 0.737235516756129,
+          "transformer_hv_i0_ka": 0.245745172252043,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 0.7153004539601,
+          "transformer_hv_i0_ka": 0.2384334846533667,
+          "transformer_lv_i0_ka": 0.0
+        }
+      }
+    },
+    {
+      "id": "N04-50",
+      "family": "YNyn",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_author_equivalent",
+        "r0_r1_ratio": 1.0,
+        "x0_x1_ratio": 7.5,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 50.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0,
+          "r0pu": 0.00405,
+          "x0pu": 1.1245898627388564
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 0.9839749002685677,
+          "transformer_hv_i0_ka": 0.08241216853773126,
+          "transformer_lv_i0_ka": 0.3279916334228559
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 0.9668868027640517,
+          "transformer_hv_i0_ka": 0.08098096620609965,
+          "transformer_lv_i0_ka": 0.32229560092135057
+        }
+      }
+    },
+    {
+      "id": "N04-60",
+      "family": "YNyn",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_author_equivalent",
+        "r0_r1_ratio": 1.0,
+        "x0_x1_ratio": 7.5,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 60.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0,
+          "r0pu": 0.00405,
+          "x0pu": 1.1245898627388564
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 0.9839749002685677,
+          "transformer_hv_i0_ka": 0.08241216853773126,
+          "transformer_lv_i0_ka": 0.3279916334228559
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 0.9668868027640517,
+          "transformer_hv_i0_ka": 0.08098096620609965,
+          "transformer_lv_i0_ka": 0.32229560092135057
+        }
+      }
+    },
+    {
+      "id": "N05-50",
+      "family": "YNyn",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_author_equivalent",
+        "r0_r1_ratio": 1.0,
+        "x0_x1_ratio": 2.4,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 50.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0,
+          "r0pu": 0.00405,
+          "x0pu": 0.35986875607643404
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 1.993019452898388,
+          "transformer_hv_i0_ka": 0.11364693019808118,
+          "transformer_lv_i0_ka": 0.664339817632796
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 1.931325266640045,
+          "transformer_hv_i0_ka": 0.11012897412939707,
+          "transformer_lv_i0_ka": 0.643775088880015
+        }
+      }
+    },
+    {
+      "id": "N05-60",
+      "family": "YNyn",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_author_equivalent",
+        "r0_r1_ratio": 1.0,
+        "x0_x1_ratio": 2.4,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 60.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0,
+          "r0pu": 0.00405,
+          "x0pu": 0.35986875607643404
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 1.993019452898388,
+          "transformer_hv_i0_ka": 0.11364693019808118,
+          "transformer_lv_i0_ka": 0.664339817632796
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 1.931325266640045,
+          "transformer_hv_i0_ka": 0.11012897412939707,
+          "transformer_lv_i0_ka": 0.643775088880015
+        }
+      }
+    },
+    {
+      "id": "N06-50",
+      "family": "YNyn",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_author_equivalent",
+        "r0_r1_ratio": 1.0,
+        "x0_x1_ratio": 55.0,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 50.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0,
+          "r0pu": 0.00405,
+          "x0pu": 8.246992326751613
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 0.1756580580356514,
+          "transformer_hv_i0_ka": 0.0166729737052153,
+          "transformer_lv_i0_ka": 0.05855268601188379
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 0.17505552262000856,
+          "transformer_hv_i0_ka": 0.01661578272147213,
+          "transformer_lv_i0_ka": 0.05835184087333619
+        }
+      }
+    },
+    {
+      "id": "N06-60",
+      "family": "YNyn",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_author_equivalent",
+        "r0_r1_ratio": 1.0,
+        "x0_x1_ratio": 55.0,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 60.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0,
+          "r0pu": 0.00405,
+          "x0pu": 8.246992326751613
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 0.1756580580356514,
+          "transformer_hv_i0_ka": 0.0166729737052153,
+          "transformer_lv_i0_ka": 0.05855268601188379
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 0.17505552262000856,
+          "transformer_hv_i0_ka": 0.01661578272147213,
+          "transformer_lv_i0_ka": 0.05835184087333619
+        }
+      }
+    },
+    {
+      "id": "N07-50",
+      "family": "YNyn",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_author_equivalent",
+        "r0_r1_ratio": 1.0,
+        "x0_x1_ratio": 3.5,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 50.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0,
+          "r0pu": 0.00405,
+          "x0pu": 0.5248086026114663
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 1.7363113269591126,
+          "transformer_hv_i0_ka": 0.10209600370560257,
+          "transformer_lv_i0_ka": 0.5787704423197042
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 1.6878300918312745,
+          "transformer_hv_i0_ka": 0.0992452820150791,
+          "transformer_lv_i0_ka": 0.5626100306104248
+        }
+      }
+    },
+    {
+      "id": "N07-60",
+      "family": "YNyn",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_author_equivalent",
+        "r0_r1_ratio": 1.0,
+        "x0_x1_ratio": 3.5,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 60.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0,
+          "r0pu": 0.00405,
+          "x0pu": 0.5248086026114663
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 1.7363113269591126,
+          "transformer_hv_i0_ka": 0.10209600370560257,
+          "transformer_lv_i0_ka": 0.5787704423197042
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 1.6878300918312745,
+          "transformer_hv_i0_ka": 0.0992452820150791,
+          "transformer_lv_i0_ka": 0.5626100306104248
+        }
+      }
+    },
+    {
+      "id": "N08-50",
+      "family": "Physical delta",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_physical_delta_equivalent",
+        "physical_delta_control": "C3D1",
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 50.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 2.306946152325567,
+          "transformer_hv_i0_ka": 0.12061046674004194,
+          "transformer_lv_i0_ka": 0.7689820507751891
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 2.2281140986263996,
+          "transformer_hv_i0_ka": 0.11648901345811426,
+          "transformer_lv_i0_ka": 0.7427046995421331
+        },
+        "internal_branch_channel_scope": "Only winding-terminal I0 is validated; internal delta current has no qualified native channel."
+      }
+    },
+    {
+      "id": "N08-60",
+      "family": "Physical delta",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_physical_delta_equivalent",
+        "physical_delta_control": "C3D1",
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 60.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 2.306946152325567,
+          "transformer_hv_i0_ka": 0.12061046674004194,
+          "transformer_lv_i0_ka": 0.7689820507751891
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 2.2281140986263996,
+          "transformer_hv_i0_ka": 0.11648901345811426,
+          "transformer_lv_i0_ka": 0.7427046995421331
+        },
+        "internal_branch_channel_scope": "Only winding-terminal I0 is validated; internal delta current has no qualified native channel."
+      }
+    },
+    {
+      "id": "N09-50",
+      "family": "Physical delta",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_physical_delta_equivalent",
+        "physical_delta_control": "C3D4",
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 50.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 2.1659569113968757,
+          "transformer_hv_i0_ka": 0.17254488422185688,
+          "transformer_lv_i0_ka": 0.7219856371322919
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 2.0957961782735546,
+          "transformer_hv_i0_ka": 0.166955726141202,
+          "transformer_lv_i0_ka": 0.6985987260911848
+        },
+        "internal_branch_channel_scope": "Only winding-terminal I0 is validated; internal delta current has no qualified native channel."
+      }
+    },
+    {
+      "id": "N09-60",
+      "family": "Physical delta",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_physical_delta_equivalent",
+        "physical_delta_control": "C3D4",
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 60.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 2.1659569113968757,
+          "transformer_hv_i0_ka": 0.17254488422185688,
+          "transformer_lv_i0_ka": 0.7219856371322919
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 2.0957961782735546,
+          "transformer_hv_i0_ka": 0.166955726141202,
+          "transformer_lv_i0_ka": 0.6985987260911848
+        },
+        "internal_branch_channel_scope": "Only winding-terminal I0 is validated; internal delta current has no qualified native channel."
+      }
+    },
+    {
+      "id": "N10-50",
+      "family": "Physical delta",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_physical_delta_equivalent",
+        "physical_delta_control": "C5D1",
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 50.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 2.306946152325567,
+          "transformer_hv_i0_ka": 0.12061046674004194,
+          "transformer_lv_i0_ka": 0.7689820507751891
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 2.2281140986263996,
+          "transformer_hv_i0_ka": 0.11648901345811426,
+          "transformer_lv_i0_ka": 0.7427046995421331
+        },
+        "internal_branch_channel_scope": "Only winding-terminal I0 is validated; internal delta current has no qualified native channel."
+      }
+    },
+    {
+      "id": "N10-60",
+      "family": "Physical delta",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_physical_delta_equivalent",
+        "physical_delta_control": "C5D1",
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 60.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 2.306946152325567,
+          "transformer_hv_i0_ka": 0.12061046674004194,
+          "transformer_lv_i0_ka": 0.7689820507751891
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 2.2281140986263996,
+          "transformer_hv_i0_ka": 0.11648901345811426,
+          "transformer_lv_i0_ka": 0.7427046995421331
+        },
+        "internal_branch_channel_scope": "Only winding-terminal I0 is validated; internal delta current has no qualified native channel."
+      }
+    },
+    {
+      "id": "N11-50",
+      "family": "Physical delta",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_physical_delta_equivalent",
+        "physical_delta_control": "C5D4",
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 50.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 2.1659569113968757,
+          "transformer_hv_i0_ka": 0.17254488422185688,
+          "transformer_lv_i0_ka": 0.7219856371322919
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 2.0957961782735546,
+          "transformer_hv_i0_ka": 0.166955726141202,
+          "transformer_lv_i0_ka": 0.6985987260911848
+        },
+        "internal_branch_channel_scope": "Only winding-terminal I0 is validated; internal delta current has no qualified native channel."
+      }
+    },
+    {
+      "id": "N11-60",
+      "family": "Physical delta",
+      "options": {
+        "voltage_class": "380/110",
+        "rated_power_mva": 100.0,
+        "vector_group": "YNyn",
+        "clock_number": 0,
+        "seed": 42,
+        "zero_sequence_model": "ynyn_physical_delta_equivalent",
+        "physical_delta_control": "C5D4",
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 100.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 380.0,
+        "low_voltage_kv": 110.0,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 405.0,
+        "no_load_losses_kw": 0.0,
+        "no_load_current_pct": 0.0
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 100.0,
+          "frnom": 60.0,
+          "utrn_h": 380.0,
+          "utrn_l": 110.0,
+          "r1pu": 0.00405,
+          "x1pu": 0.14994531503184752,
+          "pfe": 0.0,
+          "curmg": 0.0
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698130153583652,
+          "p_feed_mw": 35.33710635037569,
+          "q_feed_mvar": 20.114102282895,
+          "p_receiving_mw": -35.27014817844317,
+          "q_receiving_mvar": -17.635074089221586,
+          "p_loss_mw": 0.0669581719325194
+        },
+        "fault_side": "LV",
+        "rf_ohm": 2.42,
+        "retained_delta_load": {
+          "fault_current_ka": 2.1659569113968757,
+          "transformer_hv_i0_ka": 0.17254488422185688,
+          "transformer_lv_i0_ka": 0.7219856371322919
+        },
+        "omitted_incremental_load": {
+          "fault_current_ka": 2.0957961782735546,
+          "transformer_hv_i0_ka": 0.166955726141202,
+          "transformer_lv_i0_ka": 0.6985987260911848
+        },
+        "internal_branch_channel_scope": "Only winding-terminal I0 is validated; internal delta current has no qualified native channel."
+      }
+    },
+    {
+      "id": "N12-50",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 40.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 40.0,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 40.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 6.3,
+        "short_circuit_voltage_pct": 12.5,
+        "winding_losses_kw": 157.5,
+        "no_load_losses_kw": 25.0,
+        "no_load_current_pct": 0.375
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 40.0,
+          "frnom": 50.0,
+          "utrn_h": 110.0,
+          "utrn_l": 6.3,
+          "r1pu": 0.0039375,
+          "x1pu": 0.12493796898361202,
+          "pfe": 25.0,
+          "curmg": 0.375,
+          "gm1": 0.000625,
+          "xmlin": 270.4493615131253
+        },
+        "load_flow": {
+          "voltage_pu": 0.9744925405109154,
+          "p_feed_mw": 14.295321189446215,
+          "q_feed_mvar": 8.105171965393488,
+          "p_receiving_mw": -14.244535672671269,
+          "q_receiving_mvar": -7.122267836335634,
+          "p_loss_mw": 0.050785516774945805
+        }
+      }
+    },
+    {
+      "id": "N12-60",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 40.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 40.0,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 40.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 6.3,
+        "short_circuit_voltage_pct": 12.5,
+        "winding_losses_kw": 157.5,
+        "no_load_losses_kw": 25.0,
+        "no_load_current_pct": 0.375
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 40.0,
+          "frnom": 60.0,
+          "utrn_h": 110.0,
+          "utrn_l": 6.3,
+          "r1pu": 0.0039375,
+          "x1pu": 0.12493796898361202,
+          "pfe": 25.0,
+          "curmg": 0.375,
+          "gm1": 0.000625,
+          "xmlin": 270.4493615131253
+        },
+        "load_flow": {
+          "voltage_pu": 0.9744925405109154,
+          "p_feed_mw": 14.295321189446215,
+          "q_feed_mvar": 8.105171965393488,
+          "p_receiving_mw": -14.244535672671269,
+          "q_receiving_mvar": -7.122267836335634,
+          "p_loss_mw": 0.050785516774945805
+        }
+      }
+    },
+    {
+      "id": "N13-50",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 40.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 40.0,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 40.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 6.3,
+        "short_circuit_voltage_pct": 12.5,
+        "winding_losses_kw": 157.5,
+        "no_load_losses_kw": 25.0,
+        "no_load_current_pct": 0.375
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 40.0,
+          "frnom": 50.0,
+          "utrn_h": 345.0,
+          "utrn_l": 6.3,
+          "r1pu": 0.0039375,
+          "x1pu": 0.12493796898361202,
+          "pfe": 25.0,
+          "curmg": 0.375,
+          "gm1": 0.000625,
+          "xmlin": 270.4493615131253
+        },
+        "load_flow": {
+          "voltage_pu": 0.9744925405109154,
+          "p_feed_mw": 14.295321189446215,
+          "q_feed_mvar": 8.105171965393488,
+          "p_receiving_mw": -14.244535672671269,
+          "q_receiving_mvar": -7.122267836335634,
+          "p_loss_mw": 0.050785516774945805
+        }
+      }
+    },
+    {
+      "id": "N13-60",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 40.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 40.0,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 40.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 6.3,
+        "short_circuit_voltage_pct": 12.5,
+        "winding_losses_kw": 157.5,
+        "no_load_losses_kw": 25.0,
+        "no_load_current_pct": 0.375
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 40.0,
+          "frnom": 60.0,
+          "utrn_h": 345.0,
+          "utrn_l": 6.3,
+          "r1pu": 0.0039375,
+          "x1pu": 0.12493796898361202,
+          "pfe": 25.0,
+          "curmg": 0.375,
+          "gm1": 0.000625,
+          "xmlin": 270.4493615131253
+        },
+        "load_flow": {
+          "voltage_pu": 0.9744925405109154,
+          "p_feed_mw": 14.295321189446215,
+          "q_feed_mvar": 8.105171965393488,
+          "p_receiving_mw": -14.244535672671269,
+          "q_receiving_mvar": -7.122267836335634,
+          "p_loss_mw": 0.050785516774945805
+        }
+      }
+    },
+    {
+      "id": "N14-50",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 200.0,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 200.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 10.5,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 630.0,
+        "no_load_losses_kw": 100.0,
+        "no_load_current_pct": 0.315
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 200.0,
+          "frnom": 50.0,
+          "utrn_h": 110.0,
+          "utrn_l": 10.5,
+          "r1pu": 0.00315,
+          "x1pu": 0.14996692135267697,
+          "pfe": 100.0,
+          "curmg": 0.315,
+          "gm1": 0.0005,
+          "xmlin": 321.5367596812403
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698930894430687,
+          "p_feed_mw": 70.75352234783081,
+          "q_feed_mvar": 40.86145587235938,
+          "p_receiving_mw": -70.55194537120654,
+          "q_receiving_mvar": -35.27597268560327,
+          "p_loss_mw": 0.201576976624267
+        }
+      }
+    },
+    {
+      "id": "N14-60",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 200.0,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 200.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 10.5,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 630.0,
+        "no_load_losses_kw": 100.0,
+        "no_load_current_pct": 0.315
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 200.0,
+          "frnom": 60.0,
+          "utrn_h": 110.0,
+          "utrn_l": 10.5,
+          "r1pu": 0.00315,
+          "x1pu": 0.14996692135267697,
+          "pfe": 100.0,
+          "curmg": 0.315,
+          "gm1": 0.0005,
+          "xmlin": 321.5367596812403
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698930894430687,
+          "p_feed_mw": 70.75352234783081,
+          "q_feed_mvar": 40.86145587235938,
+          "p_receiving_mw": -70.55194537120654,
+          "q_receiving_mvar": -35.27597268560327,
+          "p_loss_mw": 0.201576976624267
+        }
+      }
+    },
+    {
+      "id": "N15-50",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 200.0,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 200.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 10.5,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 630.0,
+        "no_load_losses_kw": 100.0,
+        "no_load_current_pct": 0.315
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 200.0,
+          "frnom": 50.0,
+          "utrn_h": 345.0,
+          "utrn_l": 10.5,
+          "r1pu": 0.00315,
+          "x1pu": 0.14996692135267697,
+          "pfe": 100.0,
+          "curmg": 0.315,
+          "gm1": 0.0005,
+          "xmlin": 321.5367596812403
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698930894430687,
+          "p_feed_mw": 70.75352234783081,
+          "q_feed_mvar": 40.86145587235938,
+          "p_receiving_mw": -70.55194537120654,
+          "q_receiving_mvar": -35.27597268560327,
+          "p_loss_mw": 0.201576976624267
+        }
+      }
+    },
+    {
+      "id": "N15-60",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 200.0,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 200.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 10.5,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 630.0,
+        "no_load_losses_kw": 100.0,
+        "no_load_current_pct": 0.315
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 200.0,
+          "frnom": 60.0,
+          "utrn_h": 345.0,
+          "utrn_l": 10.5,
+          "r1pu": 0.00315,
+          "x1pu": 0.14996692135267697,
+          "pfe": 100.0,
+          "curmg": 0.315,
+          "gm1": 0.0005,
+          "xmlin": 321.5367596812403
+        },
+        "load_flow": {
+          "voltage_pu": 0.9698930894430687,
+          "p_feed_mw": 70.75352234783081,
+          "q_feed_mvar": 40.86145587235938,
+          "p_receiving_mw": -70.55194537120654,
+          "q_receiving_mvar": -35.27597268560327,
+          "p_loss_mw": 0.201576976624267
+        }
+      }
+    },
+    {
+      "id": "N16-50",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 800.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 800.0,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 800.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 21.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 1760.0,
+        "no_load_losses_kw": 400.0,
+        "no_load_current_pct": 0.22
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 800.0,
+          "frnom": 50.0,
+          "utrn_h": 110.0,
+          "utrn_l": 21.0,
+          "r1pu": 0.0022,
+          "x1pu": 0.17998655505342614,
+          "pfe": 400.0,
+          "curmg": 0.22,
+          "gm1": 0.0005,
+          "xmlin": 466.7600280093366
+        },
+        "load_flow": {
+          "voltage_pu": 0.9643730500905702,
+          "p_feed_mw": 279.6787585935338,
+          "q_feed_mvar": 164.77672287573623,
+          "p_receiving_mw": -279.0046139222968,
+          "q_receiving_mvar": -139.5023069611484,
+          "p_loss_mw": 0.6741446712370021
+        }
+      }
+    },
+    {
+      "id": "N16-60",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 800.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 800.0,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 800.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 21.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 1760.0,
+        "no_load_losses_kw": 400.0,
+        "no_load_current_pct": 0.22
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 800.0,
+          "frnom": 60.0,
+          "utrn_h": 110.0,
+          "utrn_l": 21.0,
+          "r1pu": 0.0022,
+          "x1pu": 0.17998655505342614,
+          "pfe": 400.0,
+          "curmg": 0.22,
+          "gm1": 0.0005,
+          "xmlin": 466.7600280093366
+        },
+        "load_flow": {
+          "voltage_pu": 0.9643730500905702,
+          "p_feed_mw": 279.6787585935338,
+          "q_feed_mvar": 164.77672287573623,
+          "p_receiving_mw": -279.0046139222968,
+          "q_receiving_mvar": -139.5023069611484,
+          "p_loss_mw": 0.6741446712370021
+        }
+      }
+    },
+    {
+      "id": "N17-50",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 800.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 800.0,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 800.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 21.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 1760.0,
+        "no_load_losses_kw": 400.0,
+        "no_load_current_pct": 0.22
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 800.0,
+          "frnom": 50.0,
+          "utrn_h": 345.0,
+          "utrn_l": 21.0,
+          "r1pu": 0.0022,
+          "x1pu": 0.17998655505342614,
+          "pfe": 400.0,
+          "curmg": 0.22,
+          "gm1": 0.0005,
+          "xmlin": 466.7600280093366
+        },
+        "load_flow": {
+          "voltage_pu": 0.9643730500905702,
+          "p_feed_mw": 279.6787585935338,
+          "q_feed_mvar": 164.77672287573623,
+          "p_receiving_mw": -279.0046139222968,
+          "q_receiving_mvar": -139.5023069611484,
+          "p_loss_mw": 0.6741446712370021
+        }
+      }
+    },
+    {
+      "id": "N17-60",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 800.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 800.0,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 800.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 21.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 1760.0,
+        "no_load_losses_kw": 400.0,
+        "no_load_current_pct": 0.22
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 800.0,
+          "frnom": 60.0,
+          "utrn_h": 345.0,
+          "utrn_l": 21.0,
+          "r1pu": 0.0022,
+          "x1pu": 0.17998655505342614,
+          "pfe": 400.0,
+          "curmg": 0.22,
+          "gm1": 0.0005,
+          "xmlin": 466.7600280093366
+        },
+        "load_flow": {
+          "voltage_pu": 0.9643730500905702,
+          "p_feed_mw": 279.6787585935338,
+          "q_feed_mvar": 164.77672287573623,
+          "p_receiving_mw": -279.0046139222968,
+          "q_receiving_mvar": -139.5023069611484,
+          "p_loss_mw": 0.6741446712370021
+        }
+      }
+    },
+    {
+      "id": "N18-50",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 1200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 27.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 2160.0,
+        "no_load_losses_kw": 600.0,
+        "no_load_current_pct": 0.18
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 1200.0,
+          "frnom": 50.0,
+          "utrn_h": 110.0,
+          "utrn_l": 27.0,
+          "r1pu": 0.0018,
+          "x1pu": 0.17999099977498875,
+          "pfe": 600.0,
+          "curmg": 0.18,
+          "gm1": 0.0005,
+          "xmlin": 578.3149319662402
+        },
+        "load_flow": {
+          "voltage_pu": 0.964542163016549,
+          "p_feed_mw": 419.58625379595264,
+          "q_feed_mvar": 246.75732794747736,
+          "p_receiving_mw": -418.6537129064893,
+          "q_receiving_mvar": -209.32685645324466,
+          "p_loss_mw": 0.9325408894633256
+        }
+      }
+    },
+    {
+      "id": "N18-60",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 1200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 27.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 2160.0,
+        "no_load_losses_kw": 600.0,
+        "no_load_current_pct": 0.18
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 1200.0,
+          "frnom": 60.0,
+          "utrn_h": 110.0,
+          "utrn_l": 27.0,
+          "r1pu": 0.0018,
+          "x1pu": 0.17999099977498875,
+          "pfe": 600.0,
+          "curmg": 0.18,
+          "gm1": 0.0005,
+          "xmlin": 578.3149319662402
+        },
+        "load_flow": {
+          "voltage_pu": 0.964542163016549,
+          "p_feed_mw": 419.58625379595264,
+          "q_feed_mvar": 246.75732794747736,
+          "p_receiving_mw": -418.6537129064893,
+          "q_receiving_mvar": -209.32685645324466,
+          "p_loss_mw": 0.9325408894633256
+        }
+      }
+    },
+    {
+      "id": "N19-50",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 1200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 50.0
+      },
+      "parameters": {
+        "rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 27.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 2160.0,
+        "no_load_losses_kw": 600.0,
+        "no_load_current_pct": 0.18
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 1200.0,
+          "frnom": 50.0,
+          "utrn_h": 345.0,
+          "utrn_l": 27.0,
+          "r1pu": 0.0018,
+          "x1pu": 0.17999099977498875,
+          "pfe": 600.0,
+          "curmg": 0.18,
+          "gm1": 0.0005,
+          "xmlin": 578.3149319662402
+        },
+        "load_flow": {
+          "voltage_pu": 0.964542163016549,
+          "p_feed_mw": 419.58625379595264,
+          "q_feed_mvar": 246.75732794747736,
+          "p_receiving_mw": -418.6537129064893,
+          "q_receiving_mvar": -209.32685645324466,
+          "p_loss_mw": 0.9325408894633256
+        }
+      }
+    },
+    {
+      "id": "N19-60",
+      "family": "Block",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 1200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "zero_sequence_model": "unchanged",
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 60.0
+      },
+      "parameters": {
+        "rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 27.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 2160.0,
+        "no_load_losses_kw": 600.0,
+        "no_load_current_pct": 0.18
+      },
+      "expected": {
+        "feed": "HV",
+        "receiving": "LV",
+        "type_expected": {
+          "strn": 1200.0,
+          "frnom": 60.0,
+          "utrn_h": 345.0,
+          "utrn_l": 27.0,
+          "r1pu": 0.0018,
+          "x1pu": 0.17999099977498875,
+          "pfe": 600.0,
+          "curmg": 0.18,
+          "gm1": 0.0005,
+          "xmlin": 578.3149319662402
+        },
+        "load_flow": {
+          "voltage_pu": 0.964542163016549,
+          "p_feed_mw": 419.58625379595264,
+          "q_feed_mvar": 246.75732794747736,
+          "p_receiving_mw": -418.6537129064893,
+          "q_receiving_mvar": -209.32685645324466,
+          "p_loss_mw": 0.9325408894633256
+        }
+      }
+    }
+  ]
+}

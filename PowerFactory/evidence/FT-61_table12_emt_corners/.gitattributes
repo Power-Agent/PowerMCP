@@ -1,0 +1,4 @@
+# Preserve recorded SHA-256 values across checkouts.
+*.py -text whitespace=cr-at-eol,-blank-at-eof
+*.json -text whitespace=cr-at-eol
+*.txt -text whitespace=cr-at-eol

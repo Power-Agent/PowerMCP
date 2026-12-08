@@ -1,0 +1,57 @@
+{
+  "base_commit": "b2743e521c79e3d3d9e0b7ab8ee94375602bf50e",
+  "classification": "Bounded local creator-built Yzn5 unbalanced load flow and loaded LV ground-fault validation on PowerFactory 2026 SP4",
+  "native_result": "native_result.json",
+  "archive_policy": "Archived byte-for-byte copies of the privacy-checked batch result, frozen matrix, runtime sources and previously sanitized anchor reports. The native batch result contains numerical values and digests, not the underlying inventory entries or study-case paths.",
+  "archive_sha256": {
+    "yzn_unbalanced_validation_result.json": "0ca200fbaf2b9a3b8b2c141d3e58af82bfe34cc6d46d1190ca4bfbce488a7844",
+    "yzn_split_validation_result.json": "c1debeffe652ec35121473242a974acd2aad109d1ffb1207985e77c3e10713ce",
+    "yzn_loaded_fault_result.json": "436c39ac9c27bdc2982c5c9c16d5813d1462bf481550b0a99c926d6abe563a56",
+    "yzn_loaded_fault_250_result.json": "321cead0f13b4bb7d62095570561e33ad4a4b6973185c785f05b11127732ce04",
+    "yzn_loaded_fault_250_lossy_result.json": "a5731337f3c1460618dbc42a2c0330835e901f3d43468ea2fe54759d3bb20c59",
+    "yzn_local_batch_validation.py": "80d4377c84f867b3131ca265b1eb848fc85f81134728a2788a351b6277059552",
+    "yzn_local_batch_reference.py": "d226a8100754127f9d118377af3ace4b9951c46bb04b8b9d52672b2aaaa27120",
+    "yzn_local_batch_freeze.py": "21725eae835249c72ee940697fc9b7e30818b511f3f619bf5b7d33a14906d5f2",
+    "yzn_loaded_fault_250_lossy_validation.py": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+    "yzn_loaded_fault_250_lossy_reference.py": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726",
+    "yzn_unbalanced_validation.py": "ace8f66d443051b8c8d1b03a675a22350ecfbe23fd6d9c5f8c7ad07cf291c631",
+    "yzn_phase_reference.py": "670a5f31aa96bae50950c3a01dfc84b2dc4372da01a1eb2ea298e7d1ab9536bf",
+    "yzn_local_batch_frozen.json": "c6164fc9deeaba8ed065ca770e64fdec3ca3c9a5e710c2f928b2efff65e70f2a",
+    "native_result.json": "c576b4ca22dc87e741688e1b8d27a67eb140dc11392b631f5cdb3a4a87c9f0f8"
+  },
+  "private_artifact_sha256": {
+    "before_inventory_json": "8b85ffb158844f79c39d4071fef9cf7aaf53837c8291fe87b728ff0bd48c7be1",
+    "after_inventory_json": "8b85ffb158844f79c39d4071fef9cf7aaf53837c8291fe87b728ff0bd48c7be1",
+    "native_journal_ndjson": "17d7e277d7991fe25afd6bd41a32c1e4bc72504273c9213b5ba9831785d0a586",
+    "configured_launcher_py": "283a75cfbfb5515d4ee89d0c2238b7ce4cc8a2b71492e1cb873d104a3ec0b214"
+  },
+  "inventory": {
+    "recorded_objects": 5271,
+    "before_canonical_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+    "after_canonical_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+    "scope": "Recorded inventory and selected fields only. Raw inventories and the workstation-specific launcher remain private."
+  },
+  "console_capture_scope": "PowerFactory warning and error categories",
+  "original_failed_verdicts": {
+    "creator_inventory": {
+      "path": "../FT-60_yzn_creator/yzn_creator_native_result.json",
+      "sha256": "d17d742da57cca9871a0104d44d0c005d06e08eb56899f2324f6f62fc6dd9d03",
+      "success": false,
+      "existing_inventory_and_checked_fields_preserved": false
+    },
+    "unbalanced_160": {
+      "path": "yzn_unbalanced_validation_result.json",
+      "success": false,
+      "scope": "Original native attempt and four setup failures remain false; the frozen batch records a separate offline comparison."
+    },
+    "loaded_fault_160": {
+      "path": "yzn_loaded_fault_result.json",
+      "success": false,
+      "scope": "Original native verdict remains false, with its separate offline reassessment retained."
+    }
+  },
+  "native_profile_fixtures": 55,
+  "native_commands": 161,
+  "new_native_cases_passed": 108,
+  "archived_cases_skipped": 4
+}

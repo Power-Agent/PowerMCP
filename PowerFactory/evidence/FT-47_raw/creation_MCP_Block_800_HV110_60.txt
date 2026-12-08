@@ -1,0 +1,108 @@
+{
+  "success": true,
+  "applied": true,
+  "type_created": true,
+  "transformer_created": true,
+  "voltage_class": "Block",
+  "zero_sequence_model": "unchanged",
+  "seed": 42,
+  "catalog_id": "evemtbench-transformers-tables-10-12-v1",
+  "source": {
+    "title": "A simulation based dataset of faults and events for machine learning in power systems",
+    "authors": [
+      "Georg Kordowich",
+      "Jonathan Loebel",
+      "Julian Oelhaf",
+      "Andreas Maier",
+      "Siming Bayer",
+      "Christian Bergler",
+      "Johann Jaeger"
+    ],
+    "arxiv": "2608.19777",
+    "year": 2026,
+    "tables": [
+      10,
+      11,
+      12
+    ]
+  },
+  "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
+  "target": {
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet",
+    "transformer_name": "MCP Block 800 HV110 60",
+    "type_name": "MCP Block Type 800 HV110 60",
+    "high_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV110 60.ElmTerm",
+    "low_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV21 60.ElmTerm",
+    "out_of_service": true
+  },
+  "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder",
+  "item": {
+    "name": "MCP Block Type 800 HV110 60",
+    "catalog_id": "evemtbench-transformers-tables-10-12-v1",
+    "source_tables": [
+      10,
+      11,
+      12
+    ],
+    "published_vector_groups": [
+      "YNd"
+    ],
+    "selected_vector_group": "YNd",
+    "clock_number": 11,
+    "clock_numbers_referenced_in_text": [
+      5,
+      11
+    ],
+    "parameters": {
+      "rated_power_mva": 800.0,
+      "nominal_frequency_hz": 60.0,
+      "high_voltage_kv": 110.0,
+      "low_voltage_kv": 21.0,
+      "short_circuit_voltage_pct": 18.0,
+      "winding_losses_kw": 1760.0,
+      "no_load_losses_kw": 400.0,
+      "no_load_current_pct": 0.22
+    },
+    "powerfactory_attributes": {
+      "nt2ph": 3,
+      "frnom": 60.0,
+      "itrmt": 0,
+      "itrdr": 0.5,
+      "itrdl": 0.5,
+      "it0mt": 0,
+      "tr2cn_h": "YN",
+      "tr2cn_l": "D",
+      "nt2ag": 11,
+      "strn": 800.0,
+      "utrn_h": 110.0,
+      "utrn_l": 21.0,
+      "uktr": 18.0,
+      "pcutr": 1760.0,
+      "pfe": 400.0,
+      "curmg": 0.22,
+      "itrldf": 0,
+      "iHyster": 0,
+      "iIntDelta": 0
+    },
+    "unmapped_source_tables": [
+      10,
+      12
+    ],
+    "block_voltage_selection": {
+      "generator_rated_power_mva": 800.0,
+      "high_voltage_kv": 110.0,
+      "low_voltage_kv": 21,
+      "basis": "Generator MVA inclusive upper bounds 40/200/800/1200; explicit HV engineering choice, no project inference",
+      "sampling": "Fixed Table 11 midpoint nameplate controls; not a full block sampler",
+      "validation": "FT-46 copied native type/nameplate round trips only; integrated creator readback pending; no electrical response validation"
+    },
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 800 HV110 60.TypTr2"
+  },
+  "confirmation_required": "CREATE MCP Block 800 HV110 60 WITH MCP Block Type 800 HV110 60 Block 800MVA YNd11 60Hz seed=42 grid=MCP Block Check 60Hz buses=MCP Block HV110 60->MCP Block LV21 60 out_of_service=1 plan=5e372e8348c96ca557ec6f201195a6824676eaa0baf551b2606d12b2b3bf0ce7",
+  "message": "Created TypTr2 'MCP Block Type 800 HV110 60' and connected ElmTr2 'MCP Block 800 HV110 60'",
+  "created_type": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 800 HV110 60.TypTr2",
+  "created_transformer": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block 800 HV110 60.ElmTr2",
+  "component_type": "transformer"
+}
+
+{"result":"{\n  \"success\": true,\n  \"applied\": true,\n  \"type_created\": true,\n  \"transformer_created\": true,\n  \"voltage_class\": \"Block\",\n  \"zero_sequence_model\": \"unchanged\",\n  \"seed\": 42,\n  \"catalog_id\": \"evemtbench-transformers-tables-10-12-v1\",\n  \"source\": {\n    \"title\": \"A simulation based dataset of faults and events for machine learning in power systems\",\n    \"authors\": [\n      \"Georg Kordowich\",\n      \"Jonathan Loebel\",\n      \"Julian Oelhaf\",\n      \"Andreas Maier\",\n      \"Siming Bayer\",\n      \"Christian Bergler\",\n      \"Johann Jaeger\"\n    ],\n    \"arxiv\": \"2608.19777\",\n    \"year\": 2026,\n    \"tables\": [\n      10,\n      11,\n      12\n    ]\n  },\n  \"affiliation\": \"Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)\",\n  \"target\": {\n    \"grid\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\",\n    \"transformer_name\": \"MCP Block 800 HV110 60\",\n    \"type_name\": \"MCP Block Type 800 HV110 60\",\n    \"high_voltage_bus\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV110 60.ElmTerm\",\n    \"low_voltage_bus\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV21 60.ElmTerm\",\n    \"out_of_service\": true\n  },\n  \"equipment_folder\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\",\n  \"item\": {\n    \"name\": \"MCP Block Type 800 HV110 60\",\n    \"catalog_id\": \"evemtbench-transformers-tables-10-12-v1\",\n    \"source_tables\": [\n      10,\n      11,\n      12\n    ],\n    \"published_vector_groups\": [\n      \"YNd\"\n    ],\n    \"selected_vector_group\": \"YNd\",\n    \"clock_number\": 11,\n    \"clock_numbers_referenced_in_text\": [\n      5,\n      11\n    ],\n    \"parameters\": {\n      \"rated_power_mva\": 800.0,\n      \"nominal_frequency_hz\": 60.0,\n      \"high_voltage_kv\": 110.0,\n      \"low_voltage_kv\": 21.0,\n      \"short_circuit_voltage_pct\": 18.0,\n      \"winding_losses_kw\": 1760.0,\n      \"no_load_losses_kw\": 400.0,\n      \"no_load_current_pct\": 0.22\n    },\n    \"powerfactory_attributes\": {\n      \"nt2ph\": 3,\n      \"frnom\": 60.0,\n      \"itrmt\": 0,\n      \"itrdr\": 0.5,\n      \"itrdl\": 0.5,\n      \"it0mt\": 0,\n      \"tr2cn_h\": \"YN\",\n      \"tr2cn_l\": \"D\",\n      \"nt2ag\": 11,\n      \"strn\": 800.0,\n      \"utrn_h\": 110.0,\n      \"utrn_l\": 21.0,\n      \"uktr\": 18.0,\n      \"pcutr\": 1760.0,\n      \"pfe\": 400.0,\n      \"curmg\": 0.22,\n      \"itrldf\": 0,\n      \"iHyster\": 0,\n      \"iIntDelta\": 0\n    },\n    \"unmapped_source_tables\": [\n      10,\n      12\n    ],\n    \"block_voltage_selection\": {\n      \"generator_rated_power_mva\": 800.0,\n      \"high_voltage_kv\": 110.0,\n      \"low_voltage_kv\": 21,\n      \"basis\": \"Generator MVA inclusive upper bounds 40/200/800/1200; explicit HV engineering choice, no project inference\",\n      \"sampling\": \"Fixed Table 11 midpoint nameplate controls; not a full block sampler\",\n      \"validation\": \"FT-46 copied native type/nameplate round trips only; integrated creator readback pending; no electrical response validation\"\n    },\n    \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 800 HV110 60.TypTr2\"\n  },\n  \"confirmation_required\": \"CREATE MCP Block 800 HV110 60 WITH MCP Block Type 800 HV110 60 Block 800MVA YNd11 60Hz seed=42 grid=MCP Block Check 60Hz buses=MCP Block HV110 60->MCP Block LV21 60 out_of_service=1 plan=5e372e8348c96ca557ec6f201195a6824676eaa0baf551b2606d12b2b3bf0ce7\",\n  \"message\": \"Created TypTr2 'MCP Block Type 800 HV110 60' and connected ElmTr2 'MCP Block 800 HV110 60'\",\n  \"created_type\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 800 HV110 60.TypTr2\",\n  \"created_transformer\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block 800 HV110 60.ElmTr2\",\n  \"component_type\": \"transformer\"\n}"}

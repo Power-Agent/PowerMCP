@@ -1,0 +1,16 @@
+{
+  "endpoint": "high",
+  "gate_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
+  "seed_runner_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+  "seed_plan_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+  "changes": [
+    "Only selected loss_sample changes; unchanged leakage/cases/references/acceptance",
+    "Additional exact successful FT-57 gate; endpoint output prefix"
+  ],
+  "support_changed": false,
+  "defaults_changed": false,
+  "LOW_prerequisite_sha256": "e8b110b59a29b1a7bbda6e09316932da87503cf6ad511e1919f098f2f81d85c3",
+  "LOW_configured_zip_sha256": "b92a82e75707b5d11211167c57a8124ec9ff637c9a3714efd24ae0745c7abfeb",
+  "materializer_sha256": "ec784c8963f2e2aa83b48e45e4314ebcb9addb54d4e7427e082cd321f2cc8e86",
+  "scope": "HIGH loss samples only; extra exact accepted LOW JSON gate; unchanged references/tolerances/dependencies"
+}

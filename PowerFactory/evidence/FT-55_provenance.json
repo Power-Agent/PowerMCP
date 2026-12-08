@@ -1,0 +1,112 @@
+{
+  "archived_files": [
+    {
+      "path": "FT-55_table10_linear_block_lab_pc.json",
+      "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14.json",
+      "supplied_sha256": "cf4c3156b963118c030a612ddecaff6896882f8b2d8a0dc5fad93ccd231beb55",
+      "archived_sha256": "7992b5b0ac4f371b3616d120f8f8c7a5839291cdcb6b612d8cd484745eedf3c5"
+    },
+    {
+      "path": "FT-55_complete_powerfactory_console_lab_pc.txt",
+      "supplied_name": "FT-55_complete_powerfactory_console_lab_pc.txt",
+      "supplied_sha256": "fa786e7dca881b68dc9e39002db253cd30340eb2eef72b65d8a86b2a53e63c9b",
+      "archived_sha256": "1bd58a46a1accfc3f0a321be911fd062bd454f54e3b1690177269deacfdf7623"
+    },
+    {
+      "path": "scripts/FT-55/lab_table10_linear_block_check.py",
+      "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!lab_table10_linear_block_check.py",
+      "supplied_sha256": "8336c59741a0d23fa4adaf22e95562139fd8de3645315c18bf315315d417fa77",
+      "archived_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5"
+    },
+    {
+      "path": "scripts/FT-55/lab_linear_transformer_plan.py",
+      "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!lab_linear_transformer_plan.py",
+      "supplied_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "archived_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb"
+    },
+    {
+      "path": "scripts/FT-55/lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718"
+    },
+    {
+      "path": "scripts/FT-55/lab_transformer_earth_fault_reference_check.py",
+      "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!lab_transformer_earth_fault_reference_check.py",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6"
+    },
+    {
+      "path": "scripts/FT-55/evemtbench_author_generate_trafo_lib.py.txt",
+      "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!evemtbench_author_generate_trafo_lib.py.txt",
+      "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1"
+    },
+    {
+      "path": "scripts/FT-55/linear_transformer_validation_plan.json",
+      "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!linear_transformer_validation_plan.json",
+      "supplied_sha256": "6b407a7eb08b61c9d4f5b69d3fdf8d402300f3322966f9163b03f0d039cf2682",
+      "archived_sha256": "6b407a7eb08b61c9d4f5b69d3fdf8d402300f3322966f9163b03f0d039cf2682"
+    },
+    {
+      "path": "scripts/FT-55/runtime_manifest.json",
+      "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!runtime_manifest.json",
+      "supplied_sha256": "36114946a8a0cb2afa1db19f9b3ddfed0c4188b9e6fe2ca4063a687b6cac1c61",
+      "archived_sha256": "273ab87ff28ef5720cf8fdb893da95d9fe14260218362dfea30b711e85f3165d"
+    }
+  ],
+  "supplied_scripts_zip_sha256": "cea9a3762d64f485be21e3e5d16c6c4cabe91328c4bf74beccb9e0c04229691f",
+  "runtime_hash_reconciliation": [
+    {
+      "name": "lab_table10_linear_block_check.py",
+      "recorded_sha256": "8336c59741a0d23fa4adaf22e95562139fd8de3645315c18bf315315d417fa77",
+      "supplied_sha256": "8336c59741a0d23fa4adaf22e95562139fd8de3645315c18bf315315d417fa77",
+      "matches": true
+    },
+    {
+      "name": "lab_linear_transformer_plan.py",
+      "recorded_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "supplied_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "matches": true
+    },
+    {
+      "name": "lab_transformer_zero_sequence_mapping_check.py",
+      "recorded_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
+      "supplied_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
+      "matches": true
+    },
+    {
+      "name": "lab_transformer_earth_fault_reference_check.py",
+      "recorded_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "matches": true
+    },
+    {
+      "name": "evemtbench_author_generate_trafo_lib.py.txt",
+      "recorded_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "matches": true
+    },
+    {
+      "name": "linear_transformer_validation_plan.json",
+      "recorded_sha256": "6b407a7eb08b61c9d4f5b69d3fdf8d402300f3322966f9163b03f0d039cf2682",
+      "supplied_sha256": "6b407a7eb08b61c9d4f5b69d3fdf8d402300f3322966f9163b03f0d039cf2682",
+      "matches": true
+    }
+  ],
+  "disclosures": [
+    "Two operation-scenario-incomplete warnings preserved: before test and during restoration.",
+    "Yzn remains unsupported",
+    "Yzn hypotheses matched these two exploratory controls; no general Yzn validation or creator support.",
+    "Defaults and creator support unchanged; evidence-only change.",
+    "Recorded fields and inventories match, not every native attribute or cached calculation result.",
+    "306 declared mapping profiles; 32 accepted linear reference cases and 2 exploratory Yzn cases at 50/60 Hz.",
+    "Representative midpoint fault responses do not validate every mapped rating, endpoint or sampled combination.",
+    "Author delta-sampling labels are distinct from physical internal delta; iIntDelta=0 in this bundle.",
+    "Physical core/limb effects, unrestricted Block sampling/sizing, full sampled losses, full Table 12 saturation, inrush, remanence, hysteresis, RMS/EMT combinations and other untested configurations remain unsupported.",
+    "Author Block voltage selection uses transformer MVA, whereas existing API selection has separate generator MVA/explicit HV policy; no silent API policy change.",
+    "Author 345/25 <=50 boundary differs from catalog <50; scalar audits do not invent an unlisted 50 MVA native case.",
+    "Earlier attempts remain failures: network-share checkpoint replacement denied; cached-helper guard stopped local attempt before baseline. Successful run followed restart. Accidental unittest execution in ComPython was not a live equipment test.",
+    "Paths/usernames sanitized and line endings normalized to LF; JSON pretty-printed. Original raw hashes retained; configured scripts reconciled before sanitization. Pinned author generator archived as text, never executed."
+  ]
+}

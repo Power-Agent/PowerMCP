@@ -4,6 +4,23 @@
 
 Detailed tool inventories, equipment examples, configuration, and validation notes.
 
+## Restricted transformer saturation preview
+
+For `component_type="transformer"`, optional `parameters.saturation_model`
+defaults to `"unchanged"`. The experimental `"native_polynomial"` value accepts
+only 20 MVA, 110/20 kV, 60 Hz, YNd11, seed 42, `out_of_service=true`, with the
+separate zero-sequence mode left `"unchanged"`. It keeps sampled no-load losses
+and current, and uses the fixed FT-41 native saturation/grounding configuration.
+The preview's `item.saturation` lists every explicit write and limitation.
+Obtain a fresh preview and supply its exact token in `parameters.confirmation`.
+Do not reuse a default-mode token: the resolved saturation plan is token-bound.
+Creation returns retained saturation/derived attributes and element grounding.
+FT-41 validates an isolated lossy no-load response only; integrated creator
+readback passed separately in FT-42 without calculation; the supplied record is
+compiled from pasted responses, not a saved raw client capture. No paper-model equivalence, broad parameter sampler,
+RMS saturation, inrush/remanence/hysteresis or mode-combination support follows.
+See [the research basis](evemtbench.md#restricted-native-polynomial-saturation-equivalent).
+
 ## Implemented Functions
 
 ### MCP Tools (`MCP_PowerFactory.py`)
@@ -368,8 +385,15 @@ each value is checked immediately and again after the database write. If element
 creation fails, the new type, element, cubicles, and switches are rolled back.
 
 Full Table 10 core/limb and Table 12 saturation mappings remain unsupported.
-The restricted zero-sequence equivalent below is an opt-in exception. The
-`Block` class remains catalog-only. The caller must explicitly choose a clock
+The restricted opt-ins are exceptions. They are the zero-sequence equivalents
+(`ynd11_equivalent`, `dyn5_equivalent`, `ynd11_25_equivalent`,
+`ynyn_author_equivalent`, `ynyn_physical_delta_equivalent` and `yzn_ft60`),
+the `native_polynomial` saturation point and the bounded `voltage_class="Block"`
+option. Unrestricted Block sampling remains catalog-only. Every restricted opt-in
+except the older `ynd11_equivalent` requires out-of-service creation into a grid
+at the planned frequency. See
+[restricted block voltage selection](evemtbench.md#restricted-block-voltage-selection).
+The caller must explicitly choose a clock
 number because Table 11 specifies vector-group families rather than one clock
 number for every generated transformer.
 
@@ -951,3 +975,52 @@ The installed-wheel smoke test, `tests/check_evemtbench_wheel.py`, runs separate
 in CI against an installed package outside the checkout.
 Validation records and the contribution and function-test reports are in
 [`evidence/`](../evidence/README.md).
+
+### Additional bounded zero-sequence creator tests
+
+Use the unified creator with `component_type="transformer"` and either
+`zero_sequence_model="dyn5_equivalent"` (0.4 MVA, 20/0.4 kV Dyn5, explicit
+`r0_r1_ratio=1.5`, `x0_x1_ratio=0.975`) or `ynd11_25_equivalent` (25 MVA,
+110/20 kV YNd11, explicit ratios 2.15 and 0.925). Both require seed 42,
+50/60 Hz and `out_of_service=True`; saturation must stay `unchanged`.
+Preview without confirmation, review the complete plan, then obtain approval
+before submitting its fresh token inside `parameters.confirmation`.
+Do not enable equipment or run calculations for creator readback.
+FT-44 validates isolated lossless midpoint controls, not sampled lossy types.
+FT-45 records four creations/readbacks as compiled pasted evidence, not a
+complete raw client capture: full creation responses, exact creation arguments
+and independent type fields it0mt/itrdr/itrdl are missing. No calculation or
+cleanup/rollback is claimed. Physical internal-delta and other unvalidated
+configurations remain unsupported. Updated status descriptions alter resolved
+plans: obtain fresh previews/confirmation tokens for any future creation.
+
+### Restricted block creator test
+
+Unified `component_type="transformer"`, `voltage_class="Block"` requires explicit
+`generator_rated_power_mva` and `high_voltage_kv`. Only transformer-rating/LV
+pairs 40/6.3, 200/10.5, 800/21 and 1200/27 MVA/kV are enabled; generator MVA
+selects the inclusive LV band, while HV is explicitly 110 or 345 kV.
+YNd11, seed 42, 50/60 Hz and `out_of_service=True` are mandatory. Keep saturation
+and zero-sequence modes unchanged. Fixed Table 11 midpoint nameplates are used,
+not random samples. Existing classes/defaults do not change.
+FT-46 validates native copied type retention. FT-47 adds sixteen complete
+creation offloads and final aggregate readbacks; historical preview/individual
+envelopes, exact creation arguments and complete pre-creation baselines are
+unavailable. Subsequent source reads are not before-state evidence. No selected
+active-grid flag or sizing/electrical-response validation is claimed.
+Preview without confirmation, obtain approval, then pass the exact
+fresh token inside `parameters.confirmation`. Do not enable equipment or run
+calculations for creation/readback. Updated descriptions change resolved plans;
+obtain fresh previews/tokens for future creation, never reuse evidence tokens.
+
+Restricted YNyn creation uses `zero_sequence_model="ynyn_author_equivalent"`,
+class `380/110`, 100 MVA, YNyn0, 50/60 Hz, seed=42, R0/R1=1 and explicit X0/X1
+7.5, 2.4, 55 or 3.5. Out-of-service only; fixed uk=15%, Pcu=405 kW,
+pfe=curmg=0. Sampling labels do not enable physical internal delta. Integrated
+FT-52 creator readback passed for eight out-of-service objects, not integrated electrical response. See [YNyn limits](ynyn_restricted_creation.md).
+
+Physical delta has a separate restricted mode `ynyn_physical_delta_equivalent`, requiring
+explicit `physical_delta_control=C3D1/C3D4/C5D1/C5D4`, 100 MVA 380/110 YNyn0,
+50/60 Hz, seed 42 and out-of-service creation. Omit ratios; keep saturation
+unchanged. FT-53 isolated tests passed with disclosures. FT-54 verifies eight
+fresh integrated creations/readbacks only, not electrical response. See [limits](physical_delta_restricted_creation.md).

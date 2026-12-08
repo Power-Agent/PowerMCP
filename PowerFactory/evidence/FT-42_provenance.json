@@ -1,0 +1,32 @@
+{
+  "archived_hash_basis": "UTF-8 text bytes with CRLF normalized to LF only",
+  "classification": "Sanitized compiled evidence, with original attachment byte hashes retained separately",
+  "supplied_attachments": [
+    {
+      "label": "preview",
+      "supplied_sha256": "788935d56fcc8b28576eb90efea3a805711f94f393f526ad0b5be6cb7c5f156d"
+    },
+    {
+      "label": "creation",
+      "supplied_sha256": "c2929e2fcc21c52625b30604a136b9b70ca7d4b576565ca75ff8c9536d6fa089"
+    }
+  ],
+  "archived_files": [
+    {
+      "path": "FT-42_integrated_saturation_creation_lab_pc.json",
+      "archived_sha256": "60fd79f8791b75502764c97dcf701006fac93a6cd000cd46cefb2fc4f399a85f"
+    },
+    {
+      "path": "FT-42_preview_pasted_response.txt",
+      "archived_sha256": "c1f6b74dfdaa9f66309148aead76e31e28f3f1f6e2b8d80a5677d75e35a0e48b"
+    },
+    {
+      "path": "FT-42_creation_pasted_response.txt",
+      "archived_sha256": "c05db955bd2986104443bfff1515015b01d8acaaefded606b70ffe249f024542"
+    },
+    {
+      "path": "FT-42_integrated_saturation_creation_lab_pc.txt",
+      "archived_sha256": "bf0cdfb0d768386d11489aa02a1280b98426adae6af2142bae77044a98fc0826"
+    }
+  ]
+}

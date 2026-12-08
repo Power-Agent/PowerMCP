@@ -1,0 +1,40 @@
+"""Loaded balanced constant-PQ T circuit; no measured values enter references."""
+import copy
+import math
+import yc_reference as corners
+
+def make_plan(folder=None):
+    prior=corners.make_plan()
+    return dict(controls=copy.deepcopy(prior['controls']),source=prior['source'],reference_pdf=prior['reference_pdf'],
+        corner_design=prior['design'],acceptance=prior['acceptance']['no_load'],
+        load_cases=[dict(supply_side=side,loading_pu=loading,power_factor=.95,reactive_sign='lagging') for side in ('HV','LV') for loading in (0.,.25,.75)],
+        equations=dict(reference='Frozen independent Thevenin T circuit with constant-PQ demand; centre shunt and half leakage splits.',
+            load='S=loading*Sn*(0.95+j*sqrt(1-0.95^2)); source terminal=1 pu, not measured voltage.',
+            regulation='Receiving no-load voltage magnitude minus receiving loaded voltage magnitude, in pu.',
+            powers='Transformer terminal powers positive into transformer; receiving terminal power is negative demand.',
+            losses='Sum of transformer terminal P/Q, checked against independent copper, iron and reactive absorption.'),
+        planned_counts=dict(mapping_types=32,profiles=32,result_rows=192,regulation_checks=128,ComLdf=192,ComShc=0,total_calculation_commands=192),
+        no_emt_or_rms_simulation=True,defaults_changed=False,creator_support_changed=False,
+        limitations=['Only the same 32 declared Yzn5 corners, balanced constant-PQ loading 0/.25/.75 pu at .95 lagging PF, both supply directions.',
+            'Source terminal is stiff 1 pu, fixed neutral arrangement/tap and equal leakage splits. No continuous operating envelope or thermal sizing.',
+            'Magnitude and signed terminal-power checks do not certify winding phasors/clock angles, unbalance, loaded faults or protection behavior.',
+            'No RMS/EMT, saturation, physical core/limbs, additional ratings/vector groups or creator/catalog/default changes.'])
+
+
+def reference(c,side,loading):return corners.linear.steady.reference(c,side,loading)
+def compare(actual,expected):return corners.linear.compare_no_load(actual,expected)
+
+
+def regulation_checks(rows):
+    checks=[]
+    for side in ('HV','LV'):
+        receiving='LV' if side=='HV' else 'HV';key=receiving+'_u_pu'
+        baseline=next(r for r in rows if r['supply_side']==side and r['loading_pu']==0.)
+        for row in rows:
+            if row['supply_side']!=side or row['loading_pu']==0.:continue
+            measured=baseline['actual'][key]-row['actual'][key]
+            expected=baseline['reference'][key]-row['reference'][key]
+            checks.append(dict(supply_side=side,loading_pu=row['loading_pu'],receiving_side=receiving,actual_drop_pu=measured,
+                reference_drop_pu=expected,relative_tolerance=1e-5,absolute_tolerance_pu=1e-5,
+                passed=math.isfinite(measured) and math.isclose(measured,expected,rel_tol=1e-5,abs_tol=1e-5)))
+    return checks

@@ -1,0 +1,158 @@
+{
+  "success": true,
+  "query": "*.ElmNet",
+  "variables": [
+    "loc_name",
+    "frnom"
+  ],
+  "total_count": 16,
+  "returned_count": 16,
+  "results": [
+    {
+      "name": "Summary Grid",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Summary Grid.ElmNet",
+      "values": {
+        "loc_name": "Summary Grid",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "Grid",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Grid.ElmNet",
+      "values": {
+        "loc_name": "Grid",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "MCP Block Check 50Hz",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet",
+      "values": {
+        "loc_name": "MCP Block Check 50Hz",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "MCP Block Check 60Hz",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet",
+      "values": {
+        "loc_name": "MCP Block Check 60Hz",
+        "frnom": 60.0
+      }
+    },
+    {
+      "name": "MCP Bootstrap Grid",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Bootstrap Grid.ElmNet",
+      "values": {
+        "loc_name": "MCP Bootstrap Grid",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "MCP Confirmation Check 20261013",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Confirmation Check 20261013.ElmNet",
+      "values": {
+        "loc_name": "MCP Confirmation Check 20261013",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "MCP Round Rotor Grid 20261011",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Round Rotor Grid 20261011.ElmNet",
+      "values": {
+        "loc_name": "MCP Round Rotor Grid 20261011",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "MCP Sat Integration 60Hz",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Sat Integration 60Hz.ElmNet",
+      "values": {
+        "loc_name": "MCP Sat Integration 60Hz",
+        "frnom": 60.0
+      }
+    },
+    {
+      "name": "MCP Z0 Extended 50Hz",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 50Hz.ElmNet",
+      "values": {
+        "loc_name": "MCP Z0 Extended 50Hz",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "MCP Z0 Extended 60Hz",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Z0 Extended 60Hz.ElmNet",
+      "values": {
+        "loc_name": "MCP Z0 Extended 60Hz",
+        "frnom": 60.0
+      }
+    },
+    {
+      "name": "Summary Grid",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\0. Base.IntCase\\Summary Grid.ElmNet",
+      "values": {
+        "loc_name": "Summary Grid",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "Summary Grid",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\MCP_Test_RMS.IntCase\\Summary Grid.ElmNet",
+      "values": {
+        "loc_name": "Summary Grid",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "Summary Grid",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\MCP_Test_GenSwitch.IntCase\\Summary Grid.ElmNet",
+      "values": {
+        "loc_name": "Summary Grid",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "Summary Grid",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\MCP_Test_LineFault.IntCase\\Summary Grid.ElmNet",
+      "values": {
+        "loc_name": "Summary Grid",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "Summary Grid",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\AI_Validation_LineFault.IntCase\\Summary Grid.ElmNet",
+      "values": {
+        "loc_name": "Summary Grid",
+        "frnom": 50.0
+      }
+    },
+    {
+      "name": "Summary Grid",
+      "class_name": "ElmNet",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\MCP_Branch_LoadFlow.IntCase\\Summary Grid.ElmNet",
+      "values": {
+        "loc_name": "Summary Grid",
+        "frnom": 50.0
+      }
+    }
+  ]
+}
+
+{"result":"{\n  \"success\": true,\n  \"query\": \"*.ElmNet\",\n  \"variables\": [\n    \"loc_name\",\n    \"frnom\"\n  ],\n  \"total_count\": 16,\n  \"returned_count\": 16,\n  \"results\": [\n    {\n      \"name\": \"Summary Grid\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Study Cases.IntPrjfolder\\\\Case 1.IntCase\\\\Summary Grid.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"Summary Grid\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"Grid\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\Grid.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"Grid\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"MCP Block Check 50Hz\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"MCP Block Check 50Hz\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"MCP Block Check 60Hz\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"MCP Block Check 60Hz\",\n        \"frnom\": 60.0\n      }\n    },\n    {\n      \"name\": \"MCP Bootstrap Grid\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Bootstrap Grid.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"MCP Bootstrap Grid\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"MCP Confirmation Check 20261013\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Confirmation Check 20261013.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"MCP Confirmation Check 20261013\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"MCP Round Rotor Grid 20261011\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Round Rotor Grid 20261011.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"MCP Round Rotor Grid 20261011\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"MCP Sat Integration 60Hz\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Sat Integration 60Hz.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"MCP Sat Integration 60Hz\",\n        \"frnom\": 60.0\n      }\n    },\n    {\n      \"name\": \"MCP Z0 Extended 50Hz\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Z0 Extended 50Hz.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"MCP Z0 Extended 50Hz\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"MCP Z0 Extended 60Hz\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Z0 Extended 60Hz.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"MCP Z0 Extended 60Hz\",\n        \"frnom\": 60.0\n      }\n    },\n    {\n      \"name\": \"Summary Grid\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Study Cases.IntPrjfolder\\\\0. Base.IntCase\\\\Summary Grid.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"Summary Grid\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"Summary Grid\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Study Cases.IntPrjfolder\\\\MCP_Test_RMS.IntCase\\\\Summary Grid.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"Summary Grid\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"Summary Grid\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Study Cases.IntPrjfolder\\\\MCP_Test_GenSwitch.IntCase\\\\Summary Grid.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"Summary Grid\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"Summary Grid\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Study Cases.IntPrjfolder\\\\MCP_Test_LineFault.IntCase\\\\Summary Grid.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"Summary Grid\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"Summary Grid\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Study Cases.IntPrjfolder\\\\AI_Validation_LineFault.IntCase\\\\Summary Grid.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"Summary Grid\",\n        \"frnom\": 50.0\n      }\n    },\n    {\n      \"name\": \"Summary Grid\",\n      \"class_name\": \"ElmNet\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Study Cases.IntPrjfolder\\\\MCP_Branch_LoadFlow.IntCase\\\\Summary Grid.ElmNet\",\n      \"values\": {\n        \"loc_name\": \"Summary Grid\",\n        \"frnom\": 50.0\n      }\n    }\n  ]\n}"}

@@ -1,0 +1,105 @@
+{
+  "base_commit": "284e39b97efc1f9db276a9a19a84d932f136c49f",
+  "classification": "Bounded local Block zero-sequence fault and ComShc fault-impedance convention validation on PowerFactory 2026 SP4",
+  "native_result": "native_result.json",
+  "archive_policy": "Byte-for-byte copies of the frozen matrix, reference extension, freeze script and runner. The native result is archived with only the PowerFactory user segment replaced; raw and archived hashes are recorded.",
+  "archive_sha256": {
+    "native_result.json": "17c30b2e0eb8fe34fd7b2b9f90cf4cf67d2a33e207cc672cd59a5637c52ce214",
+    "rf_block_freeze.py": "81029bb981b72a0403a6b36f141c56461f2844ba1ec53ac8467ee1621152685b",
+    "rf_block_frozen.json": "f1522478f06f6b9c0e02d85e6785cdb345f3ce6efbf0ce056917e18f7c83f95e",
+    "rf_block_reference.py": "df4b2b9d44e34853458e3f2a41df698dffc79007fba745fa87b43fab0b428c31",
+    "rf_block_validation.py": "b29ae427debd9035c32f976b4cfebdcdd88cb8e0c4c2c2b20d9a251e0170344a"
+  },
+  "sanitisation": {
+    "native_result.json": {
+      "raw_sha256": "501c10922bde7d6f5ce5bf2d8bd717ec87bdd85c2fd99662bdbe511cebdf5631",
+      "archived_sha256": "17c30b2e0eb8fe34fd7b2b9f90cf4cf67d2a33e207cc672cd59a5637c52ce214",
+      "replacements": 44,
+      "rule": "PowerFactory user segment -> <user>"
+    }
+  },
+  "dependencies_archived_elsewhere": {
+    "../FT-60_combined_local_batch/combined_reference.py": "4f14a19431ab3cef077de49bb464a1d7f50ada159fd55b63120d6cf479bbbffb",
+    "../FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_validation.py": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+    "../FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_reference.py": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726"
+  },
+  "private_artifact_sha256": {
+    "before_inventory_json": "11e34854f7fb00557c4599a808dc8333efcedd326923a002c54e0ad949bc83d7",
+    "after_inventory_json": "9e97e998a59e71a46378c2b46b6b78a9a9966494a28a2d14fe304241c49817cf",
+    "native_journal_ndjson": "324487f01cb3982568f8f82587411b7735308211d47667b7012d109ce59e1ca8",
+    "configured_launcher_py": "4b56848c6915087ab139d1d8c2f419c8b367f0693ab40b937697bd1f78c30c0c"
+  },
+  "inventory": {
+    "recorded_objects": 5272,
+    "gated_before_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+    "gated_after_sha256": "69cd715ef85357243e81ecd6688225e6e0e7128e4fdbf3e6bd6e3978d0ace2d1",
+    "full_inventory_unchanged": false,
+    "full_difference": "Only the excluded Case 1 Graphics Board docked tab group, rebuilt as 'Docked Tab Group (1)'.",
+    "gate_policy": "Pass/fail inventory comparison excludes only SetTabgroup objects whose parent is <original study case>\\Graphics Board.SetDesktop; excluded entries are recorded.",
+    "scope": "Recorded inventory and selected fields only. Raw inventories, journal and launcher remain private."
+  },
+  "console_capture_scope": "PowerFactory warning and error categories",
+  "warnings": {
+    "before": 1,
+    "after": 21,
+    "distinct_after": [
+      "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+    ]
+  },
+  "native_errors": {
+    "before": 0,
+    "after": 0
+  },
+  "fixtures": 20,
+  "native_commands": 60,
+  "matching": {
+    "LL_RF": [
+      [
+        "between_phases"
+      ]
+    ],
+    "LLG_RF": [
+      [
+        "each_phase"
+      ]
+    ],
+    "Block SLG": [
+      [
+        "retained_delta_load"
+      ]
+    ],
+    "Block LLG": [
+      [
+        "retained_delta_load"
+      ]
+    ]
+  },
+  "block_zero_sequence_readback": {
+    "element": {
+      "cgnd_h": 0,
+      "neutConfig": 0,
+      "re0tr_h": 0.0,
+      "xe0tr_h": 0.0
+    },
+    "recorded": {
+      "rtox0_n": 0.0,
+      "zx0hl_n": 100.0
+    },
+    "type": {
+      "itrdl0": 0.8999999761581421,
+      "itrdr0": 0.8999999761581421,
+      "r0pu": 0.0,
+      "x0pu": 0.029999999329447746
+    }
+  },
+  "block_basis": "Creator writes no Block zero-sequence data. R0 = 0 and X0 = 0.03 pu are PowerFactory fresh-type defaults from FT-47 (all 16 Block creations); connected HV star with zero neutral impedance from FT-46. They are not catalogue values; a pass validates PowerFactory's response to these defaults only.",
+  "freeze_checks": {
+    "rf_min_separation_over_tolerance": 12.2473087962546,
+    "block_max_sensitivity_over_tolerance": 0.3972512091850783
+  },
+  "findings": [
+    "ComShc 2psc applies the fault impedance once between the faulted phases (4 of 4).",
+    "ComShc 2pgf applies the fault impedance in each faulted phase with the junction bolted to earth (4 of 4).",
+    "Block SLG and LLG faults on the earthed HV side match only the retained prefault delta load admittance (32 of 32), using PowerFactory fresh-type zero-sequence defaults."
+  ]
+}

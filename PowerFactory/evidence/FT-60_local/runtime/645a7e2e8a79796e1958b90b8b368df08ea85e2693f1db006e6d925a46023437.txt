@@ -1,0 +1,290 @@
+"""ONLY ComPython entry point: temporary Yzn mapping and linear Complete faults."""
+import json
+import math
+import sys
+import time
+import uuid
+from collections import Counter
+from datetime import datetime,timezone
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import yzl_support as support
+import yzl_reference as ref
+import yzl_native as native
+
+name=support.name
+FIELDS=('nt2ph','strn','frnom','utrn_h','utrn_l','tr2cn_h','tr2cn_l','nt2ag','it0mt','itrmt','itrldf','iHyster','iIntDelta','iLimb','itapch',
+ 'pfe','curmg','xmlin','gm1','r1pu','x1pu','r0pu','x0pu','uktr','pcutr','ur0tr','uk0tr','itrdr','itrdl','itrdr0','itrdl0','zx0hl_n','rtox0_n','nntap0')
+
+
+def read(obj,key,unit,captures):
+    row=dict(object=name(obj),attribute=key,expected_unit=unit);captures.append(row)
+    try:
+        row.update(unit=str(obj.GetAttributeUnit(key)).strip(),description=str(obj.GetAttributeDescription(key)),raw_value=float(obj.GetAttribute(key)))
+        if row['unit']!=unit or not math.isfinite(row['raw_value']):raise RuntimeError('Wrong unit or nonfinite value')
+        row['value']=abs(row['raw_value']) if unit=='kA' else row['raw_value']
+        return row['value']
+    except Exception as exc:row['error']=str(exc);raise RuntimeError('Required result channel failed: '+key) from exc
+
+
+def differential_checks(rows,c):
+    zero=next(r for r in rows if r['lossless_control'])
+    baseline=next(r for r in rows if not r['lossless_control'] and r['scenario']['id']=='baseline')
+    increments=[];decoupling=[]
+    for channel in ('three_phase_ka','earth_fault_ka'):
+        expected=baseline['reference'][channel]-zero['reference'][channel]
+        actual=baseline['actual'][channel]-zero['actual'][channel]
+        conditioned=abs(expected)>=1e-6
+        increments.append(dict(scenario='lossless_to_lossy',channel=channel,reference_change_ka=expected,measured_change_ka=actual,conditioned=conditioned,
+            allowed_ka=1e-7+.02*abs(expected),passed=conditioned and math.isclose(actual,expected,rel_tol=.02,abs_tol=1e-7)))
+    for row in rows:
+        if row['lossless_control']:continue
+        scenario=row['scenario']['id']
+        if scenario in ('LV_neutral_R','LV_neutral_X'):
+            expected=row['reference']['earth_fault_ka']-baseline['reference']['earth_fault_ka']
+            actual=row['actual']['earth_fault_ka']-baseline['actual']['earth_fault_ka']
+            conditioned=abs(expected)>=1e-6
+            increments.append(dict(scenario=scenario,channel='earth_fault_ka',reference_change_ka=expected,measured_change_ka=actual,conditioned=conditioned,
+                allowed_ka=1e-7+.02*abs(expected),passed=conditioned and math.isclose(actual,expected,rel_tol=.02,abs_tol=1e-7)))
+        if scenario in ('source_X0_x4','HV_magnetising_ratio_3','HV_magnetising_ratio_10'):
+            for key in ('three_phase_ka','earth_fault_ka'):
+                change=row['actual'][key]-baseline['actual'][key]
+                decoupling.append(dict(scenario=scenario,channel=key,expected_change_ka=0.,measured_change_ka=change,
+                    allowed_absolute_ka=ref.ABS_KA,passed=abs(change)<=ref.ABS_KA))
+    return increments,decoupling
+
+
+def run(app,save):
+    report=dict(success=False,diagnostic_completed=False,validation_passed=False,mapping_passed=False,phase='preflight',
+        mapping_rows=[],source_controls=[],cases=[],execution_log=[],writes=[],owned_root_paths=[],remaining_objects=[],
+        restored=False,cleanup_ok=False,creator_support_changed=False,defaults_changed=False,
+        success_meaning='All declared measurements completed with scoped preservation/cleanup; validation_passed additionally requires every independent reference/sensitivity/decoupling check')
+    before=project=original_case=None;guard=None;case=grid=None;roots=report['owned_root_paths']
+    tag='MCP Yzn Lossy '+uuid.uuid4().hex[:8]
+    try:
+        before=support.preflight(app,report);project=app.GetActiveProject();original_case=app.GetActiveStudyCase()
+        template=[o for o in original_case.GetContents('*.ComShc',0) or [] if name(o)==support.state_reader.METHOD]
+        if len(template)!=1 or template[0].GetAttribute('iopt_mde')!=3:raise RuntimeError('Existing verified Complete-method template code 3 required; never create/change it to bypass')
+        report['read_only_method_template']=dict(path=name(template[0]),iopt_mde=3)
+        guard=support.error_guard(app,report);guard()
+        plan=ref.make_plan(HERE);report['plan']=plan;report['limitations']=plan['limitations']
+        if plan!=json.loads((HERE/'plan.json').read_text()):raise RuntimeError('Frozen plan mismatch')
+        source=[o for o in project.GetContents('*.TypTr2',1) or [] if name(o)==support.state_reader.SOURCE]
+        if len(source)!=1:raise RuntimeError('Exact existing type-library parent absent or ambiguous')
+        def create(owner,cls,label,root=False):
+            expected=name(owner)+'\\'+label+'.'+cls
+            if owner.GetContents(label+'.'+cls,0):raise RuntimeError('Temporary name collision')
+            if root:roots.append(expected)
+            obj=owner.CreateObject(cls,label)
+            if obj is None or name(obj)!=expected:raise RuntimeError('Foreign created identity; never write/delete it')
+            guard();return obj
+        def write(obj,values):
+            if not any(name(obj)==p or name(obj).startswith(p+'\\') for p in roots):raise RuntimeError('Refuse input writes outside owned roots')
+            support.set_values(obj,values,report['writes'],guard)
+        types={};report['phase']='mapping'
+        for i,c in enumerate(plan['controls']):
+            typ=create(source[0].GetParent(),'TypTr2',tag+' '+c['id'],True);types[c['id']]=typ
+            row=dict(control=c,path=name(typ),passed=False);report['mapping_rows'].append(row)
+            write(typ,dict(pfe=0.,curmg=c['curmg']))
+            write(typ,dict(nt2ph=3,strn=c['sn'],frnom=c['frequency_hz'],utrn_h=20.,utrn_l=.4,tr2cn_h='Y',tr2cn_l='ZN',nt2ag=5,
+                it0mt=0,itrmt=0,itrldf=0,iHyster=0,iIntDelta=0,iLimb=3,itapch=0,
+                r1pu=c['r1'],x1pu=c['x1'],r0pu=c['r0'],x0pu=c['x0'],itrdr=.5,itrdl=.5,zx0hl_n=c['mag_ratio'],rtox0_n=0.))
+            write(typ,dict(pfe=c['pfe']))
+            units={k:str(typ.GetAttributeUnit(k)).strip() for k in ('strn','frnom','utrn_h','utrn_l','r1pu','x1pu','r0pu','x0pu')}
+            if units!=dict(strn='MVA',frnom='Hz',utrn_h='kV',utrn_l='kV',r1pu='p.u.',x1pu='p.u.',r0pu='p.u.',x0pu='p.u.'):
+                raise RuntimeError('Native type parameter units unverified')
+            aliases=dict(uktr=c['uk'],pcutr=c['pcu'],ur0tr=100*c['r0'],uk0tr=100*math.hypot(c['r0'],c['x0']))
+            if any(not support.equal(typ.GetAttribute(k),v) for k,v in aliases.items()):raise RuntimeError('Independent uk/pcu/zero-sequence alias mapping mismatch')
+            if not support.equal(typ.GetAttribute('gm1'),c['pfe']/(1000*c['sn'])) or not support.equal(typ.GetAttribute('xmlin'),ref.xmlin(c)):
+                raise RuntimeError('Independent no-load admittance mapping mismatch')
+            row.update(metadata=support.metadata(typ,FIELDS),units=units,alias_reference=aliases,passed=True)
+            save(report);app.PrintPlain('YZN_LOSSY_MAPPING_PROGRESS: '+str(i+1)+'/12, no calculations yet')
+        report['mapping_passed']=True;save(report)
+        study=app.GetProjectFolder('study',0);netdat=app.GetProjectFolder('netdat',0)
+        if study is None or netdat is None:raise RuntimeError('Existing project folders missing; not created')
+        case=create(study,'IntCase',tag,True);native.command(case,'Activate')
+        for old in [o for o in app.GetCalcRelevantObjects('*.ElmNet') or [] if name(o) in support.active_grids(app)]:native.command(old,'Deactivate')
+        grid=create(netdat,'ElmNet',tag,True);native.command(grid,'Activate')
+        def isolated():
+            if (name(app.GetActiveProject())!=support.state_reader.PROJECT or name(app.GetActiveStudyCase())!=name(case)
+                or app.GetActiveScenario() is not None or support.active_grids(app)!=[name(grid)]):raise RuntimeError('Isolation lost; original equipment must never be calculated')
+            guard()
+        isolated()
+        buses={side:create(grid,'ElmTerm',side) for side in ('HV','LV')}
+        for side,kv in (('HV',20.),('LV',.4)):write(buses[side],dict(uknom=kv,outserv=0))
+        def cubic(bus,label):
+            cub=create(bus,'StaCubic',label);switch=create(cub,'StaSwitch','Switch');write(switch,dict(aUsage='cbk',on_off=1));return cub
+        tr=create(grid,'ElmTr2','Isolated linear Yzn5')
+        write(tr,dict(outserv=1,bushv=cubic(buses['HV'],'Transformer'),buslv=cubic(buses['LV'],'Transformer'),neutConfig=0,
+            cgnd_h=1,cgnd_l=0,re0tr_h=0.,xe0tr_h=0.,re0tr_l=0.,xe0tr_l=0.))
+        supply=create(grid,'ElmXnet','HV reference supply')
+        write(supply,dict(bus1=cubic(buses['HV'],'Supply'),bustp='SL',outserv=0,usetp=1.))
+        factors={}
+        for key in ('c','cfac','cfactor','c_factor','cmax','cmin'):
+            try:description=str(supply.GetAttributeDescription(key));value=supply.GetAttribute(key)
+            except Exception:continue
+            if 'factor' in description.casefold() and 'c' in description.casefold() and isinstance(value,(int,float)) and not isinstance(value,bool):
+                factors[key]=dict(description=description,original=value)
+        if not factors:raise RuntimeError('No metadata-verified source c-factor; no calculations allowed')
+        write(supply,{k:1. for k in factors});report['source_c_factors']=factors
+        if str(supply.GetAttributeUnit('snss')).strip()!='MVA':raise RuntimeError('Source Sk units unknown')
+        ldf=create(case,'ComLdf','Owned Yzn load flow');write(ldf,dict(iopt_net=0,iopt_at=0,iopt_pq=0))
+        report['solver_accuracy']=[]
+        for level,key in (('HV','errlf'),('MV','allowedBusErrMv'),('LV','allowedBusErrLv')):
+            unit=str(ldf.GetAttributeUnit(key)).strip();description=str(ldf.GetAttributeDescription(key));value=ldf.GetAttribute(key)
+            if unit!='kVA' or 'bus' not in description.casefold() or 'equation' not in description.casefold() or '('+level.casefold()+')' not in description.casefold() or not isinstance(value,(int,float)) or not math.isfinite(value) or value<=0:raise RuntimeError('Unverified '+level+' solver bus-equation control')
+            report['solver_accuracy'].append(dict(attribute=key,unit=unit,description=description,original=value,target=min(value,.001)))
+        for e in report['solver_accuracy']:write(ldf,{e['attribute']:e['target']})
+        shc=create(case,'ComShc','Owned Complete Yzn fault')
+        if any(str(shc.GetAttributeUnit(k)).strip().casefold()!='ohm' for k in ('Rf','Xf')):raise RuntimeError('Fault impedance units unknown')
+        write(shc,dict(iopt_mde=3,iopt_allbus=0,Rf=0.,Xf=0.))
+        def execute(cmd):
+            isolated()
+            if (cmd.GetParent()!=case or shc.GetAttribute('iopt_mde')!=3 or shc.GetAttribute('Rf')!=0. or shc.GetAttribute('Xf')!=0. or shc.GetAttribute('iopt_allbus')!=0
+                or any(ldf.GetAttribute(k)!=0 for k in ('iopt_net','iopt_at','iopt_pq'))):raise RuntimeError('Owned Complete/load-flow command settings changed')
+            for e in report['solver_accuracy']:
+                value=float(ldf.GetAttribute(e['attribute']))
+                if str(ldf.GetAttributeUnit(e['attribute'])).strip()!=e['unit'] or str(ldf.GetAttributeDescription(e['attribute']))!=e['description'] or not 0<value<=.001*(1+1e-6) or not math.isclose(value,e['target'],rel_tol=1e-6):raise RuntimeError('Temporary solver accuracy changed; no calculation allowed')
+            entry=dict(number=len(report['execution_log'])+1,class_name=cmd.GetClassName(),command=name(cmd),phase=report['phase'],
+                inputs=support.metadata(cmd,('iopt_net','iopt_at','iopt_pq','errlf','allowedBusErrMv','allowedBusErrLv','erreq') if cmd==ldf else ('iopt_mde','iopt_allbus','iopt_shc','Rf','Xf','shcobj')),
+                started_at_utc=datetime.now(timezone.utc).isoformat())
+            report['execution_log'].append(entry);start=time.monotonic()
+            try:
+                code=cmd.Execute();entry['native_return']=code
+                if code not in (0,None):raise RuntimeError('Native calculation failed: '+cmd.GetClassName()+' '+str(code))
+                isolated()
+            except Exception as exc:entry['error']=str(exc);raise
+            finally:entry['elapsed_seconds']=time.monotonic()-start
+        def no_load(c,lossless,channels):
+            execute(ldf)
+            measured={}
+            for side,port in (('HV','bushv'),('LV','buslv')):
+                measured[side+'_u_pu']=read(buses[side],'m:u','p.u.',channels)
+                for field,suffix,unit in (('I','i_ka','kA'),('P','p_mw','MW'),('Q','q_mvar','Mvar')):
+                    measured[side+'_'+suffix]=read(tr,'m:'+field+':'+port,unit,channels)
+            measured['p_loss_mw']=measured['HV_p_mw']+measured['LV_p_mw'];measured['q_loss_mvar']=measured['HV_q_mvar']+measured['LV_q_mvar']
+            expected,details=ref.no_load(c,lossless);checks=ref.compare_no_load(measured,expected)
+            data=dict(actual=measured,reference=expected,reference_details=details,checks=checks,passed=all(c['passed'] for c in checks.values()))
+            if not data['passed']:
+                report['failed_no_load_gate']=data
+                raise RuntimeError('Independent no-load T-circuit gate failed; no further faults allowed')
+            return data
+        source_done=set()
+        for index,c in enumerate(plan['controls']):
+            report['phase']='configure_'+c['id'];isolated();typ=types[c['id']]
+            write(tr,dict(outserv=1));write(grid,dict(frnom=c['frequency_hz']))
+            write(tr,dict(typ_id=typ,nntap=typ.GetAttribute('nntap0'),re0tr_l=0.,xe0tr_l=0.))
+            write(supply,dict(snss=10*c['sn'],snssmin=10*c['sn'],rntxn=.1,rntxnmin=.1,z2tz1=1.,r0tx0=.1,x0tx1=1.,usetp=1.))
+            for e in ('re0tr_l','xe0tr_l'):
+                if str(tr.GetAttributeUnit(e)).strip().casefold()!='ohm':raise RuntimeError('Unverified neutral impedance unit')
+            key=(c['sn'],c['frequency_hz'])
+            if key not in source_done:
+                report['phase']='source_controls_'+c['id'];write(shc,dict(shcobj=buses['HV']))
+                for voltage in (1.,.97):
+                    for ratio in (1.,4.):
+                        write(supply,dict(usetp=voltage,x0tx1=ratio))
+                        for kind in ('3psc','spgf'):
+                            row=dict(control_id=c['id'],rating_mva=c['sn'],frequency_hz=c['frequency_hz'],voltage_pu=voltage,source_zero_ratio=ratio,kind=kind,channels=[],passed=False)
+                            report['source_controls'].append(row);save(report)
+                            execute(ldf);u=read(buses['HV'],'m:u','p.u.',row['channels'])
+                            if not math.isclose(u,voltage,rel_tol=1e-5,abs_tol=1e-5):raise RuntimeError('Source-only voltage control failed')
+                            write(shc,dict(iopt_shc=kind));execute(shc)
+                            actual=read(buses['HV'],'m:Ikss','kA',row['channels']);expected=ref.source_reference(c,kind,voltage,ratio)
+                            row.update(actual_ka=actual,reference_ka=expected,prefault_u_pu=u,passed=math.isclose(actual,expected,rel_tol=ref.REL,abs_tol=ref.ABS_KA))
+                            save(report)
+                            if not row['passed']:raise RuntimeError('Source/Complete functional gate failed; do not guess an initialization enum or fit inputs')
+                source_done.add(key)
+            write(supply,dict(usetp=1.,x0tx1=1.));write(tr,dict(outserv=0));write(shc,dict(shcobj=buses['LV']))
+            result=dict(control=c,rows=[],increments=[],decoupling=[],reference_passed=False);report['cases'].append(result)
+            for lossless in (True,False):
+                # Disable conductance first; restore excitation before iron loss.
+                write(typ,dict(pfe=0.,curmg=0.) if lossless else dict(curmg=c['curmg'],pfe=c['pfe']))
+                if not lossless and (not support.equal(typ.GetAttribute('gm1'),c['pfe']/(1000*c['sn'])) or not support.equal(typ.GetAttribute('xmlin'),ref.xmlin(c))):raise RuntimeError('Lossy admittance retention failed')
+                for scenario in ([plan['scenarios'][0]] if lossless else plan['scenarios']):
+                    report['phase']='fault_'+c['id']+('_lossless_' if lossless else '_lossy_')+scenario['id']
+                    zbase=c['lv']**2/c['sn'];rn=scenario['rn_pu']*zbase;xn=scenario['xn_pu']*zbase
+                    mag=c['mag_ratio'] if scenario['mag'] is None else scenario['mag']
+                    write(typ,dict(r0pu=c['r0']*scenario['rscale'],x0pu=c['x0']*scenario['xscale'],zx0hl_n=mag))
+                    write(tr,dict(re0tr_l=rn,xe0tr_l=xn));write(supply,dict(x0tx1=scenario['source_zero_ratio']))
+                    if any(not support.equal(typ.GetAttribute(k),v) for k,v in dict(r0pu=c['r0']*scenario['rscale'],x0pu=c['x0']*scenario['xscale'],pfe=0. if lossless else c['pfe'],curmg=0. if lossless else c['curmg'],itrmt=0,itrldf=0,iHyster=0,iIntDelta=0).items()):raise RuntimeError('Frozen linear scenario inputs changed')
+                    expected=ref.reference(c,scenario,lossless)
+                    row=dict(scenario=scenario,lossless_control=lossless,reference=expected,reference_details={k:dict(real=v.real,imag=v.imag) for k,v in ref.network(c,scenario,lossless).items()},channels=[],reference_passed=False,
+                        retained_type=support.metadata(typ,FIELDS),
+                        retained_element=support.metadata(tr,('typ_id','bushv','buslv','outserv','neutConfig','cgnd_h','cgnd_l','re0tr_h','xe0tr_h','re0tr_l','xe0tr_l','nntap')),
+                        retained_supply=support.metadata(supply,('bus1','bustp','outserv','usetp','snss','snssmin','rntxn','rntxnmin','x0tx1','r0tx0','z2tz1')))
+                    result['rows'].append(row);save(report)
+                    row['no_load_before_3psc']=no_load(c,lossless,row['channels']);write(shc,dict(iopt_shc='3psc'));execute(shc)
+                    three=read(buses['LV'],'m:Ikss','kA',row['channels'])
+                    row['no_load_before_spgf']=no_load(c,lossless,row['channels']);write(shc,dict(iopt_shc='spgf'));execute(shc)
+                    row['actual']=dict(three_phase_ka=three,earth_fault_ka=read(buses['LV'],'m:Ikss','kA',row['channels']),hv_I0_ka=read(tr,'m:I0:bushv','kA',row['channels']),lv_I0_ka=read(tr,'m:I0:buslv','kA',row['channels']))
+                    if not math.isclose(3*row['actual']['lv_I0_ka'],row['actual']['earth_fault_ka'],rel_tol=ref.REL,abs_tol=ref.ABS_KA):raise RuntimeError('Fault-port 3I0 identity failed; no further interpretation')
+                    row['checks']=ref.compare(row['actual'],expected);row['reference_passed']=all(x['passed'] for x in row['checks'].values());save(report)
+                    if lossless and not row['reference_passed']:raise RuntimeError('Lossless fault control failed; no lossy interpretation allowed')
+            result['increments'],result['decoupling']=differential_checks(result['rows'],c)
+            result['reference_passed']=all(r['reference_passed'] for r in result['rows']) and all(r['passed'] for r in result['increments']+result['decoupling'])
+            save(report);app.PrintPlain('YZN_LOSSY_PROGRESS: '+str(index+1)+'/12 profiles, '+str(len(report['execution_log']))+'/400 commands')
+        counts=Counter(e['class_name'] for e in report['execution_log'])
+        actual=dict(mapping_types=len(report['mapping_rows']),source_control_rows=len(report['source_controls']),fault_pairs=sum(len(c['rows']) for c in report['cases']),ComLdf=counts['ComLdf'],ComShc=counts['ComShc'],total_calculation_commands=len(report['execution_log']),
+            conditioned_increment_checks=sum(len(c['increments']) for c in report['cases']),decoupling_checks=sum(len(c['decoupling']) for c in report['cases']))
+        report['actual_counts']=actual
+        if actual!=plan['planned_counts']:raise RuntimeError('Frozen measurement plan incomplete')
+        report.update(diagnostic_completed=True,validation_passed=all(c['reference_passed'] for c in report['cases']),phase='completed')
+    except Exception as exc:report['error']=str(exc)
+    finally:
+        errors=[]
+        if before is not None:
+            try:
+                if name(app.GetActiveStudyCase())!=support.state_reader.CASE:native.command(original_case,'Activate')
+                if (name(app.GetActiveProject())!=support.state_reader.PROJECT or name(app.GetActiveStudyCase())!=support.state_reader.CASE
+                    or name(app.GetActiveScenario())!=(None if before['scenario'] is None else before['scenario']['path']) or support.active_grids(app)!=before['active_physical_grids']):raise RuntimeError('Original context/grid set not restored; retain owned objects')
+                report['restored']=True
+            except Exception as exc:errors.append('Restoration: '+str(exc))
+            if report['restored']:
+                for path in sorted(roots,key=lambda p:0 if p.endswith('.ElmNet') else 1 if p.endswith('.IntCase') else 2):
+                    try:
+                        for obj in [o for o in project.GetContents('*',1) or [] if name(o)==path]:
+                            if path.endswith('.TypTr2') and any(name(t.GetAttribute('typ_id'))==path for t in project.GetContents('*.ElmTr2',1) or []):raise RuntimeError('Retain referenced type')
+                            native.command(obj,'Delete')
+                    except Exception as exc:errors.append(path+': '+str(exc))
+            try:
+                inventory={name(o) for o in project.GetContents('*',1) or []};report['remaining_objects']=[p for p in roots if p in inventory]
+                after=support.state_reader.snapshot(app);report['existing_after']=after
+                report['full_recorded_state_unchanged']=before==after
+                report['strict_non_gui_recorded_state_unchanged']=support.projected(before)==support.projected(after)
+                a={r['path']:r for r in before['objects']};b={r['path']:r for r in after['objects']}
+                report['all_inventory_changes']=dict(added=sorted(b.keys()-a.keys()),removed=sorted(a.keys()-b.keys()),changed=sorted(k for k in a.keys()&b.keys() if a[k]!=b[k]))
+            except Exception as exc:errors.append('Preservation: '+str(exc))
+            report['cleanup_ok']=report['restored'] and not errors and report['remaining_objects']==[]
+        if guard is not None:
+            try:guard()
+            except Exception as exc:report['native_final_error_check']=str(exc);report['validation_passed']=False
+        report['cleanup_errors']=errors;report['executed_command_counts']=dict(Counter(e['class_name'] for e in report['execution_log']))
+        report['success']=bool(report['diagnostic_completed'] and report['cleanup_ok'] and report.get('strict_non_gui_recorded_state_unchanged') and not report.get('error') and not report.get('native_final_error_check'))
+        report['validation_passed']=report['validation_passed'] and report['success'];save(report)
+    return report
+
+
+def main():
+    import powerfactory
+    manifest=json.loads((HERE/'manifest.json').read_text())
+    for filename,digest in manifest.items():
+        if support.sha(HERE/filename)!=digest:raise RuntimeError('Bundle hash mismatch: '+filename)
+    app=powerfactory.GetApplication()
+    if app is None:raise RuntimeError('Use the existing interactive PowerFactory session')
+    folder=HERE/'results';folder.mkdir(exist_ok=True)
+    output=folder/('YZN_LOSSY_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]+'.json')
+    with output.open('x',encoding='utf-8') as stream:stream.write('{"success":false,"status":"Started, incomplete"}\n')
+    started=datetime.now(timezone.utc).isoformat()
+    def save(report):support.checkpoint(output,dict(report,script_sha256_before=manifest,started_at_utc=started,updated_at_utc=datetime.now(timezone.utc).isoformat(),private_raw_capture=True,repository_archiving_deferred=True))
+    report=run(app,save);report['script_sha256_after']={}
+    for filename in manifest:
+        try:report['script_sha256_after'][filename]=support.sha(HERE/filename)
+        except Exception as exc:report['script_sha256_after'][filename]=dict(read_error=str(exc))
+    report['scripts_unchanged']=manifest==report['script_sha256_after']
+    if not report['scripts_unchanged']:report.update(success=False,validation_passed=False,error='Bundle inputs changed during run')
+    save(report);app.PrintPlain('YZN_LOSSY_RESULT_FILE: '+str(output))
+    app.PrintPlain(json.dumps({k:report.get(k) for k in ('success','mapping_passed','diagnostic_completed','validation_passed','error','phase','executed_command_counts','restored','cleanup_ok','remaining_objects','full_recorded_state_unchanged','strict_non_gui_recorded_state_unchanged')}))
+
+
+if __name__=='__main__':main()

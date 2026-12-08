@@ -1,0 +1,679 @@
+{
+  "scope": "Offline reproduction of one saved lossless three-limb YNd11 experiment",
+  "flux_projection": "psi_j_positive_negative = psi_j - (psi_a + psi_b + psi_c)/3",
+  "reason": "Test whether the nonlinear comparison must exclude the measured common/zero-sequence flux component",
+  "fitted_parameters": false,
+  "time_shift": false,
+  "trace_resampling": false,
+  "reproduction_absolute_tolerance_pu": 1e-08,
+  "all_response_checks_passed": true,
+  "all_traces_reproduced": true,
+  "rows": [
+    {
+      "model": "linear",
+      "voltage_setpoint_pu": 0.8,
+      "time_step_s": 5e-05,
+      "samples": 1202,
+      "maximum_abs_common_flux_pu": 7.401486830834377e-17,
+      "phases": [
+        {
+          "phase": "A",
+          "raw_reference_max_abs_error_pu": 7.32587775165161e-11,
+          "projected_reference_max_abs_error_pu": 7.32587775165161e-11,
+          "projected_reference_rms_error_pu": 5.1215184134581346e-11,
+          "reference_peak_pu": 0.0033274966487917028,
+          "reproduced": true
+        },
+        {
+          "phase": "B",
+          "raw_reference_max_abs_error_pu": 7.325330316290679e-11,
+          "projected_reference_max_abs_error_pu": 7.325330316290679e-11,
+          "projected_reference_rms_error_pu": 5.1735874737380835e-11,
+          "reference_peak_pu": 0.0033272480197339225,
+          "reproduced": true
+        },
+        {
+          "phase": "C",
+          "raw_reference_max_abs_error_pu": 7.325702718052884e-11,
+          "projected_reference_max_abs_error_pu": 7.325702718052884e-11,
+          "projected_reference_rms_error_pu": 5.2433471221750314e-11,
+          "reference_peak_pu": 0.0033274171536171147,
+          "reproduced": true
+        }
+      ],
+      "updated_response_checker": {
+        "phases": [
+          {
+            "phase": "A",
+            "max_abs_error_pu": 7.32587775165161e-11,
+            "raw_reference_max_abs_error_pu": 7.32587775165161e-11,
+            "raw_flux_peak_pu": 0.7998642191933559,
+            "allowed_error_pu": 4.327496648791703e-05,
+            "reference_peak_pu": 0.0033274966487917028,
+            "flux_peak_pu": 0.7998642191933559,
+            "samples_below_knee": 1202,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          },
+          {
+            "phase": "B",
+            "max_abs_error_pu": 7.325330316290679e-11,
+            "raw_reference_max_abs_error_pu": 7.325330316290679e-11,
+            "raw_flux_peak_pu": 0.7998044536975011,
+            "allowed_error_pu": 4.3272480197339224e-05,
+            "reference_peak_pu": 0.0033272480197339225,
+            "flux_peak_pu": 0.7998044536975011,
+            "samples_below_knee": 1202,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          },
+          {
+            "phase": "C",
+            "max_abs_error_pu": 7.325702718052884e-11,
+            "raw_reference_max_abs_error_pu": 7.325702718052884e-11,
+            "raw_flux_peak_pu": 0.7998451101295573,
+            "allowed_error_pu": 4.3274171536171145e-05,
+            "reference_peak_pu": 0.0033274171536171147,
+            "flux_peak_pu": 0.7998451101295573,
+            "samples_below_knee": 1202,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          }
+        ],
+        "reference": "Technical reference equations 134-146; gm=0; positive/negative-sequence flux projection",
+        "flux_projection": "psi_j - (psi_a + psi_b + psi_c)/3; no fitted scale or time shift",
+        "maximum_abs_common_flux_pu": 7.401486830834377e-17,
+        "interpretation_limit": "Observed lossless three-limb 60 Hz 20 MVA 110/20 YNd11 only; not a general core-model mapping",
+        "reference_passed": true,
+        "saturation_exercised": false
+      }
+    },
+    {
+      "model": "linear",
+      "voltage_setpoint_pu": 0.8,
+      "time_step_s": 2.5e-05,
+      "samples": 2401,
+      "maximum_abs_common_flux_pu": 7.401486830834377e-17,
+      "phases": [
+        {
+          "phase": "A",
+          "raw_reference_max_abs_error_pu": 7.325695302110025e-11,
+          "projected_reference_max_abs_error_pu": 7.325695302110025e-11,
+          "projected_reference_rms_error_pu": 5.1236606612119205e-11,
+          "reference_peak_pu": 0.003327413783988519,
+          "reproduced": true
+        },
+        {
+          "phase": "B",
+          "raw_reference_max_abs_error_pu": 7.325471305941189e-11,
+          "projected_reference_max_abs_error_pu": 7.325471305941189e-11,
+          "projected_reference_rms_error_pu": 5.1739584072287546e-11,
+          "reference_peak_pu": 0.0033273120536663927,
+          "reproduced": true
+        },
+        {
+          "phase": "C",
+          "raw_reference_max_abs_error_pu": 7.325566108579151e-11,
+          "projected_reference_max_abs_error_pu": 7.325566108579151e-11,
+          "projected_reference_rms_error_pu": 5.2411798367737327e-11,
+          "reference_peak_pu": 0.0033273551041384164,
+          "reproduced": true
+        }
+      ],
+      "updated_response_checker": {
+        "phases": [
+          {
+            "phase": "A",
+            "max_abs_error_pu": 7.325695302110025e-11,
+            "raw_reference_max_abs_error_pu": 7.325695302110025e-11,
+            "raw_flux_peak_pu": 0.7998443001376534,
+            "allowed_error_pu": 4.327413783988519e-05,
+            "reference_peak_pu": 0.003327413783988519,
+            "flux_peak_pu": 0.7998443001376534,
+            "samples_below_knee": 2401,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          },
+          {
+            "phase": "B",
+            "max_abs_error_pu": 7.325471305941189e-11,
+            "raw_reference_max_abs_error_pu": 7.325471305941189e-11,
+            "raw_flux_peak_pu": 0.7998198461852488,
+            "allowed_error_pu": 4.3273120536663926e-05,
+            "reference_peak_pu": 0.0033273120536663927,
+            "flux_peak_pu": 0.7998198461852488,
+            "samples_below_knee": 2401,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          },
+          {
+            "phase": "C",
+            "max_abs_error_pu": 7.325566108579151e-11,
+            "raw_reference_max_abs_error_pu": 7.325566108579151e-11,
+            "raw_flux_peak_pu": 0.79983019466515,
+            "allowed_error_pu": 4.3273551041384164e-05,
+            "reference_peak_pu": 0.0033273551041384164,
+            "flux_peak_pu": 0.79983019466515,
+            "samples_below_knee": 2401,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          }
+        ],
+        "reference": "Technical reference equations 134-146; gm=0; positive/negative-sequence flux projection",
+        "flux_projection": "psi_j - (psi_a + psi_b + psi_c)/3; no fitted scale or time shift",
+        "maximum_abs_common_flux_pu": 7.401486830834377e-17,
+        "interpretation_limit": "Observed lossless three-limb 60 Hz 20 MVA 110/20 YNd11 only; not a general core-model mapping",
+        "reference_passed": true,
+        "saturation_exercised": false
+      }
+    },
+    {
+      "model": "linear",
+      "voltage_setpoint_pu": 1.6,
+      "time_step_s": 5e-05,
+      "samples": 1202,
+      "maximum_abs_common_flux_pu": 7.401486830834377e-17,
+      "phases": [
+        {
+          "phase": "A",
+          "raw_reference_max_abs_error_pu": 1.465175550330322e-10,
+          "projected_reference_max_abs_error_pu": 1.465175550330322e-10,
+          "projected_reference_rms_error_pu": 1.02430368285212e-10,
+          "reference_peak_pu": 0.006654993297582437,
+          "reproduced": true
+        },
+        {
+          "phase": "B",
+          "raw_reference_max_abs_error_pu": 1.4650660719317532e-10,
+          "projected_reference_max_abs_error_pu": 1.4650660719317532e-10,
+          "projected_reference_rms_error_pu": 1.0347174948899488e-10,
+          "reference_peak_pu": 0.006654496039469371,
+          "reproduced": true
+        },
+        {
+          "phase": "C",
+          "raw_reference_max_abs_error_pu": 1.465140543610577e-10,
+          "projected_reference_max_abs_error_pu": 1.465140543610577e-10,
+          "projected_reference_rms_error_pu": 1.048669424499087e-10,
+          "reference_peak_pu": 0.00665483430723385,
+          "reproduced": true
+        }
+      ],
+      "updated_response_checker": {
+        "phases": [
+          {
+            "phase": "A",
+            "max_abs_error_pu": 1.465175550330322e-10,
+            "raw_reference_max_abs_error_pu": 1.465175550330322e-10,
+            "raw_flux_peak_pu": 1.599728438386479,
+            "allowed_error_pu": 7.654993297582437e-05,
+            "reference_peak_pu": 0.006654993297582437,
+            "flux_peak_pu": 1.599728438386479,
+            "samples_below_knee": 565,
+            "samples_above_knee": 436,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          },
+          {
+            "phase": "B",
+            "max_abs_error_pu": 1.4650660719317532e-10,
+            "raw_reference_max_abs_error_pu": 1.4650660719317532e-10,
+            "raw_flux_peak_pu": 1.599608907395369,
+            "allowed_error_pu": 7.654496039469371e-05,
+            "reference_peak_pu": 0.006654496039469371,
+            "flux_peak_pu": 1.599608907395369,
+            "samples_below_knee": 546,
+            "samples_above_knee": 439,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          },
+          {
+            "phase": "C",
+            "max_abs_error_pu": 1.465140543610577e-10,
+            "raw_reference_max_abs_error_pu": 1.465140543610577e-10,
+            "raw_flux_peak_pu": 1.5996902202590233,
+            "allowed_error_pu": 7.65483430723385e-05,
+            "reference_peak_pu": 0.00665483430723385,
+            "flux_peak_pu": 1.5996902202590233,
+            "samples_below_knee": 528,
+            "samples_above_knee": 469,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          }
+        ],
+        "reference": "Technical reference equations 134-146; gm=0; positive/negative-sequence flux projection",
+        "flux_projection": "psi_j - (psi_a + psi_b + psi_c)/3; no fitted scale or time shift",
+        "maximum_abs_common_flux_pu": 7.401486830834377e-17,
+        "interpretation_limit": "Observed lossless three-limb 60 Hz 20 MVA 110/20 YNd11 only; not a general core-model mapping",
+        "reference_passed": true,
+        "saturation_exercised": false
+      }
+    },
+    {
+      "model": "linear",
+      "voltage_setpoint_pu": 1.6,
+      "time_step_s": 2.5e-05,
+      "samples": 2401,
+      "maximum_abs_common_flux_pu": 7.401486830834377e-17,
+      "phases": [
+        {
+          "phase": "A",
+          "raw_reference_max_abs_error_pu": 1.465139060422005e-10,
+          "projected_reference_max_abs_error_pu": 1.465139060422005e-10,
+          "projected_reference_rms_error_pu": 1.0247321321161242e-10,
+          "reference_peak_pu": 0.00665482756797445,
+          "reproduced": true
+        },
+        {
+          "phase": "B",
+          "raw_reference_max_abs_error_pu": 1.4650942611882378e-10,
+          "projected_reference_max_abs_error_pu": 1.4650942611882378e-10,
+          "projected_reference_rms_error_pu": 1.0347916813945678e-10,
+          "reference_peak_pu": 0.006654624107332803,
+          "reproduced": true
+        },
+        {
+          "phase": "C",
+          "raw_reference_max_abs_error_pu": 1.4651132217158302e-10,
+          "projected_reference_max_abs_error_pu": 1.4651132217158302e-10,
+          "projected_reference_rms_error_pu": 1.048235967224351e-10,
+          "reference_peak_pu": 0.006654710208276328,
+          "reproduced": true
+        }
+      ],
+      "updated_response_checker": {
+        "phases": [
+          {
+            "phase": "A",
+            "max_abs_error_pu": 1.465139060422005e-10,
+            "raw_reference_max_abs_error_pu": 1.465139060422005e-10,
+            "raw_flux_peak_pu": 1.5996886002746846,
+            "allowed_error_pu": 7.65482756797445e-05,
+            "reference_peak_pu": 0.00665482756797445,
+            "flux_peak_pu": 1.5996886002746846,
+            "samples_below_knee": 1125,
+            "samples_above_knee": 870,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          },
+          {
+            "phase": "B",
+            "max_abs_error_pu": 1.4650942611882378e-10,
+            "raw_reference_max_abs_error_pu": 1.4650942611882378e-10,
+            "raw_flux_peak_pu": 1.5996396923705019,
+            "allowed_error_pu": 7.654624107332803e-05,
+            "reference_peak_pu": 0.006654624107332803,
+            "flux_peak_pu": 1.5996396923705019,
+            "samples_below_knee": 1090,
+            "samples_above_knee": 878,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          },
+          {
+            "phase": "C",
+            "max_abs_error_pu": 1.4651132217158302e-10,
+            "raw_reference_max_abs_error_pu": 1.4651132217158302e-10,
+            "raw_flux_peak_pu": 1.5996603893301786,
+            "allowed_error_pu": 7.654710208276327e-05,
+            "reference_peak_pu": 0.006654710208276328,
+            "flux_peak_pu": 1.5996603893301786,
+            "samples_below_knee": 1058,
+            "samples_above_knee": 938,
+            "nonlinear_enhancement_pu": 0.0,
+            "passed": true
+          }
+        ],
+        "reference": "Technical reference equations 134-146; gm=0; positive/negative-sequence flux projection",
+        "flux_projection": "psi_j - (psi_a + psi_b + psi_c)/3; no fitted scale or time shift",
+        "maximum_abs_common_flux_pu": 7.401486830834377e-17,
+        "interpretation_limit": "Observed lossless three-limb 60 Hz 20 MVA 110/20 YNd11 only; not a general core-model mapping",
+        "reference_passed": true,
+        "saturation_exercised": false
+      }
+    },
+    {
+      "model": "polynomial",
+      "voltage_setpoint_pu": 0.8,
+      "time_step_s": 5e-05,
+      "samples": 1202,
+      "maximum_abs_common_flux_pu": 1.9047018939843952e-07,
+      "phases": [
+        {
+          "phase": "A",
+          "raw_reference_max_abs_error_pu": 1.6713238497161054e-09,
+          "projected_reference_max_abs_error_pu": 7.325515844966435e-11,
+          "projected_reference_rms_error_pu": 5.1214124216259404e-11,
+          "reference_peak_pu": 0.0035389291517191513,
+          "reproduced": true
+        },
+        {
+          "phase": "B",
+          "raw_reference_max_abs_error_pu": 1.6684345237848175e-09,
+          "projected_reference_max_abs_error_pu": 7.324967975924634e-11,
+          "projected_reference_rms_error_pu": 5.17348206880873e-11,
+          "reference_peak_pu": 0.003538427107617387,
+          "reproduced": true
+        },
+        {
+          "phase": "C",
+          "raw_reference_max_abs_error_pu": 1.670341051238089e-09,
+          "projected_reference_max_abs_error_pu": 7.325340030742145e-11,
+          "projected_reference_rms_error_pu": 5.243234701424684e-11,
+          "reference_peak_pu": 0.0035387679936573985,
+          "reproduced": true
+        }
+      ],
+      "updated_response_checker": {
+        "phases": [
+          {
+            "phase": "A",
+            "max_abs_error_pu": 7.325515844966435e-11,
+            "raw_reference_max_abs_error_pu": 1.6713238497161054e-09,
+            "raw_flux_peak_pu": 0.7998562579656878,
+            "allowed_error_pu": 4.538929151719151e-05,
+            "reference_peak_pu": 0.0035389291517191513,
+            "flux_peak_pu": 0.7998564484358772,
+            "samples_below_knee": 1202,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.00021146482987600837,
+            "passed": true
+          },
+          {
+            "phase": "B",
+            "max_abs_error_pu": 7.324967975924634e-11,
+            "raw_reference_max_abs_error_pu": 1.6684345237848175e-09,
+            "raw_flux_peak_pu": 0.7997964038254516,
+            "allowed_error_pu": 4.538427107617387e-05,
+            "reference_peak_pu": 0.003538427107617387,
+            "flux_peak_pu": 0.7997965940594844,
+            "samples_below_knee": 1202,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.0002112117845818962,
+            "passed": true
+          },
+          {
+            "phase": "C",
+            "max_abs_error_pu": 7.325340030742145e-11,
+            "raw_reference_max_abs_error_pu": 1.670341051238089e-09,
+            "raw_flux_peak_pu": 0.7998370482565009,
+            "allowed_error_pu": 4.538767993657399e-05,
+            "reference_peak_pu": 0.0035387679936573985,
+            "flux_peak_pu": 0.7998372386443359,
+            "samples_below_knee": 1202,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.00021138358602399787,
+            "passed": true
+          }
+        ],
+        "reference": "Technical reference equations 134-146; gm=0; positive/negative-sequence flux projection",
+        "flux_projection": "psi_j - (psi_a + psi_b + psi_c)/3; no fitted scale or time shift",
+        "maximum_abs_common_flux_pu": 1.9047018939843952e-07,
+        "interpretation_limit": "Observed lossless three-limb 60 Hz 20 MVA 110/20 YNd11 only; not a general core-model mapping",
+        "reference_passed": true,
+        "saturation_exercised": false
+      }
+    },
+    {
+      "model": "polynomial",
+      "voltage_setpoint_pu": 0.8,
+      "time_step_s": 2.5e-05,
+      "samples": 2401,
+      "maximum_abs_common_flux_pu": 1.903942620969564e-07,
+      "phases": [
+        {
+          "phase": "A",
+          "raw_reference_max_abs_error_pu": 1.6703842697050886e-09,
+          "projected_reference_max_abs_error_pu": 7.325333612265283e-11,
+          "projected_reference_rms_error_pu": 5.123554572702407e-11,
+          "reference_peak_pu": 0.003538762086551777,
+          "reproduced": true
+        },
+        {
+          "phase": "B",
+          "raw_reference_max_abs_error_pu": 1.6691567529189544e-09,
+          "projected_reference_max_abs_error_pu": 7.325108835470884e-11,
+          "projected_reference_rms_error_pu": 5.1738528805296144e-11,
+          "reference_peak_pu": 0.0035385561572380897,
+          "reproduced": true
+        },
+        {
+          "phase": "C",
+          "raw_reference_max_abs_error_pu": 1.6696397688899245e-09,
+          "projected_reference_max_abs_error_pu": 7.325203508004585e-11,
+          "projected_reference_rms_error_pu": 5.241067506588633e-11,
+          "reference_peak_pu": 0.0035386429346286915,
+          "reproduced": true
+        }
+      ],
+      "updated_response_checker": {
+        "phases": [
+          {
+            "phase": "A",
+            "max_abs_error_pu": 7.325333612265283e-11,
+            "raw_reference_max_abs_error_pu": 1.6703842697050886e-09,
+            "raw_flux_peak_pu": 0.7998363440659416,
+            "allowed_error_pu": 4.538762086551777e-05,
+            "reference_peak_pu": 0.003538762086551777,
+            "flux_peak_pu": 0.7998365344602038,
+            "samples_below_knee": 2401,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.0002113806083785066,
+            "passed": true
+          },
+          {
+            "phase": "B",
+            "max_abs_error_pu": 7.325108835470884e-11,
+            "raw_reference_max_abs_error_pu": 1.6691567529189544e-09,
+            "raw_flux_peak_pu": 0.7998117924711293,
+            "allowed_error_pu": 4.5385561572380896e-05,
+            "reference_peak_pu": 0.0035385561572380897,
+            "flux_peak_pu": 0.7998119827634834,
+            "samples_below_knee": 2401,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.0002112768160108143,
+            "passed": true
+          },
+          {
+            "phase": "C",
+            "max_abs_error_pu": 7.325203508004585e-11,
+            "raw_reference_max_abs_error_pu": 1.6696397688899245e-09,
+            "raw_flux_peak_pu": 0.7998221390661733,
+            "allowed_error_pu": 4.538642934628691e-05,
+            "reference_peak_pu": 0.0035386429346286915,
+            "flux_peak_pu": 0.799822329397394,
+            "samples_below_knee": 2401,
+            "samples_above_knee": 0,
+            "nonlinear_enhancement_pu": 0.00021132055060885547,
+            "passed": true
+          }
+        ],
+        "reference": "Technical reference equations 134-146; gm=0; positive/negative-sequence flux projection",
+        "flux_projection": "psi_j - (psi_a + psi_b + psi_c)/3; no fitted scale or time shift",
+        "maximum_abs_common_flux_pu": 1.903942620969564e-07,
+        "interpretation_limit": "Observed lossless three-limb 60 Hz 20 MVA 110/20 YNd11 only; not a general core-model mapping",
+        "reference_passed": true,
+        "saturation_exercised": false
+      }
+    },
+    {
+      "model": "polynomial",
+      "voltage_setpoint_pu": 1.6,
+      "time_step_s": 5e-05,
+      "samples": 1202,
+      "maximum_abs_common_flux_pu": 0.0018090632583567985,
+      "phases": [
+        {
+          "phase": "A",
+          "raw_reference_max_abs_error_pu": 0.012060421355336803,
+          "projected_reference_max_abs_error_pu": 1.1219691842256907e-10,
+          "projected_reference_rms_error_pu": 8.82078084011962e-11,
+          "reference_peak_pu": 2.0149468994614215,
+          "reproduced": true
+        },
+        {
+          "phase": "B",
+          "raw_reference_max_abs_error_pu": 0.012017993265650784,
+          "projected_reference_max_abs_error_pu": 1.1219825069019862e-10,
+          "projected_reference_rms_error_pu": 8.927787055313293e-11,
+          "reference_peak_pu": 2.0079900785817495,
+          "reproduced": true
+        },
+        {
+          "phase": "C",
+          "raw_reference_max_abs_error_pu": 0.012019063732842783,
+          "projected_reference_max_abs_error_pu": 1.1219825069019862e-10,
+          "projected_reference_rms_error_pu": 8.98988087061092e-11,
+          "reference_peak_pu": 2.0081704927293096,
+          "reproduced": true
+        }
+      ],
+      "updated_response_checker": {
+        "phases": [
+          {
+            "phase": "A",
+            "max_abs_error_pu": 1.1219691842256907e-10,
+            "raw_reference_max_abs_error_pu": 0.012060421355336803,
+            "raw_flux_peak_pu": 1.5246685933400033,
+            "allowed_error_pu": 0.020159468994614214,
+            "reference_peak_pu": 2.0149468994614215,
+            "flux_peak_pu": 1.52647765659836,
+            "samples_below_knee": 585,
+            "samples_above_knee": 398,
+            "nonlinear_enhancement_pu": 2.008596635047908,
+            "passed": true
+          },
+          {
+            "phase": "B",
+            "max_abs_error_pu": 1.1219825069019862e-10,
+            "raw_reference_max_abs_error_pu": 0.012017993265650784,
+            "raw_flux_peak_pu": 1.5236314343802924,
+            "allowed_error_pu": 0.020089900785817495,
+            "reference_peak_pu": 2.0079900785817495,
+            "flux_peak_pu": 1.5254341334249433,
+            "samples_below_knee": 566,
+            "samples_above_knee": 400,
+            "nonlinear_enhancement_pu": 2.001644155304868,
+            "passed": true
+          },
+          {
+            "phase": "C",
+            "max_abs_error_pu": 1.1219825069019862e-10,
+            "raw_reference_max_abs_error_pu": 0.012019063732842783,
+            "raw_flux_peak_pu": 1.5236583359334166,
+            "allowed_error_pu": 0.020091704927293095,
+            "reference_peak_pu": 2.0081704927293096,
+            "flux_peak_pu": 1.5254611955481527,
+            "samples_below_knee": 551,
+            "samples_above_knee": 433,
+            "nonlinear_enhancement_pu": 2.0018244568719146,
+            "passed": true
+          }
+        ],
+        "reference": "Technical reference equations 134-146; gm=0; positive/negative-sequence flux projection",
+        "flux_projection": "psi_j - (psi_a + psi_b + psi_c)/3; no fitted scale or time shift",
+        "maximum_abs_common_flux_pu": 0.0018090632583567985,
+        "interpretation_limit": "Observed lossless three-limb 60 Hz 20 MVA 110/20 YNd11 only; not a general core-model mapping",
+        "reference_passed": true,
+        "saturation_exercised": true
+      }
+    },
+    {
+      "model": "polynomial",
+      "voltage_setpoint_pu": 1.6,
+      "time_step_s": 2.5e-05,
+      "samples": 2401,
+      "maximum_abs_common_flux_pu": 0.0018091763403401313,
+      "phases": [
+        {
+          "phase": "A",
+          "raw_reference_max_abs_error_pu": 0.012061175235195787,
+          "projected_reference_max_abs_error_pu": 1.1219691842256907e-10,
+          "projected_reference_rms_error_pu": 8.823925179421477e-11,
+          "reference_peak_pu": 2.0150687044231015,
+          "reproduced": true
+        },
+        {
+          "phase": "B",
+          "raw_reference_max_abs_error_pu": 0.012018684228267462,
+          "projected_reference_max_abs_error_pu": 1.1219825069019862e-10,
+          "projected_reference_rms_error_pu": 8.927894798411186e-11,
+          "reference_peak_pu": 2.0081051118378612,
+          "reproduced": true
+        },
+        {
+          "phase": "C",
+          "raw_reference_max_abs_error_pu": 0.01201846559196973,
+          "projected_reference_max_abs_error_pu": 1.1219825069019862e-10,
+          "projected_reference_rms_error_pu": 8.986803996157123e-11,
+          "reference_peak_pu": 2.008071625232815,
+          "reproduced": true
+        }
+      ],
+      "updated_response_checker": {
+        "phases": [
+          {
+            "phase": "A",
+            "max_abs_error_pu": 1.1219691842256907e-10,
+            "raw_reference_max_abs_error_pu": 0.012061175235195787,
+            "raw_flux_peak_pu": 1.524686751002998,
+            "allowed_error_pu": 0.020160687044231015,
+            "reference_peak_pu": 2.0150687044231015,
+            "flux_peak_pu": 1.526495927343338,
+            "samples_below_knee": 1166,
+            "samples_above_knee": 796,
+            "nonlinear_enhancement_pu": 2.008718364001884,
+            "passed": true
+          },
+          {
+            "phase": "B",
+            "max_abs_error_pu": 1.1219825069019862e-10,
+            "raw_reference_max_abs_error_pu": 0.012018684228267462,
+            "raw_flux_peak_pu": 1.523648585724998,
+            "allowed_error_pu": 0.02009105111837861,
+            "reference_peak_pu": 2.0081051118378612,
+            "flux_peak_pu": 1.5254513884140457,
+            "samples_below_knee": 1133,
+            "samples_above_knee": 797,
+            "nonlinear_enhancement_pu": 2.001759116778898,
+            "passed": true
+          },
+          {
+            "phase": "C",
+            "max_abs_error_pu": 1.1219825069019862e-10,
+            "raw_reference_max_abs_error_pu": 0.01201846559196973,
+            "raw_flux_peak_pu": 1.5236435955294876,
+            "allowed_error_pu": 0.02009071625232815,
+            "reference_peak_pu": 2.008071625232815,
+            "flux_peak_pu": 1.5254463654230892,
+            "samples_below_knee": 1101,
+            "samples_above_knee": 863,
+            "nonlinear_enhancement_pu": 2.0017256510698807,
+            "passed": true
+          }
+        ],
+        "reference": "Technical reference equations 134-146; gm=0; positive/negative-sequence flux projection",
+        "flux_projection": "psi_j - (psi_a + psi_b + psi_c)/3; no fitted scale or time shift",
+        "maximum_abs_common_flux_pu": 0.0018091763403401313,
+        "interpretation_limit": "Observed lossless three-limb 60 Hz 20 MVA 110/20 YNd11 only; not a general core-model mapping",
+        "reference_passed": true,
+        "saturation_exercised": true
+      }
+    }
+  ],
+  "limitations": [
+    "Original Lab JSON and its original pass/fail analysis remain unchanged.",
+    "Projection evaluated on recorded data; not a new simulation or independent time-trajectory solution.",
+    "Do not extend this channel interpretation to five-limb, YNyn, internal-delta or lossy configurations without validation.",
+    "No proof of full paper-model equivalence, inrush, remanence or hysteresis behavior."
+  ],
+  "source_filename": "FT-40_transformer_saturation_emt_lab_pc.json",
+  "source_sha256": "057582ef1f41fb3a4f72ad6678a75da81904ca5cf2e1f53139b8fd4a29e857b2",
+  "analysis_script_sha256": "b5b330167e13dbe543f109bd4fe887d38641b917d6e7a7cf695ac0110b931161",
+  "reference_script_sha256": "9edf6de22179e0b6d957fb158075d9a09c0a2e9e766cde88a0147ea6ec75c6fe"
+}

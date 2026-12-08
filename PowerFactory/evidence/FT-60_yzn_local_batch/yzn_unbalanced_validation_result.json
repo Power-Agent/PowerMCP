@@ -1,0 +1,406 @@
+{
+  "scope": "Sanitized results. Original reports and full before/after inventories are retained in the private work directory.",
+  "base_commit": "b2743e521c79e3d3d9e0b7ab8ee94375602bf50e",
+  "attempts": [
+    {
+      "success": false,
+      "electrical_passed": false,
+      "inventory_passed": true,
+      "calculation_count": 0,
+      "profile": "Yzn5_0.16_50_low",
+      "script_sha256": "41915aba3009823a8774acfc0bbece9e5e0b8517f0e6932fafa10ca617b09f23",
+      "reference_sha256": "670a5f31aa96bae50950c3a01dfc84b2dc4372da01a1eb2ea298e7d1ab9536bf",
+      "capture_scope": "PowerFactory Output Window warning and error categories",
+      "warnings_before": [
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+      ],
+      "errors_before": [],
+      "cleanup_errors": [],
+      "inventory_diff": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "failure": "Traceback (most recent call last):\n  File \"yzn_unbalanced_validation.py\", line 276, in main\n    run(app, report)\n    ~~~^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 211, in run\n    write(load, phtech=\"3PH PH-E\", i_sym=1)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 63, in write\n    native_call(obj.SetAttribute, field, expected)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 56, in native_call\n    status = method(*args)\nAttributeError: setting attribute 'phtech' of 'DataObject' object failed\n",
+      "warnings_after": [
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+      ],
+      "errors_after": [],
+      "inventory_before_object_count": 5271,
+      "inventory_before_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+      "inventory_after_object_count": 5271,
+      "inventory_after_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+      "context_restored": true,
+      "original_report_sha256": "f0172a22f11670c5802f0fe63d2f2d90016c59e1f5e93402ddb23f5441471579"
+    },
+    {
+      "success": false,
+      "electrical_passed": false,
+      "inventory_passed": true,
+      "calculation_count": 0,
+      "profile": "Yzn5_0.16_50_low",
+      "script_sha256": "bfebb4c35097b513984cae9c5ff308e65121da0b22bee60e0c40c5f5189b86f6",
+      "reference_sha256": "670a5f31aa96bae50950c3a01dfc84b2dc4372da01a1eb2ea298e7d1ab9536bf",
+      "capture_scope": "PowerFactory Output Window warning and error categories",
+      "warnings_before": [
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+      ],
+      "errors_before": [],
+      "cleanup_errors": [],
+      "inventory_diff": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "failure": "Traceback (most recent call last):\n  File \"yzn_unbalanced_validation.py\", line 279, in main\n    run(app, report)\n    ~~~^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 212, in run\n    write(load_type, phtech=\"3PH PH-E\", loddy=0., aP=0., bP=0., aQ=0., bQ=0., kpu=0., kqu=0.)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 63, in write\n    native_call(obj.SetAttribute, field, expected)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 56, in native_call\n    status = method(*args)\nTypeError: 'str' object is not a 'integer' object\n",
+      "warnings_after": [
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+      ],
+      "errors_after": [],
+      "inventory_before_object_count": 5271,
+      "inventory_before_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+      "inventory_after_object_count": 5271,
+      "inventory_after_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+      "context_restored": true,
+      "original_report_sha256": "e1f3fabe67389948e327d3aec79c114d79412b28632238e6ff9952a9884c702b"
+    },
+    {
+      "success": false,
+      "electrical_passed": false,
+      "inventory_passed": true,
+      "calculation_count": 0,
+      "profile": "Yzn5_0.16_50_low",
+      "script_sha256": "1607e0e6be0d3677e48579d9bc4e7ea4c780d094d2e27d7106e75183dd3bef68",
+      "reference_sha256": "670a5f31aa96bae50950c3a01dfc84b2dc4372da01a1eb2ea298e7d1ab9536bf",
+      "capture_scope": "PowerFactory Output Window warning and error categories",
+      "warnings_before": [
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+      ],
+      "errors_before": [],
+      "cleanup_errors": [],
+      "inventory_diff": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "failure": "Traceback (most recent call last):\n  File \"yzn_unbalanced_validation.py\", line 279, in main\n    run(app, report)\n    ~~~^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 212, in run\n    write(load_type, phtech=2, loddy=0., aP=0., bP=0., aQ=0., bQ=0., kpu=0., kqu=0.)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 63, in write\n    native_call(obj.SetAttribute, field, expected)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 56, in native_call\n    status = method(*args)\nTypeError: 'float' object is not a 'integer' object\n",
+      "warnings_after": [
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+      ],
+      "errors_after": [],
+      "inventory_before_object_count": 5271,
+      "inventory_before_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+      "inventory_after_object_count": 5271,
+      "inventory_after_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+      "context_restored": true,
+      "original_report_sha256": "dea4fbfe6b908d405535994a3fcbb23c6bbd8a6a03d483dabcd71a3210e4f816"
+    },
+    {
+      "success": false,
+      "electrical_passed": false,
+      "inventory_passed": true,
+      "calculation_count": 0,
+      "profile": "Yzn5_0.16_50_low",
+      "script_sha256": "21d864a405c8b8e7f326834fb42a4d7e67e8638911700b113abb0dad002dabce",
+      "reference_sha256": "670a5f31aa96bae50950c3a01dfc84b2dc4372da01a1eb2ea298e7d1ab9536bf",
+      "capture_scope": "PowerFactory Output Window warning and error categories",
+      "warnings_before": [
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+      ],
+      "errors_before": [],
+      "cleanup_errors": [],
+      "inventory_diff": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "failure": "Traceback (most recent call last):\n  File \"yzn_unbalanced_validation.py\", line 279, in main\n    run(app, report)\n    ~~~^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 215, in run\n    write(load, plinir_a=ref.P_MW, qlinir_a=ref.Q_MVAR,\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n          plinir_b=0., qlinir_b=0., plinir_c=0., qlinir_c=0.)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 63, in write\n    native_call(obj.SetAttribute, field, expected)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"yzn_unbalanced_validation.py\", line 56, in native_call\n    status = method(*args)\nAttributeError: setting attribute 'plinir_a' of 'DataObject' object failed\n",
+      "warnings_after": [
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+      ],
+      "errors_after": [],
+      "inventory_before_object_count": 5271,
+      "inventory_before_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+      "inventory_after_object_count": 5271,
+      "inventory_after_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+      "context_restored": true,
+      "original_report_sha256": "5d1609141b9c09ee690180243c0f9b2b89794e19fd5054d718eb09df099f4383"
+    },
+    {
+      "success": false,
+      "electrical_passed": false,
+      "inventory_passed": true,
+      "calculation_count": 1,
+      "profile": "Yzn5_0.16_50_low",
+      "script_sha256": "ace8f66d443051b8c8d1b03a675a22350ecfbe23fd6d9c5f8c7ad07cf291c631",
+      "reference_sha256": "670a5f31aa96bae50950c3a01dfc84b2dc4372da01a1eb2ea298e7d1ab9536bf",
+      "capture_scope": "PowerFactory Output Window warning and error categories",
+      "warnings_before": [
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+      ],
+      "errors_before": [],
+      "load_technology": "Technology",
+      "load_phase_cubicle": "a",
+      "checks": {
+        "hv_voltage_pu": [
+          {
+            "actual": [
+              1.000000813888964,
+              -2.117582368135751e-22
+            ],
+            "expected": [
+              1.0,
+              0.0
+            ],
+            "absolute_error": 8.138889640019187e-07,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          {
+            "actual": [
+              -0.4999984372422733,
+              -0.8660246989348425
+            ],
+            "expected": [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            "absolute_error": 1.7143583832843032e-06,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          {
+            "actual": [
+              -0.500002376646544,
+              0.8660246989348426
+            ],
+            "expected": [
+              -0.4999999999999998,
+              0.8660254037844387
+            ],
+            "absolute_error": 2.478963845921405e-06,
+            "tolerance": 1e-05,
+            "passed": true
+          }
+        ],
+        "lv_voltage_pu": [
+          {
+            "actual": [
+              -0.8639403890522024,
+              -0.4935123675764389
+            ],
+            "expected": [
+              -0.8644436866568785,
+              -0.4938014589200451
+            ],
+            "absolute_error": 0.0005804156130057192,
+            "tolerance": 1e-05,
+            "passed": false
+          },
+          {
+            "actual": [
+              -0.00020800266441355403,
+              0.9972306884531118
+            ],
+            "expected": [
+              -0.0007072513212442468,
+              0.9969482133710301
+            ],
+            "absolute_error": 0.0005736212978475452,
+            "tolerance": 1e-05,
+            "passed": false
+          },
+          {
+            "actual": [
+              0.8658215128461142,
+              -0.5027680911100196
+            ],
+            "expected": [
+              0.8653181524631938,
+              -0.50305178662897
+            ],
+            "absolute_error": 0.0005778017156138507,
+            "tolerance": 1e-05,
+            "passed": false
+          }
+        ],
+        "hv_current_into_transformer_ka": [
+          {
+            "actual": [
+              0.0006233329332885279,
+              0.00012457170760867155
+            ],
+            "expected": [
+              0.0006229692051806434,
+              0.0001244998419696727
+            ],
+            "absolute_error": 3.707597693034572e-07,
+            "tolerance": 3.176439993348986e-06,
+            "passed": true
+          },
+          {
+            "actual": [
+              -0.0006233327745164143,
+              -0.00012457198260855152
+            ],
+            "expected": [
+              -0.0006229692051806434,
+              -0.00012449984196967253
+            ],
+            "absolute_error": 3.706574344199058e-07,
+            "tolerance": 3.176439993348985e-06,
+            "passed": true
+          },
+          {
+            "actual": [
+              -1.5877209858730299e-10,
+              2.7499979672958725e-10
+            ],
+            "expected": [
+              -1.922962686383564e-19,
+              0.0
+            ],
+            "absolute_error": 3.1754285920182173e-10,
+            "tolerance": 1e-07,
+            "passed": true
+          }
+        ],
+        "lv_current_into_transformer_ka": [
+          {
+            "actual": [
+              0.05398220097317075,
+              0.010788234159950498
+            ],
+            "expected": [
+              0.05395071574618374,
+              0.01078200259128846
+            ],
+            "absolute_error": 3.209598053360043e-05,
+            "tolerance": 0.0002750877727837094,
+            "passed": true
+          },
+          {
+            "actual": [
+              3.3061114994013817e-12,
+              -1.5833163011925674e-08
+            ],
+            "expected": [
+              0.0,
+              0.0
+            ],
+            "absolute_error": 1.5833163357099064e-08,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          {
+            "actual": [
+              -1.3746764019705328e-08,
+              7.982517084197974e-09
+            ],
+            "expected": [
+              0.0,
+              0.0
+            ],
+            "absolute_error": 1.589635492850413e-08,
+            "tolerance": 1e-07,
+            "passed": true
+          }
+        ],
+        "lv_neutral_current_ka": [
+          {
+            "actual": 0.055049635466590904,
+            "expected": 0.05501755455674188,
+            "absolute_error": 3.2080909849026285e-05,
+            "tolerance": 0.0002750877727837094,
+            "passed": true
+          }
+        ],
+        "hv_zero_current_ka": [
+          {
+            "actual": 2.819582492123913e-17,
+            "expected": 0.0,
+            "absolute_error": 2.819582492123913e-17,
+            "tolerance": 1e-07,
+            "passed": true
+          }
+        ]
+      },
+      "cleanup_errors": [],
+      "inventory_diff": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "warnings_after": [
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+        "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+      ],
+      "errors_after": [],
+      "inventory_before_object_count": 5271,
+      "inventory_before_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+      "inventory_after_object_count": 5271,
+      "inventory_after_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+      "context_restored": true,
+      "original_report_sha256": "2dd16bba9f014e5c6073f1bd3dafd1a2f5558ffc732d3b990759694c744999e7"
+    }
+  ],
+  "offline_diagnostic": {
+    "scope": "Post-run inference from native voltage and current. Frozen reference and verdict are preserved.",
+    "inferred_lv_z0_pu": [
+      0.007664062834134704,
+      0.002533512022074015
+    ],
+    "full_type_z0_pu": [
+      0.007664062500000001,
+      0.0025335131665029397
+    ],
+    "frozen_lv_share_pu": [
+      0.0007664062500000002,
+      0.000253351316650294
+    ]
+  }
+}

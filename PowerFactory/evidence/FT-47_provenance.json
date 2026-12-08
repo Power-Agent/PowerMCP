@@ -1,0 +1,266 @@
+{
+  "classification": "Sanitized complete creation offloads and final aggregate readbacks from supplied ZIP; historical previews and immediate individual envelopes unavailable",
+  "supplied_zip_sha256": "735c93ff1fd138251783a630d514c2c11b7d137b5124112ad6d979a461cb3cee",
+  "selected_entries": [
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_40_HV110_50.txt",
+      "original_entry": "1796233758220-copilot-tool-output-071c41a545a148ab896675d67994436a.txt",
+      "supplied_sha256": "fc8b4d5314af00a407f68f30f7f9bbf30a3c2e78e6b86b054caa731b3f51bc76",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_40_HV345_50.txt",
+      "original_entry": "1796233804636-copilot-tool-output-5c5505f50d4d48cfa67ace2c297fb911.txt",
+      "supplied_sha256": "2cd5ef63b3ac87ee3f0d35a68a78f47532c3b1ed350101249565211431195534",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_40_HV110_60.txt",
+      "original_entry": "1796233816718-copilot-tool-output-4222f3f41ac341c6a252b38a47d8efbf.txt",
+      "supplied_sha256": "ecfa787994fc5abc78c0680ead1c0000d4facbd4578f7a36f1a235be837d1e1f",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_40_HV345_60.txt",
+      "original_entry": "1796233827312-copilot-tool-output-6ef38ac94a9d4884a73a44842f169041.txt",
+      "supplied_sha256": "710319e34f041a5e8dd61b5cd6cdd38661b6f8d452f6153e91046bfd7d55c633",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_200_HV110_50.txt",
+      "original_entry": "1796233839713-copilot-tool-output-8f36c7de659d47368003cd0cea71cdc6.txt",
+      "supplied_sha256": "84afc7550ed93a61ea7193b946caf4a63d5604cc6bec6c4e8144102d3085cc01",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_200_HV345_50.txt",
+      "original_entry": "1796233850762-copilot-tool-output-8e6168abebcb4a56a559d357addb3f63.txt",
+      "supplied_sha256": "085942cb0d400f39546cdd47c64d67be24ce7d8fc275580bdd77c797595c4476",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_200_HV110_60.txt",
+      "original_entry": "1796233861856-copilot-tool-output-5decf798d22d4e5dbce75a46d2dfdcdf.txt",
+      "supplied_sha256": "b692a59e891444ce63ef4a781f0cab59d2ddd2b27484744e3488986f0f0cab2c",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_200_HV345_60.txt",
+      "original_entry": "1796233872759-copilot-tool-output-f594a1ea3b704f14a86107e6617c26ab.txt",
+      "supplied_sha256": "421393e5ca90120bef192424ebe5b145359965c9b646e9911ca9516f2e58c8ca",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_800_HV110_50.txt",
+      "original_entry": "1796233883880-copilot-tool-output-271985cf638b4b279fce32022e8a1ee3.txt",
+      "supplied_sha256": "c330fd60536566aaa4d124fcf935e2c6b1bdf7769a698ba52876a97b1cd2b82a",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_800_HV345_50.txt",
+      "original_entry": "1796233896125-copilot-tool-output-f13f4d4de77c4263be283c2f07176079.txt",
+      "supplied_sha256": "7f723d4a0f1b58f3db36e0d409e0cab019da3f00537f8a74f8990279667bced0",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_800_HV110_60.txt",
+      "original_entry": "1796233906639-copilot-tool-output-64b9861e63d44696a84d14bea9729be7.txt",
+      "supplied_sha256": "a8b4a7102c7d354440af16bd58aa5d8aa8223e652517ddd628a6d0b2c90f3424",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_800_HV345_60.txt",
+      "original_entry": "1796233917373-copilot-tool-output-50a423ac2e0e40d5afc20f9986e23fd7.txt",
+      "supplied_sha256": "f3a2f6a96179660612c3b179839825b69dc65dc892c4ea016a059dfc785d5d3b",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_1200_HV110_50.txt",
+      "original_entry": "1796233928613-copilot-tool-output-4eadf0df1da54ece815ed37e9310c891.txt",
+      "supplied_sha256": "dacc5f913afcb462bdab8a8cb46fe0f46bdee7a62d4194b6801f7d642ce39b54",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_1200_HV345_50.txt",
+      "original_entry": "1796233945499-copilot-tool-output-60b5f9dc0b544dd0a5a419d99529914f.txt",
+      "supplied_sha256": "f68949f9a9a22e6c0ec558e276e954025313a089404d36ef2592ee062a271299",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_1200_HV110_60.txt",
+      "original_entry": "1796233957381-copilot-tool-output-eba05a61111e44f0b7f86e7308242c84.txt",
+      "supplied_sha256": "92ca62d8e44a1e842912c56d418911563cd4ad45e49f067aae7d15012d66ac90",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/creation_MCP_Block_1200_HV345_60.txt",
+      "original_entry": "1796233967898-copilot-tool-output-e338fa7cc85841e7ba71fc4ff9688e3b.txt",
+      "supplied_sha256": "f84fe57f7e48b83fa01df7efe13e397ed1ca02deab683d7556d2b4052fbabc0f",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/final_buses.txt",
+      "original_entry": "1796233982637-copilot-tool-output-a7bf4cd3fb1648c58ade91cb11e92a13.txt",
+      "supplied_sha256": "a98e22603a9efde3c1ed5e8bb9b9cfd91883301a18f91cc828ec8bd367700915",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/final_transformers.txt",
+      "original_entry": "1796233985842-copilot-tool-output-161d4fa578b44aa3b197538a58b6f010.txt",
+      "supplied_sha256": "6d880f5fe14b30d2d0e5bc9e4da90d01413451388fca5c966504c0dd711b9f21",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/final_types.txt",
+      "original_entry": "1796233987974-copilot-tool-output-12cbc2969b80408d9d40ffe8de4d3dcc.txt",
+      "supplied_sha256": "dcc37aa86d78d7cb71f66f8ef12945e10d92893b7267242187494d969fd3031f",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/grid_frequencies.txt",
+      "original_entry": "1796233293543-copilot-tool-output-7cd4270457a14e95bb39036cd22c2bd9.txt",
+      "supplied_sha256": "87c4c1d3e6ecf863e08b607ee2cc380fecc0ed146a2e9f991bb3c4e664c9cf45",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/subsequent_source_20MVA.txt",
+      "original_entry": "1796234308179-copilot-tool-output-99103b422e104113900928bca6be7874.txt",
+      "supplied_sha256": "39b4e5af723bd60622e679338bed94b310a2eddf2824dbcf0a2153b3202c094b",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/subsequent_source_1400MVA.txt",
+      "original_entry": "1796234309322-copilot-tool-output-68f9a1da09ae4a60956b805945fd63f3.txt",
+      "supplied_sha256": "9564f7882817289db194b4a71ad91a2ce5b44cc66edb398d9f4e49636303f387",
+      "record_count": 2
+    },
+    {
+      "archived_path": "FT-47_raw/subsequent_active_project.txt",
+      "original_entry": "subsequent_active_project_response.json",
+      "supplied_sha256": "a659e6a34f6a2fc7053c07fb68843112ddfe63ab0c8422b05fc859ec09cb519a",
+      "record_count": 1
+    },
+    {
+      "archived_path": "FT-47_raw/subsequent_active_study_case.txt",
+      "original_entry": "subsequent_active_study_case_response.json",
+      "supplied_sha256": "5768acd18f8d68fea5c035a65657ea266832cf6d660d91ff443a17321f23eb2b",
+      "record_count": 1
+    },
+    {
+      "archived_path": "FT-47_raw/export_capture_notes.txt",
+      "original_entry": "CAPTURE_NOTES.txt",
+      "supplied_sha256": "2d12e0e0a09c47f06d233742a40bdcfb529ea290a641553112c0ea70be784064"
+    }
+  ],
+  "archived_hash_basis": "UTF-8 bytes with CRLF normalized to LF only",
+  "archived_files": [
+    {
+      "path": "FT-47_raw/creation_MCP_Block_40_HV110_50.txt",
+      "archived_sha256": "7d2300f4d93f381ae0a19050af9f4a1286816c52f07e050e8e878831d57fc736"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_40_HV345_50.txt",
+      "archived_sha256": "b743f554053b165278f3763f2dbb6771992f88568e43e2fd2b8840f4be394e23"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_40_HV110_60.txt",
+      "archived_sha256": "2a8163024d632f79e492e22f9ce01405e82c972bf709353045b67d1121a33981"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_40_HV345_60.txt",
+      "archived_sha256": "23044bfedf0e1076096577e1f1a9e7c32b61379446937034e2379d72daaab77c"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_200_HV110_50.txt",
+      "archived_sha256": "5abea978aeeb7763d639a3ee8ed7e4b1a172df8dcb022561bc2f75e38527971e"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_200_HV345_50.txt",
+      "archived_sha256": "3125a0eae8ecb7b880df6333fdf612c500e5b27353b0a7815576406a3d3e29ea"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_200_HV110_60.txt",
+      "archived_sha256": "a5a2a397f8b11264ed7984d90b54508d8e578ce5fe1a70f232f391ad55d8ee08"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_200_HV345_60.txt",
+      "archived_sha256": "fb7b96e8428163e6c3d314b8bc5d3ef4540fec6803be6ef8dee32194bde618ae"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_800_HV110_50.txt",
+      "archived_sha256": "48456996e062f7421f485ce802fc2fdb597e52b8d77201c5482fca13a9b88600"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_800_HV345_50.txt",
+      "archived_sha256": "b4974675ec7e7e079596739a77090ed37475315b09fe339ce03de5d2ac2621c4"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_800_HV110_60.txt",
+      "archived_sha256": "77ce456a8936e55b1b9ab1b0d73b84ed198d17f8673f78eae06f6608d029258c"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_800_HV345_60.txt",
+      "archived_sha256": "c72f6f0edf2ab0abda521401b2ae1d680699cfebb1e9275326dd36a121cb873f"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_1200_HV110_50.txt",
+      "archived_sha256": "4e39ac0746e0830a3ab52214d377095b51eb3b10924ba4c96a8b8e6e44247b55"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_1200_HV345_50.txt",
+      "archived_sha256": "8b67ccbf00800e4cc328e1426747417a359885a6710f6464424010a6582a1809"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_1200_HV110_60.txt",
+      "archived_sha256": "acf43516da58ded2c5420b56c3645a5d55597146257159a5211e92d0c080f3e7"
+    },
+    {
+      "path": "FT-47_raw/creation_MCP_Block_1200_HV345_60.txt",
+      "archived_sha256": "e7428740b1376745479a988af797bf1e26158ea5106dfbad3e94b7974547dc0a"
+    },
+    {
+      "path": "FT-47_raw/final_buses.txt",
+      "archived_sha256": "02a80dc6811cd3fe3688265e885ae383b80230a1d5e773c713d7af7b9ff273f4"
+    },
+    {
+      "path": "FT-47_raw/final_transformers.txt",
+      "archived_sha256": "4e9a2e6314c1f04b0eea359e9eddf76d2aa0605afd015d02437c09faafa42843"
+    },
+    {
+      "path": "FT-47_raw/final_types.txt",
+      "archived_sha256": "adcf954bbfedc02778c4ca58cdf2144b4e511b49e85c7d7756055743fd73bba0"
+    },
+    {
+      "path": "FT-47_raw/grid_frequencies.txt",
+      "archived_sha256": "f6ef8cae9522a193643f51de7cc32181840ad8da9ebc6365994d296bc1696f0a"
+    },
+    {
+      "path": "FT-47_raw/subsequent_source_20MVA.txt",
+      "archived_sha256": "217c252874720af3ef60f4ef5133afd14807b6acfe9614bdb5f226fb3179a267"
+    },
+    {
+      "path": "FT-47_raw/subsequent_source_1400MVA.txt",
+      "archived_sha256": "9c647d4a90ad187610db810ef67ba07fa8efdd681c89e925a95a1cc8a71e1648"
+    },
+    {
+      "path": "FT-47_raw/subsequent_active_project.txt",
+      "archived_sha256": "1808c7f4ab9e5573bb307c9fcb49b17271fd3b428a74ac850ba8cf2c0340318b"
+    },
+    {
+      "path": "FT-47_raw/subsequent_active_study_case.txt",
+      "archived_sha256": "38b855c81008e41813c4953eec54e24587b82abe0cda240af3b51d85d7bf63ad"
+    },
+    {
+      "path": "FT-47_raw/export_capture_notes.txt",
+      "archived_sha256": "1fef4db50e1e581985d39f3994e23dbf9d14a189847e2df48ed42be61bad7ba1"
+    },
+    {
+      "path": "FT-47_block_creator_readback_lab_pc.json",
+      "archived_sha256": "ca6e338cce165af29cdc08d06af67e6a3bb252d43cefc0608f48a515f81ecdc0"
+    },
+    {
+      "path": "FT-47_block_creator_readback_lab_pc.txt",
+      "archived_sha256": "a3058954eb1d8713be6c34431186284204a8c1137ca5232c3f346cb52b452522"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+import json
+from pathlib import Path
+import powerfactory
+
+work = Path(__file__).resolve().parent
+repo = Path("<checkout>")
+app = powerfactory.GetApplication()
+project = app.GetActiveProject()
+assert project.GetFullName() == r"\<user>.IntUser\test.IntPrj"
+base = json.loads((repo / "PowerFactory/evidence/FT-60_local/results/baseline.json").read_bytes())["before"]
+actual = {o.GetFullName().replace(r"\<user>.IntUser", r"\<user>.IntUser"): o
+          for o in project.GetContents("*", 1)}
+expected = {row["path"]: row for row in base["objects"]}
+def value(obj):
+    if hasattr(obj, "GetFullName"):
+        return obj.GetFullName().replace(r"\<user>.IntUser", r"\<user>.IntUser")
+    if isinstance(obj, dict) and "object_reference" in obj:
+        return obj["object_reference"]["path"]
+    if isinstance(obj, (tuple, list)):
+        return [value(v) for v in obj]
+    return obj
+
+changed = []
+read_errors = []
+for path in sorted(actual.keys() & expected.keys()):
+    for field, info in expected[path]["attributes"].items():
+        if not info["available"]:
+            continue
+        try:
+            a = value(actual[path].GetAttribute(field))
+            b = value(info["value"])
+            if a != b:
+                changed.append(dict(path=path, attribute=field, expected=b, actual=a))
+        except Exception as exc:
+            read_errors.append(dict(path=path, attribute=field, message=str(exc)))
+
+report = dict(scope="Getter-only comparison against archived FT-60 baseline, not a reconstruction of the pre-creation snapshot",
+              calculations=0, matched_object_count=len(actual.keys() & expected.keys()),
+              added=sorted(actual.keys()-expected.keys()), removed=sorted(expected.keys()-actual.keys()),
+              changed=changed, read_errors=read_errors)
+with (work / "yzn_creator_inventory_readback.json").open("x", encoding="utf-8") as f:
+    json.dump(report, f, indent=2, default=str)
+app.PrintPlain("FT60 creator inventory comparison completed")

@@ -1,0 +1,1316 @@
+{
+  "classification": "Temporary type mapping/readback evidence only; no calculations or electrical-response validation",
+  "defaults_changed": false,
+  "creator_support_changed": false,
+  "archived_files": [
+    {
+      "path": "FT-58_initial_mapping_lab_pc.json",
+      "supplied_sha256": "244f77af3229e76cad9a4368c6aa31bdec7247b0aa4d9be5dbb3680d36ad5e24",
+      "archived_sha256": "3a56abe2241f687d86871550f062e80bd921fb3d60060b26ee6d936485b2b38e",
+      "supplied_name": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495.json",
+      "source_kind": "complete supplied final JSON",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/README.txt",
+      "supplied_sha256": "3ccc696b018d3f375e7a64a1caadd6762a0bf07232eeae129c96200803e0a1b0",
+      "archived_sha256": "b8522f85ef2bb30725a32fb32bdbef0e5703e1ee85f805a509fd555c4a99e22d",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "README.txt",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/audit_block_boundaries.py",
+      "supplied_sha256": "dcde169ac30a806b8d2c8076c95b0e82f73a60e172cd962c6d9c79ddc622846b",
+      "archived_sha256": "dcde169ac30a806b8d2c8076c95b0e82f73a60e172cd962c6d9c79ddc622846b",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "audit_block_boundaries.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/audit_source_characteristics.py",
+      "supplied_sha256": "9ce139ecc7dd534892c617267bd814ef238b8c88ce66de5bfe515bcdb5763e10",
+      "archived_sha256": "9ce139ecc7dd534892c617267bd814ef238b8c88ce66de5bfe515bcdb5763e10",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "audit_source_characteristics.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/characteristics.py",
+      "supplied_sha256": "d42e00a42bc3f3d4c966609c06d1e17d08e21d7e3f1323a5b85770c157b97520",
+      "archived_sha256": "d42e00a42bc3f3d4c966609c06d1e17d08e21d7e3f1323a5b85770c157b97520",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "characteristics.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/lab_remaining_mapping_check.py",
+      "supplied_sha256": "57824c155237fab2d15309fb03644b231d089daece2fa930e10859779ad7b6ec",
+      "archived_sha256": "57824c155237fab2d15309fb03644b231d089daece2fa930e10859779ad7b6ec",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "lab_remaining_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/mapping_plan.json",
+      "supplied_sha256": "ce2fb70570fa8b75d803556600035709961c89b0127ab158124ef140400f5d61",
+      "archived_sha256": "62302272bc266472f07a26f7c5c97d7a2c13d9de9e5fe85a682c3efa986607de",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "mapping_plan.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/prepare_evidence.py",
+      "supplied_sha256": "089ad1f322588fddeee72a2e623281df2aa426bb82ba5ca3bf68e468ac0d773e",
+      "archived_sha256": "089ad1f322588fddeee72a2e623281df2aa426bb82ba5ca3bf68e468ac0d773e",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "prepare_evidence.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/prepare_fault_endpoint.py",
+      "supplied_sha256": "ec784c8963f2e2aa83b48e45e4314ebcb9addb54d4e7427e082cd321f2cc8e86",
+      "archived_sha256": "ec784c8963f2e2aa83b48e45e4314ebcb9addb54d4e7427e082cd321f2cc8e86",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "prepare_fault_endpoint.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/references/lab_transformer_emt_lossy_saturation_check.py",
+      "supplied_sha256": "3629ed765b9caba1acac43fd20db00c60e5cab721a0f216f02135dca263e8ef4",
+      "archived_sha256": "3629ed765b9caba1acac43fd20db00c60e5cab721a0f216f02135dca263e8ef4",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "references/lab_transformer_emt_lossy_saturation_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/references/test_lab_transformer_emt_lossy_saturation_check.py",
+      "supplied_sha256": "000078f3d4705394a24844aec3e1438bba129f8064f6d9002918335a6efc9d7c",
+      "archived_sha256": "000078f3d4705394a24844aec3e1438bba129f8064f6d9002918335a6efc9d7c",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "references/test_lab_transformer_emt_lossy_saturation_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/remaining_work_status.patch",
+      "supplied_sha256": "b769829c633a93b679cdb49155a529816c86178a8bc667fdffe8022033201c3b",
+      "archived_sha256": "b769829c633a93b679cdb49155a529816c86178a8bc667fdffe8022033201c3b",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "remaining_work_status.patch",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/LAB_STEPS.txt",
+      "supplied_sha256": "295f8381a93c70e571cea8ae0124acf41f81042ec75cdbaa5d3ada5cc4b5fba7",
+      "archived_sha256": "9cd07a33280d0c23668b2a56fc7a564d7110ad3c41ff07dac19f2d9b1208209a",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/LAB_STEPS.txt",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+      "supplied_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+      "archived_sha256": "c652289240b958eccf3ff1f667d4ae43083648fcbedd47e36ac41bfb75d76754",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+      "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/evemtbench_author_generate_trafo_lib.py.txt",
+      "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/evemtbench_author_generate_trafo_lib.py.txt",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/fault_bundle_manifest.json",
+      "supplied_sha256": "f77a048634dae14d492cde62b6a29709f0fe9778f4bf28c8e376e813bb86af56",
+      "archived_sha256": "80d06a56c09925eff1a6df91fc1d526fd02f764ddfaa945ab147332651a41aa5",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/fault_bundle_manifest.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_linear_transformer_plan.py",
+      "supplied_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "archived_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_linear_transformer_plan.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_lossy_config.json",
+      "supplied_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+      "archived_sha256": "6d4168fb9e6e8ffc0196cb9087375798de2f6d6f1f6e4110e7dea2467593b9f8",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_lossy_config.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_lossy_fault_plan.py",
+      "supplied_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+      "archived_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_lossy_fault_plan.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_lossy_fault_reference.py",
+      "supplied_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+      "archived_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_lossy_fault_reference.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_lossy_fault_response_check.py",
+      "supplied_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+      "archived_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_lossy_fault_response_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_lossy_linear_accurate_batch.py",
+      "supplied_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+      "archived_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_lossy_linear_accurate_batch.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_lossy_linear_plan.py",
+      "supplied_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "archived_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_lossy_linear_plan.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_lossy_linear_reference.py",
+      "supplied_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "archived_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_lossy_linear_reference.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_lossy_linear_response_check.py",
+      "supplied_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "archived_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_lossy_linear_response_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_table10_linear_block_check.py",
+      "supplied_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "archived_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_table10_linear_block_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_transformer_earth_fault_reference_check.py",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_transformer_earth_fault_reference_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_transformer_zero_sequence_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_ynyn_internal_delta_mapping_check.py",
+      "supplied_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_ynyn_internal_delta_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lab_ynyn_physical_delta_check.py",
+      "supplied_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "archived_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lab_ynyn_physical_delta_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lossy_accuracy_core_changes.patch",
+      "supplied_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "archived_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lossy_accuracy_core_changes.patch",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lossy_fault_validation_plan.json",
+      "supplied_sha256": "22e5c54bb313c09c095688b4f9a2f4635c007970672cfa5ebcf4596042177c50",
+      "archived_sha256": "6dd27194e5cb59ad18f0b8246c305971efa171b7c102c2545dbac6db4c1e651a",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lossy_fault_validation_plan.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/lossy_linear_validation_plan.json",
+      "supplied_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "archived_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/lossy_linear_validation_plan.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/original_lab_lossy_linear_response_check.py.txt",
+      "supplied_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "archived_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/original_lab_lossy_linear_response_check.py.txt",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/test_lab_lossy_fault_response_check.py",
+      "supplied_sha256": "f060325ead6f7cee5705b176cbb26297107cb6bc3101d11c008be870daa60d60",
+      "archived_sha256": "f060325ead6f7cee5705b176cbb26297107cb6bc3101d11c008be870daa60d60",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/test_lab_lossy_fault_response_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/test_lab_lossy_linear_response_check.py",
+      "supplied_sha256": "45275a56d9ac614131a7171eb12fae7d2712c93be35e9034aae99c9678422c9c",
+      "archived_sha256": "8eba54ad8875825778eb6defb5406029d1106f7dfd7248b81d2b62e7164968d9",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/test_lab_lossy_linear_response_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/seed/test_lab_table10_linear_block_check.py",
+      "supplied_sha256": "c0b687eb9aec90c30e796be4a6a195bf132eb6258714219924732b59291630f8",
+      "archived_sha256": "e7afd92c7b90665271199964c173de94dbc3ea507be71308979c4e0789e98d55",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "seed/test_lab_table10_linear_block_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/test_remaining_work.py",
+      "supplied_sha256": "c6841288ab06bb64a2f891f9d4205ad317b32c5b827df25b600042e98870221e",
+      "archived_sha256": "990d95464326bd28a5a4c8b7555d6191244edd8c4971838cdf537b2ac89c25e3",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "test_remaining_work.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/work_matrix.json",
+      "supplied_sha256": "27666c9e947b7342beaca164a1ca0100093fd67e2b303665721fd9b72b276294",
+      "archived_sha256": "9293a6ab32f23bb6ed606ba395df7a76556ce104112e847f2f4b3156199240c3",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "work_matrix.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "scripts/FT-58/initial/manifest.json",
+      "supplied_sha256": "4f5263a1b4236503522db291a34cbd7a803955d55b130a7d037aa625a961491d",
+      "archived_sha256": "f100f7c105dd28e7fa61c3acd063725cb59ae8b9ac6d53185b57c272a427182c",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "original_entry": "manifest.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "initial"
+    },
+    {
+      "path": "FT-58_initial_mapping_console_lab_pc.txt",
+      "supplied_sha256": "9057ba10202c4435bd724175795484e9ca0d3374c62a2cd65f57bbd5cf8878bb",
+      "archived_sha256": "dc37f1c0692914e232153ee0ec645dbc1537ea006b8dbe5d3983759bceec14a8",
+      "supplied_name": "log.txt",
+      "source_kind": "supplied console export",
+      "attempt": "initial"
+    },
+    {
+      "path": "FT-58_sequenced_mapping_lab_pc.json",
+      "supplied_sha256": "4005143f152c404d4a9ca13021f2ec51b790619dc69bdf157e346ecbbb3595d5",
+      "archived_sha256": "b26e5bd3addd29c6539f8d739fa482cae695daa0bee93bab9b346acdab3a8f40",
+      "supplied_name": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36.json",
+      "source_kind": "complete supplied final JSON",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/LAB_STEPS.txt",
+      "supplied_sha256": "34f82d1dc0ef4c6a4d81d0993b52c2d34099777529fd06845aa569e7ace0e89b",
+      "archived_sha256": "ce6c5646457ea364833766aa2c7861f2748ea7e892fceb12274d50fdebbf4f8c",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "LAB_STEPS.txt",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/characteristics.py",
+      "supplied_sha256": "d42e00a42bc3f3d4c966609c06d1e17d08e21d7e3f1323a5b85770c157b97520",
+      "archived_sha256": "d42e00a42bc3f3d4c966609c06d1e17d08e21d7e3f1323a5b85770c157b97520",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "characteristics.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/lab_mapping_sequenced.py",
+      "supplied_sha256": "5d0728e539d5748e59ca28e9465ee176fbdb507e0627ba6871761f59e0ca9070",
+      "archived_sha256": "5d0728e539d5748e59ca28e9465ee176fbdb507e0627ba6871761f59e0ca9070",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "lab_mapping_sequenced.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/mapping_plan.json",
+      "supplied_sha256": "ce2fb70570fa8b75d803556600035709961c89b0127ab158124ef140400f5d61",
+      "archived_sha256": "62302272bc266472f07a26f7c5c97d7a2c13d9de9e5fe85a682c3efa986607de",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "mapping_plan.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/previous_lab_remaining_mapping_check.py.txt",
+      "supplied_sha256": "57824c155237fab2d15309fb03644b231d089daece2fa930e10859779ad7b6ec",
+      "archived_sha256": "57824c155237fab2d15309fb03644b231d089daece2fa930e10859779ad7b6ec",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "previous_lab_remaining_mapping_check.py.txt",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/previous_mapping_console.txt",
+      "supplied_sha256": "9057ba10202c4435bd724175795484e9ca0d3374c62a2cd65f57bbd5cf8878bb",
+      "archived_sha256": "dc37f1c0692914e232153ee0ec645dbc1537ea006b8dbe5d3983759bceec14a8",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "previous_mapping_console.txt",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/previous_mapping_result.json",
+      "supplied_sha256": "244f77af3229e76cad9a4368c6aa31bdec7247b0aa4d9be5dbb3680d36ad5e24",
+      "archived_sha256": "3a56abe2241f687d86871550f062e80bd921fb3d60060b26ee6d936485b2b38e",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "previous_mapping_result.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/LAB_STEPS.txt",
+      "supplied_sha256": "295f8381a93c70e571cea8ae0124acf41f81042ec75cdbaa5d3ada5cc4b5fba7",
+      "archived_sha256": "9cd07a33280d0c23668b2a56fc7a564d7110ad3c41ff07dac19f2d9b1208209a",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/LAB_STEPS.txt",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+      "supplied_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+      "archived_sha256": "c652289240b958eccf3ff1f667d4ae43083648fcbedd47e36ac41bfb75d76754",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+      "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/evemtbench_author_generate_trafo_lib.py.txt",
+      "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/evemtbench_author_generate_trafo_lib.py.txt",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/fault_bundle_manifest.json",
+      "supplied_sha256": "f77a048634dae14d492cde62b6a29709f0fe9778f4bf28c8e376e813bb86af56",
+      "archived_sha256": "80d06a56c09925eff1a6df91fc1d526fd02f764ddfaa945ab147332651a41aa5",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/fault_bundle_manifest.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_linear_transformer_plan.py",
+      "supplied_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "archived_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_linear_transformer_plan.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_lossy_config.json",
+      "supplied_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+      "archived_sha256": "6d4168fb9e6e8ffc0196cb9087375798de2f6d6f1f6e4110e7dea2467593b9f8",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_lossy_config.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_lossy_fault_plan.py",
+      "supplied_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+      "archived_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_lossy_fault_plan.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_lossy_fault_reference.py",
+      "supplied_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+      "archived_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_lossy_fault_reference.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_lossy_fault_response_check.py",
+      "supplied_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+      "archived_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_lossy_fault_response_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_lossy_linear_accurate_batch.py",
+      "supplied_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+      "archived_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_lossy_linear_accurate_batch.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_lossy_linear_plan.py",
+      "supplied_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "archived_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_lossy_linear_plan.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_lossy_linear_reference.py",
+      "supplied_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "archived_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_lossy_linear_reference.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_lossy_linear_response_check.py",
+      "supplied_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "archived_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_lossy_linear_response_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_table10_linear_block_check.py",
+      "supplied_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "archived_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_table10_linear_block_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_transformer_earth_fault_reference_check.py",
+      "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_transformer_earth_fault_reference_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_transformer_zero_sequence_mapping_check.py",
+      "supplied_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_transformer_zero_sequence_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_ynyn_internal_delta_mapping_check.py",
+      "supplied_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_ynyn_internal_delta_mapping_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lab_ynyn_physical_delta_check.py",
+      "supplied_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "archived_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lab_ynyn_physical_delta_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lossy_accuracy_core_changes.patch",
+      "supplied_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "archived_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lossy_accuracy_core_changes.patch",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lossy_fault_validation_plan.json",
+      "supplied_sha256": "22e5c54bb313c09c095688b4f9a2f4635c007970672cfa5ebcf4596042177c50",
+      "archived_sha256": "6dd27194e5cb59ad18f0b8246c305971efa171b7c102c2545dbac6db4c1e651a",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lossy_fault_validation_plan.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/lossy_linear_validation_plan.json",
+      "supplied_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "archived_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/lossy_linear_validation_plan.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/original_lab_lossy_linear_response_check.py.txt",
+      "supplied_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "archived_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/original_lab_lossy_linear_response_check.py.txt",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/test_lab_lossy_fault_response_check.py",
+      "supplied_sha256": "f060325ead6f7cee5705b176cbb26297107cb6bc3101d11c008be870daa60d60",
+      "archived_sha256": "f060325ead6f7cee5705b176cbb26297107cb6bc3101d11c008be870daa60d60",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/test_lab_lossy_fault_response_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/test_lab_lossy_linear_response_check.py",
+      "supplied_sha256": "45275a56d9ac614131a7171eb12fae7d2712c93be35e9034aae99c9678422c9c",
+      "archived_sha256": "8eba54ad8875825778eb6defb5406029d1106f7dfd7248b81d2b62e7164968d9",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/test_lab_lossy_linear_response_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/seed/test_lab_table10_linear_block_check.py",
+      "supplied_sha256": "c0b687eb9aec90c30e796be4a6a195bf132eb6258714219924732b59291630f8",
+      "archived_sha256": "e7afd92c7b90665271199964c173de94dbc3ea507be71308979c4e0789e98d55",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "seed/test_lab_table10_linear_block_check.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/test_lab_mapping_sequenced.py",
+      "supplied_sha256": "0591f565ea74cfed45a2c0ed9db0a921a7f5dc55e119772c23b847cb1e448cd3",
+      "archived_sha256": "0591f565ea74cfed45a2c0ed9db0a921a7f5dc55e119772c23b847cb1e448cd3",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "test_lab_mapping_sequenced.py",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "scripts/FT-58/sequenced/manifest.json",
+      "supplied_sha256": "88db1da8683d8a4be806928a863f7ca98f64f29674362f4f2bd297df1cbdc060",
+      "archived_sha256": "88db1da8683d8a4be806928a863f7ca98f64f29674362f4f2bd297df1cbdc060",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "original_entry": "manifest.json",
+      "source_kind": "complete supplied runtime ZIP text entry",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "FT-58_sequenced_console_pasted_lab_pc.txt",
+      "supplied_sha256": "3991f8246274ec158012db235a955c3daac6ce991cdaf0453cfa99880a6264c0",
+      "archived_sha256": "9c12817bb0733396835230926388a31120324f37e8c3a879a8e12a854758d711",
+      "supplied_name": "Pasted text.txt",
+      "source_kind": "supplied pasted progress/paths/summary excerpt; not a full native console export",
+      "attempt": "sequenced"
+    },
+    {
+      "path": "FT-58_initial_console_partial_pasted_lab_pc.txt",
+      "supplied_sha256": "9d5cc4c2a4450178e5182b913c4cc7eabc6cafdc2bf7cb3304ae2dfa43486d8a",
+      "archived_sha256": "fa804b461d8c317151be432fd8799d687769d67fc9d2b8232c5df575b899607e",
+      "supplied_name": "Pasted text.txt",
+      "source_kind": "earlier partial initial console excerpt ending mid-error; not the complete 324-error log",
+      "attempt": "initial_partial"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": "initial",
+      "result_path": "FT-58_initial_mapping_lab_pc.json",
+      "console_path": "FT-58_initial_mapping_console_lab_pc.txt",
+      "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
+      "supplied_zip_sha256": "6337950cd2ef1e1bed3ac59737011e2490db70724b4e2a247b3f071a2f983944",
+      "prepared_bundle_sha256": "a52649800a478513bb01c2882fe658107cfb1a9c036b4c4d9518abf1d1dc7c02",
+      "entry_count": 40,
+      "all_entries_archived": true,
+      "runtime_hash_reconciliation": [
+        {
+          "name": "README.txt",
+          "recorded_sha256": "3ccc696b018d3f375e7a64a1caadd6762a0bf07232eeae129c96200803e0a1b0",
+          "supplied_entry_sha256": "3ccc696b018d3f375e7a64a1caadd6762a0bf07232eeae129c96200803e0a1b0",
+          "prepared_entry_sha256": "3ccc696b018d3f375e7a64a1caadd6762a0bf07232eeae129c96200803e0a1b0",
+          "matches": true
+        },
+        {
+          "name": "audit_block_boundaries.py",
+          "recorded_sha256": "dcde169ac30a806b8d2c8076c95b0e82f73a60e172cd962c6d9c79ddc622846b",
+          "supplied_entry_sha256": "dcde169ac30a806b8d2c8076c95b0e82f73a60e172cd962c6d9c79ddc622846b",
+          "prepared_entry_sha256": "dcde169ac30a806b8d2c8076c95b0e82f73a60e172cd962c6d9c79ddc622846b",
+          "matches": true
+        },
+        {
+          "name": "audit_source_characteristics.py",
+          "recorded_sha256": "9ce139ecc7dd534892c617267bd814ef238b8c88ce66de5bfe515bcdb5763e10",
+          "supplied_entry_sha256": "9ce139ecc7dd534892c617267bd814ef238b8c88ce66de5bfe515bcdb5763e10",
+          "prepared_entry_sha256": "9ce139ecc7dd534892c617267bd814ef238b8c88ce66de5bfe515bcdb5763e10",
+          "matches": true
+        },
+        {
+          "name": "characteristics.py",
+          "recorded_sha256": "d42e00a42bc3f3d4c966609c06d1e17d08e21d7e3f1323a5b85770c157b97520",
+          "supplied_entry_sha256": "d42e00a42bc3f3d4c966609c06d1e17d08e21d7e3f1323a5b85770c157b97520",
+          "prepared_entry_sha256": "d42e00a42bc3f3d4c966609c06d1e17d08e21d7e3f1323a5b85770c157b97520",
+          "matches": true
+        },
+        {
+          "name": "lab_remaining_mapping_check.py",
+          "recorded_sha256": "57824c155237fab2d15309fb03644b231d089daece2fa930e10859779ad7b6ec",
+          "supplied_entry_sha256": "57824c155237fab2d15309fb03644b231d089daece2fa930e10859779ad7b6ec",
+          "prepared_entry_sha256": "57824c155237fab2d15309fb03644b231d089daece2fa930e10859779ad7b6ec",
+          "matches": true
+        },
+        {
+          "name": "mapping_plan.json",
+          "recorded_sha256": "ce2fb70570fa8b75d803556600035709961c89b0127ab158124ef140400f5d61",
+          "supplied_entry_sha256": "ce2fb70570fa8b75d803556600035709961c89b0127ab158124ef140400f5d61",
+          "prepared_entry_sha256": "ce2fb70570fa8b75d803556600035709961c89b0127ab158124ef140400f5d61",
+          "matches": true
+        },
+        {
+          "name": "prepare_evidence.py",
+          "recorded_sha256": "089ad1f322588fddeee72a2e623281df2aa426bb82ba5ca3bf68e468ac0d773e",
+          "supplied_entry_sha256": "089ad1f322588fddeee72a2e623281df2aa426bb82ba5ca3bf68e468ac0d773e",
+          "prepared_entry_sha256": "089ad1f322588fddeee72a2e623281df2aa426bb82ba5ca3bf68e468ac0d773e",
+          "matches": true
+        },
+        {
+          "name": "prepare_fault_endpoint.py",
+          "recorded_sha256": "ec784c8963f2e2aa83b48e45e4314ebcb9addb54d4e7427e082cd321f2cc8e86",
+          "supplied_entry_sha256": "ec784c8963f2e2aa83b48e45e4314ebcb9addb54d4e7427e082cd321f2cc8e86",
+          "prepared_entry_sha256": "ec784c8963f2e2aa83b48e45e4314ebcb9addb54d4e7427e082cd321f2cc8e86",
+          "matches": true
+        },
+        {
+          "name": "references/lab_transformer_emt_lossy_saturation_check.py",
+          "recorded_sha256": "3629ed765b9caba1acac43fd20db00c60e5cab721a0f216f02135dca263e8ef4",
+          "supplied_entry_sha256": "3629ed765b9caba1acac43fd20db00c60e5cab721a0f216f02135dca263e8ef4",
+          "prepared_entry_sha256": "3629ed765b9caba1acac43fd20db00c60e5cab721a0f216f02135dca263e8ef4",
+          "matches": true
+        },
+        {
+          "name": "references/test_lab_transformer_emt_lossy_saturation_check.py",
+          "recorded_sha256": "000078f3d4705394a24844aec3e1438bba129f8064f6d9002918335a6efc9d7c",
+          "supplied_entry_sha256": "000078f3d4705394a24844aec3e1438bba129f8064f6d9002918335a6efc9d7c",
+          "prepared_entry_sha256": "000078f3d4705394a24844aec3e1438bba129f8064f6d9002918335a6efc9d7c",
+          "matches": true
+        },
+        {
+          "name": "remaining_work_status.patch",
+          "recorded_sha256": "b769829c633a93b679cdb49155a529816c86178a8bc667fdffe8022033201c3b",
+          "supplied_entry_sha256": "b769829c633a93b679cdb49155a529816c86178a8bc667fdffe8022033201c3b",
+          "prepared_entry_sha256": "b769829c633a93b679cdb49155a529816c86178a8bc667fdffe8022033201c3b",
+          "matches": true
+        },
+        {
+          "name": "seed/LAB_STEPS.txt",
+          "recorded_sha256": "295f8381a93c70e571cea8ae0124acf41f81042ec75cdbaa5d3ada5cc4b5fba7",
+          "supplied_entry_sha256": "295f8381a93c70e571cea8ae0124acf41f81042ec75cdbaa5d3ada5cc4b5fba7",
+          "prepared_entry_sha256": "295f8381a93c70e571cea8ae0124acf41f81042ec75cdbaa5d3ada5cc4b5fba7",
+          "matches": true
+        },
+        {
+          "name": "seed/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+          "recorded_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "supplied_entry_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "prepared_entry_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "matches": true
+        },
+        {
+          "name": "seed/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+          "recorded_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "supplied_entry_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "prepared_entry_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "matches": true
+        },
+        {
+          "name": "seed/evemtbench_author_generate_trafo_lib.py.txt",
+          "recorded_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "supplied_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "prepared_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "matches": true
+        },
+        {
+          "name": "seed/fault_bundle_manifest.json",
+          "recorded_sha256": "f77a048634dae14d492cde62b6a29709f0fe9778f4bf28c8e376e813bb86af56",
+          "supplied_entry_sha256": "f77a048634dae14d492cde62b6a29709f0fe9778f4bf28c8e376e813bb86af56",
+          "prepared_entry_sha256": "f77a048634dae14d492cde62b6a29709f0fe9778f4bf28c8e376e813bb86af56",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_linear_transformer_plan.py",
+          "recorded_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "supplied_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "prepared_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_config.json",
+          "recorded_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "supplied_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "prepared_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_fault_plan.py",
+          "recorded_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+          "supplied_entry_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+          "prepared_entry_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_fault_reference.py",
+          "recorded_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "supplied_entry_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "prepared_entry_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_fault_response_check.py",
+          "recorded_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+          "supplied_entry_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+          "prepared_entry_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_linear_accurate_batch.py",
+          "recorded_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "supplied_entry_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "prepared_entry_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_linear_plan.py",
+          "recorded_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "supplied_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "prepared_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_linear_reference.py",
+          "recorded_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "supplied_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "prepared_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_linear_response_check.py",
+          "recorded_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "supplied_entry_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "prepared_entry_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_table10_linear_block_check.py",
+          "recorded_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "supplied_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "prepared_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_transformer_earth_fault_reference_check.py",
+          "recorded_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "supplied_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "prepared_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_transformer_zero_sequence_mapping_check.py",
+          "recorded_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "supplied_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "prepared_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_ynyn_internal_delta_mapping_check.py",
+          "recorded_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "supplied_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "prepared_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_ynyn_physical_delta_check.py",
+          "recorded_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "supplied_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "prepared_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "matches": true
+        },
+        {
+          "name": "seed/lossy_accuracy_core_changes.patch",
+          "recorded_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "supplied_entry_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "prepared_entry_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "matches": true
+        },
+        {
+          "name": "seed/lossy_fault_validation_plan.json",
+          "recorded_sha256": "22e5c54bb313c09c095688b4f9a2f4635c007970672cfa5ebcf4596042177c50",
+          "supplied_entry_sha256": "22e5c54bb313c09c095688b4f9a2f4635c007970672cfa5ebcf4596042177c50",
+          "prepared_entry_sha256": "22e5c54bb313c09c095688b4f9a2f4635c007970672cfa5ebcf4596042177c50",
+          "matches": true
+        },
+        {
+          "name": "seed/lossy_linear_validation_plan.json",
+          "recorded_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "supplied_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "prepared_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "matches": true
+        },
+        {
+          "name": "seed/original_lab_lossy_linear_response_check.py.txt",
+          "recorded_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "supplied_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "prepared_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "matches": true
+        },
+        {
+          "name": "seed/test_lab_lossy_fault_response_check.py",
+          "recorded_sha256": "f060325ead6f7cee5705b176cbb26297107cb6bc3101d11c008be870daa60d60",
+          "supplied_entry_sha256": "f060325ead6f7cee5705b176cbb26297107cb6bc3101d11c008be870daa60d60",
+          "prepared_entry_sha256": "f060325ead6f7cee5705b176cbb26297107cb6bc3101d11c008be870daa60d60",
+          "matches": true
+        },
+        {
+          "name": "seed/test_lab_lossy_linear_response_check.py",
+          "recorded_sha256": "45275a56d9ac614131a7171eb12fae7d2712c93be35e9034aae99c9678422c9c",
+          "supplied_entry_sha256": "45275a56d9ac614131a7171eb12fae7d2712c93be35e9034aae99c9678422c9c",
+          "prepared_entry_sha256": "45275a56d9ac614131a7171eb12fae7d2712c93be35e9034aae99c9678422c9c",
+          "matches": true
+        },
+        {
+          "name": "seed/test_lab_table10_linear_block_check.py",
+          "recorded_sha256": "c0b687eb9aec90c30e796be4a6a195bf132eb6258714219924732b59291630f8",
+          "supplied_entry_sha256": "c0b687eb9aec90c30e796be4a6a195bf132eb6258714219924732b59291630f8",
+          "prepared_entry_sha256": "c0b687eb9aec90c30e796be4a6a195bf132eb6258714219924732b59291630f8",
+          "matches": true
+        },
+        {
+          "name": "test_remaining_work.py",
+          "recorded_sha256": "c6841288ab06bb64a2f891f9d4205ad317b32c5b827df25b600042e98870221e",
+          "supplied_entry_sha256": "c6841288ab06bb64a2f891f9d4205ad317b32c5b827df25b600042e98870221e",
+          "prepared_entry_sha256": "c6841288ab06bb64a2f891f9d4205ad317b32c5b827df25b600042e98870221e",
+          "matches": true
+        },
+        {
+          "name": "work_matrix.json",
+          "recorded_sha256": "27666c9e947b7342beaca164a1ca0100093fd67e2b303665721fd9b72b276294",
+          "supplied_entry_sha256": "27666c9e947b7342beaca164a1ca0100093fd67e2b303665721fd9b72b276294",
+          "prepared_entry_sha256": "27666c9e947b7342beaca164a1ca0100093fd67e2b303665721fd9b72b276294",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "attempt": "sequenced",
+      "result_path": "FT-58_sequenced_mapping_lab_pc.json",
+      "console_path": "FT-58_sequenced_console_pasted_lab_pc.txt",
+      "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
+      "supplied_zip_sha256": "9b2f0336066c3f4841f0eed6f1288c7d3cb4e53df07ec969c72b8e38dfd3e6ad",
+      "prepared_bundle_sha256": "c000463e4894eb974cfa618d1f879c882269583e334287b03019e1d90ae80079",
+      "entry_count": 35,
+      "all_entries_archived": true,
+      "runtime_hash_reconciliation": [
+        {
+          "name": "LAB_STEPS.txt",
+          "recorded_sha256": "34f82d1dc0ef4c6a4d81d0993b52c2d34099777529fd06845aa569e7ace0e89b",
+          "supplied_entry_sha256": "34f82d1dc0ef4c6a4d81d0993b52c2d34099777529fd06845aa569e7ace0e89b",
+          "prepared_entry_sha256": "34f82d1dc0ef4c6a4d81d0993b52c2d34099777529fd06845aa569e7ace0e89b",
+          "matches": true
+        },
+        {
+          "name": "characteristics.py",
+          "recorded_sha256": "d42e00a42bc3f3d4c966609c06d1e17d08e21d7e3f1323a5b85770c157b97520",
+          "supplied_entry_sha256": "d42e00a42bc3f3d4c966609c06d1e17d08e21d7e3f1323a5b85770c157b97520",
+          "prepared_entry_sha256": "d42e00a42bc3f3d4c966609c06d1e17d08e21d7e3f1323a5b85770c157b97520",
+          "matches": true
+        },
+        {
+          "name": "lab_mapping_sequenced.py",
+          "recorded_sha256": "5d0728e539d5748e59ca28e9465ee176fbdb507e0627ba6871761f59e0ca9070",
+          "supplied_entry_sha256": "5d0728e539d5748e59ca28e9465ee176fbdb507e0627ba6871761f59e0ca9070",
+          "prepared_entry_sha256": "5d0728e539d5748e59ca28e9465ee176fbdb507e0627ba6871761f59e0ca9070",
+          "matches": true
+        },
+        {
+          "name": "mapping_plan.json",
+          "recorded_sha256": "ce2fb70570fa8b75d803556600035709961c89b0127ab158124ef140400f5d61",
+          "supplied_entry_sha256": "ce2fb70570fa8b75d803556600035709961c89b0127ab158124ef140400f5d61",
+          "prepared_entry_sha256": "ce2fb70570fa8b75d803556600035709961c89b0127ab158124ef140400f5d61",
+          "matches": true
+        },
+        {
+          "name": "previous_lab_remaining_mapping_check.py.txt",
+          "recorded_sha256": "57824c155237fab2d15309fb03644b231d089daece2fa930e10859779ad7b6ec",
+          "supplied_entry_sha256": "57824c155237fab2d15309fb03644b231d089daece2fa930e10859779ad7b6ec",
+          "prepared_entry_sha256": "57824c155237fab2d15309fb03644b231d089daece2fa930e10859779ad7b6ec",
+          "matches": true
+        },
+        {
+          "name": "previous_mapping_console.txt",
+          "recorded_sha256": "9057ba10202c4435bd724175795484e9ca0d3374c62a2cd65f57bbd5cf8878bb",
+          "supplied_entry_sha256": "9057ba10202c4435bd724175795484e9ca0d3374c62a2cd65f57bbd5cf8878bb",
+          "prepared_entry_sha256": "9057ba10202c4435bd724175795484e9ca0d3374c62a2cd65f57bbd5cf8878bb",
+          "matches": true
+        },
+        {
+          "name": "previous_mapping_result.json",
+          "recorded_sha256": "244f77af3229e76cad9a4368c6aa31bdec7247b0aa4d9be5dbb3680d36ad5e24",
+          "supplied_entry_sha256": "244f77af3229e76cad9a4368c6aa31bdec7247b0aa4d9be5dbb3680d36ad5e24",
+          "prepared_entry_sha256": "244f77af3229e76cad9a4368c6aa31bdec7247b0aa4d9be5dbb3680d36ad5e24",
+          "matches": true
+        },
+        {
+          "name": "seed/LAB_STEPS.txt",
+          "recorded_sha256": "295f8381a93c70e571cea8ae0124acf41f81042ec75cdbaa5d3ada5cc4b5fba7",
+          "supplied_entry_sha256": "295f8381a93c70e571cea8ae0124acf41f81042ec75cdbaa5d3ada5cc4b5fba7",
+          "prepared_entry_sha256": "295f8381a93c70e571cea8ae0124acf41f81042ec75cdbaa5d3ada5cc4b5fba7",
+          "matches": true
+        },
+        {
+          "name": "seed/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
+          "recorded_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "supplied_entry_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "prepared_entry_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
+          "matches": true
+        },
+        {
+          "name": "seed/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
+          "recorded_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "supplied_entry_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "prepared_entry_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
+          "matches": true
+        },
+        {
+          "name": "seed/evemtbench_author_generate_trafo_lib.py.txt",
+          "recorded_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "supplied_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "prepared_entry_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+          "matches": true
+        },
+        {
+          "name": "seed/fault_bundle_manifest.json",
+          "recorded_sha256": "f77a048634dae14d492cde62b6a29709f0fe9778f4bf28c8e376e813bb86af56",
+          "supplied_entry_sha256": "f77a048634dae14d492cde62b6a29709f0fe9778f4bf28c8e376e813bb86af56",
+          "prepared_entry_sha256": "f77a048634dae14d492cde62b6a29709f0fe9778f4bf28c8e376e813bb86af56",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_linear_transformer_plan.py",
+          "recorded_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "supplied_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "prepared_entry_sha256": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_config.json",
+          "recorded_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "supplied_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "prepared_entry_sha256": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_fault_plan.py",
+          "recorded_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+          "supplied_entry_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+          "prepared_entry_sha256": "a2001b57ce06bad4e66dcc5a077c0b231639081c45ee3d5b61c288d2572edee2",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_fault_reference.py",
+          "recorded_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "supplied_entry_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "prepared_entry_sha256": "cc0a52fe0fc7ef1b2ccf8c4f0573b795c0ee06ba4d9e26ac7750b38671a76af1",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_fault_response_check.py",
+          "recorded_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+          "supplied_entry_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+          "prepared_entry_sha256": "4039859571c499f969664a4a7e65e0b2d343f93c5f441d89ba9571fa15560221",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_linear_accurate_batch.py",
+          "recorded_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "supplied_entry_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "prepared_entry_sha256": "ce2c43d53b3900c36a1ca1c00bb488135e14bd3b889d6aceb2e9b4c8039c32e0",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_linear_plan.py",
+          "recorded_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "supplied_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "prepared_entry_sha256": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_linear_reference.py",
+          "recorded_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "supplied_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "prepared_entry_sha256": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_lossy_linear_response_check.py",
+          "recorded_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "supplied_entry_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "prepared_entry_sha256": "855d067b3e15651e89df313da28903a4e45170544eedc3c87bb3078e56fbebd0",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_table10_linear_block_check.py",
+          "recorded_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "supplied_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "prepared_entry_sha256": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_transformer_earth_fault_reference_check.py",
+          "recorded_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "supplied_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "prepared_entry_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_transformer_zero_sequence_mapping_check.py",
+          "recorded_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "supplied_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "prepared_entry_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_ynyn_internal_delta_mapping_check.py",
+          "recorded_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "supplied_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "prepared_entry_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+          "matches": true
+        },
+        {
+          "name": "seed/lab_ynyn_physical_delta_check.py",
+          "recorded_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "supplied_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "prepared_entry_sha256": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+          "matches": true
+        },
+        {
+          "name": "seed/lossy_accuracy_core_changes.patch",
+          "recorded_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "supplied_entry_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "prepared_entry_sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+          "matches": true
+        },
+        {
+          "name": "seed/lossy_fault_validation_plan.json",
+          "recorded_sha256": "22e5c54bb313c09c095688b4f9a2f4635c007970672cfa5ebcf4596042177c50",
+          "supplied_entry_sha256": "22e5c54bb313c09c095688b4f9a2f4635c007970672cfa5ebcf4596042177c50",
+          "prepared_entry_sha256": "22e5c54bb313c09c095688b4f9a2f4635c007970672cfa5ebcf4596042177c50",
+          "matches": true
+        },
+        {
+          "name": "seed/lossy_linear_validation_plan.json",
+          "recorded_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "supplied_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "prepared_entry_sha256": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+          "matches": true
+        },
+        {
+          "name": "seed/original_lab_lossy_linear_response_check.py.txt",
+          "recorded_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "supplied_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "prepared_entry_sha256": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+          "matches": true
+        },
+        {
+          "name": "seed/test_lab_lossy_fault_response_check.py",
+          "recorded_sha256": "f060325ead6f7cee5705b176cbb26297107cb6bc3101d11c008be870daa60d60",
+          "supplied_entry_sha256": "f060325ead6f7cee5705b176cbb26297107cb6bc3101d11c008be870daa60d60",
+          "prepared_entry_sha256": "f060325ead6f7cee5705b176cbb26297107cb6bc3101d11c008be870daa60d60",
+          "matches": true
+        },
+        {
+          "name": "seed/test_lab_lossy_linear_response_check.py",
+          "recorded_sha256": "45275a56d9ac614131a7171eb12fae7d2712c93be35e9034aae99c9678422c9c",
+          "supplied_entry_sha256": "45275a56d9ac614131a7171eb12fae7d2712c93be35e9034aae99c9678422c9c",
+          "prepared_entry_sha256": "45275a56d9ac614131a7171eb12fae7d2712c93be35e9034aae99c9678422c9c",
+          "matches": true
+        },
+        {
+          "name": "seed/test_lab_table10_linear_block_check.py",
+          "recorded_sha256": "c0b687eb9aec90c30e796be4a6a195bf132eb6258714219924732b59291630f8",
+          "supplied_entry_sha256": "c0b687eb9aec90c30e796be4a6a195bf132eb6258714219924732b59291630f8",
+          "prepared_entry_sha256": "c0b687eb9aec90c30e796be4a6a195bf132eb6258714219924732b59291630f8",
+          "matches": true
+        },
+        {
+          "name": "test_lab_mapping_sequenced.py",
+          "recorded_sha256": "0591f565ea74cfed45a2c0ed9db0a921a7f5dc55e119772c23b847cb1e448cd3",
+          "supplied_entry_sha256": "0591f565ea74cfed45a2c0ed9db0a921a7f5dc55e119772c23b847cb1e448cd3",
+          "prepared_entry_sha256": "0591f565ea74cfed45a2c0ed9db0a921a7f5dc55e119772c23b847cb1e448cd3",
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "preserved_whitespace": [
+    {
+      "path": "PowerFactory/evidence/scripts/FT-58/initial/references/lab_transformer_emt_lossy_saturation_check.py",
+      "sha256": "3629ed765b9caba1acac43fd20db00c60e5cab721a0f216f02135dca263e8ef4",
+      "reason": "Preserve exact historical inspection-text whitespace/EOF or captured diff context; no production/test/global waiver"
+    },
+    {
+      "path": "PowerFactory/evidence/scripts/FT-58/initial/seed/lossy_accuracy_core_changes.patch",
+      "sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "reason": "Preserve exact historical inspection-text whitespace/EOF or captured diff context; no production/test/global waiver"
+    },
+    {
+      "path": "PowerFactory/evidence/scripts/FT-58/sequenced/seed/lossy_accuracy_core_changes.patch",
+      "sha256": "ac854dd8b9eea781fe5727ebedddc1f3161d5aea8ab8bd57c2628e7e8eb47d61",
+      "reason": "Preserve exact historical inspection-text whitespace/EOF or captured diff context; no production/test/global waiver"
+    }
+  ],
+  "initial_conversion_error_count": 324,
+  "sequenced_native_error_checks": 5047,
+  "initial_console_warning_count": 1,
+  "privacy_scan_normalizations": [
+    {
+      "path": "scripts/FT-58/initial/prepare_evidence.py",
+      "count": 1,
+      "reason": "Exact Python CRLF/LF bytes-literal escapes in generated test source resemble a UNC host. Normalize only this literal for structural scanning; archived bytes remain unchanged and hash-checked."
+    }
+  ],
+  "sequenced_console_capture_gap": "Pasted excerpt contains all 170 progress messages, final paths and JSON summary, but omits activation, native script start/finish and any earlier warnings. It does not establish a warning-free full console.",
+  "disclosures": [
+    "Both complete supplied JSONs retain success=true and validation_passed=false. Initial success means completed readback/cleanup despite 324 native conversion errors; it is not error-free mapping or electrical validation.",
+    "Each run covers eight Yzn and 162 source saturation-table cases. Both performed zero calculations and left no owned objects; recorded fields/inventories/settings match, not every native attribute/cache.",
+    "The original console retains 324 conversion errors: two for each of 162 table types, at least three points required and current/flux values must increase. Its scenario warning and recycled-terminal text are retained.",
+    "The original script selected itrmt=3 before filling satcur/satflux and committed each field separately. Valid final arrays do not erase these intermediate native errors.",
+    "The sequenced script filled both arrays/settings in linear mode, committed/read back the pair, then selected/committed/read back table mode. All 5047 native error checks passed through cleanup with zero initial/new errors.",
+    "Native API return None/0 is not alone acceptance: new errors block success. The error monitor reads/flushes output; it does not clear error history or change global write-cache/user options.",
+    "Both final data sets contain 15 finite increasing points per table. Independent offline polynomial/internal-flux-scale tests reproduce the scalar recipe, not an RMS integral or licensed response.",
+    "Native metadata labels satcur as Current (peak) and satflux as Flux (peak), both p.u. These labels narrow interpretation; they do not prove full Table 12/RMS or interpolation-response equivalence.",
+    "The sequenced console was supplied only as pasted progress/paths/summary. No native activation or script start/finish messages were supplied. Zero warning lines in this excerpt does not prove no warnings occurred.",
+    "The earlier partial 872-line pasted excerpt is retained separately and ends mid-error. It is superseded for counting by the complete supplied 1152-line initial console, not merged or represented as a full export.",
+    "All 73 recorded runtime hashes reconcile with raw supplied ZIP entries and originally prepared bundles before sanitization. Every supplied ZIP entry is retained, including embedded earlier JSON/log/source copies and manifests.",
+    "Original ZIP binaries are not committed because they contain private configured paths. Identity redaction, LF normalization and JSON pretty printing alter archive hashes; original raw manifest/hash claims are preserved, not rewritten.",
+    "Archived scripts are inspection artifacts, not byte-identical executable configured scripts. Regression tests do not import or execute uploaded Lab scripts or connect to PowerFactory.",
+    "No production creator, catalog, defaults, supported-configuration, equipment, calculation or Git-history change is made. Original FT-57/FT-56 warnings/failures/capture gaps remain unchanged; this does not reclassify them.",
+    "No automatic promotion follows successful mapping. Author delta-sampling labels remain distinct from physical delta windings; source scalar tables are not relabelled as integrated RMS characteristics."
+  ],
+  "unsupported": [
+    "Yzn electrical response",
+    "complete Table 12/RMS/EMT response equivalence",
+    "physical core/limb behavior",
+    "inrush/remanence/hysteresis",
+    "loaded nonlinear/fault combinations",
+    "unrestricted Block sizing/sampling",
+    "clock-angle/phasor certification",
+    "untested ratings/seeds/ratios/combinations",
+    "tertiary ratings",
+    "integrated creator electrical-response certification"
+  ]
+}

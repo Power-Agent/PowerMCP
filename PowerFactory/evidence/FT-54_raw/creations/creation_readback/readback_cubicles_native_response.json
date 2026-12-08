@@ -1,0 +1,251 @@
+{
+  "success": true,
+  "query": "MCP PD* Cubicle *.StaCubic",
+  "variables": [
+    "cterm"
+  ],
+  "total_count": 16,
+  "returned_count": 16,
+  "results": [
+    {
+      "name": "MCP PD C3D1 50 Cubicle 1",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm\\MCP PD C3D1 50 Cubicle 1.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D4 50 Cubicle 1",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm\\MCP PD C3D4 50 Cubicle 1.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D1 50 Cubicle 1",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm\\MCP PD C5D1 50 Cubicle 1.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D4 50 Cubicle 1",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm\\MCP PD C5D4 50 Cubicle 1.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D1 50 Cubicle 2",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm\\MCP PD C3D1 50 Cubicle 2.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D4 50 Cubicle 2",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm\\MCP PD C3D4 50 Cubicle 2.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D1 50 Cubicle 2",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm\\MCP PD C5D1 50 Cubicle 2.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D4 50 Cubicle 2",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm\\MCP PD C5D4 50 Cubicle 2.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D1 60 Cubicle 1",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm\\MCP PD C3D1 60 Cubicle 1.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D4 60 Cubicle 1",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm\\MCP PD C3D4 60 Cubicle 1.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D1 60 Cubicle 1",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm\\MCP PD C5D1 60 Cubicle 1.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D4 60 Cubicle 1",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm\\MCP PD C5D4 60 Cubicle 1.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D1 60 Cubicle 2",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm\\MCP PD C3D1 60 Cubicle 2.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D4 60 Cubicle 2",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm\\MCP PD C3D4 60 Cubicle 2.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D1 60 Cubicle 2",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm\\MCP PD C5D1 60 Cubicle 2.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D4 60 Cubicle 2",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm\\MCP PD C5D4 60 Cubicle 2.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    }
+  ]
+}

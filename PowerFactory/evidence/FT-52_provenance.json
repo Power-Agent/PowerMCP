@@ -1,0 +1,249 @@
+{
+  "classification": "Sanitized complete supplied Lab captures; offline verification, not an independent rerun",
+  "hash_policy": "supplied/runtime hashes cover original bytes; archived hashes cover UTF-8 bytes with CRLF normalized to LF; historical runtime/status/token fields are not rewritten",
+  "archived_files": [
+    {
+      "supplied_name": "YNYN_CREATOR_BASELINE_20261205T133752Z_49c464a4.json",
+      "source_kind": "supplied client/inspection JSON",
+      "path": "FT-52_ynyn_creator_baseline_lab_pc.json",
+      "supplied_sha256": "de13334d326134914b932503e1a9e147107257b97d3c2f32c51717d95a01b791",
+      "archived_sha256": "736afdfab6e0bd445e75fc1d69ed9932d1ed35de0173372d6942d7dda9879496"
+    },
+    {
+      "supplied_name": "YNYN_CREATOR_VERIFY_20261205T143012Z_cbab8e7e.json",
+      "source_kind": "supplied client/inspection JSON",
+      "path": "FT-52_ynyn_creator_verify_lab_pc.json",
+      "supplied_sha256": "1d60bdc517864bbab3431748ff7d8ffbe8e4f2c154ca98bc11e3dd88e019daea",
+      "archived_sha256": "465fb2b9293f912debbe57dfd826ff19f35cb8df88660978b5714c5c4d061534"
+    },
+    {
+      "supplied_name": "YNYN_CREATOR_0175_20261205_144810_040_825f6948b13b49749d1730034d7fe28c.json",
+      "source_kind": "supplied client/inspection JSON",
+      "path": "FT-52_grid_client_transcript_lab_pc.json",
+      "supplied_sha256": "1366415ea88b300ec1e0ba5ce57fe584df236df716a52d02f7396625857e342c",
+      "archived_sha256": "a93840214a27026f3d7ef05631fdc218e0f07cd4ee34dcfef6f55ddca6ba262e"
+    },
+    {
+      "supplied_zip": "ynyn_fresh_preview_package_20261205_1507.zip",
+      "original_entry": "01_C3N_50_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/previews/01_C3N_50_native_response.txt",
+      "supplied_sha256": "25f81e99a7341d5706d6a323996390aee12ed934ca7f4275423524cb8c90db50",
+      "archived_sha256": "0158eae50f6335f46bb0f57f8e1e8470661539c677891b169c489889d9231732"
+    },
+    {
+      "supplied_zip": "ynyn_fresh_preview_package_20261205_1507.zip",
+      "original_entry": "02_C3S_50_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/previews/02_C3S_50_native_response.txt",
+      "supplied_sha256": "ee7837521658fa03893a731e8379a14c92a9b8821687db0854d2fe2787fe7d4d",
+      "archived_sha256": "0fdcfef3412938eeaf06f2f50dfec55f3fe74117af1dcb53a69b70ac48a5aab1"
+    },
+    {
+      "supplied_zip": "ynyn_fresh_preview_package_20261205_1507.zip",
+      "original_entry": "03_C5N_50_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/previews/03_C5N_50_native_response.txt",
+      "supplied_sha256": "ea059aa257b0f543799ae054e16b512d12deb67720088cc179ee761cd6ad849c",
+      "archived_sha256": "8a59e77ed1d11f359f0a3ab019ca0ee242eb593bf67faf2fbbf20b65dc6d913b"
+    },
+    {
+      "supplied_zip": "ynyn_fresh_preview_package_20261205_1507.zip",
+      "original_entry": "04_C5S_50_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/previews/04_C5S_50_native_response.txt",
+      "supplied_sha256": "a0d22a1c169864571b07f20e1ed7891edcb4c9a1150f57d3075ca7116952e7e2",
+      "archived_sha256": "faa1eded33479a9a417f6e23cb1b3ccb88bf6169f426f25c08ffd6d4d3e9e79d"
+    },
+    {
+      "supplied_zip": "ynyn_fresh_preview_package_20261205_1507.zip",
+      "original_entry": "05_C3N_60_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/previews/05_C3N_60_native_response.txt",
+      "supplied_sha256": "512acd5525fef170a0041130060444396a0762dea3f3cf5692d6a4245b2eb0e0",
+      "archived_sha256": "f819b152705d22d223e9987f0c4c3be40013701c377f59e2489550d0c38aa897"
+    },
+    {
+      "supplied_zip": "ynyn_fresh_preview_package_20261205_1507.zip",
+      "original_entry": "06_C3S_60_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/previews/06_C3S_60_native_response.txt",
+      "supplied_sha256": "203282578c3cba2f21c0b99389f9e52f7d8c58d9e8ff8ae4013b288d15d78233",
+      "archived_sha256": "a299cac5004030da14e4d2c79dc4363592433b8fe1dc78efe6d102fc0ba41561"
+    },
+    {
+      "supplied_zip": "ynyn_fresh_preview_package_20261205_1507.zip",
+      "original_entry": "07_C5N_60_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/previews/07_C5N_60_native_response.txt",
+      "supplied_sha256": "b65ad2cab82d63e13c177b3967573baeb1b88db97ce0716c4ab04362643978ff",
+      "archived_sha256": "b28ee9d7226f1b2dec66d9113eca6aac8eb2527f46b7b5a975bb9aec504fbb74"
+    },
+    {
+      "supplied_zip": "ynyn_fresh_preview_package_20261205_1507.zip",
+      "original_entry": "08_C5S_60_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/previews/08_C5S_60_native_response.txt",
+      "supplied_sha256": "f7216704dc3b9a26421197ec125ba49dd43f64c2fbfa2b0de7c27f096a77f530",
+      "archived_sha256": "0c6aea3bec8264237a021b1beff4abc27560f026294bdfa5396937a57772c235"
+    },
+    {
+      "supplied_zip": "ynyn_fresh_preview_package_20261205_1507.zip",
+      "original_entry": "manifest.json",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/previews/manifest.json",
+      "supplied_sha256": "45c4675bb970b134cb936deaa0130f501b07e488f7924cf0f1e1837bc3df3167",
+      "archived_sha256": "323fc3d78fd8aa29a7445f08006c21d8d96a5705006e4bbe2b94553c67ca120d"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "creation_01_MCP_YNyn_C3N_50_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/creation_01_MCP_YNyn_C3N_50_native_response.txt",
+      "supplied_sha256": "4eb513f2c688fdde9101b8138661227c378a64452edc2c75018f3db6e3f8b897",
+      "archived_sha256": "eefc0d764ac90b791ea7ccf90ba8e82f17fe02df0733ce526c1e0f932aaeb214"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "creation_02_MCP_YNyn_C3N_60_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/creation_02_MCP_YNyn_C3N_60_native_response.txt",
+      "supplied_sha256": "164d7e236dd091caea6c66c14270b309292328c2185d0417ec1d4f0a8f49fee2",
+      "archived_sha256": "45e34dcf12a7ca82ea56ba9df657468f08539d01e3c5307ace18ad81a2acca0b"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "creation_03_MCP_YNyn_C3S_50_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/creation_03_MCP_YNyn_C3S_50_native_response.txt",
+      "supplied_sha256": "851c6db533c8516bafccf3527711f20e5b7f63934da0cff7cacd2504dfe524e6",
+      "archived_sha256": "f4a330542e7e3392b65fe5f793803bca8bee119a6771c64969de073cebc45a82"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "creation_04_MCP_YNyn_C3S_60_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/creation_04_MCP_YNyn_C3S_60_native_response.txt",
+      "supplied_sha256": "5ca7f1bc3da1e2953038bca46276890214742e9d306f58858fd9352395b684ba",
+      "archived_sha256": "d0098f170f4406cedd8b038ab05f50905994a4d8e729e061bd89e22f3ef025d4"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "creation_05_MCP_YNyn_C5N_50_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/creation_05_MCP_YNyn_C5N_50_native_response.txt",
+      "supplied_sha256": "6de10743c0cf22e964c27521944de2e59e3eee516b4c1ef8e0a11499f1806536",
+      "archived_sha256": "1733ea14e262c223de1d2a7803c9c0cd450891045d63ffeae92ae56e3ebc065e"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "creation_06_MCP_YNyn_C5N_60_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/creation_06_MCP_YNyn_C5N_60_native_response.txt",
+      "supplied_sha256": "6c0d1cc52d5d6d719a9503b72b41f23be4c7e85ce232f2596bf25c81fe1c8293",
+      "archived_sha256": "18013db83169f24e329fad099a0d00cb010e4e7f30abd1161f72ccf218ef7369"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "creation_07_MCP_YNyn_C5S_50_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/creation_07_MCP_YNyn_C5S_50_native_response.txt",
+      "supplied_sha256": "32fa0d256ed8043e61bb431f874d4bcc4dbb59a16291a9944dc82026a667f5f2",
+      "archived_sha256": "14db369a3535490658aadc71343f57b71e84cc2337c207d2c88264fdb56a6171"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "creation_08_MCP_YNyn_C5S_60_native_response.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/creation_08_MCP_YNyn_C5S_60_native_response.txt",
+      "supplied_sha256": "795f6afeb90742a5f37078c67ffa7aa6b4cb81413f910a86552db43b3424f4ff",
+      "archived_sha256": "d61572e2822d134deb19dc44fedf5d46c6f59a4b9c23ecc536059349db26fed7"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "manifest.json",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/manifest.json",
+      "supplied_sha256": "5dada57b00203a3369f531b0388c3e750611cff254f4bd7fab236143c8889e55",
+      "archived_sha256": "ef905cda59eaaa58c1b603eda08441df69c9e42e590bf9dac894eef88a997a2a"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "readback_01_1796480659196-copilot-tool-output-912eb359c4aa4e408d163a61c5bfa7ce.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/readback_01_1796480659196-copilot-tool-output-912eb359c4aa4e408d163a61c5bfa7ce.txt",
+      "supplied_sha256": "c10261d675896c9b280851cda2550e62adf7892c2466ade3ff663d062f09d81e",
+      "archived_sha256": "b746d69b455aadeab8dda3c46523de25b31321e6beaa9c6fe872111101af2ea3"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "readback_02_1796480672020-copilot-tool-output-e81c76a303c145938bb103686bc1cc91.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/readback_02_1796480672020-copilot-tool-output-e81c76a303c145938bb103686bc1cc91.txt",
+      "supplied_sha256": "98212d0c78762993aa52f96122271a51bd037d2ea930e4614d1b0c45e4a53be8",
+      "archived_sha256": "5272e7d28bc2a711aeff31af0fa5e2cfcadb3ed477ae9a2149883c3191c04f6b"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "readback_03_1796480672018-copilot-tool-output-901380b2422d42458813bb0f7e994dcc.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/readback_03_1796480672018-copilot-tool-output-901380b2422d42458813bb0f7e994dcc.txt",
+      "supplied_sha256": "3af29c75d882b9bcc787341ce0bddbd755ce5e8a9cf846b256f4393373c15f70",
+      "archived_sha256": "5e7a5e52caa7ff7d6a97f4d3f32c8ce753753abedb5e619d231a2717bd1d0341"
+    },
+    {
+      "supplied_zip": "ynyn_eight_creation_package_20261205_1522.zip",
+      "original_entry": "readback_04_1796480646170-copilot-tool-output-5057d39b65944e649e8d0c267e53add2.txt",
+      "source_kind": "complete supplied ZIP entry",
+      "path": "FT-52_raw/creations/readback_04_1796480646170-copilot-tool-output-5057d39b65944e649e8d0c267e53add2.txt",
+      "supplied_sha256": "795f6afeb90742a5f37078c67ffa7aa6b4cb81413f910a86552db43b3424f4ff",
+      "archived_sha256": "d61572e2822d134deb19dc44fedf5d46c6f59a4b9c23ecc536059349db26fed7"
+    },
+    {
+      "source_kind": "reviewed local template, not separately supplied exact runtime script",
+      "path": "scripts/FT-52/lab_ynyn_creator_readback_check.py",
+      "supplied_sha256": "759ba12278af7bf9dfec7888c1cb6643ffeaaa6f8550107675e9ee137f3d7ab4",
+      "archived_sha256": "759ba12278af7bf9dfec7888c1cb6643ffeaaa6f8550107675e9ee137f3d7ab4"
+    },
+    {
+      "path": "FT-52_ynyn_creator_verify_console_excerpt.txt",
+      "source_kind": "sanitized contributor-pasted excerpt; not an original console export",
+      "archived_sha256": "f82333b8e21be0a57d3cef12314f37f0f290f8228a00dd9d125700bd0002b338"
+    }
+  ],
+  "supplied_archives": [
+    {
+      "supplied_name": "ynyn_fresh_preview_package_20261205_1507.zip",
+      "supplied_sha256": "600718540b5e08747b20140bc5938ad746d29c43917d0d219a5061c13ec70da9"
+    },
+    {
+      "supplied_name": "ynyn_eight_creation_package_20261205_1522.zip",
+      "supplied_sha256": "94cb4e0bb5b735a614d15d7f585a342334be28f90eb53bb6553f4ab049ba39ce"
+    }
+  ],
+  "validated_scope": "Eight fixed midpoint ynyn_author_equivalent out-of-service creations/readbacks; 100 MVA 380/110 kV YNyn0, 50/60 Hz, seed=42, R0/R1=1, X0/X1=7.5/2.4/55/3.5; pfe=curmg=0, winding resistance retained",
+  "disclosures": [
+    "Preview response files contain concatenated duplicate JSON documents; all records retained, not deduplicated.",
+    "Six preview filenames/manifest bindings are wrong. Native target names and full confirmation strings determine identity; original bad manifest and creation-package mismatch record are retained.",
+    "Earlier Hz-suffixed names and generic 100/200/300/500 MVA previews are described in supplied chat but their complete responses were not supplied here. No claim to archive those missing responses or a separately supplied corrected-index file.",
+    "Grid transcript is a client-compiled transcript with copied/revised entries, not an immutable native audit log or native solver export. Original client transcript retained.",
+    "The creation package contains 72 attribute errors from type-only fields queried on ElmTr2. Preserve these errors; independent TypTr2 queries and standalone readback supply the actual type values.",
+    "One creation response is also packaged under readback_04; it is not an independent readback.",
+    "Grid-level outserv queries returned attribute errors; ElmNet.outserv is not an activation indicator.",
+    "Baseline/verify independently query calculation-relevant physical grids. Original nine remain, two approved grids are added; no activation restoration or successful-object cleanup is claimed.",
+    "Existing equipment preservation covers recorded fields, not every native attribute. Inventories are exactly 65->73 types, 37->45 transformers, 69->73 buses and 9->11 physical grids.",
+    "Final console supplied as pasted chat uses reused ComPython label MCP YNyn Author Mapping Check. Copied excerpt is not an original console export.",
+    "Baseline and verify runtime script hashes are preserved in JSON. Archived script is the reviewed template; exact configured runtime file not separately supplied.",
+    "FT-51 combined console has 25 scenario warnings; FT-52 creation/readback does not establish a warning-free scenario or integrated electrical response."
+  ],
+  "defaults_changed": false,
+  "unsupported": [
+    "Physical internal delta iIntDelta=1",
+    "Full sampled lossy response",
+    "Physical core/limb behavior",
+    "Other ratios/seeds/ratings",
+    "Yzn",
+    "Saturation combinations",
+    "RMS/EMT or integrated electrical-response validation"
+  ]
+}

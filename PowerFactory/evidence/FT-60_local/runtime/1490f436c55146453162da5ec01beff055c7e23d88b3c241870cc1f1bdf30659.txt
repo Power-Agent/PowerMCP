@@ -1,0 +1,145 @@
+"""Offline exact-target deletion gates; never connects to PowerFactory."""
+import ast
+import copy
+import json
+import sys
+import types
+import unittest
+from unittest.mock import patch
+import local_yzn_leftover_cleanup as clean
+
+D,RECORD=clean.load_failure()
+
+
+class Obj:
+    def __init__(self,path,cls='IntPrjfolder',parent=None):self.path=path;self.cls=cls;self.parent=parent
+    def GetFullName(self):return self.path
+    def GetClassName(self):return self.cls
+    def GetParent(self):return self.parent
+    def HasAttribute(self,key):return False
+
+
+class Target(Obj):
+    def __init__(self,w):
+        super().__init__(clean.TARGET,'TypTr2',Obj(clean.PARENT));self.w=w
+        self.refs=[];self.has_refs=0;self.children=[];self.code=0
+    def GetContents(self,*args):return self.children
+    def HasReferences(self):return self.has_refs
+    def GetReferences(self,*args):return self.refs
+    def Delete(self):
+        self.w.deletes+=1
+        if self.code==0:self.w.present=False
+        return self.code
+
+
+class Fake:
+    def __init__(self):
+        self.present=True;self.deletes=0;self.snapshot_calls=0;self.mutate=None
+        self.target=Target(self);self.extra=[]
+        self.project=Obj(clean.support.state_reader.PROJECT,'IntPrj')
+        self.project.GetContents=lambda pattern,recursive:([self.target] if self.present else [])+(self.extra if pattern=='*' else [])
+        self.case=Obj(clean.support.state_reader.CASE,'IntCase')
+        self.changed=None
+    def GetActiveProject(self):return self.project
+    def GetActiveStudyCase(self):return self.case
+    def GetOutputWindow(self):return types.SimpleNamespace(Flush=lambda:None,GetContent=lambda category:[])
+    def snapshot(self,app):
+        self.snapshot_calls+=1
+        if self.mutate:self.mutate(self)
+        s=copy.deepcopy(D['existing_after'] if self.present else D['existing_before'])
+        if self.changed:self.changed(s)
+        return s
+
+
+class CleanupTest(unittest.TestCase):
+    def run_fake(self,w):
+        env=dict(version_verified=True,host_process_image='C:/PF/PowerFactory.exe',powerfactory_binary=dict(
+            verified=True,file_version_numbers=[26,0,6,0],product_version_numbers=[26,0,6,26035],strings=[dict(FileDescription='PowerFactory 2026 SP4 (x64)')]))
+        pf=types.SimpleNamespace(OutputWindow=types.SimpleNamespace(MessageType=types.SimpleNamespace(Error=42)))
+        with patch.dict(sys.modules,{'powerfactory':pf}),patch.object(clean.support.state_reader,'environment',return_value=env),patch.object(clean.support.state_reader,'snapshot',side_effect=w.snapshot):
+            return clean.run(w,lambda r:None)
+
+    def test_exact_unused_target_deleted_once_raw_failure_preserved(self):
+        w=Fake();r=self.run_fake(w)
+        self.assertTrue(r['success'],r.get('error'));self.assertEqual(w.deletes,1)
+        self.assertTrue(r['target_absent'] and r['qualified_recorded_state_restored'] and r['failed_json_preserved'])
+        self.assertEqual(r['inventory_changes']['removed'],[clean.TARGET])
+        self.assertTrue(r['original_failed_verdict']['cleanup_ok'])
+
+    def test_already_absent_is_idempotent(self):
+        w=Fake();w.present=False;r=self.run_fake(w)
+        self.assertTrue(r['success'],r.get('error'));self.assertEqual(w.deletes,0)
+
+    def test_absence_does_not_hide_unrelated_state_change(self):
+        w=Fake();w.present=False;w.changed=lambda s:s.update(active_case='unexpected')
+        self.assertFalse(self.run_fake(w)['success']);self.assertEqual(w.deletes,0)
+
+    def test_changed_type_or_unrelated_equipment_blocks_deletion(self):
+        for target in (clean.TARGET,next(r['path'] for r in D['existing_before']['objects'] if r['class_name']=='TypTr2')):
+            with self.subTest(target=target):
+                w=Fake()
+                def change(s):next(r for r in s['objects'] if r['path']==target)['attributes']['pfe']['value']+=1
+                w.changed=change;r=self.run_fake(w)
+                self.assertFalse(r['success']);self.assertEqual(w.deletes,0)
+
+    def test_native_external_reference_blocks_deletion(self):
+        w=Fake();w.target.refs=[Obj('outside project')];r=self.run_fake(w)
+        self.assertFalse(r['success']);self.assertEqual(w.deletes,0)
+
+    def test_has_references_alone_blocks_deletion(self):
+        w=Fake();w.target.has_refs=1;r=self.run_fake(w)
+        self.assertFalse(r['success']);self.assertEqual(w.deletes,0)
+
+    def test_local_reference_blocks_deletion(self):
+        w=Fake();o=Obj('existing user');o.HasAttribute=lambda k:k=='typ_id';o.GetAttribute=lambda k:w.target;w.extra=[o]
+        self.assertFalse(self.run_fake(w)['success']);self.assertEqual(w.deletes,0)
+
+    def test_unknown_reference_api_shapes_fail_closed(self):
+        for kind in ('refs','has','missing'):
+            with self.subTest(kind=kind):
+                w=Fake()
+                if kind=='refs':w.target.refs=None
+                elif kind=='has':w.target.has_refs='0'
+                else:w.target.GetReferences=None
+                self.assertFalse(self.run_fake(w)['success']);self.assertEqual(w.deletes,0)
+
+    def test_wrong_context_class_parent_and_children_block(self):
+        for kind in ('case','project','class','parent','children'):
+            with self.subTest(kind=kind):
+                w=Fake()
+                if kind=='case':w.case.path='wrong'
+                elif kind=='project':w.project.path='wrong'
+                elif kind=='class':w.target.cls='ElmTr2'
+                elif kind=='parent':w.target.parent.path='wrong'
+                else:w.target.children=[Obj('unexpected child')]
+                self.assertFalse(self.run_fake(w)['success']);self.assertEqual(w.deletes,0)
+
+    def test_delete_failure_never_deletes_another_object(self):
+        w=Fake();w.target.code=1;r=self.run_fake(w)
+        self.assertFalse(r['success']);self.assertEqual(w.deletes,1);self.assertTrue(w.present)
+
+    def test_concurrent_reference_blocks_final_delete(self):
+        w=Fake();w.mutate=lambda w:setattr(w.target,'has_refs',1) if w.snapshot_calls==2 else None
+        self.assertFalse(self.run_fake(w)['success']);self.assertEqual(w.deletes,0)
+
+    def test_concurrent_recorded_change_blocks_final_delete(self):
+        w=Fake()
+        def mutate(w):
+            if w.snapshot_calls==2:w.changed=lambda s:s.update(active_case='unexpected')
+        w.mutate=mutate
+        self.assertFalse(self.run_fake(w)['success']);self.assertEqual(w.deletes,0)
+
+    def test_hash_mismatch_blocks_deletion(self):
+        w=Fake()
+        with patch.object(clean,'FAILED_SHA','wrong'):
+            self.assertFalse(self.run_fake(w)['success'])
+        self.assertEqual(w.deletes,0)
+
+    def test_only_one_narrow_mutation_site(self):
+        tree=ast.parse((clean.HERE/'local_yzn_leftover_cleanup.py').read_text())
+        calls=[n.func.attr for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)]
+        self.assertEqual(calls.count('Delete'),1)
+        self.assertFalse(set(calls)&{'CreateObject','SetAttribute','Activate','Deactivate','Execute','Clear'})
+
+
+if __name__=='__main__':unittest.main()

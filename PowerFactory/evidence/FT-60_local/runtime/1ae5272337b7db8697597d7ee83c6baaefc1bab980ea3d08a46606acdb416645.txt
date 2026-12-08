@@ -1,0 +1,92 @@
+ISOLATED YZN LV RESIDUAL / SOLVER-ACCURACY DIAGNOSTIC - LOCAL SP4 PC
+
+Purpose: the first 160 kVA, 20/0.4 kV Yzn5, 50 Hz low-loss no-load case failed
+only its LV-current comparison (0.273 mA measured; 0.100 mA absolute tolerance).
+The original raw failed JSON and all earlier scripts/results remain untouched.
+No loss parameters, analytical references or acceptance tolerances are fitted.
+This diagnostic does not rerun faults or the 12-sample validation batch.
+
+The script reuses the hash-verified code in sibling yzn_lossy_short_20261207.
+Do not move either folder or edit their files. Exact SP4/qualified-state gates
+and the failed JSON hash must pass before any temporary object is created.
+
+1. OFFLINE TESTS - ORDINARY POWERSHELL OR VS CODE POWERSHELL, NOT COMPYTHON
+
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_solver_accuracy_20261207'
+    $python = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\work\ci-fix-venv\Scripts\python.exe'
+    & $python -B -m unittest test_yzn_solver_accuracy -v
+    if ($LASTEXITCODE -ne 0) { throw 'Diagnostic tests failed. Do not run PowerFactory.' }
+}
+
+Expected: 14 tests, OK. These are offline fake-native/reference/packaging tests.
+
+2. PREPARE THE EXISTING INTERACTIVE POWERFACTORY SESSION
+
+Stop only powerFactoryUnified if running. Save unrelated work.
+Keep the existing project \<user>.IntUser\test.IntPrj and existing Case 1 active.
+Do not change existing grids, buses, types, elements, scenario N or solver settings.
+Do not clear native error history or delete anything manually. The previous
+short-name validation run restored/cleaned successfully; do NOT rerun the
+leftover-type cleanup script. No original project calculations are requested.
+
+Reuse the existing Local Read-Only Check ComPython object (do not create one).
+Set External Script to this exact file:
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_solver_accuracy_20261207\local_yzn_solver_accuracy.py
+Keep Interface Version 2. Execute ONCE. Never run test_*.py in ComPython.
+If the script explicitly reports a cached-helper origin mismatch: stop, preserve
+the output, restart interactive PowerFactory, restore the same existing Case 1,
+and only retry after checking the cause. Never bypass hash/state/origin gates.
+
+3. WHAT RUNS
+
+One owned type, one isolated temporary network and one temporary study case.
+All existing equipment/input fields are read-only; activation changes are
+temporary and the original project/case/scenario/physical-grid set is restored.
+Old calculation-result caches can be invalidated by PowerFactory; they are not
+equipment inputs and are not claimed to be preserved. Original equipment is
+never deliberately calculated. Do not run other operations during this script.
+
+Only FIVE balanced no-load ComLdf calculations, on the same physical inputs:
+  original:             HV/MV/LV bus errors .001 kVA; erreq .1 percent
+  bus_tighter:          HV/MV/LV bus errors .0001 kVA; erreq .1 percent
+  bus_tightest:         HV/MV/LV bus errors .000001 kVA; erreq .1 percent
+  bus_and_model_tight:  HV/MV/LV bus errors .000001 kVA; erreq .00001 percent
+  original_repeat:      HV/MV/LV bus errors .001 kVA; erreq .1 percent
+
+All four controls require verified native metadata/units and precise retained
+readback. A clamp, unknown field, native error or lost isolation stops execution.
+Acceptance is unchanged: LV no-load current still must satisfy the ORIGINAL
+1e-7 kA (0.100 mA) absolute tolerance against zero; all other reference checks
+also retain their original tolerances. The model-equation setting is tightened
+only in the fourth solve, after bus-only sensitivity has been measured.
+The final repeat is an order/retained-solution check, NOT a proven cold start.
+
+The diagnostic continues through comparison failures to retain all five levels.
+It stops on native/safety failures. Typical runtime should be short for five
+small solves; no long full-batch calculation is intended. Watch progress/output.
+
+4. SAVE AND RETURN - NO ARCHIVING YET
+
+The script prints YZN_SOLVER_ACCURACY_RESULT_FILE and
+YZN_SOLVER_ACCURACY_SCRIPTS_ZIP, both uniquely named under this folder/results.
+JSON includes native version, prior failed verdict/gate, exact inputs, all result
+channels/units, independent references, unchanged acceptance, solver metadata,
+requested/retained controls per solve, command returns/timing, before/after
+recorded state/inventory, native-error history, restoration/cleanup, and SHA-256
+of every local/frozen input before/after plus the verified scripts ZIP.
+
+Return the final JSON, its matching scripts ZIP and complete PowerFactory console
+output. Retain all scenario warnings and disclose any console capture gap.
+Do not overwrite or sanitize private raw results in place. No repository write,
+commit, push, archiving, creator/default change or broader support is authorized.
+
+success=true means five diagnostic solves completed with verified preservation,
+cleanup and unchanged files, not that every comparison passed. validation_passed
+is deliberately false: even a passing tighter result does not certify the full
+lossy Yzn batch. Review the rows and assessment before preparing the next test.
+Require restored=true, cleanup_ok=true, remaining_objects=[], scripts_unchanged=true,
+failed_json_preserved=true and strict_non_gui_recorded_state_unchanged=true.
+If any safety field is false, stop and send the outputs; do not delete objects
+or rerun automatically. Keep unvalidated configurations unsupported.

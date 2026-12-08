@@ -1,0 +1,138 @@
+"""Read-only qualified-state gate and owned-write utilities reused from local staging."""
+import copy
+import hashlib
+import json
+import math
+import sys
+import uuid
+from collections import Counter
+from pathlib import Path
+import yz2_state as state_reader
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+PREREQUISITES={
+ 'SP4_run':(ROOT/'sp4_qualification_20261207/lab_results/SP4_QUALIFICATION_20261207T194943Z_592a305b.json','ee929c9aa4d71c250239a8b3132a3b7d1911bd12e2e4fbea6ab77f293f64874b'),
+ 'SP4_assessment':(ROOT/'sp4_assessment_20261207/results/SP4_SCOPED_ASSESSMENT_20261207T195837Z_e4f68e1b.json','c23fbc9db467516972bcd2ad9f9546d2c0d8bff70303dc3c890995b96817cf98'),
+ 'Table12_license_block':(ROOT/'table12_staged_20261207/results/TABLE12_STAGED_20261207T202747Z_80764ed1.json','818c9b8c79ef4b2943b3f1626c16956df201e1e59856893fb237dc40cb878360'),
+ 'Yzn_linear':(ROOT/'yzn_linear_20261207/results/YZN_LINEAR_FAULT_20261207T204713Z_ed7693fe.json','e8e7e9fe899d013c1f7bc5ffcca6c2f37a4bbb158a5e0de866d307b6e0b32803')}
+GUI_PARENT=state_reader.CASE+r'\Graphics Board.SetDesktop'
+GUI_PATHS={GUI_PARENT+'\\'+s+'.SetTabgroup' for s in ('Docked Tab Group','Docked Tab Group (1)','Floating Tab Group (1)')}
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def name(obj):return None if obj is None else obj.GetFullName()
+
+def encode(value):
+    if hasattr(value,'GetFullName'):return name(value)
+    if isinstance(value,(list,tuple)):return [encode(v) for v in value]
+    if isinstance(value,dict):return {k:encode(v) for k,v in value.items()}
+    return value
+
+def equal(actual,expected):
+    if isinstance(expected,(int,float)):
+        return isinstance(actual,(int,float)) and math.isfinite(actual) and math.isclose(actual,expected,rel_tol=1e-5,abs_tol=1e-8)
+    if isinstance(expected,list):return isinstance(actual,(list,tuple)) and len(actual)==len(expected) and all(equal(a,b) for a,b in zip(actual,expected))
+    return encode(actual)==encode(expected)
+
+def projected(state):
+    if state['attribute_read_errors']:raise RuntimeError('Existing declared-input read failed')
+    result=copy.deepcopy(state);objects=result['objects']
+    if len({r['path'] for r in objects})!=len(objects) or result['object_count']!=len(objects) or result['class_counts']!=dict(Counter(r['class_name'] for r in objects)):
+        raise RuntimeError('Original inventory count/identity mismatch')
+    for r in objects:
+        if r['path'] in GUI_PATHS:
+            label=r['path'].rsplit('\\',1)[-1].removesuffix('.SetTabgroup')
+            if (r['class_name']!='SetTabgroup' or r['parent']!=GUI_PARENT or r['attributes']!={'loc_name':dict(available=True,value=label,unit=' ',description='Name')}):
+                raise RuntimeError('Unexpected fields/class/parent in specifically permitted GUI identity')
+    result['objects']=[r for r in objects if r['path'] not in GUI_PATHS]
+    result['object_count']=len(result['objects'])
+    result['class_counts']=dict(sorted(Counter(r['class_name'] for r in result['objects']).items()))
+    return result
+
+def preflight(app,report):
+    import powerfactory
+    report['prerequisites']={}
+    docs={}
+    for key,(path,digest) in PREREQUISITES.items():
+        if sha(path)!=digest:raise RuntimeError('Pinned local prerequisite hash mismatch: '+key)
+        docs[key]=json.loads(path.read_text(encoding='utf-8-sig'))
+        report['prerequisites'][key]=dict(path=str(path),sha256=digest)
+    prior,assessment=docs['SP4_run'],docs['SP4_assessment']
+    blocked=docs['Table12_license_block']
+    if not (blocked['success'] is False and blocked['completed_emt_runs']==0 and blocked['restored'] is True and blocked['cleanup_ok'] is True and blocked['remaining_objects']==[] and blocked['full_recorded_state_unchanged'] is True):
+        raise RuntimeError('Prior licence-blocked Table 12 result/safety record differs; preserve it')
+    report['prior_Table12_licence_block']=dict(error=blocked.get('error'),completed_emt_runs=0,original_failed_verdict_preserved=True)
+    linear=docs['Yzn_linear']
+    if not (all(linear.get(k) is True for k in ('success','mapping_passed','diagnostic_completed','validation_passed','restored','cleanup_ok','full_recorded_state_unchanged','scripts_unchanged'))
+        and linear['remaining_objects']==[] and linear['native_errors_new']==[] and linear['actual_counts']['total_calculation_commands']==448
+        and linear['existing_before']==linear['existing_after']):raise RuntimeError('Pinned successful local linear Yzn result/safety record differs')
+    report['prior_Yzn_linear_gate']=dict(validation_passed=True,json_sha256=PREREQUISITES['Yzn_linear'][1],planned_commands=448)
+    if prior['success'] is not False or assessment['scoped_assessment_passed'] is not True or assessment['native_verdict_overridden'] is not False:
+        raise RuntimeError('Original failed SP4 verdict and separate scoped qualification must remain intact')
+    report['prior_SP4_original_verdict']={k:prior[k] for k in ('success','validation_passed','existing_recorded_fields_and_inventory_unchanged')}
+    env=state_reader.environment(app,powerfactory);report['environment']=env
+    binary=env.get('powerfactory_binary',{})
+    if not (env.get('version_verified') and binary.get('verified') and binary.get('file_version_numbers')==[26,0,6,0]
+        and binary.get('product_version_numbers')==[26,0,6,26035] and any(s.get('FileDescription')=='PowerFactory 2026 SP4 (x64)' for s in binary.get('strings',[]))
+        and Path(env.get('host_process_image','')).name.casefold()=='powerfactory.exe'):
+        raise RuntimeError('Expected interactive baseline-verified PowerFactory 2026 SP4 build')
+    for filename in HERE.glob('yz2_*.py'):
+        mod=sys.modules.get(filename.stem)
+        if mod is not None and Path(mod.__file__).resolve()!=filename.resolve():raise RuntimeError('Cached helper from another folder; restart interactive PowerFactory')
+    current=state_reader.snapshot(app);report['existing_before']=current
+    if projected(current)!=projected(prior['existing_after']['scoped_snapshot']):
+        raise RuntimeError('Recorded original equipment/input/context differs from qualified local state; no creation')
+    report['preflight_passed']=True
+    return current
+
+def error_guard(app,report):
+    import powerfactory
+    output=app.GetOutputWindow()
+    def read():
+        output.Flush();rows=output.GetContent(powerfactory.OutputWindow.MessageType.Error)
+        if not isinstance(rows,(list,tuple)) or not all(isinstance(r,str) for r in rows):raise RuntimeError('Unknown native error-history shape')
+        return list(rows)
+    old=read();report['native_errors_before']=old;report['native_errors_new']=[];report['native_error_checks']=0
+    def guard():
+        now=read();report['native_error_checks']+=1
+        if now[:len(old)]!=old:raise RuntimeError('Native error history cleared/reordered; do not accept')
+        report['native_errors_new']=now[len(old):]
+        if report['native_errors_new']:raise RuntimeError('New native errors; stop without fitting')
+    return guard
+
+def set_values(obj,values,audit,guard,commit=True):
+    for key,value in values.items():
+        entry=dict(object=name(obj),attribute=key,requested=encode(value));audit.append(entry)
+        code=obj.SetAttribute(key,value);entry['native_return']=code
+        if code not in (0,None):raise RuntimeError('Native write rejected: '+key)
+        guard()
+        if commit:
+            code=obj.WriteChangesToDb();entry['commit_return']=code
+            if code not in (0,None):raise RuntimeError('Native commit rejected: '+key)
+            guard()
+        if commit:
+            entry['retained']=encode(obj.GetAttribute(key))
+            if not equal(obj.GetAttribute(key),value):raise RuntimeError('Readback mismatch: '+key)
+        else:entry['readback_deferred_until_complete_inactive_pair']=True
+
+def metadata(obj,fields):
+    rows=[]
+    for key in fields:
+        entry=dict(attribute=key);rows.append(entry)
+        try:
+            if not obj.HasAttribute(key):entry['available']=False;continue
+            entry.update(available=True,value=encode(obj.GetAttribute(key)),unit=str(obj.GetAttributeUnit(key)),description=str(obj.GetAttributeDescription(key)))
+        except Exception as exc:entry['error']=str(exc)
+    return rows
+
+def active_grids(app):
+    folder=app.GetProjectFolder('netdat',0)
+    if folder is None:raise RuntimeError('Existing Network Data folder missing')
+    prefix=name(folder)+'\\'
+    return sorted(name(o) for o in app.GetCalcRelevantObjects('*.ElmNet') or [] if name(o).startswith(prefix))
+
+def checkpoint(path,data):
+    raw=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n'
+    temporary=path.with_name(path.name+'.'+uuid.uuid4().hex[:8]+'.tmp')
+    with temporary.open('x',encoding='utf-8') as stream:stream.write(raw);stream.flush()
+    temporary.replace(path)

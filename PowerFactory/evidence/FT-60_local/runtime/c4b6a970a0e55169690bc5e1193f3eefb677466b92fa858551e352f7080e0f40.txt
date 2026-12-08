@@ -1,0 +1,650 @@
+{
+  "controls": [
+    {
+      "family": "11020",
+      "rule_id": "11020:YNd3",
+      "sn": 25,
+      "hv": 110.0,
+      "lv": 20.0,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        1.5,
+        2.8
+      ],
+      "xr": [
+        0.85,
+        1.0
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 25,
+        "u_k": {
+          "min": 0.1,
+          "max": 0.12
+        },
+        "P_k": {
+          "min": 110,
+          "max": 115
+        },
+        "P_l": {
+          "min": 16,
+          "max": 19
+        },
+        "I_l": {
+          "min": 0.004,
+          "max": 0.005
+        }
+      },
+      "position": "mid",
+      "uk": 11.0,
+      "pcu": 112.5,
+      "pfe": 17.5,
+      "curmg": 0.45000000000000007,
+      "r0_r1": 2.15,
+      "x0_x1": 0.925,
+      "mag_ratio": 100.0,
+      "r1": 0.0045,
+      "x1": 0.10990791600244271,
+      "r0": 0.009675,
+      "x0": 0.10166482230225951,
+      "id": "T12_50_low",
+      "parameter_position": "low",
+      "psi0": 1.2,
+      "xmair": 0.11,
+      "ksat": 15,
+      "xmlin_reference": 224.96063533292377,
+      "satcur": [
+        0.0,
+        0.0049341965911382174,
+        0.26417064426089737,
+        0.36544564173451954,
+        0.5029333974360511,
+        0.6884595150729325,
+        0.9144251756759235,
+        1.14169790294865,
+        1.3689706302213784,
+        1.5962433574941048,
+        1.8235160847668315,
+        2.05078881203956,
+        2.2780615393122865,
+        2.505334266585015,
+        2.7326069938577415
+      ],
+      "satflux": [
+        0.0,
+        1.11,
+        1.2,
+        1.2249999999999999,
+        1.25,
+        1.275,
+        1.3,
+        1.325,
+        1.35,
+        1.375,
+        1.4,
+        1.425,
+        1.45,
+        1.475,
+        1.5
+      ],
+      "iInterPol": 1,
+      "smoothfac": 10.0
+    },
+    {
+      "family": "11020",
+      "rule_id": "11020:YNd3",
+      "sn": 25,
+      "hv": 110.0,
+      "lv": 20.0,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        1.5,
+        2.8
+      ],
+      "xr": [
+        0.85,
+        1.0
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 25,
+        "u_k": {
+          "min": 0.1,
+          "max": 0.12
+        },
+        "P_k": {
+          "min": 110,
+          "max": 115
+        },
+        "P_l": {
+          "min": 16,
+          "max": 19
+        },
+        "I_l": {
+          "min": 0.004,
+          "max": 0.005
+        }
+      },
+      "position": "mid",
+      "uk": 11.0,
+      "pcu": 112.5,
+      "pfe": 17.5,
+      "curmg": 0.45000000000000007,
+      "r0_r1": 2.15,
+      "x0_x1": 0.925,
+      "mag_ratio": 100.0,
+      "r1": 0.0045,
+      "x1": 0.10990791600244271,
+      "r0": 0.009675,
+      "x0": 0.10166482230225951,
+      "id": "T12_50_mid",
+      "parameter_position": "mid",
+      "psi0": 1.225,
+      "xmair": 0.165,
+      "ksat": 15,
+      "xmlin_reference": 224.96063533292377,
+      "satcur": [
+        0.0,
+        0.0049341965911382174,
+        0.13195510071312366,
+        0.18155484383381804,
+        0.2488695994039571,
+        0.33968436495344634,
+        0.46149960895584907,
+        0.6115060031994746,
+        0.763021154714627,
+        0.9145363062297779,
+        1.066051457744929,
+        1.2175666092600812,
+        1.3690817607752321,
+        1.5205969122903844,
+        1.6721120638055353
+      ],
+      "satflux": [
+        0.0,
+        1.11,
+        1.2,
+        1.2249999999999999,
+        1.25,
+        1.275,
+        1.3,
+        1.325,
+        1.35,
+        1.375,
+        1.4,
+        1.425,
+        1.45,
+        1.475,
+        1.5
+      ],
+      "iInterPol": 1,
+      "smoothfac": 10.0
+    },
+    {
+      "family": "11020",
+      "rule_id": "11020:YNd3",
+      "sn": 25,
+      "hv": 110.0,
+      "lv": 20.0,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        1.5,
+        2.8
+      ],
+      "xr": [
+        0.85,
+        1.0
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 25,
+        "u_k": {
+          "min": 0.1,
+          "max": 0.12
+        },
+        "P_k": {
+          "min": 110,
+          "max": 115
+        },
+        "P_l": {
+          "min": 16,
+          "max": 19
+        },
+        "I_l": {
+          "min": 0.004,
+          "max": 0.005
+        }
+      },
+      "position": "mid",
+      "uk": 11.0,
+      "pcu": 112.5,
+      "pfe": 17.5,
+      "curmg": 0.45000000000000007,
+      "r0_r1": 2.15,
+      "x0_x1": 0.925,
+      "mag_ratio": 100.0,
+      "r1": 0.0045,
+      "x1": 0.10990791600244271,
+      "r0": 0.009675,
+      "x0": 0.10166482230225951,
+      "id": "T12_50_high",
+      "parameter_position": "high",
+      "psi0": 1.25,
+      "xmair": 0.22,
+      "ksat": 15,
+      "xmlin_reference": 224.96063533292377,
+      "satcur": [
+        0.0,
+        0.0049341965911382174,
+        0.07545578286701445,
+        0.10297327648722071,
+        0.14030118987336174,
+        0.19064320432542164,
+        0.2581530140266145,
+        0.3481887489272734,
+        0.46010198223817844,
+        0.5737383458745418,
+        0.687374709510905,
+        0.8010110731472692,
+        0.9146474367836324,
+        1.0282838004199966,
+        1.1419201640563599
+      ],
+      "satflux": [
+        0.0,
+        1.11,
+        1.2,
+        1.2249999999999999,
+        1.25,
+        1.275,
+        1.3,
+        1.325,
+        1.35,
+        1.375,
+        1.4,
+        1.425,
+        1.45,
+        1.475,
+        1.5
+      ],
+      "iInterPol": 1,
+      "smoothfac": 10.0
+    },
+    {
+      "family": "11020",
+      "rule_id": "11020:YNd3",
+      "sn": 25,
+      "hv": 110.0,
+      "lv": 20.0,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        1.5,
+        2.8
+      ],
+      "xr": [
+        0.85,
+        1.0
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 25,
+        "u_k": {
+          "min": 0.1,
+          "max": 0.12
+        },
+        "P_k": {
+          "min": 110,
+          "max": 115
+        },
+        "P_l": {
+          "min": 16,
+          "max": 19
+        },
+        "I_l": {
+          "min": 0.004,
+          "max": 0.005
+        }
+      },
+      "position": "mid",
+      "uk": 11.0,
+      "pcu": 112.5,
+      "pfe": 17.5,
+      "curmg": 0.45000000000000007,
+      "r0_r1": 2.15,
+      "x0_x1": 0.925,
+      "mag_ratio": 100.0,
+      "r1": 0.0045,
+      "x1": 0.10990791600244271,
+      "r0": 0.009675,
+      "x0": 0.10166482230225951,
+      "id": "T12_60_low",
+      "parameter_position": "low",
+      "psi0": 1.2,
+      "xmair": 0.11,
+      "ksat": 15,
+      "xmlin_reference": 224.96063533292377,
+      "satcur": [
+        0.0,
+        0.0049341965911382174,
+        0.26417064426089737,
+        0.36544564173451954,
+        0.5029333974360511,
+        0.6884595150729325,
+        0.9144251756759235,
+        1.14169790294865,
+        1.3689706302213784,
+        1.5962433574941048,
+        1.8235160847668315,
+        2.05078881203956,
+        2.2780615393122865,
+        2.505334266585015,
+        2.7326069938577415
+      ],
+      "satflux": [
+        0.0,
+        1.11,
+        1.2,
+        1.2249999999999999,
+        1.25,
+        1.275,
+        1.3,
+        1.325,
+        1.35,
+        1.375,
+        1.4,
+        1.425,
+        1.45,
+        1.475,
+        1.5
+      ],
+      "iInterPol": 1,
+      "smoothfac": 10.0
+    },
+    {
+      "family": "11020",
+      "rule_id": "11020:YNd3",
+      "sn": 25,
+      "hv": 110.0,
+      "lv": 20.0,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        1.5,
+        2.8
+      ],
+      "xr": [
+        0.85,
+        1.0
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 25,
+        "u_k": {
+          "min": 0.1,
+          "max": 0.12
+        },
+        "P_k": {
+          "min": 110,
+          "max": 115
+        },
+        "P_l": {
+          "min": 16,
+          "max": 19
+        },
+        "I_l": {
+          "min": 0.004,
+          "max": 0.005
+        }
+      },
+      "position": "mid",
+      "uk": 11.0,
+      "pcu": 112.5,
+      "pfe": 17.5,
+      "curmg": 0.45000000000000007,
+      "r0_r1": 2.15,
+      "x0_x1": 0.925,
+      "mag_ratio": 100.0,
+      "r1": 0.0045,
+      "x1": 0.10990791600244271,
+      "r0": 0.009675,
+      "x0": 0.10166482230225951,
+      "id": "T12_60_mid",
+      "parameter_position": "mid",
+      "psi0": 1.225,
+      "xmair": 0.165,
+      "ksat": 15,
+      "xmlin_reference": 224.96063533292377,
+      "satcur": [
+        0.0,
+        0.0049341965911382174,
+        0.13195510071312366,
+        0.18155484383381804,
+        0.2488695994039571,
+        0.33968436495344634,
+        0.46149960895584907,
+        0.6115060031994746,
+        0.763021154714627,
+        0.9145363062297779,
+        1.066051457744929,
+        1.2175666092600812,
+        1.3690817607752321,
+        1.5205969122903844,
+        1.6721120638055353
+      ],
+      "satflux": [
+        0.0,
+        1.11,
+        1.2,
+        1.2249999999999999,
+        1.25,
+        1.275,
+        1.3,
+        1.325,
+        1.35,
+        1.375,
+        1.4,
+        1.425,
+        1.45,
+        1.475,
+        1.5
+      ],
+      "iInterPol": 1,
+      "smoothfac": 10.0
+    },
+    {
+      "family": "11020",
+      "rule_id": "11020:YNd3",
+      "sn": 25,
+      "hv": 110.0,
+      "lv": 20.0,
+      "high": "YN",
+      "low": "D",
+      "clock": 11,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        1.5,
+        2.8
+      ],
+      "xr": [
+        0.85,
+        1.0
+      ],
+      "mag": [
+        100.0,
+        100.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 25,
+        "u_k": {
+          "min": 0.1,
+          "max": 0.12
+        },
+        "P_k": {
+          "min": 110,
+          "max": 115
+        },
+        "P_l": {
+          "min": 16,
+          "max": 19
+        },
+        "I_l": {
+          "min": 0.004,
+          "max": 0.005
+        }
+      },
+      "position": "mid",
+      "uk": 11.0,
+      "pcu": 112.5,
+      "pfe": 17.5,
+      "curmg": 0.45000000000000007,
+      "r0_r1": 2.15,
+      "x0_x1": 0.925,
+      "mag_ratio": 100.0,
+      "r1": 0.0045,
+      "x1": 0.10990791600244271,
+      "r0": 0.009675,
+      "x0": 0.10166482230225951,
+      "id": "T12_60_high",
+      "parameter_position": "high",
+      "psi0": 1.25,
+      "xmair": 0.22,
+      "ksat": 15,
+      "xmlin_reference": 224.96063533292377,
+      "satcur": [
+        0.0,
+        0.0049341965911382174,
+        0.07545578286701445,
+        0.10297327648722071,
+        0.14030118987336174,
+        0.19064320432542164,
+        0.2581530140266145,
+        0.3481887489272734,
+        0.46010198223817844,
+        0.5737383458745418,
+        0.687374709510905,
+        0.8010110731472692,
+        0.9146474367836324,
+        1.0282838004199966,
+        1.1419201640563599
+      ],
+      "satflux": [
+        0.0,
+        1.11,
+        1.2,
+        1.2249999999999999,
+        1.25,
+        1.275,
+        1.3,
+        1.325,
+        1.35,
+        1.375,
+        1.4,
+        1.425,
+        1.45,
+        1.475,
+        1.5
+      ],
+      "iInterPol": 1,
+      "smoothfac": 10.0
+    }
+  ],
+  "source": {
+    "commit": "c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad",
+    "blob": "b3893c4d3161a1725464f0b6eddd63be3c468647",
+    "sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+    "url": "https://github.com/EvEMTBench/evemtbench-dataset/blob/c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad/parameter_sampling/generate_trafo_lib.py"
+  },
+  "frequency_hz": [
+    50.0,
+    60.0
+  ],
+  "steps_s": [
+    5e-05,
+    2.5e-05
+  ],
+  "stop_s": 0.1,
+  "window_start_s": 0.04,
+  "linear_voltages_pu": [
+    0.8,
+    1.6
+  ],
+  "nonlinear_voltage_pu": 1.6,
+  "planned_counts": {
+    "mapping_types": 6,
+    "linear_emt_runs": 8,
+    "polynomial_emt_runs": 12,
+    "table_emt_runs": 12,
+    "total_emt_runs": 32,
+    "explicit_ComLdf": 33,
+    "explicit_ComInc": 33,
+    "explicit_ComSim": 32,
+    "explicit_calculation_commands": 98
+  },
+  "tolerance": {
+    "total_relative": 0.01,
+    "total_absolute_pu": 1e-05,
+    "loss_relative": 0.02,
+    "loss_absolute_pu": 1e-07
+  },
+  "source_recipe": "15 scalar points: 0,1.11,1.2..1.5; not an RMS integral or exact author RNG stream",
+  "table_reference": "Odd piecewise-linear current/flux peak curve; final-segment continuation, no fitted spline",
+  "base_conversion": "Peak table axes use sqrt(2) times the RMS-valued rated bases. Internal phase flux/current comparison is on the documented RMS-valued base; i_raw=sqrt(2)*table(psi_projected/sqrt(2)).",
+  "loss_reference": "i_total=i_nonlinear+gm*d(raw_phase_flux)/dt/(2*pi*f); gm=pfe/(1000*Sn)",
+  "reference_pdf": {
+    "sha256": "bde57c883013d2fab8803f3d0b822ed0ee99d5668c2e9e849c38e0555ca9a3c7",
+    "title": "PowerFactory 2026 ElmTr2/TypTr2, 2026-02-13 Revision 2",
+    "sections": "6.2.1.1 equations 134-146; 6.2.1.2 peak axes/reference bases, printed pages 43-46",
+    "redistributed": false
+  },
+  "defaults_changed": false,
+  "creator_support_changed": false,
+  "limitations": [
+    "Six diagonal low/mid/high parameter controls at one author rating, not all nine parameter cross-combinations or all Table 12 ratings.",
+    "Linear and polynomial controls precede table interpretation. Mode-3 current bases and flux projection are hypotheses tested by the frozen independent reference, never fitted after the result.",
+    "Constitutive branch response conditioned on measured flux, not an independent prediction of every network transient from source voltage alone.",
+    "Author smoothing factor 10 is retained; no undocumented smoothing algorithm is fitted. A mismatch remains a failure.",
+    "No claim that the finite scalar table equals a continuous polynomial, true RMS integral, spline, full paper dataset or RNG stream.",
+    "Yzn, other ratings/vector groups, arbitrary sampling, physical core/limb/tertiary behavior, RMS saturation, loaded faults, inrush, remanence and hysteresis remain unsupported."
+  ]
+}
