@@ -1,0 +1,141 @@
+import json
+import math
+from pathlib import Path
+import sys
+import traceback
+import powerfactory
+
+work = Path(__file__).resolve().parent
+repo = Path("<checkout>")
+sys.path[:0] = [str(repo), str(work / "native-deps"), str(repo.parent / "pr162-powerio-overlay")]
+from PowerFactory.Agent_DIgSILENT import DIgSILENTAgent
+
+app = powerfactory.GetApplication()
+report = {"success": False, "rows": [], "calculation_commands": 0}
+output = app.GetOutputWindow()
+Message = powerfactory.OutputWindow.MessageType
+
+def messages(kind):
+    output.Flush()
+    return list(map(str, output.GetContent(kind)))
+
+def check(value, expected, field):
+    good = math.isclose(value, expected, abs_tol=1e-6, rel_tol=1e-6) if isinstance(expected, float) else value == expected
+    if not good:
+        raise RuntimeError(f"{field}: expected {expected!r}, read {value!r}")
+
+def find(parent, kind, name):
+    matches = [o for o in parent.GetContents(f"*.{kind}", 1) if o.GetAttribute("loc_name") == name]
+    if len(matches) != 1:
+        raise RuntimeError(f"Expected one {kind} named {name}, found {len(matches)}")
+    return matches[0]
+
+def create(parent, kind, name, field, value):
+    obj = parent.CreateObject(kind, name)
+    if obj is None or obj.SetAttribute(field, value) not in (0, None):
+        raise RuntimeError(f"Could not create or configure {name}")
+    if obj.WriteChangesToDb() not in (0, None):
+        raise RuntimeError(f"Could not commit {name}")
+    check(obj.GetAttribute(field), value, field)
+    return obj
+
+def snapshot(project, excluded=()):
+    state = {}
+    for o in project.GetContents("*", 1):
+        path = o.GetFullName()
+        if any(path == p or path.startswith(p + "\\") for p in excluded):
+            continue
+        fields = {"ElmNet": ("frnom",), "ElmTerm": ("uknom", "outserv"),
+                  "ElmTr2": ("outserv", "typ_id", "bushv", "buslv"),
+                  "TypTr2": ("strn", "frnom", "pfe", "curmg", "r0pu", "x0pu")}.get(o.GetClassName(), ())
+        values = [o.GetAttribute(f) for f in fields]
+        state[path] = [v.GetFullName() if hasattr(v, "GetFullName") else v for v in values]
+    return state
+
+def run():
+    project = app.GetActiveProject()
+    if project is None or project.GetFullName() != r"\<user>.IntUser\test.IntPrj":
+        raise RuntimeError("Require the approved active test project")
+    if app.GetActiveStudyCase().GetAttribute("loc_name") != "Case 1":
+        raise RuntimeError("Require existing active Case 1")
+    net = app.GetProjectFolder("netdat")
+    types = find(app.GetProjectFolder("equip"), "IntPrjfolder", "Transformer Types")
+    prefix = "FT60 Yzn Creator"
+    if any(o.GetAttribute("loc_name").startswith(prefix) for o in project.GetContents("*", 1)):
+        raise RuntimeError("Creator check objects already exist")
+    report["errors_before"] = messages(Message.Error)
+    report["warnings_before"] = messages(Message.Warn)
+    before = snapshot(project)
+    grids, excluded = {}, []
+    for hz in (50, 60):
+        name = f"{prefix} {hz}Hz"
+        grid = create(net, "ElmNet", name, "frnom", float(hz))
+        excluded.append(grid.GetFullName())
+        if not any(o.GetFullName() == grid.GetFullName() for o in app.GetCalcRelevantObjects("*.ElmNet")):
+            if grid.Activate() not in (0, None):
+                raise RuntimeError(f"Could not activate {name}")
+        grids[hz] = (name, create(grid, "ElmTerm", "HV 20 kV", "uknom", 20.),
+                      create(grid, "ElmTerm", "LV 0.4 kV", "uknom", .4))
+
+    DIgSILENTAgent._get_application = classmethod(lambda cls, open_digsilent: app)
+    source = repo / "PowerFactory/evidence/FT-60_local/results"
+    for batch in ("yzn_linear", "lossy_full", "corners"):
+        evidence = json.loads((source / f"{batch}.json").read_bytes())
+        check(evidence["success"], True, batch)
+        for row in evidence["mapping_rows"]:
+            c = row["control"]
+            grid_name, hv, lv = grids[c["frequency_hz"]]
+            index = len(report["rows"])
+            type_name, element_name = f"{prefix} T{index:02}", f"{prefix} E{index:02}"
+            plan = dict(voltage_class="20/0.4", vector_group="Yzn", clock_number=5,
+                        rated_power_mva=c["sn"], nominal_frequency_hz=c["frequency_hz"],
+                        out_of_service=True, open_digsilent=False,
+                        zero_sequence_model="yzn_ft60", yzn_profile=c["id"], grid_name=grid_name,
+                        transformer_name=element_name, type_name=type_name,
+                        high_voltage_bus_name="HV 20 kV", low_voltage_bus_name="LV 0.4 kV")
+            record = {"profile": c["id"], "success": False}
+            report["rows"].append(record)
+            preview = DIgSILENTAgent.create_evemtbench_component("transformer", plan)
+            if not preview["success"] or preview["applied"]:
+                raise RuntimeError(preview["message"])
+            result = DIgSILENTAgent.create_evemtbench_component(
+                "transformer", dict(plan, confirmation=preview["confirmation_required"]))
+            record["creator_applied"] = result["applied"]
+            if not result["success"] or not result["applied"]:
+                raise RuntimeError(result["message"])
+
+            typ = find(types, "TypTr2", type_name)
+            elm = find(find(net, "ElmNet", grid_name), "ElmTr2", element_name)
+            excluded.append(typ.GetFullName())
+            record["type"] = {m["attribute"]: typ.GetAttribute(m["attribute"]) for m in row["metadata"]}
+            for m in row["metadata"]:
+                check(record["type"][m["attribute"]], m["value"], m["attribute"])
+            check(elm.GetAttribute("typ_id").GetFullName(), typ.GetFullName(), "typ_id")
+            for f, bus in (("bushv", hv), ("buslv", lv)):
+                cub = elm.GetAttribute(f)
+                check(cub.GetParent().GetFullName(), bus.GetFullName(), f)
+                check(cub.GetAttribute("obj_id").GetFullName(), elm.GetFullName(), "obj_id")
+            expected = dict(outserv=1, neutConfig=0, cgnd_h=1, cgnd_l=0, nntap=0,
+                            re0tr_h=0., xe0tr_h=0., re0tr_l=0., xe0tr_l=0.)
+            record["element"] = {f: elm.GetAttribute(f) for f in expected}
+            for f, value in expected.items():
+                check(record["element"][f], value, f)
+            record["success"] = True
+    report["existing_inventory_and_checked_fields_preserved"] = snapshot(project, excluded) == before
+    report["success"] = (report["existing_inventory_and_checked_fields_preserved"]
+                         and messages(Message.Error) == report["errors_before"] and len(report["rows"]) == 56)
+
+try:
+    result_path = work / "yzn_creator_native_result.json"
+    if result_path.exists():
+        raise RuntimeError("An existing result must be preserved")
+    run()
+except Exception:
+    report["failure"] = traceback.format_exc()
+finally:
+    report["errors_after"] = messages(Message.Error)
+    report["warnings_after"] = messages(Message.Warn)
+    report["capture_scope"] = "Output Window warning and error categories, before and after creator checks"
+    with result_path.open("x", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+    app.PrintPlain(f"FT60 Yzn creator readback success={report['success']} rows={len(report['rows'])}")

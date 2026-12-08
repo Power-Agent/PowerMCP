@@ -88,3 +88,39 @@ phasors/clock angles, all parameter combinations/continuous sampling, extra
 ratings/voltages/vector groups, full Table 12/RMS/EMT saturation, inrush,
 remanence, hysteresis, physical core/limb behavior, tertiary/thermal sizing,
 unrestricted Block sizing/sampling and other nonlinear combinations.
+
+## Follow-up creator candidate
+
+The FT-60 status and provenance above record the diagnostic runs. The follow-up
+creator opt-in is `zero_sequence_model="yzn_ft60"`, with an exact `yzn_profile`
+ID from `restricted_yzn_creation.profiles` in transformer discovery. The
+allowlist contains the 12 lossless rows, 12 correlated lossy rows, and 32
+selected corner rows. The loaded run covers the same 32 corner configurations.
+
+Supply the profile's rating and grid frequency, class `20/0.4`, `Yzn`, clock 5,
+`seed=0`, and `out_of_service=true`. The ID fixes the electrical parameters.
+Preview returns a confirmation token bound to the profile, grid, terminals and
+destination. Applying the token creates a fresh type and an out-of-service
+transformer with solid LV neutral grounding.
+
+On SP4, the approved native check created all 56 transformers out of service on
+two new isolated test grids, one at each frequency. Independent native getters
+verified the selected type fields and derived values, type and cubicle links,
+neutral settings, tap position, and service state for every row. The original
+overall verdict is false because the in-run inventory comparison failed. That
+run did not retain the inventory snapshots behind its aggregate comparison.
+
+A separate getter-only comparison with the archived FT-60 baseline matched
+4,926 surviving entries, with zero changes in their recorded fields and zero
+getter errors. It recorded one added and two removed Case 1 tab groups, two new
+Summary Grid references, and the isolated creator equipment. This comparison
+does not reconstruct the original inventory snapshots or change the original
+verdict. The two test grids and their new transformers remain in the test
+project. No previous simulation batch was rerun.
+
+The creator report records zero native errors and three operation-scenario
+warning entries after the check, including one present before creation. Capture
+is limited to the warning and error categories in PowerFactory's Output Window.
+See [creator evidence and capture scope](../evidence/FT-60_yzn_creator/provenance.json).
+No integrated electrical response was measured. Table 12 remains mapping-only
+on this installation because EMT initialization is blocked by the licence.

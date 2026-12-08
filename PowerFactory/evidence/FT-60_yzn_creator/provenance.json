@@ -1,0 +1,30 @@
+{
+  "base_commit": "38e04e4096d774d74046f215360ab781ccd235d7",
+  "classification": "PowerFactory 2026 SP4 creator check and separate getter-only baseline comparison",
+  "profiles_with_independent_native_readback": 56,
+  "simulations_run": 0,
+  "capture_scope": "PowerFactory Output Window warning and error categories in the creator result. This is not a continuous console capture.",
+  "inventory_scope": "The original in-run comparison returned false and did not store its before/after inventory snapshots. The separate comparison is against the archived FT-60 baseline.",
+  "native_runtime_sha256": {
+    "yzn_creator_readback.py": "876b40d0db70878ec7f89d63bca302fc922350bfdbdb8c0467bbaff5c84f5693",
+    "yzn_creator_inventory_readback.py": "f6e27be733436ecaa55a7c787575936c04450ce010e1dddfc9ea0bc0ed2c653e"
+  },
+  "results": {
+    "yzn_creator_native_result.json": {
+      "original_sha256": "328e7f595a08403de9731dfca3d8181235a933210f20e2d75bea91464c0c3e1b",
+      "archive_sha256": "d17d742da57cca9871a0104d44d0c005d06e08eb56899f2324f6f62fc6dd9d03"
+    },
+    "yzn_creator_inventory_readback.json": {
+      "original_sha256": "e0d35eec8c2086d5ebdf75e8beeb3e43b32386ebd9f6fdacb2690cceab53d65d",
+      "archive_sha256": "cde0dbcd1932760a1b01473e7ca933b459120ed4d4ced00914a8a2c15b165f13"
+    }
+  },
+  "runtime_inspection_sha256": {
+    "yzn_creator_readback.py.txt": "60038908771fb5e525a2ae1ea2db853033a31e5c829e7169700c36081dd7471a",
+    "yzn_creator_inventory_readback.py.txt": "88c5032a155336b05e84f03da105395c4b0af406165ecc165594c33e78b45661"
+  },
+  "original_native_verdict": {
+    "success": false,
+    "existing_inventory_and_checked_fields_preserved": false
+  }
+}
