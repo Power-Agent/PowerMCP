@@ -1,0 +1,5645 @@
+{
+  "frozen_at_utc": "2026-12-08T09:55:22.812726+00:00",
+  "scope": "All 56 existing Yzn5 profiles. One HV-fed single-phase PQ load case and one HV-fed loaded LV SLG case per profile, with archived anchors excluded.",
+  "tolerances": {
+    "voltage_pu": 1e-05,
+    "current_relative": 0.005,
+    "current_absolute_ka": 1e-07,
+    "power_mw_mvar": 1e-05
+  },
+  "catalog_sha256": "144c9a4595395cbe99de67d1e8a679af67766de4cd49ae6c426dfc579c73fd12",
+  "reference_sha256": "d226a8100754127f9d118377af3ace4b9951c46bb04b8b9d52672b2aaaa27120",
+  "prior_report_hashes": {
+    "yzn_unbalanced_validation_result.json": "0ca200fbaf2b9a3b8b2c141d3e58af82bfe34cc6d46d1190ca4bfbce488a7844",
+    "yzn_split_validation_result.json": "c1debeffe652ec35121473242a974acd2aad109d1ffb1207985e77c3e10713ce",
+    "yzn_loaded_fault_result.json": "436c39ac9c27bdc2982c5c9c16d5813d1462bf481550b0a99c926d6abe563a56",
+    "yzn_loaded_fault_250_result.json": "321cead0f13b4bb7d62095570561e33ad4a4b6973185c785f05b11127732ce04",
+    "yzn_loaded_fault_250_lossy_result.json": "a5731337f3c1460618dbc42a2c0330835e901f3d43468ea2fe54759d3bb20c59"
+  },
+  "original_creator_result_sha256": "d17d742da57cca9871a0104d44d0c005d06e08eb56899f2324f6f62fc6dd9d03",
+  "prior_failed_verdicts": {
+    "creator_inventory": false,
+    "unbalanced_160": false,
+    "loaded_fault_160": false
+  },
+  "rows": [
+    {
+      "profile": "Yzn5_0.16_50_low",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 3.0
+      },
+      "skipped": {
+        "unbalanced": {
+          "evidence": "yzn_unbalanced_validation_result.json",
+          "rerun": false,
+          "reason": "Full-R0/X0 offline comparison of the archived solve passes; original verdict remains false."
+        },
+        "fault": {
+          "evidence": "yzn_loaded_fault_result.json",
+          "rerun": false,
+          "reason": "Prior separate offline reassessment passes; original verdict remains false."
+        }
+      },
+      "modes": [],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8639408210169679,
+              -0.4935127796834411
+            ],
+            [
+              -0.00020573112932744352,
+              0.997231504634333
+            ],
+            [
+              0.8658196726551105,
+              -0.5027684953656671
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006233324082182551,
+              0.00012457162206999203
+            ],
+            [
+              -0.0006233324082182551,
+              -0.00012457162206999184
+            ],
+            [
+              -2.0832095769155278e-19,
+              -6.409875621278547e-20
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05398217005191408,
+              0.010788218930324731
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.055049617175802285,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.986946570441825,
+            "load_mw": 0.05844381197441281,
+            "load_mvar": 0.029221905987206406,
+            "transformer_hv_mw": 0.05891039221161088,
+            "transformer_hv_mvar": 0.03021343389214701
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3348954338362686,
+            "transformer_lv_i0_ka": 0.7782984779454228,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.281420988223703,
+            "transformer_lv_i0_ka": 0.7604736627412344,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.16_50_mid",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8638919789848116,
+              -0.49344401677253613
+            ],
+            [
+              -0.00015739536663174868,
+              0.9972996373797056
+            ],
+            [
+              0.8658680084178063,
+              -0.5027003626202946
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006233847915705392,
+              0.00012455897052537486
+            ],
+            [
+              -0.000623384791570539,
+              -0.0001245589705253747
+            ],
+            [
+              -1.922962686383564e-19,
+              -6.409875621278547e-20
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.053986706583295414,
+              0.010787123274421172
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05505385105738191,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.986946570441825,
+            "load_mw": 0.05844381197441281,
+            "load_mvar": 0.029221905987206406,
+            "transformer_hv_mw": 0.05891039221161088,
+            "transformer_hv_mvar": 0.03021343389214701
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.327022471713205,
+            "transformer_lv_i0_ka": 0.775674157237735,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2740395122365578,
+            "transformer_lv_i0_ka": 0.7580131707455192,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.16_50_high",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 10.0
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8638431245015015,
+              -0.4933752466729542
+            ],
+            [
+              -0.0001090473093594232,
+              0.9973677771193081
+            ],
+            [
+              0.8659163564750785,
+              -0.5026322228806923
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006234371910967197,
+              0.0001245463150552063
+            ],
+            [
+              -0.0006234371910967197,
+              -0.0001245463150552061
+            ],
+            [
+              -1.4422220147876731e-19,
+              0.0
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.0539912445153773,
+              0.010786027278554895
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05505808631593537,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.986946570441825,
+            "load_mw": 0.05844381197441281,
+            "load_mvar": 0.029221905987206406,
+            "transformer_hv_mw": 0.05891039221161088,
+            "transformer_hv_mvar": 0.03021343389214701
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.319198964613717,
+            "transformer_lv_i0_ka": 0.7730663215379057,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2667015403347195,
+            "transformer_lv_i0_ka": 0.7555671801115732,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.16_60_low",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 3.0
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8639408210169679,
+              -0.4935127796834411
+            ],
+            [
+              -0.00020573112932744352,
+              0.997231504634333
+            ],
+            [
+              0.8658196726551105,
+              -0.5027684953656671
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006233324082182551,
+              0.00012457162206999203
+            ],
+            [
+              -0.0006233324082182551,
+              -0.00012457162206999184
+            ],
+            [
+              -2.0832095769155278e-19,
+              -6.409875621278547e-20
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05398217005191408,
+              0.010788218930324731
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.055049617175802285,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.986946570441825,
+            "load_mw": 0.05844381197441281,
+            "load_mvar": 0.029221905987206406,
+            "transformer_hv_mw": 0.05891039221161088,
+            "transformer_hv_mvar": 0.03021343389214701
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3348954338362686,
+            "transformer_lv_i0_ka": 0.7782984779454228,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.281420988223703,
+            "transformer_lv_i0_ka": 0.7604736627412344,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.16_60_mid",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8638919789848116,
+              -0.49344401677253613
+            ],
+            [
+              -0.00015739536663174868,
+              0.9972996373797056
+            ],
+            [
+              0.8658680084178063,
+              -0.5027003626202946
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006233847915705392,
+              0.00012455897052537486
+            ],
+            [
+              -0.000623384791570539,
+              -0.0001245589705253747
+            ],
+            [
+              -1.922962686383564e-19,
+              -6.409875621278547e-20
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.053986706583295414,
+              0.010787123274421172
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05505385105738191,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.986946570441825,
+            "load_mw": 0.05844381197441281,
+            "load_mvar": 0.029221905987206406,
+            "transformer_hv_mw": 0.05891039221161088,
+            "transformer_hv_mvar": 0.03021343389214701
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.327022471713205,
+            "transformer_lv_i0_ka": 0.775674157237735,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2740395122365578,
+            "transformer_lv_i0_ka": 0.7580131707455192,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.16_60_high",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 10.0
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8638431245015015,
+              -0.4933752466729542
+            ],
+            [
+              -0.0001090473093594232,
+              0.9973677771193081
+            ],
+            [
+              0.8659163564750785,
+              -0.5026322228806923
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006234371910967197,
+              0.0001245463150552063
+            ],
+            [
+              -0.0006234371910967197,
+              -0.0001245463150552061
+            ],
+            [
+              -1.4422220147876731e-19,
+              0.0
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.0539912445153773,
+              0.010786027278554895
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05505808631593537,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.986946570441825,
+            "load_mw": 0.05844381197441281,
+            "load_mvar": 0.029221905987206406,
+            "transformer_hv_mw": 0.05891039221161088,
+            "transformer_hv_mvar": 0.03021343389214701
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.319198964613717,
+            "transformer_lv_i0_ka": 0.7730663215379057,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2667015403347195,
+            "transformer_lv_i0_ka": 0.7555671801115732,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.25_50_low",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 3.0
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8649031343544841,
+              -0.4917251038229484
+            ],
+            [
+              9.252017900123139e-05,
+              0.9964002824388313
+            ],
+            [
+              0.8661179239634392,
+              -0.5035997175611691
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009743999592872821,
+              0.00019266541480391787
+            ],
+            [
+              -0.0009743999592872821,
+              -0.0001926654148039176
+            ],
+            [
+              -2.5038576645619325e-19,
+              0.0
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08438551181893089,
+              0.016685314365085933
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08601926714640545,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9858676570953397,
+            "load_mw": 0.09111890974749885,
+            "load_mvar": 0.045559454873749426,
+            "transformer_hv_mw": 0.09171260639382241,
+            "transformer_hv_mvar": 0.04761087128468482
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.4237639645790674,
+            "transformer_lv_i0_ka": 1.1412546548596891,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.340900522548897,
+            "transformer_lv_i0_ka": 1.113633507516299,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.25_50_mid",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8648686192813,
+              -0.4916400444045632
+            ],
+            [
+              0.0001262816356054743,
+              0.996484540843787
+            ],
+            [
+              0.8661516854200435,
+              -0.5035154591562131
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009744815379330783,
+              0.00019262364579638016
+            ],
+            [
+              -0.0009744815379330783,
+              -0.00019262364579637975
+            ],
+            [
+              -3.2550149639305124e-19,
+              -1.001543065824773e-19
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08439257673689747,
+              0.016681697062924078
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08602549636702074,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9858676570953397,
+            "load_mw": 0.09111890974749885,
+            "load_mvar": 0.045559454873749426,
+            "transformer_hv_mw": 0.09171260639382241,
+            "transformer_hv_mvar": 0.04761087128468482
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.4113802292099393,
+            "transformer_lv_i0_ka": 1.1371267430699799,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.3292216559026393,
+            "transformer_lv_i0_ka": 1.1097405519675465,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.25_50_high",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 10.0
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.864834089458173,
+              -0.4915549764702945
+            ],
+            [
+              0.00016005762234920853,
+              0.996568807531603
+            ],
+            [
+              0.8661854614067873,
+              -0.5034311924683972
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009745631403241362,
+              0.00019258186459230928
+            ],
+            [
+              -0.0009745631403241362,
+              -0.00019258186459230898
+            ],
+            [
+              -2.754243431018126e-19,
+              -1.001543065824773e-19
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08439964371126403,
+              0.016678078704511465
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.0860317276814908,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9858676570953397,
+            "load_mw": 0.09111890974749885,
+            "load_mvar": 0.045559454873749426,
+            "transformer_hv_mw": 0.09171260639382241,
+            "transformer_hv_mvar": 0.04761087128468482
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.399084598267793,
+            "transformer_lv_i0_ka": 1.1330281994225977,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.317622290992328,
+            "transformer_lv_i0_ka": 1.1058740969974428,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.25_60_low",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 3.0
+      },
+      "skipped": {
+        "fault": {
+          "evidence": "yzn_loaded_fault_250_result.json",
+          "rerun": false,
+          "reason": "Native case passed."
+        }
+      },
+      "modes": [
+        "unbalanced"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8649031343544841,
+              -0.4917251038229484
+            ],
+            [
+              9.252017900123139e-05,
+              0.9964002824388313
+            ],
+            [
+              0.8661179239634392,
+              -0.5035997175611691
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009743999592872821,
+              0.00019266541480391787
+            ],
+            [
+              -0.0009743999592872821,
+              -0.0001926654148039176
+            ],
+            [
+              -2.5038576645619325e-19,
+              0.0
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08438551181893089,
+              0.016685314365085933
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08601926714640545,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9858676570953397,
+            "load_mw": 0.09111890974749885,
+            "load_mvar": 0.045559454873749426,
+            "transformer_hv_mw": 0.09171260639382241,
+            "transformer_hv_mvar": 0.04761087128468482
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.4237639645790674,
+            "transformer_lv_i0_ka": 1.1412546548596891,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.340900522548897,
+            "transformer_lv_i0_ka": 1.113633507516299,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.25_60_mid",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8648686192813,
+              -0.4916400444045632
+            ],
+            [
+              0.0001262816356054743,
+              0.996484540843787
+            ],
+            [
+              0.8661516854200435,
+              -0.5035154591562131
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009744815379330783,
+              0.00019262364579638016
+            ],
+            [
+              -0.0009744815379330783,
+              -0.00019262364579637975
+            ],
+            [
+              -3.2550149639305124e-19,
+              -1.001543065824773e-19
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08439257673689747,
+              0.016681697062924078
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08602549636702074,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9858676570953397,
+            "load_mw": 0.09111890974749885,
+            "load_mvar": 0.045559454873749426,
+            "transformer_hv_mw": 0.09171260639382241,
+            "transformer_hv_mvar": 0.04761087128468482
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.4113802292099393,
+            "transformer_lv_i0_ka": 1.1371267430699799,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.3292216559026393,
+            "transformer_lv_i0_ka": 1.1097405519675465,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_0.25_60_high",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 10.0
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.864834089458173,
+              -0.4915549764702945
+            ],
+            [
+              0.00016005762234920853,
+              0.996568807531603
+            ],
+            [
+              0.8661854614067873,
+              -0.5034311924683972
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009745631403241362,
+              0.00019258186459230928
+            ],
+            [
+              -0.0009745631403241362,
+              -0.00019258186459230898
+            ],
+            [
+              -2.754243431018126e-19,
+              -1.001543065824773e-19
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08439964371126403,
+              0.016678078704511465
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.0860317276814908,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9858676570953397,
+            "load_mw": 0.09111890974749885,
+            "load_mvar": 0.045559454873749426,
+            "transformer_hv_mw": 0.09171260639382241,
+            "transformer_hv_mvar": 0.04761087128468482
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.399084598267793,
+            "transformer_lv_i0_ka": 1.1330281994225977,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.317622290992328,
+            "transformer_lv_i0_ka": 1.1058740969974428,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.16_50_low",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.375,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8636819207561959,
+              -0.4933784300300341
+            ],
+            [
+              -0.00020622964954029573,
+              0.9970849528250835
+            ],
+            [
+              0.8657071225707789,
+              -0.5025509288004952
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006341992076640882,
+              7.49903927501373e-05
+            ],
+            [
+              -0.0006717664563148139,
+              -0.00010917998739433407
+            ],
+            [
+              3.756724865072564e-05,
+              3.418959464419691e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05399785966222027,
+              0.010792018363981366
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.055065747143477006,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9867365957901448,
+            "load_mw": 0.05841894656829142,
+            "load_mvar": 0.02920947328414571,
+            "transformer_hv_mw": 0.059263223180773206,
+            "transformer_hv_mvar": 0.03191390085721043
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.328733957467416,
+            "transformer_lv_i0_ka": 0.7762446524891388,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2757907012037553,
+            "transformer_lv_i0_ka": 0.7585969004012517,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.16_50_mid",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.4175,
+        "curmg": 1.4000000000000001,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8636225800556585,
+              -0.49336784267613254
+            ],
+            [
+              -0.0002269149814039294,
+              0.9970282169583488
+            ],
+            [
+              0.8656685475190663,
+              -0.502504677301169
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006354222628032452,
+              6.113300861042598e-05
+            ],
+            [
+              -0.0006843986518118806,
+              -0.00010332755998118677
+            ],
+            [
+              4.8976389008635376e-05,
+              4.2194551370760975e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.054000722478097625,
+              0.010793733387195628
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05506889056981609,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9866811484798745,
+            "load_mw": 0.05841238132593385,
+            "load_mvar": 0.029206190662966924,
+            "transformer_hv_mw": 0.05930037379387702,
+            "transformer_hv_mvar": 0.03238895968870875
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3292256049917146,
+            "transformer_lv_i0_ka": 0.7764085349972382,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.276296884199448,
+            "transformer_lv_i0_ka": 0.7587656280664827,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.16_50_high",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.46,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.863563381862243,
+              -0.4933572660510423
+            ],
+            [
+              -0.0002475379043489459,
+              0.9969716100897942
+            ],
+            [
+              0.8656300524057999,
+              -0.5024585443184291
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006366457636734526,
+              4.7308631332383814e-05
+            ],
+            [
+              -0.0006970024271620816,
+              -9.749197298687274e-05
+            ],
+            [
+              6.0356663488629004e-05,
+              5.0183341654489114e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05400357920940402,
+              0.010795443989218206
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05507202718577483,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9866258275289055,
+            "load_mw": 0.058405831412825855,
+            "load_mvar": 0.029202915706412928,
+            "transformer_hv_mw": 0.059337550875000665,
+            "transformer_hv_mvar": 0.032862888117243236
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3297159524687254,
+            "transformer_lv_i0_ka": 0.7765719841562417,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2768017233463462,
+            "transformer_lv_i0_ka": 0.7589339077821153,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.16_60_low",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.375,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8636819207561959,
+              -0.4933784300300341
+            ],
+            [
+              -0.00020622964954029573,
+              0.9970849528250835
+            ],
+            [
+              0.8657071225707789,
+              -0.5025509288004952
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006341992076640882,
+              7.49903927501373e-05
+            ],
+            [
+              -0.0006717664563148139,
+              -0.00010917998739433407
+            ],
+            [
+              3.756724865072564e-05,
+              3.418959464419691e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05399785966222027,
+              0.010792018363981366
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.055065747143477006,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9867365957901448,
+            "load_mw": 0.05841894656829142,
+            "load_mvar": 0.02920947328414571,
+            "transformer_hv_mw": 0.059263223180773206,
+            "transformer_hv_mvar": 0.03191390085721043
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.328733957467416,
+            "transformer_lv_i0_ka": 0.7762446524891388,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2757907012037553,
+            "transformer_lv_i0_ka": 0.7585969004012517,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.16_60_mid",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.4175,
+        "curmg": 1.4000000000000001,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8636225800556585,
+              -0.49336784267613254
+            ],
+            [
+              -0.0002269149814039294,
+              0.9970282169583488
+            ],
+            [
+              0.8656685475190663,
+              -0.502504677301169
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006354222628032452,
+              6.113300861042598e-05
+            ],
+            [
+              -0.0006843986518118806,
+              -0.00010332755998118677
+            ],
+            [
+              4.8976389008635376e-05,
+              4.2194551370760975e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.054000722478097625,
+              0.010793733387195628
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05506889056981609,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9866811484798745,
+            "load_mw": 0.05841238132593385,
+            "load_mvar": 0.029206190662966924,
+            "transformer_hv_mw": 0.05930037379387702,
+            "transformer_hv_mvar": 0.03238895968870875
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3292256049917146,
+            "transformer_lv_i0_ka": 0.7764085349972382,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.276296884199448,
+            "transformer_lv_i0_ka": 0.7587656280664827,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.16_60_high",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.725,
+        "pfe": 0.46,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.863563381862243,
+              -0.4933572660510423
+            ],
+            [
+              -0.0002475379043489459,
+              0.9969716100897942
+            ],
+            [
+              0.8656300524057999,
+              -0.5024585443184291
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006366457636734526,
+              4.7308631332383814e-05
+            ],
+            [
+              -0.0006970024271620816,
+              -9.749197298687274e-05
+            ],
+            [
+              6.0356663488629004e-05,
+              5.0183341654489114e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05400357920940402,
+              0.010795443989218206
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05507202718577483,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9866258275289055,
+            "load_mw": 0.058405831412825855,
+            "load_mvar": 0.029202915706412928,
+            "transformer_hv_mw": 0.059337550875000665,
+            "transformer_hv_mvar": 0.032862888117243236
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3297159524687254,
+            "transformer_lv_i0_ka": 0.7765719841562417,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2768017233463462,
+            "transformer_lv_i0_ka": 0.7589339077821153,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.25_50_low",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.425,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8646152653404213,
+              -0.4915324538725132
+            ],
+            [
+              9.185595875838741e-05,
+              0.9962113844939399
+            ],
+            [
+              0.8659331022766117,
+              -0.5033494830723172
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.00098673884747537,
+              0.00011427881487799132
+            ],
+            [
+              -0.0010485099356728994,
+              -0.00016410831381864232
+            ],
+            [
+              6.177108819752918e-05,
+              4.9829498940651314e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08441524633861092,
+              0.016688971253734586
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08604914628232138,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9856009546868885,
+            "load_mw": 0.09106961642622244,
+            "load_mvar": 0.04553480821311122,
+            "transformer_hv_mw": 0.09209115567138633,
+            "transformer_hv_mvar": 0.05029468941007014
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.4138462351451775,
+            "transformer_lv_i0_ka": 1.1379487450483925,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.3317606818063785,
+            "transformer_lv_i0_ka": 1.1105868939354595,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.25_50_mid",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.5375,
+        "curmg": 1.4000000000000001,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8645460651096598,
+              -0.49150343572764105
+            ],
+            [
+              8.213354282913393e-05,
+              0.9961369564178508
+            ],
+            [
+              0.86587371806834,
+              -0.5033039608285763
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009899830577842577,
+              9.290492988168801e-05
+            ],
+            [
+              -0.0010686568174475722,
+              -0.00015624282327978943
+            ],
+            [
+              7.867375966331427e-05,
+              6.333789339810183e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08442141947130488,
+              0.016690983202909706
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08605559241461201,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9855282877485187,
+            "load_mw": 0.09105618805804942,
+            "load_mvar": 0.04552809402902471,
+            "transformer_hv_mw": 0.09219102877468648,
+            "transformer_hv_mvar": 0.0510268562975788
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.4145191499316336,
+            "transformer_lv_i0_ka": 1.1381730499772111,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.3324537174486117,
+            "transformer_lv_i0_ka": 1.110817905816204,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.25_50_high",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.65,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.864476875938687,
+              -0.4914744205437987
+            ],
+            [
+              7.241409500432887e-05,
+              0.9960625394112337
+            ],
+            [
+              0.8658143419519118,
+              -0.5032584466936725
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.000993227204920654,
+              7.153434973131208e-05
+            ],
+            [
+              -0.0010888008030628807,
+              -0.00014837892869743176
+            ],
+            [
+              9.557359814222668e-05,
+              7.684457896611996e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08442759260064171,
+              0.016692995133473165
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.0860620385470045,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9854556316291001,
+            "load_mw": 0.09104276267901643,
+            "load_mvar": 0.04552138133950821,
+            "transformer_hv_mw": 0.09229090224702949,
+            "transformer_hv_mvar": 0.051758910981550436
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.415191780345576,
+            "transformer_lv_i0_ka": 1.138397260115192,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.3331464624392133,
+            "transformer_lv_i0_ka": 1.111048820813071,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.25_60_low",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.425,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8646152653404213,
+              -0.4915324538725132
+            ],
+            [
+              9.185595875838741e-05,
+              0.9962113844939399
+            ],
+            [
+              0.8659331022766117,
+              -0.5033494830723172
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.00098673884747537,
+              0.00011427881487799132
+            ],
+            [
+              -0.0010485099356728994,
+              -0.00016410831381864232
+            ],
+            [
+              6.177108819752918e-05,
+              4.9829498940651314e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08441524633861092,
+              0.016688971253734586
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08604914628232138,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9856009546868885,
+            "load_mw": 0.09106961642622244,
+            "load_mvar": 0.04553480821311122,
+            "transformer_hv_mw": 0.09209115567138633,
+            "transformer_hv_mvar": 0.05029468941007014
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.4138462351451775,
+            "transformer_lv_i0_ka": 1.1379487450483925,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.3317606818063785,
+            "transformer_lv_i0_ka": 1.1105868939354595,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.25_60_mid",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.5375,
+        "curmg": 1.4000000000000001,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8645460651096598,
+              -0.49150343572764105
+            ],
+            [
+              8.213354282913393e-05,
+              0.9961369564178508
+            ],
+            [
+              0.86587371806834,
+              -0.5033039608285763
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009899830577842577,
+              9.290492988168801e-05
+            ],
+            [
+              -0.0010686568174475722,
+              -0.00015624282327978943
+            ],
+            [
+              7.867375966331427e-05,
+              6.333789339810183e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08442141947130488,
+              0.016690983202909706
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08605559241461201,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9855282877485187,
+            "load_mw": 0.09105618805804942,
+            "load_mvar": 0.04552809402902471,
+            "transformer_hv_mw": 0.09219102877468648,
+            "transformer_hv_mvar": 0.0510268562975788
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.4145191499316336,
+            "transformer_lv_i0_ka": 1.1381730499772111,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.3324537174486117,
+            "transformer_lv_i0_ka": 1.110817905816204,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_lossy_0.25_60_high",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 5.0,
+        "pcu": 3.475,
+        "pfe": 0.65,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.495,
+        "x0_x1": 0.09,
+        "mag_ratio": 6.5
+      },
+      "skipped": {
+        "fault": {
+          "evidence": "yzn_loaded_fault_250_lossy_result.json",
+          "rerun": false,
+          "reason": "Native case passed."
+        }
+      },
+      "modes": [
+        "unbalanced"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.864476875938687,
+              -0.4914744205437987
+            ],
+            [
+              7.241409500432887e-05,
+              0.9960625394112337
+            ],
+            [
+              0.8658143419519118,
+              -0.5032584466936725
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.000993227204920654,
+              7.153434973131208e-05
+            ],
+            [
+              -0.0010888008030628807,
+              -0.00014837892869743176
+            ],
+            [
+              9.557359814222668e-05,
+              7.684457896611996e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08442759260064171,
+              0.016692995133473165
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.0860620385470045,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9854556316291001,
+            "load_mw": 0.09104276267901643,
+            "load_mvar": 0.04552138133950821,
+            "transformer_hv_mw": 0.09229090224702949,
+            "transformer_hv_mvar": 0.051758910981550436
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.415191780345576,
+            "transformer_lv_i0_ka": 1.138397260115192,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.3331464624392133,
+            "transformer_lv_i0_ka": 1.111048820813071,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_50_000",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.35,
+        "pfe": 0.375,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8642139559076812,
+              -0.49336302817581723
+            ],
+            [
+              -0.00012655616438392954,
+              0.9969619012112518
+            ],
+            [
+              0.8657637994705701,
+              -0.5026818699877406
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006339485820579281,
+              7.475093734614841e-05
+            ],
+            [
+              -0.0006715162005506068,
+              -0.00010893992222352111
+            ],
+            [
+              3.756761849267866e-05,
+              3.4188984877372885e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05397620797775769,
+              0.010772051617574113
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05504060431817436,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9873967233821183,
+            "load_mw": 0.058497137360744605,
+            "load_mvar": 0.029248568680372303,
+            "transformer_hv_mw": 0.0592769319291645,
+            "transformer_hv_mvar": 0.031983708675114124
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3397904748132636,
+            "transformer_lv_i0_ka": 0.7799301582710879,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.287414274725478,
+            "transformer_lv_i0_ka": 0.7624714249084926,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_50_001",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.35,
+        "pfe": 0.375,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.45,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8641161874510435,
+              -0.4932285844425714
+            ],
+            [
+              -0.00019448432457518832,
+              0.9969643670884806
+            ],
+            [
+              0.8656648344567847,
+              -0.5024708438459505
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006339791308281371,
+              4.662662033107913e-05
+            ],
+            [
+              -0.0006958927957625261,
+              -9.487554610257179e-05
+            ],
+            [
+              6.191366493438892e-05,
+              4.8248925771492855e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.053985169170122096,
+              0.01076998745091852
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05504898836508845,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9872858260874342,
+            "load_mw": 0.05848399814358884,
+            "load_mvar": 0.02924199907179442,
+            "transformer_hv_mw": 0.059266473719717404,
+            "transformer_hv_mvar": 0.032945503300553305
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3301008520061126,
+            "transformer_lv_i0_ka": 0.7767002840020376,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.278012686974072,
+            "transformer_lv_i0_ka": 0.7593375623246907,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_50_010",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.35,
+        "pfe": 0.46,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.54,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8641150368392864,
+              -0.4933316548788581
+            ],
+            [
+              -1.2694417758359316e-05,
+              0.9969806879297373
+            ],
+            [
+              0.8658601275441811,
+              -0.5026702342605364
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006364624506172257,
+              7.536958453147225e-05
+            ],
+            [
+              -0.0006722847866757719,
+              -0.00011138298777994153
+            ],
+            [
+              3.5822336058546236e-05,
+              3.601340324846953e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.053981475801491347,
+              0.01077433248739492
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.055046216675226,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9873952061611653,
+            "load_mw": 0.058496957589003,
+            "load_mvar": 0.0292484787945015,
+            "transformer_hv_mw": 0.05936106211773158,
+            "transformer_hv_mvar": 0.03196413032135367
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.335183675938545,
+            "transformer_lv_i0_ka": 0.7783945586461816,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2834410289444746,
+            "transformer_lv_i0_ka": 0.7611470096481582,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_50_011",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.35,
+        "pfe": 0.46,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8640163246352507,
+              -0.49319706323300383
+            ],
+            [
+              -8.095754404976313e-05,
+              0.996982283108552
+            ],
+            [
+              0.8657605914501193,
+              -0.5024584614095632
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006364923610472782,
+              4.7027759127434845e-05
+            ],
+            [
+              -0.0006968497740224392,
+              -9.720957163429202e-05
+            ],
+            [
+              6.035741297516074e-05,
+              5.018181250685738e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05399048369610301,
+              0.010772296379571054
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05505465192904669,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9872834496850658,
+            "load_mw": 0.05848371660132263,
+            "load_mvar": 0.029241858300661314,
+            "transformer_hv_mw": 0.05935050232360804,
+            "transformer_hv_mvar": 0.03293338038131057
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3255599684482284,
+            "transformer_lv_i0_ka": 0.7751866561494094,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2740970652231884,
+            "transformer_lv_i0_ka": 0.7580323550743961,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_50_100",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 3.1,
+        "pfe": 0.46,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8631225366285655,
+              -0.4935484537179151
+            ],
+            [
+              -0.000434180397989654,
+              0.9969757663082671
+            ],
+            [
+              0.8654811990782507,
+              -0.5024458980666413
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006367811770590549,
+              4.759988563957295e-05
+            ],
+            [
+              -0.0006971371714931167,
+              -9.778485063682871e-05
+            ],
+            [
+              6.0355994434061566e-05,
+              5.0184964997255985e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05401503256185108,
+              0.010819469225323203
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05508797198096466,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9860044402981419,
+            "load_mw": 0.058332285377259124,
+            "load_mvar": 0.029166142688629562,
+            "transformer_hv_mw": 0.05932881944823573,
+            "transformer_hv_mvar": 0.032789606311200335
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.336199423466636,
+            "transformer_lv_i0_ka": 0.7787331411555454,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.281768114660901,
+            "transformer_lv_i0_ka": 0.7605893715536336,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_50_101",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 3.1,
+        "pfe": 0.46,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.45,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8632658926257297,
+              -0.4934421629967422
+            ],
+            [
+              -0.00039717595763105176,
+              0.997192349375481
+            ],
+            [
+              0.8655220525859905,
+              -0.5024417752367825
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006368264493849659,
+              7.579742793950358e-05
+            ],
+            [
+              -0.0006726479540578207,
+              -0.00011181201634944099
+            ],
+            [
+              3.582150467285465e-05,
+              3.601458840993759e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.054012915176483656,
+              0.010809811552233626
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05508399977903585,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9861093115862879,
+            "load_mw": 0.058344694463830955,
+            "load_mvar": 0.029172347231915478,
+            "transformer_hv_mw": 0.05933765789538088,
+            "transformer_hv_mvar": 0.03182157304421964
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3253242723994805,
+            "transformer_lv_i0_ka": 0.7751080907998268,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2710962152557395,
+            "transformer_lv_i0_ka": 0.7570320717519132,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_50_110",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 3.1,
+        "pfe": 0.375,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.54,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8629847649008582,
+              -0.49353081518073316
+            ],
+            [
+              -0.0003081876900579857,
+              0.9970063294544573
+            ],
+            [
+              0.8656255280913853,
+              -0.5024121438320808
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006344039651961036,
+              4.727454080001993e-05
+            ],
+            [
+              -0.000696316413621655,
+              -9.552670241850524e-05
+            ],
+            [
+              6.191244842555134e-05,
+              4.825216161848543e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.054021428645586435,
+              0.010823750338244259
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.055095084393209065,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9860081094746133,
+            "load_mw": 0.05833271951698205,
+            "load_mvar": 0.029166359758491026,
+            "transformer_hv_mw": 0.05924491879254142,
+            "transformer_hv_mvar": 0.03280186309411336
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3297228230459677,
+            "transformer_lv_i0_ka": 0.7765742743486559,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2761384303262613,
+            "transformer_lv_i0_ka": 0.7587128101087537,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_50_111",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 3.1,
+        "pfe": 0.375,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8631271942240134,
+              -0.49342451688452177
+            ],
+            [
+              -0.00027165429386609603,
+              0.9972220757772848
+            ],
+            [
+              0.8656658853092458,
+              -0.5024072239378243
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006344485891175257,
+              7.525475474044143e-05
+            ],
+            [
+              -0.000672015497961123,
+              -0.00010944500145232641
+            ],
+            [
+              3.756690884359721e-05,
+              3.4190246711885164e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05401935072935171,
+              0.010814123367702193
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.055091156435789164,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9861121749479538,
+            "load_mw": 0.05834503329483502,
+            "load_mvar": 0.02917251664741751,
+            "transformer_hv_mw": 0.05925366961233944,
+            "transformer_hv_mvar": 0.0318412733684091
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.318943510414393,
+            "transformer_lv_i0_ka": 0.772981170138131,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2655517582800533,
+            "transformer_lv_i0_ka": 0.7551839194266845,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_60_000",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.35,
+        "pfe": 0.375,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8642139559076812,
+              -0.49336302817581723
+            ],
+            [
+              -0.00012655616438392954,
+              0.9969619012112518
+            ],
+            [
+              0.8657637994705701,
+              -0.5026818699877406
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006339485820579281,
+              7.475093734614841e-05
+            ],
+            [
+              -0.0006715162005506068,
+              -0.00010893992222352111
+            ],
+            [
+              3.756761849267866e-05,
+              3.4188984877372885e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05397620797775769,
+              0.010772051617574113
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05504060431817436,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9873967233821183,
+            "load_mw": 0.058497137360744605,
+            "load_mvar": 0.029248568680372303,
+            "transformer_hv_mw": 0.0592769319291645,
+            "transformer_hv_mvar": 0.031983708675114124
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3397904748132636,
+            "transformer_lv_i0_ka": 0.7799301582710879,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.287414274725478,
+            "transformer_lv_i0_ka": 0.7624714249084926,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_60_001",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.35,
+        "pfe": 0.375,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.45,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8641161874510435,
+              -0.4932285844425714
+            ],
+            [
+              -0.00019448432457518832,
+              0.9969643670884806
+            ],
+            [
+              0.8656648344567847,
+              -0.5024708438459505
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006339791308281371,
+              4.662662033107913e-05
+            ],
+            [
+              -0.0006958927957625261,
+              -9.487554610257179e-05
+            ],
+            [
+              6.191366493438892e-05,
+              4.8248925771492855e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.053985169170122096,
+              0.01076998745091852
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05504898836508845,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9872858260874342,
+            "load_mw": 0.05848399814358884,
+            "load_mvar": 0.02924199907179442,
+            "transformer_hv_mw": 0.059266473719717404,
+            "transformer_hv_mvar": 0.032945503300553305
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3301008520061126,
+            "transformer_lv_i0_ka": 0.7767002840020376,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.278012686974072,
+            "transformer_lv_i0_ka": 0.7593375623246907,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_60_010",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.35,
+        "pfe": 0.46,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.54,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8641150368392864,
+              -0.4933316548788581
+            ],
+            [
+              -1.2694417758359316e-05,
+              0.9969806879297373
+            ],
+            [
+              0.8658601275441811,
+              -0.5026702342605364
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006364624506172257,
+              7.536958453147225e-05
+            ],
+            [
+              -0.0006722847866757719,
+              -0.00011138298777994153
+            ],
+            [
+              3.5822336058546236e-05,
+              3.601340324846953e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.053981475801491347,
+              0.01077433248739492
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.055046216675226,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9873952061611653,
+            "load_mw": 0.058496957589003,
+            "load_mvar": 0.0292484787945015,
+            "transformer_hv_mw": 0.05936106211773158,
+            "transformer_hv_mvar": 0.03196413032135367
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.335183675938545,
+            "transformer_lv_i0_ka": 0.7783945586461816,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2834410289444746,
+            "transformer_lv_i0_ka": 0.7611470096481582,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_60_011",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.35,
+        "pfe": 0.46,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8640163246352507,
+              -0.49319706323300383
+            ],
+            [
+              -8.095754404976313e-05,
+              0.996982283108552
+            ],
+            [
+              0.8657605914501193,
+              -0.5024584614095632
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006364923610472782,
+              4.7027759127434845e-05
+            ],
+            [
+              -0.0006968497740224392,
+              -9.720957163429202e-05
+            ],
+            [
+              6.035741297516074e-05,
+              5.018181250685738e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05399048369610301,
+              0.010772296379571054
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05505465192904669,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9872834496850658,
+            "load_mw": 0.05848371660132263,
+            "load_mvar": 0.029241858300661314,
+            "transformer_hv_mw": 0.05935050232360804,
+            "transformer_hv_mvar": 0.03293338038131057
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3255599684482284,
+            "transformer_lv_i0_ka": 0.7751866561494094,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2740970652231884,
+            "transformer_lv_i0_ka": 0.7580323550743961,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_60_100",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 3.1,
+        "pfe": 0.46,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8631225366285655,
+              -0.4935484537179151
+            ],
+            [
+              -0.000434180397989654,
+              0.9969757663082671
+            ],
+            [
+              0.8654811990782507,
+              -0.5024458980666413
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006367811770590549,
+              4.759988563957295e-05
+            ],
+            [
+              -0.0006971371714931167,
+              -9.778485063682871e-05
+            ],
+            [
+              6.0355994434061566e-05,
+              5.0184964997255985e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05401503256185108,
+              0.010819469225323203
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05508797198096466,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9860044402981419,
+            "load_mw": 0.058332285377259124,
+            "load_mvar": 0.029166142688629562,
+            "transformer_hv_mw": 0.05932881944823573,
+            "transformer_hv_mvar": 0.032789606311200335
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.336199423466636,
+            "transformer_lv_i0_ka": 0.7787331411555454,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.281768114660901,
+            "transformer_lv_i0_ka": 0.7605893715536336,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_60_101",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 3.1,
+        "pfe": 0.46,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.45,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8632658926257297,
+              -0.4934421629967422
+            ],
+            [
+              -0.00039717595763105176,
+              0.997192349375481
+            ],
+            [
+              0.8655220525859905,
+              -0.5024417752367825
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006368264493849659,
+              7.579742793950358e-05
+            ],
+            [
+              -0.0006726479540578207,
+              -0.00011181201634944099
+            ],
+            [
+              3.582150467285465e-05,
+              3.601458840993759e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.054012915176483656,
+              0.010809811552233626
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.05508399977903585,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9861093115862879,
+            "load_mw": 0.058344694463830955,
+            "load_mvar": 0.029172347231915478,
+            "transformer_hv_mw": 0.05933765789538088,
+            "transformer_hv_mvar": 0.03182157304421964
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3253242723994805,
+            "transformer_lv_i0_ka": 0.7751080907998268,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2710962152557395,
+            "transformer_lv_i0_ka": 0.7570320717519132,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_60_110",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 3.1,
+        "pfe": 0.375,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.54,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8629847649008582,
+              -0.49353081518073316
+            ],
+            [
+              -0.0003081876900579857,
+              0.9970063294544573
+            ],
+            [
+              0.8656255280913853,
+              -0.5024121438320808
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006344039651961036,
+              4.727454080001993e-05
+            ],
+            [
+              -0.000696316413621655,
+              -9.552670241850524e-05
+            ],
+            [
+              6.191244842555134e-05,
+              4.825216161848543e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.054021428645586435,
+              0.010823750338244259
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.055095084393209065,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9860081094746133,
+            "load_mw": 0.05833271951698205,
+            "load_mvar": 0.029166359758491026,
+            "transformer_hv_mw": 0.05924491879254142,
+            "transformer_hv_mvar": 0.03280186309411336
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.3297228230459677,
+            "transformer_lv_i0_ka": 0.7765742743486559,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2761384303262613,
+            "transformer_lv_i0_ka": 0.7587128101087537,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.16_60_111",
+      "control": {
+        "sn": 0.16,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 3.1,
+        "pfe": 0.375,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8631271942240134,
+              -0.49342451688452177
+            ],
+            [
+              -0.00027165429386609603,
+              0.9972220757772848
+            ],
+            [
+              0.8656658853092458,
+              -0.5024072239378243
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0006344485891175257,
+              7.525475474044143e-05
+            ],
+            [
+              -0.000672015497961123,
+              -0.00010944500145232641
+            ],
+            [
+              3.756690884359721e-05,
+              3.4190246711885164e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.05401935072935171,
+              0.010814123367702193
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.055091156435789164,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9861121749479538,
+            "load_mw": 0.05834503329483502,
+            "load_mvar": 0.02917251664741751,
+            "transformer_hv_mw": 0.05925366961233944,
+            "transformer_hv_mvar": 0.0318412733684091
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 2.318943510414393,
+            "transformer_lv_i0_ka": 0.772981170138131,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 2.2655517582800533,
+            "transformer_lv_i0_ka": 0.7551839194266845,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_50_000",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.75,
+        "pfe": 0.425,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8649588085191637,
+              -0.49329836168266433
+            ],
+            [
+              5.646334443629728e-05,
+              0.9969033049370728
+            ],
+            [
+              0.8659334397916782,
+              -0.5027458304961618
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009853812727335894,
+              0.00011538519695572612
+            ],
+            [
+              -0.0010471561048480092,
+              -0.00016521693908300847
+            ],
+            [
+              6.177483211441957e-05,
+              4.983174212728273e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08429292332435744,
+              0.016784923127079292
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08594783631335906,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9885029727723584,
+            "load_mw": 0.09160669942310531,
+            "load_mvar": 0.04580334971155266,
+            "transformer_hv_mw": 0.09250652317316944,
+            "transformer_hv_mvar": 0.05016594643637884
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.6688368768172435,
+            "transformer_lv_i0_ka": 1.2229456256057478,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.589720667793851,
+            "transformer_lv_i0_ka": 1.1965735559312838,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_50_001",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 6.0,
+        "pcu": 2.75,
+        "pfe": 0.425,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.45,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.865361040239758,
+              -0.4896628172552039
+            ],
+            [
+              0.0002864511441284384,
+              0.9953046591833432
+            ],
+            [
+              0.8659362472328591,
+              -0.5038963249370225
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009871602718707817,
+              6.874049637901349e-05
+            ],
+            [
+              -0.001086689687745403,
+              -0.00014036934261952127
+            ],
+            [
+              9.952941587462113e-05,
+              7.162884624050798e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08447178837114656,
+              0.01652420127462114
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08607283112796954,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9843546206009195,
+            "load_mw": 0.09083943929047314,
+            "load_mvar": 0.04541971964523657,
+            "transformer_hv_mw": 0.09173673233223056,
+            "transformer_hv_mvar": 0.05214934912357407
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.2147693209372474,
+            "transformer_lv_i0_ka": 1.0715897736457491,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.1332753415419106,
+            "transformer_lv_i0_ka": 1.0444251138473035,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_50_010",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 6.0,
+        "pcu": 2.75,
+        "pfe": 0.65,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.54,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8654339617508507,
+              -0.48986922914715303
+            ],
+            [
+              0.00046086382476799234,
+              0.9953145595383633
+            ],
+            [
+              0.8661741726281993,
+              -0.5042068158443604
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009936451463767291,
+              0.00011372281672723098
+            ],
+            [
+              -0.0010510472162402118,
+              -0.00016852185414383529
+            ],
+            [
+              5.7402069863482374e-05,
+              5.479903741660458e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08445537314950295,
+              0.016533664388291968
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08605853886702039,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9845285163054724,
+            "load_mw": 0.0908715374454989,
+            "load_mvar": 0.04543576872274945,
+            "transformer_hv_mw": 0.09198806192628006,
+            "transformer_hv_mvar": 0.05062227132967505
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.2312580805615507,
+            "transformer_lv_i0_ka": 1.0770860268538502,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.1497009492998322,
+            "transformer_lv_i0_ka": 1.0499003164332774,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_50_011",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 2.75,
+        "pfe": 0.65,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8647942457352326,
+              -0.49311586660820983
+            ],
+            [
+              9.425470505001598e-05,
+              0.9969190169060409
+            ],
+            [
+              0.8658911703475131,
+              -0.5025384341984414
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009920001493051176,
+              7.255975807103605e-05
+            ],
+            [
+              -0.0010875827042963046,
+              -0.00014940966455297342
+            ],
+            [
+              9.55825549911868e-05,
+              7.684990648193759e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08431398069325825,
+              0.016782336214715768
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08596798327963083,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9883861204890546,
+            "load_mw": 0.09158504279769412,
+            "load_mvar": 0.04579252139884706,
+            "transformer_hv_mw": 0.09271114431082761,
+            "transformer_hv_mvar": 0.05163401502876553
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.6477589981020753,
+            "transformer_lv_i0_ka": 1.215919666034025,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.5698312882121455,
+            "transformer_lv_i0_ka": 1.189943762737382,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_50_100",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 4.2,
+        "pfe": 0.65,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8636589376897659,
+              -0.4934210735299944
+            ],
+            [
+              -0.0002877478907783457,
+              0.9968986435378138
+            ],
+            [
+              0.8655955523123066,
+              -0.5025300596620903
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009926619112372536,
+              7.35845460375683e-05
+            ],
+            [
+              -0.0010882415180423798,
+              -0.00015044018800311633
+            ],
+            [
+              9.557960680512621e-05,
+              7.68556419655483e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08437073310851267,
+              0.01686661620803356
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08604012638052654,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9866906422767739,
+            "load_mw": 0.09127110220842681,
+            "load_mvar": 0.045635551104213405,
+            "transformer_hv_mw": 0.09264871393337606,
+            "transformer_hv_mvar": 0.05136969810096326
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.652914148712478,
+            "transformer_lv_i0_ka": 1.2176380495708259,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.5696325708802465,
+            "transformer_lv_i0_ka": 1.189877523626749,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_50_101",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 6.0,
+        "pcu": 4.2,
+        "pfe": 0.65,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.45,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8643805390265643,
+              -0.48972864604073896
+            ],
+            [
+              4.901999860605719e-05,
+              0.995526578114369
+            ],
+            [
+              0.8658113588196034,
+              -0.503966192618572
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009945323982161452,
+              0.00011433431131132388
+            ],
+            [
+              -0.0010519326630235894,
+              -0.00016913522237794876
+            ],
+            [
+              5.740026480744385e-05,
+              5.480091106662521e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08453257331341305,
+              0.016583817149558738
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08614394315468471,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9827047178600199,
+            "load_mw": 0.09053517773478201,
+            "load_mvar": 0.045267588867391004,
+            "transformer_hv_mw": 0.09189925363046914,
+            "transformer_hv_mvar": 0.05038011010474055
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.1932480854684613,
+            "transformer_lv_i0_ka": 1.064416028489487,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.107903233053298,
+            "transformer_lv_i0_ka": 1.0359677443510993,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_50_110",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 6.0,
+        "pcu": 4.2,
+        "pfe": 0.425,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.54,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8640424370513884,
+              -0.48986532946594175
+            ],
+            [
+              0.00012575501390473497,
+              0.9951976708100994
+            ],
+            [
+              0.8658566677380927,
+              -0.5039699872699704
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009880325693282998,
+              6.9802909381838e-05
+            ],
+            [
+              -0.0010875590618648606,
+              -0.00014143723652358003
+            ],
+            [
+              9.952649253656082e-05,
+              7.163432714174215e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08454709849611311,
+              0.01661191369362163
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08616360914374342,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9825381357404023,
+            "load_mw": 0.0905044863922711,
+            "load_mvar": 0.04525224319613555,
+            "transformer_hv_mw": 0.09165097448918104,
+            "transformer_hv_mvar": 0.05190484153052111
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.2089164105749086,
+            "transformer_lv_i0_ka": 1.0696388035249695,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.1240179649868836,
+            "transformer_lv_i0_ka": 1.0413393216622946,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_50_111",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 50.0,
+        "uk": 4.0,
+        "pcu": 4.2,
+        "pfe": 0.425,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8636792304118097,
+              -0.4933126081643516
+            ],
+            [
+              -0.00015944465614516458,
+              0.9971502945791355
+            ],
+            [
+              0.8657734114052149,
+              -0.5024801468900648
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009863381753818432,
+              0.00011626699760288905
+            ],
+            [
+              -0.0010481117651695952,
+              -0.00016610113769310826
+            ],
+            [
+              6.177358978775175e-05,
+              4.9834140090219404e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08437556949786526,
+              0.01685838662478692
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08604325614294177,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.986803409218411,
+            "load_mw": 0.09129196579172613,
+            "load_mvar": 0.045645982895863066,
+            "transformer_hv_mw": 0.09244154432799565,
+            "transformer_hv_mvar": 0.049904512613079585
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.6269175283087893,
+            "transformer_lv_i0_ka": 1.208972509436263,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.5451090744760396,
+            "transformer_lv_i0_ka": 1.1817030248253466,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_60_000",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.75,
+        "pfe": 0.425,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8649588085191637,
+              -0.49329836168266433
+            ],
+            [
+              5.646334443629728e-05,
+              0.9969033049370728
+            ],
+            [
+              0.8659334397916782,
+              -0.5027458304961618
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009853812727335894,
+              0.00011538519695572612
+            ],
+            [
+              -0.0010471561048480092,
+              -0.00016521693908300847
+            ],
+            [
+              6.177483211441957e-05,
+              4.983174212728273e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08429292332435744,
+              0.016784923127079292
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08594783631335906,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9885029727723584,
+            "load_mw": 0.09160669942310531,
+            "load_mvar": 0.04580334971155266,
+            "transformer_hv_mw": 0.09250652317316944,
+            "transformer_hv_mvar": 0.05016594643637884
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.6688368768172435,
+            "transformer_lv_i0_ka": 1.2229456256057478,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.589720667793851,
+            "transformer_lv_i0_ka": 1.1965735559312838,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_60_001",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 6.0,
+        "pcu": 2.75,
+        "pfe": 0.425,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.45,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.865361040239758,
+              -0.4896628172552039
+            ],
+            [
+              0.0002864511441284384,
+              0.9953046591833432
+            ],
+            [
+              0.8659362472328591,
+              -0.5038963249370225
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009871602718707817,
+              6.874049637901349e-05
+            ],
+            [
+              -0.001086689687745403,
+              -0.00014036934261952127
+            ],
+            [
+              9.952941587462113e-05,
+              7.162884624050798e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08447178837114656,
+              0.01652420127462114
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08607283112796954,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9843546206009195,
+            "load_mw": 0.09083943929047314,
+            "load_mvar": 0.04541971964523657,
+            "transformer_hv_mw": 0.09173673233223056,
+            "transformer_hv_mvar": 0.05214934912357407
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.2147693209372474,
+            "transformer_lv_i0_ka": 1.0715897736457491,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.1332753415419106,
+            "transformer_lv_i0_ka": 1.0444251138473035,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_60_010",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 6.0,
+        "pcu": 2.75,
+        "pfe": 0.65,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.54,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8654339617508507,
+              -0.48986922914715303
+            ],
+            [
+              0.00046086382476799234,
+              0.9953145595383633
+            ],
+            [
+              0.8661741726281993,
+              -0.5042068158443604
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009936451463767291,
+              0.00011372281672723098
+            ],
+            [
+              -0.0010510472162402118,
+              -0.00016852185414383529
+            ],
+            [
+              5.7402069863482374e-05,
+              5.479903741660458e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08445537314950295,
+              0.016533664388291968
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08605853886702039,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9845285163054724,
+            "load_mw": 0.0908715374454989,
+            "load_mvar": 0.04543576872274945,
+            "transformer_hv_mw": 0.09198806192628006,
+            "transformer_hv_mvar": 0.05062227132967505
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.2312580805615507,
+            "transformer_lv_i0_ka": 1.0770860268538502,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.1497009492998322,
+            "transformer_lv_i0_ka": 1.0499003164332774,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_60_011",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 2.75,
+        "pfe": 0.65,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8647942457352326,
+              -0.49311586660820983
+            ],
+            [
+              9.425470505001598e-05,
+              0.9969190169060409
+            ],
+            [
+              0.8658911703475131,
+              -0.5025384341984414
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009920001493051176,
+              7.255975807103605e-05
+            ],
+            [
+              -0.0010875827042963046,
+              -0.00014940966455297342
+            ],
+            [
+              9.55825549911868e-05,
+              7.684990648193759e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08431398069325825,
+              0.016782336214715768
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08596798327963083,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9883861204890546,
+            "load_mw": 0.09158504279769412,
+            "load_mvar": 0.04579252139884706,
+            "transformer_hv_mw": 0.09271114431082761,
+            "transformer_hv_mvar": 0.05163401502876553
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.6477589981020753,
+            "transformer_lv_i0_ka": 1.215919666034025,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.5698312882121455,
+            "transformer_lv_i0_ka": 1.189943762737382,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_60_100",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 4.2,
+        "pfe": 0.65,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.45,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8636589376897659,
+              -0.4934210735299944
+            ],
+            [
+              -0.0002877478907783457,
+              0.9968986435378138
+            ],
+            [
+              0.8655955523123066,
+              -0.5025300596620903
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009926619112372536,
+              7.35845460375683e-05
+            ],
+            [
+              -0.0010882415180423798,
+              -0.00015044018800311633
+            ],
+            [
+              9.557960680512621e-05,
+              7.68556419655483e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08437073310851267,
+              0.01686661620803356
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08604012638052654,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9866906422767739,
+            "load_mw": 0.09127110220842681,
+            "load_mvar": 0.045635551104213405,
+            "transformer_hv_mw": 0.09264871393337606,
+            "transformer_hv_mvar": 0.05136969810096326
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.652914148712478,
+            "transformer_lv_i0_ka": 1.2176380495708259,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.5696325708802465,
+            "transformer_lv_i0_ka": 1.189877523626749,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_60_101",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 6.0,
+        "pcu": 4.2,
+        "pfe": 0.65,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.45,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8643805390265643,
+              -0.48972864604073896
+            ],
+            [
+              4.901999860605719e-05,
+              0.995526578114369
+            ],
+            [
+              0.8658113588196034,
+              -0.503966192618572
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009945323982161452,
+              0.00011433431131132388
+            ],
+            [
+              -0.0010519326630235894,
+              -0.00016913522237794876
+            ],
+            [
+              5.740026480744385e-05,
+              5.480091106662521e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08453257331341305,
+              0.016583817149558738
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08614394315468471,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9827047178600199,
+            "load_mw": 0.09053517773478201,
+            "load_mvar": 0.045267588867391004,
+            "transformer_hv_mw": 0.09189925363046914,
+            "transformer_hv_mvar": 0.05038011010474055
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.1932480854684613,
+            "transformer_lv_i0_ka": 1.064416028489487,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.107903233053298,
+            "transformer_lv_i0_ka": 1.0359677443510993,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_60_110",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 6.0,
+        "pcu": 4.2,
+        "pfe": 0.425,
+        "curmg": 1.7000000000000002,
+        "r0_r1": 0.54,
+        "x0_x1": 0.07,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8640424370513884,
+              -0.48986532946594175
+            ],
+            [
+              0.00012575501390473497,
+              0.9951976708100994
+            ],
+            [
+              0.8658566677380927,
+              -0.5039699872699704
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009880325693282998,
+              6.9802909381838e-05
+            ],
+            [
+              -0.0010875590618648606,
+              -0.00014143723652358003
+            ],
+            [
+              9.952649253656082e-05,
+              7.163432714174215e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08454709849611311,
+              0.01661191369362163
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08616360914374342,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.9825381357404023,
+            "load_mw": 0.0905044863922711,
+            "load_mvar": 0.04525224319613555,
+            "transformer_hv_mw": 0.09165097448918104,
+            "transformer_hv_mvar": 0.05190484153052111
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.2089164105749086,
+            "transformer_lv_i0_ka": 1.0696388035249695,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.1240179649868836,
+            "transformer_lv_i0_ka": 1.0413393216622946,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    },
+    {
+      "profile": "Yzn5_corner_0.25_60_111",
+      "control": {
+        "sn": 0.25,
+        "frequency_hz": 60.0,
+        "uk": 4.0,
+        "pcu": 4.2,
+        "pfe": 0.425,
+        "curmg": 1.0999999999999999,
+        "r0_r1": 0.54,
+        "x0_x1": 0.11,
+        "mag_ratio": 6.5
+      },
+      "skipped": {},
+      "modes": [
+        "unbalanced",
+        "fault"
+      ],
+      "expected": {
+        "unbalanced": {
+          "hv_voltage_pu": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -0.5000000000000003,
+              -0.8660254037844384
+            ],
+            [
+              -0.4999999999999998,
+              0.8660254037844387
+            ]
+          ],
+          "lv_voltage_pu": [
+            [
+              -0.8636792304118097,
+              -0.4933126081643516
+            ],
+            [
+              -0.00015944465614516458,
+              0.9971502945791355
+            ],
+            [
+              0.8657734114052149,
+              -0.5024801468900648
+            ]
+          ],
+          "hv_current_into_transformer_ka": [
+            [
+              0.0009863381753818432,
+              0.00011626699760288905
+            ],
+            [
+              -0.0010481117651695952,
+              -0.00016610113769310826
+            ],
+            [
+              6.177358978775175e-05,
+              4.9834140090219404e-05
+            ]
+          ],
+          "lv_current_into_transformer_ka": [
+            [
+              0.08437556949786526,
+              0.01685838662478692
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "lv_neutral_current_ka": 0.08604325614294177,
+          "hv_zero_current_ka": 0.0
+        },
+        "fault": {
+          "prefault": {
+            "lv_voltage_pu": 0.986803409218411,
+            "load_mw": 0.09129196579172613,
+            "load_mvar": 0.045645982895863066,
+            "transformer_hv_mw": 0.09244154432799565,
+            "transformer_hv_mvar": 0.049904512613079585
+          },
+          "retained_delta_load": {
+            "fault_current_ka": 3.6269175283087893,
+            "transformer_lv_i0_ka": 1.208972509436263,
+            "transformer_hv_i0_ka": 0.0
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": 3.5451090744760396,
+            "transformer_lv_i0_ka": 1.1817030248253466,
+            "transformer_hv_i0_ka": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

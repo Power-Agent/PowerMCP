@@ -78,10 +78,10 @@ capture omits its final paths/summary. Missing lines are not reconstructed.
 Report strings mentioning recycled terminals are retained, not used as independent
 evidence of live bus ownership. Historical FT-40–FT-59 gaps remain in force.
 
-## Still unsupported
+## Scope of the original FT-60 diagnostic record
 
-No Yzn creator/catalog opt-in is added. Native diagnostic coverage must not be
-confused with integrated creator electrical-response validation. Existing
+The original FT-60 diagnostic record predates the Yzn creator opt-in and its
+integrated electrical-response checks. Existing
 restricted YNyn/internal-delta and other creator defaults remain unchanged.
 Unsupported coverage includes loaded faults, unbalanced operation, winding
 phasors/clock angles, all parameter combinations/continuous sampling, extra
@@ -122,5 +122,51 @@ The creator report records zero native errors and three operation-scenario
 warning entries after the check, including one present before creation. Capture
 is limited to the warning and error categories in PowerFactory's Output Window.
 See [creator evidence and capture scope](../evidence/FT-60_yzn_creator/provenance.json).
-No integrated electrical response was measured. Table 12 remains mapping-only
+The out-of-service creator check measured no electrical response. Table 12 remains mapping-only
 on this installation because EMT initialization is blocked by the licence.
+
+## Local Yzn5 creator electrical-response batch
+
+One PowerFactory 2026 SP4 launch evaluated the frozen matrix for the 56 existing
+yzn_ft60 profiles at 160/250 kVA, 20/0.4 kV, and 50/60 Hz. Each new profile
+fixture used the creator's preview and confirmation path. The matrix assigned
+one HV-fed single-phase LV load-flow case and one HV-fed loaded LV ground-fault
+case per profile. Four archived cases were skipped, leaving 55 new profile
+fixtures, 108 new cases, and 161 commands, including 53 pre-fault load flows.
+
+| New check | Passed | Largest recorded error against the frozen reference |
+| --- | ---: | --- |
+| Unbalanced LV phase-A load flow | 55 | 3.881e-6 pu complex voltage |
+| Loaded LV single-line-to-ground fault | 53 | 5.041e-8 kA fault-current magnitude |
+
+The phase-A load is constant PQ at 0.075 + j0.025 pu on the three-phase
+nameplate base. The fault case uses a balanced delta constant-impedance load
+at 0.375 + j0.1875 pu at nominal voltage, HV source strength of 10 times
+nameplate MVA, and LV fault resistance of 0.02 pu. The predeclared references
+use full type R0/X0 at the grounded zigzag port and a linear midpoint
+magnetizing branch for lossy profiles. The retained delta-admittance reference
+passed every new Complete-method fault case. The unbalanced check compares
+terminal voltage and winding current phasors and derives neutral current from
+the LV phase-current sum.
+
+The original FT-60 aggregate creator inventory verdict and the original 160 kVA
+unbalanced and loaded-fault verdicts remain false. Separate offline comparisons
+reuse the 160 kVA measurements with full type R0/X0. The archived 250 kVA,
+60 Hz lossless and lossy loaded-fault passes are the other two skipped cases.
+The leakage-split diagnostic and the earlier failed setup attempts are
+retained as separate records.
+
+The 5,271 recorded inventory entries and original active study context matched
+after every fixture was removed. The batch reported zero native errors and
+preserved all 67 captured warning entries, including 12 present at launch.
+Capture covers the PowerFactory Output Window warning and error categories.
+Full private inventories and the workstation-specific launcher are represented
+by hashes. The archive retains the executed portable runner and dependencies,
+the reference source, frozen predictions, native result, and sanitized anchors.
+See [batch provenance](../evidence/FT-60_yzn_local_batch/provenance.json).
+
+These observations cover the fixed forward-feed, load and fault conditions
+above. Other unbalance and fault conditions, reverse-feed integrated cases,
+continuous parameter coverage, and time-domain behavior remain outside the
+batch. The creator allowlist and defaults stay fixed. Table 12 remains
+mapping-only because the local EMT licence blocked initialization.
