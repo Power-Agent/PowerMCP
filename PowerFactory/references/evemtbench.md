@@ -88,6 +88,15 @@ is claimed. This is not the paper's complete piecewise characteristic or a
 Table 12 sampler. `unmapped_source_tables` continues to include 10 and 12;
 `partial_table_12_mapping` discloses the bounded native option separately.
 
+[FT-61](../evidence/FT-61_table12_emt_corners/provenance.json) extends the
+native characteristic check, not the creator, to the Table 12 interval
+endpoints on the same transformer. It covers `psi0` of 1.20 and 1.25 pu,
+`xmair` of 1 and 2 times uk, `ksat=15`, 50 and 60 Hz, and lossless and lossy
+no-load branches. All 32 lab EMT runs passed the unchanged FT-41 reference
+and tolerances, with saturation exercised in every 1.6 pu run. The creator
+option keeps its single fixed point, and other ratings, vector groups and core
+models remain unvalidated.
+
 #### Restricted Table 10 YNd11 equivalent
 
 `zero_sequence_model="ynd11_equivalent"` supports only 20 MVA, 110/20 kV,

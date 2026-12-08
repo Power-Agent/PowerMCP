@@ -1,0 +1,299 @@
+{
+  "frozen_at_utc": "2026-12-08T12:00:06.045140+00:00",
+  "purpose": "Table 12 domain-corner check of PowerFactory's native polynomial saturation (itrmt=2) on the FT-40/FT-41 transformer: 20 MVA 110/20 kV YNd11, three-limb setting, no internal delta, no hysteresis.",
+  "source": {
+    "paper": "Kordowich et al., arXiv 2608.19777, Table 12",
+    "psi0_interval_pu": [
+      1.2,
+      1.25
+    ],
+    "xmair_interval_times_uk": [
+      1.0,
+      2.0
+    ],
+    "ksat": 15
+  },
+  "source_type": {
+    "name": "EvEMTBench Test Type 110-20",
+    "uktr_pct": 11.278854370117188,
+    "xmlin_pu": 240.3801727294922,
+    "pfe_kw": 14.55005931854248,
+    "gate": "Run stops before any write if the lab source type differs"
+  },
+  "reference": "FT-41 characteristic check unchanged: native polynomial (technical reference eqs 134-146) with linear saturated continuation, evaluated on the FT-40 common-mode-free phase flux, plus gm*uM for lossy rows. Branch voltage is inferred from the raw-flux derivative. Characteristic consistency, not an independent time-domain solution.",
+  "acceptance": {
+    "total_current": "max |error| <= 1e-5 pu + 1% of reference peak, every phase, both voltages",
+    "loss_branch": "lossy rows only: FT-41 rule (1e-7 pu + 2% of loss peak, >=10x better than omitting loss, loss RMS > 1e-5 pu)",
+    "saturation_exercised": "1.6 pu run: >=10 samples above 1.02 x knee and below 0.8 x knee on every phase, nonlinear enhancement > 1e-3 pu"
+  },
+  "new_relative_to_FT41": [
+    "psi0 and xmair at Table 12 interval endpoints",
+    "50 Hz",
+    "lossless and lossy at each corner"
+  ],
+  "unchanged_hypotheses": [
+    "FT-40 flux projection (cleared only for this three-limb YNd11)",
+    "branch voltage from raw-flux derivative"
+  ],
+  "out_of_scope": [
+    "five-limb",
+    "YNyn",
+    "internal delta",
+    "other vector groups",
+    "inrush",
+    "remanence",
+    "hysteresis",
+    "loaded operation",
+    "creator changes"
+  ],
+  "counts": {
+    "types": 16,
+    "emt_runs": 32
+  },
+  "base_harness": {
+    "path": "PowerFactory/evidence/scripts/lab_transformer_emt_lossy_saturation_check.py",
+    "sha256": "a70c353a97a9720ea5b4a7d925521250402356745a93d9cd9e44d3660f40500d"
+  },
+  "rows": [
+    {
+      "id": "T12-50-loss-psi1.20-x1uk",
+      "frequency_hz": 50.0,
+      "loss_mode": "lossless",
+      "psi0": 1.2,
+      "ksat": 15,
+      "xmair_factor_of_uk": 1.0,
+      "xmair_pu": 0.11278854370117188,
+      "knee_flux_pu": 1.28,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-50-loss-psi1.20-x2uk",
+      "frequency_hz": 50.0,
+      "loss_mode": "lossless",
+      "psi0": 1.2,
+      "ksat": 15,
+      "xmair_factor_of_uk": 2.0,
+      "xmair_pu": 0.22557708740234375,
+      "knee_flux_pu": 1.28,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-50-loss-psi1.25-x1uk",
+      "frequency_hz": 50.0,
+      "loss_mode": "lossless",
+      "psi0": 1.25,
+      "ksat": 15,
+      "xmair_factor_of_uk": 1.0,
+      "xmair_pu": 0.11278854370117188,
+      "knee_flux_pu": 1.3333333333333333,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-50-loss-psi1.25-x2uk",
+      "frequency_hz": 50.0,
+      "loss_mode": "lossless",
+      "psi0": 1.25,
+      "ksat": 15,
+      "xmair_factor_of_uk": 2.0,
+      "xmair_pu": 0.22557708740234375,
+      "knee_flux_pu": 1.3333333333333333,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-50-loss-psi1.20-x1uk",
+      "frequency_hz": 50.0,
+      "loss_mode": "lossy",
+      "psi0": 1.2,
+      "ksat": 15,
+      "xmair_factor_of_uk": 1.0,
+      "xmair_pu": 0.11278854370117188,
+      "knee_flux_pu": 1.28,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-50-loss-psi1.20-x2uk",
+      "frequency_hz": 50.0,
+      "loss_mode": "lossy",
+      "psi0": 1.2,
+      "ksat": 15,
+      "xmair_factor_of_uk": 2.0,
+      "xmair_pu": 0.22557708740234375,
+      "knee_flux_pu": 1.28,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-50-loss-psi1.25-x1uk",
+      "frequency_hz": 50.0,
+      "loss_mode": "lossy",
+      "psi0": 1.25,
+      "ksat": 15,
+      "xmair_factor_of_uk": 1.0,
+      "xmair_pu": 0.11278854370117188,
+      "knee_flux_pu": 1.3333333333333333,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-50-loss-psi1.25-x2uk",
+      "frequency_hz": 50.0,
+      "loss_mode": "lossy",
+      "psi0": 1.25,
+      "ksat": 15,
+      "xmair_factor_of_uk": 2.0,
+      "xmair_pu": 0.22557708740234375,
+      "knee_flux_pu": 1.3333333333333333,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-60-loss-psi1.20-x1uk",
+      "frequency_hz": 60.0,
+      "loss_mode": "lossless",
+      "psi0": 1.2,
+      "ksat": 15,
+      "xmair_factor_of_uk": 1.0,
+      "xmair_pu": 0.11278854370117188,
+      "knee_flux_pu": 1.28,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-60-loss-psi1.20-x2uk",
+      "frequency_hz": 60.0,
+      "loss_mode": "lossless",
+      "psi0": 1.2,
+      "ksat": 15,
+      "xmair_factor_of_uk": 2.0,
+      "xmair_pu": 0.22557708740234375,
+      "knee_flux_pu": 1.28,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-60-loss-psi1.25-x1uk",
+      "frequency_hz": 60.0,
+      "loss_mode": "lossless",
+      "psi0": 1.25,
+      "ksat": 15,
+      "xmair_factor_of_uk": 1.0,
+      "xmair_pu": 0.11278854370117188,
+      "knee_flux_pu": 1.3333333333333333,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-60-loss-psi1.25-x2uk",
+      "frequency_hz": 60.0,
+      "loss_mode": "lossless",
+      "psi0": 1.25,
+      "ksat": 15,
+      "xmair_factor_of_uk": 2.0,
+      "xmair_pu": 0.22557708740234375,
+      "knee_flux_pu": 1.3333333333333333,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-60-loss-psi1.20-x1uk",
+      "frequency_hz": 60.0,
+      "loss_mode": "lossy",
+      "psi0": 1.2,
+      "ksat": 15,
+      "xmair_factor_of_uk": 1.0,
+      "xmair_pu": 0.11278854370117188,
+      "knee_flux_pu": 1.28,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-60-loss-psi1.20-x2uk",
+      "frequency_hz": 60.0,
+      "loss_mode": "lossy",
+      "psi0": 1.2,
+      "ksat": 15,
+      "xmair_factor_of_uk": 2.0,
+      "xmair_pu": 0.22557708740234375,
+      "knee_flux_pu": 1.28,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-60-loss-psi1.25-x1uk",
+      "frequency_hz": 60.0,
+      "loss_mode": "lossy",
+      "psi0": 1.25,
+      "ksat": 15,
+      "xmair_factor_of_uk": 1.0,
+      "xmair_pu": 0.11278854370117188,
+      "knee_flux_pu": 1.3333333333333333,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    },
+    {
+      "id": "T12-60-loss-psi1.25-x2uk",
+      "frequency_hz": 60.0,
+      "loss_mode": "lossy",
+      "psi0": 1.25,
+      "ksat": 15,
+      "xmair_factor_of_uk": 2.0,
+      "xmair_pu": 0.22557708740234375,
+      "knee_flux_pu": 1.3333333333333333,
+      "voltages_pu": [
+        0.8,
+        1.6
+      ],
+      "time_step_s": 5e-05
+    }
+  ]
+}
