@@ -58,7 +58,7 @@ def _event_index(times: tuple[float, ...], event_time_s: Real) -> int:
         if timestamp >= event:
             return index
     raise ValueError("event_time_s has no samples at or after the event")
-    
+
 
 def _settling_result(
     times: tuple[float, ...],
@@ -117,10 +117,23 @@ def frequency_response_metrics(
     min_offset = min(range(len(post)), key=post.__getitem__)
     max_offset = max(range(len(post)), key=post.__getitem__)
 
-    slopes = [
-        abs((values[index] - values[index - 1]) / (times[index] - times[index - 1]))
-        for index in range(max(1, start), len(times))
-    ]
+    slopes = []
+    event = _finite(event_time_s, "event_time_s")
+    for index in range(1, len(times)):
+        left_time, right_time = times[index - 1], times[index]
+        if right_time <= event:
+            continue
+        if left_time < event < right_time:
+            fraction = (event - left_time) / (right_time - left_time)
+            value_at_event = values[index - 1] + fraction * (
+                values[index] - values[index - 1]
+            )
+            slope = (values[index] - value_at_event) / (right_time - event)
+        else:
+            slope = (values[index] - values[index - 1]) / (
+                right_time - left_time
+            )
+        slopes.append(abs(slope))
     max_rocof = max(slopes, default=0.0)
     settle = _settling_result(
         times, values, start, nominal - band, nominal + band, duration
