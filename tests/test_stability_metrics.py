@@ -27,6 +27,18 @@ def test_frequency_metrics_report_nadir_zenith_rocof_and_settling():
     assert result["settling_time_s"] == pytest.approx(0.8)
 
 
+
+def test_rocof_excludes_pre_event_slope():
+    result = frequency_response_metrics(
+        [0.0, 1.0, 2.0],
+        [40.0, 50.0, 49.0],
+        nominal_hz=50.0,
+        event_time_s=1.0,
+        settling_band_hz=0.1,
+    )
+    assert result["maximum_absolute_rocof_hz_per_s"] == pytest.approx(1.0)
+
+
 def test_frequency_metrics_reject_settling_claim_without_enough_tail():
     result = frequency_response_metrics(
         [0, 1, 2], [50, 49, 50], nominal_hz=50,
