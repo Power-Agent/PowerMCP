@@ -31,11 +31,13 @@ def test_gap_bounds_and_rate_violations_are_reported():
     result = screen_telemetry_series(
         [0, 1, 5], [1.0, 1.2, 2.0], unit="pu",
         valid_min=0.95, valid_max=1.1,
-        max_gap_s=2, max_abs_rate_per_s=0.3,
+        max_gap_s=2, max_abs_rate_per_s=0.15,
     )
     assert len(result["gaps"]) == 1
     assert len(result["bound_violations"]) == 2
-    assert result["rate_violations"]
+    assert result["rate_violations"] == [{
+        "interval_index": 0, "rate_per_s": pytest.approx(0.2), "limit_per_s": 0.15,
+    }]
 
 
 def test_hampel_detector_flags_an_isolated_spike():
@@ -57,7 +59,7 @@ def test_hampel_absolute_floor_handles_quantized_constant_signal():
 
 
 @pytest.mark.parametrize("time", [
-    [0, 1], [0, 0, 1], [0, float("nan"), 2], [0, 2, 1],
+    [0], [0, 0, 1], [0, float("nan"), 2], [0, 2, 1],
 ])
 def test_invalid_time_axis_is_rejected(time):
     with pytest.raises(ValueError):
