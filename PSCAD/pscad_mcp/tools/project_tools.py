@@ -33,9 +33,13 @@ async def run_project(project_name: str) -> Dict[str, Any]:
     the run) so this call returns immediately rather than holding the single
     PSCAD worker for the entire multi-minute build+run. Poll ``get_run_status``
     to follow progress: it transitions ``building`` -> ``running`` ->
-    ``idle_or_finished``. If it returns to ``idle_or_finished`` without ever
-    reporting ``running``, the build failed -- call ``get_build_messages`` and
-    ``get_project_output`` to see why (e.g. a missing Fortran compiler).
+    ``idle_or_finished``. An initial ``idle_or_finished`` can precede startup,
+    so keep polling until ``building`` or ``running`` appears. A short run can
+    also finish between polls, so idle without a ``running`` sample does not
+    prove the build failed: compare ``get_build_messages`` with a snapshot taken
+    before this call (messages carry no run id) and check for a fresh output
+    file. Use ``get_project_output`` for runtime messages. To wait in one call
+    with these checks built in, use ``run_project_to_completion`` instead.
     """
     pscad = pscad_manager.pscad
     if not await robust_executor.run_safe(pscad.licensed):
@@ -46,7 +50,13 @@ async def run_project(project_name: str) -> Dict[str, Any]:
     return {
         "started": True,
         "project": project_name,
-        "note": "Build+run started. Poll get_run_status until state is 'idle_or_finished'.",
+        "note": (
+            "Build+run started. Poll get_run_status. An early 'idle_or_finished' "
+            "can mean PSCAD has not started yet or that a short run already "
+            "finished: compare get_build_messages with a pre-run snapshot and "
+            "check for a fresh output file before concluding. "
+            "run_project_to_completion does these checks for you."
+        ),
     }
 
 
