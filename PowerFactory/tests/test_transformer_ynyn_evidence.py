@@ -4,6 +4,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_files import evidence_path
 from evidence_privacy import assert_sanitized_evidence
 
 EVIDENCE = Path(__file__).resolve().parents[1]/'evidence'
@@ -26,7 +27,7 @@ class YnynEvidenceTest(unittest.TestCase):
             self.assertIn('not an independent rerun', p['classification'])
             self.assertIn('YNyn creator support', p['unsupported'])
             for item in p['archived_files']:
-                raw = (EVIDENCE/item['path']).read_bytes().replace(b'\r\n', b'\n')
+                raw = evidence_path(item['path']).read_bytes().replace(b'\r\n', b'\n')
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), item['archived_sha256'])
                 assert_sanitized_evidence(self, raw)
                 self.assertRegex(item['supplied_sha256'], r'^[0-9a-f]{64}$')
@@ -41,7 +42,7 @@ class YnynEvidenceTest(unittest.TestCase):
             self.assertTrue(item['runtime_hash_matches'])
             self.assertEqual(item['supplied_sha256'], data['script_sha256'][item['entry']])
             self.assertEqual(item['runtime_sha256'], item['supplied_sha256'])
-            compile((EVIDENCE/item['path']).read_text(encoding='utf-8'), item['path'], 'exec')
+            compile(evidence_path(item['path']).read_text(encoding='utf-8'), item['path'], 'exec')
         self.assertIn('not supplied', load('FT-48_provenance.json')['disclosure'])
 
     def test_initial_failure_preserved_not_reclassified(self):

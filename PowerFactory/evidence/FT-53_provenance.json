@@ -31,6 +31,7 @@
     },
     {
       "path": "scripts/FT-53/lab_ynyn_internal_delta_mapping_check.py",
+      "stored_at": "scripts/FT-49/lab_ynyn_internal_delta_mapping_check.py",
       "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
       "runtime_sha256": "fc84fb0c1b3126604677012022953c18254454d03b59ee1ea476f66cc3c85fdb",
       "reconstructed_sha256": "fc84fb0c1b3126604677012022953c18254454d03b59ee1ea476f66cc3c85fdb",
@@ -40,6 +41,7 @@
     },
     {
       "path": "scripts/FT-53/lab_ynyn_fault_response_check.py",
+      "stored_at": "scripts/FT-49/lab_ynyn_fault_response_check.py",
       "archived_sha256": "4984f49cad6e0fbd8fde8820c1696fd04c53da3fd596d10a396fe97f0ae750ce",
       "runtime_sha256": "4984f49cad6e0fbd8fde8820c1696fd04c53da3fd596d10a396fe97f0ae750ce",
       "reconstructed_sha256": "4984f49cad6e0fbd8fde8820c1696fd04c53da3fd596d10a396fe97f0ae750ce",
@@ -49,6 +51,7 @@
     },
     {
       "path": "scripts/FT-53/lab_transformer_zero_sequence_mapping_check.py",
+      "stored_at": "scripts/lab_block_voltage_mapping_helpers.py",
       "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
       "runtime_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
       "reconstructed_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
@@ -58,6 +61,7 @@
     },
     {
       "path": "scripts/FT-53/lab_transformer_earth_fault_reference_check.py",
+      "stored_at": "scripts/lab_transformer_broader_earth_fault_reference_check.py",
       "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
       "runtime_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
       "reconstructed_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",

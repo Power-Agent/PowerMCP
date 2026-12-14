@@ -80,7 +80,7 @@ class EvidencePrivacyTest(unittest.TestCase):
         evidence = Path(__file__).resolve().parents[1] / 'evidence'
         # Every archived file, including evidence/scripts and FT-01 onwards; local bytecode is not evidence.
         files = [p for p in evidence.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
-        self.assertGreater(len(files), 700)
+        self.assertGreater(len(files), 550)
         for path in sorted(files):
             relative = path.relative_to(evidence).as_posix()
             # FT-58 records one exact escaped-CRLF literal normalisation; it fails if that literal changes.

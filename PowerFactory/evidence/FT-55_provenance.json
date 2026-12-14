@@ -26,18 +26,21 @@
     },
     {
       "path": "scripts/FT-55/lab_transformer_zero_sequence_mapping_check.py",
+      "stored_at": "scripts/lab_block_voltage_mapping_helpers.py",
       "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!lab_transformer_zero_sequence_mapping_check.py",
       "supplied_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
       "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718"
     },
     {
       "path": "scripts/FT-55/lab_transformer_earth_fault_reference_check.py",
+      "stored_at": "scripts/lab_transformer_broader_earth_fault_reference_check.py",
       "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!lab_transformer_earth_fault_reference_check.py",
       "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
       "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6"
     },
     {
       "path": "scripts/FT-55/evemtbench_author_generate_trafo_lib.py.txt",
+      "stored_at": "scripts/FT-51/evemtbench_author_generate_trafo_lib.py.txt",
       "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!evemtbench_author_generate_trafo_lib.py.txt",
       "supplied_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
       "archived_sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1"

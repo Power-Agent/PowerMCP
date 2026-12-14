@@ -4,6 +4,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_files import evidence_path
 from evidence_privacy import assert_sanitized_evidence
 
 E = Path(__file__).resolve().parents[1] / 'evidence'
@@ -39,7 +40,7 @@ class YnynCreationEvidenceTest(unittest.TestCase):
         provenance = load('FT-52_provenance.json')
         self.assertGreaterEqual(len(provenance['archived_files']), 26)
         for item in provenance['archived_files']:
-            data = (E/item['path']).read_bytes().replace(b'\r\n', b'\n')
+            data = evidence_path(item['path']).read_bytes().replace(b'\r\n', b'\n')
             self.assertEqual(hashlib.sha256(data).hexdigest(), item['archived_sha256'], item['path'])
             assert_sanitized_evidence(self, data)
         disclosures = ' '.join(provenance['disclosures'])
@@ -127,7 +128,9 @@ class YnynCreationEvidenceTest(unittest.TestCase):
                     self.assertTrue(math.isclose(value, expected, rel_tol=1e-5, abs_tol=1e-7))
                 else:
                     self.assertEqual(value, expected)
-        self.assertEqual(documents(next(folder.glob('readback_04*'))), documents(next(folder.glob('creation_08*'))))
+        # readback_04 was a byte-identical copy of creation_08, so its manifest entry links to that file.
+        readback = next(i['path'] for i in load('FT-52_provenance.json')['archived_files'] if '/readback_04' in i['path'])
+        self.assertEqual(documents(evidence_path(readback)), documents(next(folder.glob('creation_08*'))))
         self.assertEqual(len(load('FT-52_raw/creations/manifest.json')['mismatch_record']['six_filename_manifest_swaps']), 6)
 
 

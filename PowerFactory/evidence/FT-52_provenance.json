@@ -196,6 +196,7 @@
       "original_entry": "readback_04_1796480646170-copilot-tool-output-5057d39b65944e649e8d0c267e53add2.txt",
       "source_kind": "complete supplied ZIP entry",
       "path": "FT-52_raw/creations/readback_04_1796480646170-copilot-tool-output-5057d39b65944e649e8d0c267e53add2.txt",
+      "stored_at": "FT-52_raw/creations/creation_08_MCP_YNyn_C5S_60_native_response.txt",
       "supplied_sha256": "795f6afeb90742a5f37078c67ffa7aa6b4cb81413f910a86552db43b3424f4ff",
       "archived_sha256": "d61572e2822d134deb19dc44fedf5d46c6f59a4b9c23ecc536059349db26fed7"
     },

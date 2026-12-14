@@ -24,6 +24,7 @@
     },
     {
       "path": "scripts/FT-51/lab_ynyn_internal_delta_mapping_check.py",
+      "stored_at": "scripts/FT-49/lab_ynyn_internal_delta_mapping_check.py",
       "archived_sha256": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
       "runtime_sha256": "fc84fb0c1b3126604677012022953c18254454d03b59ee1ea476f66cc3c85fdb",
       "reconciliation": "Local reviewed code with only PROJECT configured and UTF-8/LF matches recorded runtime SHA-256; not a separately supplied Lab script",
@@ -31,6 +32,7 @@
     },
     {
       "path": "scripts/FT-51/lab_transformer_zero_sequence_mapping_check.py",
+      "stored_at": "scripts/lab_block_voltage_mapping_helpers.py",
       "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
       "runtime_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
       "reconciliation": "Local reviewed code with only PROJECT configured and UTF-8/LF matches recorded runtime SHA-256; not a separately supplied Lab script",
@@ -38,6 +40,7 @@
     },
     {
       "path": "scripts/FT-51/lab_transformer_earth_fault_reference_check.py",
+      "stored_at": "scripts/lab_transformer_broader_earth_fault_reference_check.py",
       "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6",
       "runtime_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
       "reconciliation": "Local reviewed code with only PROJECT configured and UTF-8/LF matches recorded runtime SHA-256; not a separately supplied Lab script",

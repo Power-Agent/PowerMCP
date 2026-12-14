@@ -28,6 +28,7 @@
     {
       "entry": "lab_transformer_zero_sequence_mapping_check.py",
       "path": "scripts/FT-49/lab_transformer_zero_sequence_mapping_check.py",
+      "stored_at": "scripts/lab_block_voltage_mapping_helpers.py",
       "supplied_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
       "runtime_sha256": "a69af4532de4d29de9261996348591eda962074e0d19a4d01edcc344a3e6daec",
       "runtime_hash_matches": true,
@@ -36,6 +37,7 @@
     {
       "entry": "lab_transformer_earth_fault_reference_check.py",
       "path": "scripts/FT-49/lab_transformer_earth_fault_reference_check.py",
+      "stored_at": "scripts/lab_transformer_broader_earth_fault_reference_check.py",
       "supplied_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
       "runtime_sha256": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
       "runtime_hash_matches": true,

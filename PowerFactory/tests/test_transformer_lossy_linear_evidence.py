@@ -6,6 +6,7 @@ import math
 import re
 import unittest
 from pathlib import Path
+from evidence_files import evidence_path
 from evidence_privacy import assert_sanitized_evidence
 
 E=Path(__file__).resolve().parents[1]/'evidence'
@@ -14,7 +15,7 @@ TOL=dict(voltage=dict(relative=1e-5,absolute=1e-5),current=dict(relative=.005,ab
 
 
 def load(name):
-    return json.loads((E/name).read_text(encoding='utf-8'))
+    return json.loads(evidence_path(name).read_text(encoding='utf-8'))
 
 
 def nodal_reference(c,side,loading):
@@ -55,7 +56,7 @@ class LossyLinearEvidenceTest(unittest.TestCase):
     def test_hashes_runtime_reconciliation_and_sanitization(self):
         self.assertEqual(len(self.p['archived_files']),73)
         for item in self.p['archived_files']:
-            raw=(E/item['path']).read_bytes()
+            raw=evidence_path(item['path']).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['archived_sha256'],item['path'])
             assert_sanitized_evidence(self,raw)
             if item['path'].endswith('.py'):

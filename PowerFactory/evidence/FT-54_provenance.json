@@ -18,6 +18,7 @@
     },
     {
       "path": "FT-54_raw/previews/physical_delta_creator_requests.json",
+      "stored_at": "FT-54_raw/creations/physical_delta_creator_requests.json",
       "archived_sha256": "c7f914cf83b8ccaaab9fb1146b1c576e27791c1f3ae342e394a7d461f38c0e43",
       "supplied_zip": "FT54_eight_previews_20261206.zip",
       "original_entry": "physical_delta_creator_requests.json",
@@ -355,6 +356,7 @@
     },
     {
       "path": "FT-54_raw/creations/PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json",
+      "stored_at": "FT-54_creator_baseline_lab_pc.json",
       "archived_sha256": "1759ac3ac803044b76ce8668df941b58ac75236dbc8f2d43b6db1493d50de4e3",
       "supplied_zip": "FT54_creation_readbacks_20261206.zip",
       "original_entry": "PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json",
@@ -1089,6 +1091,7 @@
     },
     {
       "path": "scripts/FT-54/lab_ynyn_creator_readback_check.py",
+      "stored_at": "scripts/FT-52/lab_ynyn_creator_readback_check.py",
       "archived_sha256": "759ba12278af7bf9dfec7888c1cb6643ffeaaa6f8550107675e9ee137f3d7ab4",
       "source_kind": "reviewed local template, not separately supplied configured Lab script",
       "runtime_sha256": "759ba12278af7bf9dfec7888c1cb6643ffeaaa6f8550107675e9ee137f3d7ab4",

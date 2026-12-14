@@ -5,6 +5,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_files import evidence_path
 from evidence_privacy import assert_sanitized_evidence
 
 E = Path(__file__).resolve().parents[1]/'evidence'
@@ -48,7 +49,7 @@ class PhysicalDeltaEvidenceTest(unittest.TestCase):
         self.assertIn('Physical internal-delta creator support',provenance['unsupported'])
         self.assertEqual(len(provenance['archived_files']),9)
         for item in provenance['archived_files']:
-            raw = (E/item['path']).read_bytes().replace(b'\r\n',b'\n')
+            raw = evidence_path(item['path']).read_bytes().replace(b'\r\n',b'\n')
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['archived_sha256'])
             assert_sanitized_evidence(self, raw)
 
@@ -63,7 +64,7 @@ class PhysicalDeltaEvidenceTest(unittest.TestCase):
             self.assertNotIn('supplied_sha256',item)
             self.assertIn('not a separately supplied',item['source_kind'])
             self.assertEqual(item['reconstruction_hash_matches'],item['runtime_sha256']==item['reconstructed_sha256'])
-            compile((E/item['path']).read_text(encoding='utf-8'),name,'exec')
+            compile(evidence_path(item['path']).read_text(encoding='utf-8'),name,'exec')
         self.assertFalse(records[-1]['reconstruction_hash_matches'])
 
     def test_mapping_fault_input_hash_and_baseline_chain(self):

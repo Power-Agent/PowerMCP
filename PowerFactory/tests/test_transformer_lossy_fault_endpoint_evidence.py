@@ -6,13 +6,14 @@ import math
 import re
 import unittest
 from pathlib import Path
+from evidence_files import evidence_path
 from evidence_privacy import assert_sanitized_evidence
 from test_transformer_lossy_fault_evidence import fault_reference,no_load_reference
 
 E=Path(__file__).resolve().parents[1]/'evidence'
 
 
-def load(name):return json.loads((E/name).read_text(encoding='utf-8'))
+def load(name):return json.loads(evidence_path(name).read_text(encoding='utf-8'))
 
 
 class LossyEndpointEvidenceTest(unittest.TestCase):
@@ -24,7 +25,7 @@ class LossyEndpointEvidenceTest(unittest.TestCase):
     def test_hashes_runtime_reconciliation_and_privacy(self):
         self.assertEqual(len(self.p['archived_files']),55)
         for item in self.p['archived_files']:
-            raw=(E/item['path']).read_bytes()
+            raw=evidence_path(item['path']).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['archived_sha256'],item['path'])
             assert_sanitized_evidence(self,raw)
             if item['path'].endswith('.py'):ast.parse(raw.decode('utf-8'))

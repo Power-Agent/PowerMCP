@@ -9,6 +9,7 @@ import unittest
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
+from evidence_files import evidence_path
 from evidence_privacy import assert_sanitized_evidence
 from test_transformer_lossy_fault_evidence import solve,fault_reference as prior_fault_reference
 from test_transformer_lossy_linear_evidence import nodal_reference,TOL
@@ -64,7 +65,7 @@ class LocalEvidenceTest(unittest.TestCase):
     def test_hashes_complete_runtime_reconciliation_and_privacy(self):
         self.assertEqual(len(P['attempts']),16);self.assertEqual(len(P['archived_files']),114)
         for item in P['archived_files']:
-            raw=(E/item['path']).read_bytes()
+            raw=evidence_path(item['path']).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['archived_sha256'],item['path'])
             assert_sanitized_evidence(self,raw)
             if item.get('source_name','').endswith('.py'):ast.parse(raw.decode('utf-8'))
@@ -240,7 +241,7 @@ class LocalEvidenceTest(unittest.TestCase):
                   re.compile(rb'\bgh[pousr]_[A-Za-z0-9]{30,}\b'),
                   re.compile(rb'\bAKIA[A-Z0-9]{16}\b'),re.compile(rb'\bBearer [A-Za-z0-9._-]{24,}\b')]
         for item in P['archived_files']:
-            raw=(E/item['path']).read_bytes()
+            raw=evidence_path(item['path']).read_bytes()
             for pattern in patterns:self.assertIsNone(pattern.search(raw),'Credential-like material in '+item['path'])
 
 

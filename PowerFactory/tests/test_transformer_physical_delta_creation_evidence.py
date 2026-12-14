@@ -4,6 +4,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_files import evidence_path
 from evidence_privacy import assert_sanitized_evidence
 
 E=Path(__file__).resolve().parents[1]/'evidence'
@@ -12,7 +13,7 @@ C=E/'FT-54_raw/creations'
 
 
 def load(path):
-    return json.loads(path.read_text(encoding='utf-8'))
+    return json.loads(evidence_path(path).read_text(encoding='utf-8'))
 
 
 def documents(path):
@@ -49,7 +50,7 @@ class PhysicalDeltaCreationEvidenceTest(unittest.TestCase):
         self.assertGreaterEqual(len(p['archived_files']),140)
         self.assertIn('Integrated electrical-response certification',p['unsupported'])
         for item in p['archived_files']:
-            raw=(E/item['path']).read_bytes().replace(b'\r\n',b'\n')
+            raw=evidence_path(item['path']).read_bytes().replace(b'\r\n',b'\n')
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['archived_sha256'],item['path'])
             assert_sanitized_evidence(self, raw)
         for phrase in ('client-compiled','nt2ag','Summary Grid','rejected PSCAD','not separately supplied','nine scenario warnings'):
@@ -66,7 +67,7 @@ class PhysicalDeltaCreationEvidenceTest(unittest.TestCase):
             self.assertTrue(item['reconstruction_hash_matches'])
             self.assertEqual(item['reconstruction_sha256'],expected)
             self.assertNotIn('supplied_sha256',item)
-            compile((E/item['path']).read_text(encoding='utf-8'),name,'exec')
+            compile(evidence_path(item['path']).read_text(encoding='utf-8'),name,'exec')
         original=next(i for i in p['archived_files'] if i['path']=='FT-54_creator_baseline_lab_pc.json')
         self.assertEqual(original['supplied_sha256'],self.after['baseline_sha256'])
         self.assertEqual(self.before['script_sha256'],self.after['script_sha256'])

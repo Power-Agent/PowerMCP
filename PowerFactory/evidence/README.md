@@ -9,6 +9,12 @@ and a fresh 192-solve balanced loaded Yzn run passed; no creator/default changes
 or full Table 10/Table 12/continuous-range claims follow. Historical sections
 below describe their original evidence stage and are not rewritten as later passes.
 
+Byte-identical files are stored once. A provenance entry with `stored_at` names the
+kept copy, while its `path` and hashes still describe the originally archived file.
+Commit `166a99a` of PR #162 is the last one with every copy under its own path. The
+manifest hashes pinned in the FT-60 batches describe the tree at each run's recorded
+base commit, so later `stored_at` entries in FT-52 and FT-54 do not change them.
+
 Latest follow-up records:
 
 - [FT-61](FT-61_table12_emt_corners/provenance.json): lab-PC Table 12 domain-corner EMT check of the native polynomial saturation on the FT-40/FT-41 transformer (20 MVA 110/20 kV YNd11, three-limb). The frozen matrix covers psi0 1.20/1.25 pu, XM,air 1x/2x uk, ksat 15, 50/60 Hz, lossless and lossy, each at 0.8 and 1.6 pu with 50 us steps. All 32 EMT runs passed the unchanged FT-41 characteristic check, and all 16 runs at 1.6 pu exercised saturation on every phase. The worst lossy loss-branch error was 0.81 of its allowance at 1.6 pu. A first launch stopped before any type write on an over-long temporary type name and is retained as a failed record. [Offline reproduction test](../tests/test_transformer_table12_corner_evidence.py). This is characteristic consistency on one transformer, with the FT-40 flux projection carried to 50 Hz as a hypothesis. It does not add creator support, other transformers or vector groups, inrush, remanence, hysteresis, loaded operation or the complete paper characteristic.

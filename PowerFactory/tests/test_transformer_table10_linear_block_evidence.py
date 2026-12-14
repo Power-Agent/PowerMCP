@@ -4,6 +4,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_files import evidence_path
 
 E = Path(__file__).resolve().parents[1] / 'evidence'
 
@@ -45,7 +46,7 @@ class Table10LinearBlockEvidenceTest(unittest.TestCase):
     def test_provenance(self):
         p = load('FT-55_provenance.json')
         for item in p['archived_files']:
-            self.assertEqual(hashlib.sha256((E/item['path']).read_bytes()).hexdigest(), item['archived_sha256'])
+            self.assertEqual(hashlib.sha256(evidence_path(item['path']).read_bytes()).hexdigest(), item['archived_sha256'])
         self.assertEqual(len(self.d['script_sha256']), 6)
         self.assertEqual(len(p['runtime_hash_reconciliation']), 6)
         self.assertTrue(all(x['matches'] for x in p['runtime_hash_reconciliation']))
