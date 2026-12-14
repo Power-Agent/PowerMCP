@@ -1,44 +1,51 @@
-# Automation Comparison: Traditional vs. MCP
+# Running a PSCAD simulation with Python or MCP
 
-## 1. Traditional Approach (The "Hard" Way)
-To run a simple simulation and check results, an engineer must write:
+## Direct Python automation
 
-```python
-import mhi.pscad
-import time
+In a Python script using `mhi.pscad`, `Project.run()` blocks until the build
+and run return. The script can then read the project's output messages.
 
-try:
-    pscad = mhi.pscad.launch()
-    project = pscad.load("C:\\temp\\vdiv.pscx")
-    project.parameters(R1="100 [ohm]")
-    project.run()
-    
-    # Must wait manually or poll
-    while project.run_status()[0] == "Run":
-        time.sleep(1)
-        
-    print(project.output())
-except Exception as e:
-    # If PSCAD freezes here, the script hangs forever
-    print(f"Failed: {e}")
-```
+## PSCAD MCP tools
 
-## 2. MCP Approach (The "Intelligent" Way)
-The user simply provides a goal to the AI:
+1. Connect to PSCAD with `get_local_pscad` and load the case with
+   `load_projects`. Use the project name returned by `list_projects` for
+   subsequent calls.
+2. For a compile-only preflight, call `build_project`. It blocks the PSCAD
+   worker with the executor watchdog disabled. It reports build errors and
+   warnings when the build returns.
+3. To wait for completion in one tool call, use `run_project_to_completion`.
+   It reports MCP progress and returns one of these statuses:
+   - `completed`: PSCAD was seen running, or a fresh output file confirms a
+     short run that finished between polls.
+   - `build_failed`: new build errors appeared during this attempt.
+   - `not_completed`: PSCAD returned to idle, but completion could not be
+     confirmed.
+   - `timeout`: the wait ended. PSCAD is not cancelled and may still be
+     running, so check `get_run_status` before retrying.
+   - `already_running`: a build or run was already in progress, for example
+     after a timeout. It is not restarted.
+   - `failed`: build diagnostics could not be read after PSCAD went idle.
+   - `not_started`: PSCAD is not licensed.
+4. To start and poll separately, first call `get_build_messages` and note
+   the existing errors. These messages carry no timestamp or run id, so this
+   snapshot is how you tell new diagnostics from earlier ones. Then start the
+   build and simulation with `run_project`. When it reports `started: true`,
+   poll `get_run_status` to follow the `building` and `running` states. An
+   initial `idle_or_finished` can precede startup, so keep polling for
+   activity. A short run can also finish between polls. In that case, compare
+   `get_build_messages` with your snapshot and check for a new output file
+   before deciding whether it failed. Use `get_build_messages` for compiler
+   diagnostics and `get_project_output` for runtime messages.
 
-**User Prompt:**
-> "Launch PSCAD, load the vdiv project, set R1 to 100 ohms and run it. Summarize the output messages for me."
+## Timeouts and results
 
-**What happens behind the scenes (The MCP Advantage):**
-1. **Auto-Connection**: MCP uses `get_local_pscad` to find an existing instance (Saving 10s of startup time).
-2. **Watchdog Protection**: If `project.run()` takes too long to respond, the MCP Executor triggers a timeout instead of hanging the AI.
-3. **Contextual Knowledge**: The AI reads `docs/pydoc_mhi_pscad_project.txt` to know that `run_status` returns a tuple, something a human might forget.
-4. **Data Translation**: The binary results are translated into a JSON summary automatically.
+The executor watchdog limits how long the server waits for ordinary PSCAD
+calls. A timed-out call can still occupy the single PSCAD worker. The run tools
+use the non-blocking `Project.start()` so the worker can handle status and
+diagnostics calls while PSCAD builds and simulates.
 
-## Summary of Value
-| Feature | Manual Scripting | MCP Server |
-| :--- | :--- | :--- |
-| **Development Speed** | Slow (Coding required) | Instant (Conversational) |
-| **Maintenance** | High (Scripts break on API update) | Low (AI adapts via `sync_documentation`) |
-| **Accessibility** | Limited to Programmers | Available to all Power Engineers |
-| **Stability** | Fragile (COM hangs) | Robust (Watchdogs & OS monitoring) |
+After a run, `read_output_file` returns channel metadata and summary
+statistics. `list_output_channels` lists the channels, and
+`read_output_channels` returns downsampled time series for the channel `path`
+or `name` values you select. Each tool accepts a loaded project's name, which
+resolves to the newest `.psout` file, or a direct path to a `.psout` file.
