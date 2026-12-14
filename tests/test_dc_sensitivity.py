@@ -18,10 +18,11 @@ def triangle():
 def test_triangle_ptdf_matches_parallel_path_flow_sharing():
     result = compute_dc_ptdf([0, 1, 2], triangle(), slack_bus=0, base_mva=100)
     # +1 MW at bus 1 is balanced by -1 MW at slack bus 0.
-    # 0.1 pu direct path is in parallel with a 0.3 pu alternate path.
+    # The 0.1 pu direct path and 0.3 pu alternate path share the transfer.
+    # Branch 02 is oriented 0 -> 2, opposite to its actual transfer direction.
     assert result["ptdf"]["01"]["1"] == pytest.approx(-0.75)
     assert result["ptdf"]["12"]["1"] == pytest.approx(0.25)
-    assert result["ptdf"]["02"]["1"] == pytest.approx(0.25)
+    assert result["ptdf"]["02"]["1"] == pytest.approx(-0.25)
     assert result["ptdf"]["01"]["0"] == 0.0
 
 
