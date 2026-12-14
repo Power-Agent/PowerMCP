@@ -114,9 +114,13 @@ def screen_telemetry_series(
 
     rate_violations = []
     if rate_limit is not None:
+        # A long sampling gap invalidates an adjacent-sample rate estimate;
+        # report the gap separately instead of treating its endpoints as
+        # continuously observed measurements.
+        gap_intervals = {item["interval_index"] for item in gaps}
         for index in range(len(samples) - 1):
             left, right = samples[index], samples[index + 1]
-            if left is None or right is None:
+            if index in gap_intervals or left is None or right is None:
                 continue
             rate = abs(right - left) / (times[index + 1] - times[index])
             if rate > rate_limit:
