@@ -7,12 +7,14 @@
       "supplied_name": "YNYN_AUTHOR_FAULT_REFERENCE_20261205T125800Z_a4d2c4e3.json",
       "supplied_sha256": "05aa54022e8e1b2b2e260a4b7da99e2b2e862c44efbf7b2b2d2042a1a6d0a46a",
       "path": "FT-51_ynyn_author_fault_reference_lab_pc.json",
+      "stored_at": "FT-51_ynyn_author_fault_reference_lab_pc.json.gz",
       "archived_sha256": "4284032fae09410daf1af25a157810ef837f20dc135db34411fdbf018c2e076d"
     },
     {
       "supplied_name": "info - Activating Project    test...txt",
       "supplied_sha256": "cfd266473ec41421dbbb4a63d397cd5abc1157f8b482514a810592495f703beb",
       "path": "FT-51_ynyn_author_combined_console_lab_pc.txt",
+      "stored_at": "FT-51_ynyn_author_combined_console_lab_pc.txt.gz",
       "archived_sha256": "88af0f7e9614034a01c9b298f38ac29c2c3819620ebb2920a2fdafaa037eb9aa"
     },
     {

@@ -5,6 +5,7 @@
   "archived_files": [
     {
       "path": "FT-59_low_loss_fault_lab_pc.json",
+      "stored_at": "FT-59_low_loss_fault_lab_pc.json.gz",
       "supplied_sha256": "e8b110b59a29b1a7bbda6e09316932da87503cf6ad511e1919f098f2f81d85c3",
       "archived_sha256": "8482ff9caded0a73544c9917deb7e7d8eed4c1e28dc70d7f78f8926cf0b87f25",
       "supplied_name": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553.json",
@@ -143,7 +144,7 @@
     },
     {
       "path": "scripts/FT-59/low/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
-      "stored_at": "FT-56_solver_accuracy_lab_pc.json",
+      "stored_at": "FT-56_solver_accuracy_lab_pc.json.gz",
       "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
       "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
       "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
@@ -210,7 +211,7 @@
     },
     {
       "path": "scripts/FT-59/low/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
-      "stored_at": "FT-56_lossy_linear_batch_lab_pc.json",
+      "stored_at": "FT-56_lossy_linear_batch_lab_pc.json.gz",
       "supplied_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
       "archived_sha256": "c652289240b958eccf3ff1f667d4ae43083648fcbedd47e36ac41bfb75d76754",
       "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
@@ -220,7 +221,7 @@
     },
     {
       "path": "scripts/FT-59/low/FT57_prerequisite.json",
-      "stored_at": "FT-57_lossy_fault_response_lab_pc.json",
+      "stored_at": "FT-57_lossy_fault_response_lab_pc.json.gz",
       "supplied_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
       "archived_sha256": "cc2e65db73a952c68a6da342ad13dc67c1470a00b0316ab2f9d411aa2abe52a9",
       "supplied_zip": "LOSSY_FAULT_ENDPOINT_LOW_20261207T150644Z_54f5f553_scripts.zip",
@@ -257,6 +258,7 @@
     },
     {
       "path": "FT-59_low_loss_console_report_lab_pc.txt",
+      "stored_at": "FT-59_low_loss_console_report_lab_pc.txt.gz",
       "supplied_sha256": "6d1e2361b861acc0d06f39a674235e1df6b884fb27a522d8f1332c66e7acfb84",
       "archived_sha256": "704dd14ea9d63a1abe75b7ed4da1388caf38ac69023f63d505514a4dc5382359",
       "supplied_name": "log (1).txt",
@@ -265,6 +267,7 @@
     },
     {
       "path": "FT-59_high_loss_fault_lab_pc.json",
+      "stored_at": "FT-59_high_loss_fault_lab_pc.json.gz",
       "supplied_sha256": "ed4294116b26ee96dd13f5e4c01c1509f6fa00ab2b441aa31b65b7ac4c71228c",
       "archived_sha256": "80ecc02894d4fb1fd0176d9baf794e2d2586f421dc34af340e7ad1d259ceffda",
       "supplied_name": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192.json",
@@ -403,7 +406,7 @@
     },
     {
       "path": "scripts/FT-59/high/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
-      "stored_at": "FT-56_solver_accuracy_lab_pc.json",
+      "stored_at": "FT-56_solver_accuracy_lab_pc.json.gz",
       "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
       "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
       "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
@@ -470,7 +473,7 @@
     },
     {
       "path": "scripts/FT-59/high/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
-      "stored_at": "FT-56_lossy_linear_batch_lab_pc.json",
+      "stored_at": "FT-56_lossy_linear_batch_lab_pc.json.gz",
       "supplied_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
       "archived_sha256": "c652289240b958eccf3ff1f667d4ae43083648fcbedd47e36ac41bfb75d76754",
       "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
@@ -480,7 +483,7 @@
     },
     {
       "path": "scripts/FT-59/high/FT57_prerequisite.json",
-      "stored_at": "FT-57_lossy_fault_response_lab_pc.json",
+      "stored_at": "FT-57_lossy_fault_response_lab_pc.json.gz",
       "supplied_sha256": "d23a099b3c193b321e577001506d4bb09218aa5c07039806c946a3ba05adc9ff",
       "archived_sha256": "cc2e65db73a952c68a6da342ad13dc67c1470a00b0316ab2f9d411aa2abe52a9",
       "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
@@ -499,7 +502,7 @@
     },
     {
       "path": "scripts/FT-59/high/LOW_prerequisite.json",
-      "stored_at": "FT-59_low_loss_fault_lab_pc.json",
+      "stored_at": "FT-59_low_loss_fault_lab_pc.json.gz",
       "supplied_sha256": "e8b110b59a29b1a7bbda6e09316932da87503cf6ad511e1919f098f2f81d85c3",
       "archived_sha256": "8482ff9caded0a73544c9917deb7e7d8eed4c1e28dc70d7f78f8926cf0b87f25",
       "supplied_zip": "LOSSY_FAULT_ENDPOINT_HIGH_20261207T153805Z_c1cc0192_scripts.zip",
@@ -527,6 +530,7 @@
     },
     {
       "path": "FT-59_high_loss_console_report_lab_pc.txt",
+      "stored_at": "FT-59_high_loss_console_report_lab_pc.txt.gz",
       "supplied_sha256": "87c63d6d456b4ba078d10371d538ec45edae7c193c47e9f6226f941f1c77dc96",
       "archived_sha256": "3fa7885ce6d5e8d51374ed546b722eca2ba35440c114cf747528762f86b8f46f",
       "supplied_name": "log (2).txt",

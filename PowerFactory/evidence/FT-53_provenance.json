@@ -4,18 +4,21 @@
   "archived_files": [
     {
       "path": "FT-53_physical_delta_mapping_lab_pc.json",
+      "stored_at": "FT-53_physical_delta_mapping_lab_pc.json.gz",
       "supplied_name": "YNYN_PHYSICAL_DELTA_MAPPING_20261205T150709Z_502a7854.json",
       "supplied_sha256": "08fc911daab4db1bdb40c639eaddc1c74b0a33591ed39fceb8e0ad783d64a358",
       "archived_sha256": "787f286bbe22e4ca43247a6a252afe49f0a5eb1c33a44b766d40b30f50bb0a2d"
     },
     {
       "path": "FT-53_physical_delta_fault_lab_pc.json",
+      "stored_at": "FT-53_physical_delta_fault_lab_pc.json.gz",
       "supplied_name": "YNYN_PHYSICAL_DELTA_FAULT_20261205T150949Z_d7211ac3.json",
       "supplied_sha256": "e5edd30a58526c5ed86551569f312284baa1f3ebf1196cfb8356a5cfbaf7b225",
       "archived_sha256": "34f4cb31c6a21d928931fa932ec2f8d0112cf626da94990f3f8431353d43f95d"
     },
     {
       "path": "FT-53_physical_delta_combined_console_lab_pc.txt",
+      "stored_at": "FT-53_physical_delta_combined_console_lab_pc.txt.gz",
       "supplied_name": "info - Activating Project    test.. (1).txt",
       "supplied_sha256": "4781e4979f283257fbdcff92c85831f3ab24a5fa06fafbd9cb9ee23efd2f393b",
       "archived_sha256": "29728aaff23478cebe67ff263b5ced1c92cef5879693f15b7d3d5f9a04c29d86"

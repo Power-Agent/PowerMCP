@@ -6,6 +6,7 @@ import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from evidence_files import evidence_bytes, evidence_text
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "evidence"
 
@@ -29,7 +30,7 @@ with patch.dict(sys.modules, {"lab_transformer_emt_saturation_check": probe}):
 
 class SaturationEvidenceTest(unittest.TestCase):
     def test_archived_trace_reproduction_and_corrected_checker(self):
-        data = json.loads((EVIDENCE / "FT-40_transformer_saturation_emt_lab_pc.json").read_text())
+        data = json.loads(evidence_text("FT-40_transformer_saturation_emt_lab_pc.json"))
         derived = analysis.analyze(data)
         self.assertTrue(derived["all_traces_reproduced"])
         self.assertTrue(derived["all_response_checks_passed"])
@@ -43,8 +44,7 @@ class SaturationEvidenceTest(unittest.TestCase):
         provenance = json.loads((EVIDENCE / "FT-40_provenance.json").read_text())
         self.assertEqual(provenance["archived_hash_basis"], "UTF-8 text bytes with CRLF normalized to LF only")
         for item in provenance["archived_files"]:
-            path = EVIDENCE / item["path"]
-            self.assertEqual(archived_text_sha256(path.read_bytes()), item["archived_sha256"], item["path"])
+            self.assertEqual(archived_text_sha256(evidence_bytes(item["path"])), item["archived_sha256"], item["path"])
         self.assertFalse(provenance["updated_script_executed_on_lab_pc"])
         self.assertTrue(provenance["line_endings_normalized"])
 
@@ -56,7 +56,7 @@ class SaturationEvidenceTest(unittest.TestCase):
             self.assertNotEqual(archived_text_sha256(original), archived_text_sha256(changed))
 
     def test_preflight_is_not_response_evidence(self):
-        data = json.loads((EVIDENCE / "FT-40_emt_channel_discovery_lab_pc.json").read_text())
+        data = json.loads(evidence_text("FT-40_emt_channel_discovery_lab_pc.json"))
         self.assertTrue(data["success"])
         self.assertFalse(data["response_test_run"])
         self.assertEqual(len(data["result_registration"]), 6)

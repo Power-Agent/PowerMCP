@@ -5,6 +5,7 @@
   "archived_files": [
     {
       "path": "FT-56_lossy_initial_failure_lab_pc.json",
+      "stored_at": "FT-56_lossy_initial_failure_lab_pc.json.gz",
       "supplied_sha256": "1643502905b65da70f31aaf4fe555fcf26a82413e9d2300feaabd381ca2b3fa7",
       "archived_sha256": "3ac71e5b048df35ce52c3265763db7985758e1af065cf8471dc839e2826d0aaf",
       "supplied_name": "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5.json",
@@ -146,6 +147,7 @@
     },
     {
       "path": "FT-56_solver_accuracy_lab_pc.json",
+      "stored_at": "FT-56_solver_accuracy_lab_pc.json.gz",
       "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
       "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
       "supplied_name": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
@@ -283,7 +285,7 @@
     },
     {
       "path": "scripts/FT-56/solver_accuracy/LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5.json",
-      "stored_at": "FT-56_lossy_initial_failure_lab_pc.json",
+      "stored_at": "FT-56_lossy_initial_failure_lab_pc.json.gz",
       "supplied_sha256": "1643502905b65da70f31aaf4fe555fcf26a82413e9d2300feaabd381ca2b3fa7",
       "archived_sha256": "3ac71e5b048df35ce52c3265763db7985758e1af065cf8471dc839e2826d0aaf",
       "supplied_zip": "LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0_scripts.zip",
@@ -311,6 +313,7 @@
     },
     {
       "path": "FT-56_accuracy_preflight_stop_lab_pc.json",
+      "stored_at": "FT-56_accuracy_preflight_stop_lab_pc.json.gz",
       "supplied_sha256": "4a08336b5f5844d1368e468f2fc1f1f6af25f6860724d0ce7f52b6142d79326d",
       "archived_sha256": "cef225a7edb8a60a607ff8a3a924a1f1358ab5978c6c62d9c182d662d0ab5f6a",
       "supplied_name": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2.json",
@@ -447,7 +450,7 @@
     },
     {
       "path": "scripts/FT-56/preflight_stop/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
-      "stored_at": "FT-56_solver_accuracy_lab_pc.json",
+      "stored_at": "FT-56_solver_accuracy_lab_pc.json.gz",
       "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
       "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
       "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T150437Z_947312b2_scripts.zip",
@@ -494,6 +497,7 @@
     },
     {
       "path": "FT-56_lossy_linear_batch_lab_pc.json",
+      "stored_at": "FT-56_lossy_linear_batch_lab_pc.json.gz",
       "supplied_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
       "archived_sha256": "c652289240b958eccf3ff1f667d4ae43083648fcbedd47e36ac41bfb75d76754",
       "supplied_name": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2 (1).json",
@@ -631,7 +635,7 @@
     },
     {
       "path": "scripts/FT-56/final_batch/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
-      "stored_at": "FT-56_solver_accuracy_lab_pc.json",
+      "stored_at": "FT-56_solver_accuracy_lab_pc.json.gz",
       "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
       "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
       "supplied_zip": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2_scripts.zip",
@@ -679,6 +683,7 @@
     },
     {
       "path": "FT-56_lossy_batch_interim_checkpoint_lab_pc.json",
+      "stored_at": "FT-56_lossy_batch_interim_checkpoint_lab_pc.json.gz",
       "supplied_sha256": "8b9df901d268124d3e9b1208aad6ea02f3e8120cdab8e3f9aa5b4442298c74fc",
       "archived_sha256": "a66196712bae90caca9c620776fd211f3d53b7cce8bf4c14905f62995c650d26",
       "supplied_name": "LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
@@ -687,6 +692,7 @@
     },
     {
       "path": "FT-56_revised_lossy_batch_console_lab_pc.txt",
+      "stored_at": "FT-56_revised_lossy_batch_console_lab_pc.txt.gz",
       "supplied_sha256": "66f32d58cb8a2d79d52c688df449fb5149b4dd8babbcdd1837a8a9590f015a50",
       "archived_sha256": "66f32d58cb8a2d79d52c688df449fb5149b4dd8babbcdd1837a8a9590f015a50",
       "supplied_name": "FT-56_revised_lossy_batch_console_lab_pc.txt",

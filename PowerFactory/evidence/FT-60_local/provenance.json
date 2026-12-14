@@ -3358,6 +3358,7 @@
   "archived_files": [
     {
       "path": "FT-60_local/results/baseline.json",
+      "stored_at": "FT-60_local/results/baseline.json.gz",
       "source_kind": "original final result",
       "original_sha256": "44826dfc6d5ee3e61a0991a9b39b515590ecb2663b2c2ac5f90ea2a2b938c85b",
       "archived_sha256": "a3845d05d6e2a546e3cca518011b615cba306d2c1a857d293d6487749e8952d3",
@@ -3376,6 +3377,7 @@
     },
     {
       "path": "FT-60_local/results/sp4_native.json",
+      "stored_at": "FT-60_local/results/sp4_native.json.gz",
       "source_kind": "original final result",
       "original_sha256": "ee929c9aa4d71c250239a8b3132a3b7d1911bd12e2e4fbea6ab77f293f64874b",
       "archived_sha256": "ad3c4671a8c24467baa4685df037ff96f5085c31991be8b98c05ca8c52483b1a",
@@ -3521,6 +3523,7 @@
     },
     {
       "path": "FT-60_local/runtime/44826dfc6d5ee3e61a0991a9b39b515590ecb2663b2c2ac5f90ea2a2b938c85b.txt",
+      "stored_at": "FT-60_local/runtime/44826dfc6d5ee3e61a0991a9b39b515590ecb2663b2c2ac5f90ea2a2b938c85b.txt.gz",
       "source_kind": "deduplicated complete runtime inspection text; not executable configured bytes",
       "original_sha256": "44826dfc6d5ee3e61a0991a9b39b515590ecb2663b2c2ac5f90ea2a2b938c85b",
       "archived_sha256": "02b525996ecd1d79eaa5112657f57d68b27cc85a61625dc5c43830dd6e09960f",
@@ -3633,6 +3636,7 @@
     },
     {
       "path": "FT-60_local/console/sp4_native.txt",
+      "stored_at": "FT-60_local/console/sp4_native.txt.gz",
       "source_kind": "complete supplied pasted capture, not immutable native output-window history",
       "original_sha256": "8f42c133af09d21c2705c4bc8447ee35362732ad03d9d3f3b58eba77a5301988",
       "archived_sha256": "5eddb3d8ae44c6bdf54f62a9de1c1fbfea9f080d3d94fe9a38a98d5f9d0e3532",
@@ -3659,6 +3663,7 @@
     },
     {
       "path": "FT-60_local/results/table12_licence_stop.json",
+      "stored_at": "FT-60_local/results/table12_licence_stop.json.gz",
       "source_kind": "original final result",
       "original_sha256": "818c9b8c79ef4b2943b3f1626c16956df201e1e59856893fb237dc40cb878360",
       "archived_sha256": "9de62b8900e9b3ef7ae761b77ab93539f5b4f6f0f2f183d75304263e38ef8a85",
@@ -3733,6 +3738,7 @@
     },
     {
       "path": "FT-60_local/results/yzn_linear.json",
+      "stored_at": "FT-60_local/results/yzn_linear.json.gz",
       "source_kind": "original final result",
       "original_sha256": "e8e7e9fe899d013c1f7bc5ffcca6c2f37a4bbb158a5e0de866d307b6e0b32803",
       "archived_sha256": "22f17fecf8c49140dee59f6ef9017b9085a485b01889436abbf2b2bc67ffe730",
@@ -3806,6 +3812,7 @@
     },
     {
       "path": "FT-60_local/console/yzn_linear.txt",
+      "stored_at": "FT-60_local/console/yzn_linear.txt.gz",
       "source_kind": "complete supplied pasted capture, not immutable native output-window history",
       "original_sha256": "d1a5ea3a611a80389ef9b0f2747d989353f22b5edd1de19034aacff9e609c339",
       "archived_sha256": "cd81931fbca95c850de3996380da6c2fbf9f1b7ae04dba3af2e9dbbd54a95ead",
@@ -3814,6 +3821,7 @@
     },
     {
       "path": "FT-60_local/results/lossy_truncation.json",
+      "stored_at": "FT-60_local/results/lossy_truncation.json.gz",
       "source_kind": "original final result",
       "original_sha256": "10a865473dcb900910927d58b2f5e6efed5590966acd4cb8ab470137438604f2",
       "archived_sha256": "f9056681e04bef4463c61e209bb74f823a23af13f8c632b4d1b4b3b74335c043",
@@ -3877,6 +3885,7 @@
     },
     {
       "path": "FT-60_local/results/exact_cleanup.json",
+      "stored_at": "FT-60_local/results/exact_cleanup.json.gz",
       "source_kind": "original final result",
       "original_sha256": "d064764bad20911d146d2d09b5cf44fa5e51d6bad3cc54fa9451cfbe2be74567",
       "archived_sha256": "7e44abbab3488d1b927c2f51684470f225e60aa70a83b61b526271f6511c362f",
@@ -3949,6 +3958,7 @@
     },
     {
       "path": "FT-60_local/results/lossy_no_load_stop.json",
+      "stored_at": "FT-60_local/results/lossy_no_load_stop.json.gz",
       "source_kind": "original final result",
       "original_sha256": "7438b1a2b8f58ba6bd5ca153c3da80728576149b353318a70be5cad6ee6a41e8",
       "archived_sha256": "8c25dcbef448ea10129f3826742eaea9bc1f6bbaeb83b4a17b87128e16f145ee",
@@ -3966,6 +3976,7 @@
     },
     {
       "path": "FT-60_local/results/solver_diagnostic.json",
+      "stored_at": "FT-60_local/results/solver_diagnostic.json.gz",
       "source_kind": "original final result",
       "original_sha256": "c1dadfa7ce6d3ca2d10eb5d7ce9b9b4dcc32c7ad05e649955056361af3bfa6fe",
       "archived_sha256": "6b6dac371ad2e62c02ba94c4f1682635b363579bad62dcdd4919b372c98b8658",
@@ -4028,6 +4039,7 @@
     },
     {
       "path": "FT-60_local/results/lossy_full.json",
+      "stored_at": "FT-60_local/results/lossy_full.json.gz",
       "source_kind": "original final result",
       "original_sha256": "fbe8db2cac77a4ef0899472464be37c2f6753942c49a870fef44bbf39094da9f",
       "archived_sha256": "34b498892cf82e8665625b5bb8f931155e24db995ea57223a2e9210be28bdfc0",
@@ -4082,6 +4094,7 @@
     },
     {
       "path": "FT-60_local/console/lossy_full.txt",
+      "stored_at": "FT-60_local/console/lossy_full.txt.gz",
       "source_kind": "complete supplied pasted capture, not immutable native output-window history",
       "original_sha256": "f3a43326bfe1203820d3b70450eae4c772d83838ea5dcee9ca143252b069fc6e",
       "archived_sha256": "bf8d5b5efdff9d68274d9b0f3b3e69057eed0c1f6c7c75c2077cc6248d22de69",
@@ -4090,6 +4103,7 @@
     },
     {
       "path": "FT-60_local/results/corners.json",
+      "stored_at": "FT-60_local/results/corners.json.gz",
       "source_kind": "original final result",
       "original_sha256": "d53773a81cc410faa798d6bbfa00390f7d0d61b518ec4699a15473cc036825da",
       "archived_sha256": "4631a7356071962ab6ecec30c2b8f0566cd210e5e80a715c9f9e2cfdc0de8485",
@@ -4162,6 +4176,7 @@
     },
     {
       "path": "FT-60_local/console/corners.txt",
+      "stored_at": "FT-60_local/console/corners.txt.gz",
       "source_kind": "complete supplied pasted capture, not immutable native output-window history",
       "original_sha256": "c37b0db9ef06d831c79af576615eee62a2f4eac260cc4bbf1239c973c9c2ce84",
       "archived_sha256": "a6b647ee3a1f75d27074e522997cbf36e5b8688fdd8880ca63b759e2289631a1",
@@ -4170,6 +4185,7 @@
     },
     {
       "path": "FT-60_local/results/loaded_def_stop.json",
+      "stored_at": "FT-60_local/results/loaded_def_stop.json.gz",
       "source_kind": "original final result",
       "original_sha256": "b6a2065ba8b9d0d7bef6bf6fce2b8fb4dac054ec41bf2a547aae3fa91b51e49d",
       "archived_sha256": "b6caebfa03a4301bd938729a0e328db7812e63542f509d151720c07b5e659669",
@@ -4242,6 +4258,7 @@
     },
     {
       "path": "FT-60_local/results/loaded_io_stop.json",
+      "stored_at": "FT-60_local/results/loaded_io_stop.json.gz",
       "source_kind": "original final result",
       "original_sha256": "d78364dbb7af77bcb196e0151c5213d5658ea46ad554f12873bc00869d3b1727",
       "archived_sha256": "f4a625d58a2c11b7beb84159d6bc07aefa910c3ef2e214f2c64a3147a06ac1af",
@@ -4304,6 +4321,7 @@
     },
     {
       "path": "FT-60_local/results/loaded_io_temporary.json",
+      "stored_at": "FT-60_local/results/loaded_io_temporary.json.gz",
       "source_kind": "retained non-final checkpoint temporary, not a final verdict",
       "original_sha256": "73b618cd5345134f3125c93b77a25208b89a7c300011b3c403dc74412510e4d1",
       "archived_sha256": "f0e13a8f873b86337afa7bebbc83e6d5238fb4146840baeef7ac3f897888a8d7",
@@ -4313,6 +4331,7 @@
     },
     {
       "path": "FT-60_local/results/loaded_final.json",
+      "stored_at": "FT-60_local/results/loaded_final.json.gz",
       "source_kind": "original final result",
       "original_sha256": "11fb5cfc9b26d69844d4d3d4c0d4ff6fddac066bbf7977739f120b3774209b0b",
       "archived_sha256": "b82fbd6232c07183ce1425567bd6602888c074f2cd051be8d100c4d928d1ba09",

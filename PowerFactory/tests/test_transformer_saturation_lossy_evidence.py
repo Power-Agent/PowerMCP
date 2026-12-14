@@ -5,6 +5,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from evidence_files import evidence_bytes, evidence_text
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "evidence"
 spec = importlib.util.spec_from_file_location("ft41_lossy", EVIDENCE / "scripts/lab_transformer_emt_lossy_saturation_check.py")
@@ -14,7 +15,7 @@ spec.loader.exec_module(probe)
 
 class LossyEvidenceTest(unittest.TestCase):
     def test_complete_matrix_and_reproduction(self):
-        data = json.loads((EVIDENCE / "FT-41_transformer_saturation_emt_lossy_lab_pc.json").read_text())
+        data = json.loads(evidence_text("FT-41_transformer_saturation_emt_lossy_lab_pc.json"))
         self.assertTrue(data["success"])
         self.assertTrue(data["restored"])
         self.assertTrue(data["cleanup_ok"])
@@ -41,7 +42,7 @@ class LossyEvidenceTest(unittest.TestCase):
         data = json.loads((EVIDENCE / "FT-41_provenance.json").read_text())
         self.assertEqual(data["archived_hash_basis"], "UTF-8 text bytes with CRLF normalized to LF only")
         for item in data["archived_files"]:
-            raw = (EVIDENCE / item["path"]).read_bytes()
+            raw = evidence_bytes(item["path"])
             self.assertEqual(hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(), item["archived_sha256"], item["path"])
             self.assertEqual(hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(),
                              hashlib.sha256(raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n").replace(b"\r\n", b"\n")).hexdigest())

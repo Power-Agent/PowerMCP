@@ -13,12 +13,14 @@
       "supplied_name": "YNYN_DELTA_MAPPING_20261205T114303Z_6d9939b6.json",
       "supplied_sha256": "5195be4cc54dcf00034fe0560ba13ecfcaedcb6d1e4cbf5e7d6d61f4997daae9",
       "path": "FT-48_ynyn_mapping_lab_pc.json",
+      "stored_at": "FT-48_ynyn_mapping_lab_pc.json.gz",
       "archived_sha256": "6d58ffc1f828e4871e955830b0f4cbf17370979608beffb2ad38547ae3ed9d8b"
     },
     {
       "supplied_name": "YNYN_DELTA_MAPPING_20261205T115753Z_a2492c83.json",
       "supplied_sha256": "7817fbaa305bd51a4c89dcea24626f0a13a7c09157536ffef408dcfa33d11b5b",
       "path": "FT-48_ynyn_mapping_repeat_lab_pc.json",
+      "stored_at": "FT-48_ynyn_mapping_repeat_lab_pc.json.gz",
       "archived_sha256": "ab8b24e8b9b0db00b5e99086e7679e7c9b93e963ada07abdb55aa772748bace7"
     }
   ],

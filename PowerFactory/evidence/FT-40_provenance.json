@@ -6,6 +6,7 @@
   "archived_files": [
     {
       "path": "FT-40_transformer_saturation_emt_lab_pc.json",
+      "stored_at": "FT-40_transformer_saturation_emt_lab_pc.json.gz",
       "source_filename": "TRANSFORMER_SAT_EMT_20261202T120802Z_b898cad8.json",
       "supplied_sha256": "f3acfbf043809781fed2caeea6f4028fc0d7ef8cde3290ff3d0ab8cf628e9182",
       "archived_sha256": "057582ef1f41fb3a4f72ad6678a75da81904ca5cf2e1f53139b8fd4a29e857b2"

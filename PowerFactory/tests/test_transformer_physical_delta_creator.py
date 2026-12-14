@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import Agent_DIgSILENT as agent_module
 import test_transformer_type_library as fixtures
+from evidence_files import evidence_text
 import test_transformer_ynyn_creator as author_fixtures
 
 
@@ -53,7 +54,7 @@ class PhysicalDeltaCreatorTest(unittest.TestCase):
             zero_sequence_model='ynyn_physical_delta_equivalent',physical_delta_control=control),**changes)
 
     def test_all_eight_plans_match_ft53_mapping_and_create_readback(self):
-        data = json.loads((Path(__file__).resolve().parents[1]/'evidence/FT-53_physical_delta_mapping_lab_pc.json').read_text(encoding='utf-8'))
+        data = json.loads(evidence_text('FT-53_physical_delta_mapping_lab_pc.json'))
         for control,limb,scale in (('C3D1',3,1),('C3D4',3,4),('C5D1',5,1),('C5D4',5,4)):
             for hz in (50.,60.):
                 folder,grid,hv,lv,app = self.network(380.,110.)

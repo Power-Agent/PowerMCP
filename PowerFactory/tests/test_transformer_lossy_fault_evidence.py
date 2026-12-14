@@ -6,14 +6,14 @@ import math
 import re
 import unittest
 from pathlib import Path
-from evidence_files import evidence_path
+from evidence_files import evidence_bytes, evidence_text
 from evidence_privacy import assert_sanitized_evidence
 from test_transformer_lossy_linear_evidence import nodal_reference as no_load_reference
 
 E=Path(__file__).resolve().parents[1]/'evidence'
 
 
-def load(name):return json.loads(evidence_path(name).read_text(encoding='utf-8'))
+def load(name):return json.loads(evidence_text(name))
 
 
 def solve(matrix,rhs):
@@ -79,7 +79,7 @@ class LossyFaultEvidenceTest(unittest.TestCase):
     def test_hashes_runtime_reconciliation_and_privacy(self):
         self.assertEqual(len(self.p['archived_files']),25)
         for entry in self.p['archived_files']:
-            raw=evidence_path(entry['path']).read_bytes()
+            raw=evidence_bytes(entry['path'])
             self.assertEqual(hashlib.sha256(raw).hexdigest(),entry['archived_sha256'],entry['path'])
             assert_sanitized_evidence(self,raw)
             if entry['path'].endswith('.py'):ast.parse(raw.decode('utf-8'))
@@ -217,7 +217,7 @@ class LossyFaultEvidenceTest(unittest.TestCase):
         self.assertFalse(next(x for x in self.d['solver_accuracy_discovery'] if x['attribute']=='erreq')['verified'])
 
     def test_console_warnings_counts_and_capture_gap_are_preserved(self):
-        text=(E/'FT-57_lossy_fault_console_lab_pc.txt').read_text(encoding='utf-8')
+        text=evidence_text('FT-57_lossy_fault_console_lab_pc.txt')
         self.assertEqual(len(text.splitlines()),8327)
         self.assertEqual(text.count('warn - The operation scenario data is incomplete'),2)
         self.assertEqual(text.count('info - Calculating load flow'),504)

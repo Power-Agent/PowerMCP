@@ -2,12 +2,14 @@
   "archived_files": [
     {
       "path": "FT-55_table10_linear_block_lab_pc.json",
+      "stored_at": "FT-55_table10_linear_block_lab_pc.json.gz",
       "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14.json",
       "supplied_sha256": "cf4c3156b963118c030a612ddecaff6896882f8b2d8a0dc5fad93ccd231beb55",
       "archived_sha256": "7992b5b0ac4f371b3616d120f8f8c7a5839291cdcb6b612d8cd484745eedf3c5"
     },
     {
       "path": "FT-55_complete_powerfactory_console_lab_pc.txt",
+      "stored_at": "FT-55_complete_powerfactory_console_lab_pc.txt.gz",
       "supplied_name": "FT-55_complete_powerfactory_console_lab_pc.txt",
       "supplied_sha256": "fa786e7dca881b68dc9e39002db253cd30340eb2eef72b65d8a86b2a53e63c9b",
       "archived_sha256": "1bd58a46a1accfc3f0a321be911fd062bd454f54e3b1690177269deacfdf7623"
@@ -47,6 +49,7 @@
     },
     {
       "path": "scripts/FT-55/linear_transformer_validation_plan.json",
+      "stored_at": "scripts/FT-55/linear_transformer_validation_plan.json.gz",
       "supplied_name": "TABLE10_LINEAR_BLOCK_20261206T133822Z_d7697c14_scripts.zip!linear_transformer_validation_plan.json",
       "supplied_sha256": "6b407a7eb08b61c9d4f5b69d3fdf8d402300f3322966f9163b03f0d039cf2682",
       "archived_sha256": "6b407a7eb08b61c9d4f5b69d3fdf8d402300f3322966f9163b03f0d039cf2682"

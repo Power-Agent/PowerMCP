@@ -1,7 +1,13 @@
 """Synthetic identities only: privacy tests must not disclose real identifiers."""
+import gzip
 import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import evidence_files
+from evidence_files import archived_name, evidence_bytes, stored_files
 from evidence_privacy import assert_sanitized_evidence, unredacted_identities
 from test_transformer_mapping_sequence_evidence import scan_bytes
 
@@ -76,13 +82,20 @@ class EvidencePrivacyTest(unittest.TestCase):
             self.assertTrue(unredacted_identities(sample), sample)
         self.assertEqual(unredacted_identities(r'\\<lab-host>\EES\Studenten\<user>\results'), [])
 
+    def test_identities_in_compressed_records_are_found(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(evidence_files, 'EVIDENCE', Path(folder)), \
+                patch.object(evidence_files, 'stored_at_links', dict):
+            sample = json.dumps({'path': r'C:\Users\fixture-account-17\results'}).encode()
+            (Path(folder) / 'record.json.gz').write_bytes(gzip.compress(sample, mtime=0))
+            names = [archived_name(p) for p in stored_files()]
+            self.assertEqual(names, ['record.json'])
+            self.assertTrue(unredacted_identities(evidence_bytes(names[0])))
+
     def test_current_evidence_corpus_remains_redacted(self):
-        evidence = Path(__file__).resolve().parents[1] / 'evidence'
-        # Every archived file, including evidence/scripts and FT-01 onwards; local bytecode is not evidence.
-        files = [p for p in evidence.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+        # Every archived file, including evidence/scripts and FT-01 onwards. Compressed files are scanned decompressed.
+        files = [archived_name(p) for p in stored_files()]
         self.assertGreater(len(files), 550)
-        for path in sorted(files):
-            relative = path.relative_to(evidence).as_posix()
+        for relative in files:
             # FT-58 records one exact escaped-CRLF literal normalisation; it fails if that literal changes.
-            data = scan_bytes(relative, path.read_bytes())
+            data = scan_bytes(relative, evidence_bytes(relative))
             self.assertEqual(unredacted_identities(data), [], relative)

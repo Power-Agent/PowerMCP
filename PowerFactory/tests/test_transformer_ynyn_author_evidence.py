@@ -6,14 +6,14 @@ import math
 import re
 import unittest
 from pathlib import Path
-from evidence_files import evidence_path
+from evidence_files import evidence_bytes, evidence_text
 from evidence_privacy import assert_sanitized_evidence
 
 EVIDENCE = Path(__file__).resolve().parents[1]/'evidence'
 
 
 def load(name):
-    return json.loads((EVIDENCE/name).read_text(encoding='utf-8'))
+    return json.loads(evidence_text(name))
 
 
 def controls():
@@ -29,7 +29,7 @@ class YnynAuthorEvidenceTest(unittest.TestCase):
             self.assertIn('Production YNyn creator support', provenance['unsupported'])
             self.assertIn('Physical iIntDelta=1 / internal-delta creator support', provenance['unsupported'])
             for item in provenance['archived_files']:
-                raw = evidence_path(item['path']).read_bytes().replace(b'\r\n', b'\n')
+                raw = evidence_bytes(item['path']).replace(b'\r\n', b'\n')
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), item['archived_sha256'])
                 assert_sanitized_evidence(self, raw)
                 if 'supplied_sha256' in item:
@@ -50,7 +50,7 @@ class YnynAuthorEvidenceTest(unittest.TestCase):
             if name in mapping['script_sha256']:
                 self.assertEqual(mapping['script_sha256'][name], item['runtime_sha256'])
             if name.endswith('.py'):
-                compile(evidence_path(item['path']).read_text(encoding='utf-8'), name, 'exec')
+                compile(evidence_text(item['path']), name, 'exec')
 
     def test_pinned_author_source_is_reference_data_not_executed(self):
         data = (EVIDENCE/'scripts/FT-51/evemtbench_author_generate_trafo_lib.py.txt').read_bytes().replace(b'\r\n', b'\n')
@@ -162,7 +162,7 @@ class YnynAuthorEvidenceTest(unittest.TestCase):
         self.assertEqual(count, 192)
 
     def test_combined_console_warnings_and_reused_label_preserved(self):
-        text = (EVIDENCE/'FT-51_ynyn_author_combined_console_lab_pc.txt').read_text(encoding='utf-8')
+        text = evidence_text('FT-51_ynyn_author_combined_console_lab_pc.txt')
         p = load('FT-51_provenance.json')
         self.assertEqual(text.count(p['warnings']['text']), 25)
         self.assertEqual(p['warnings']['operation_scenario_data_incomplete_count'], 25)

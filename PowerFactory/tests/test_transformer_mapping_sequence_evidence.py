@@ -7,13 +7,13 @@ import re
 import unittest
 from collections import Counter
 from pathlib import Path
-from evidence_files import evidence_path
+from evidence_files import evidence_bytes, evidence_text
 from evidence_privacy import assert_sanitized_evidence,unredacted_identities
 
 E=Path(__file__).resolve().parents[1]/'evidence'
 
 
-def load(name):return json.loads(evidence_path(name).read_text(encoding='utf-8'))
+def load(name):return json.loads(evidence_text(name))
 
 
 def independent_table(c):
@@ -54,7 +54,7 @@ class MappingSequenceEvidenceTest(unittest.TestCase):
     def test_hashes_sanitization_and_all_supplied_zip_entries(self):
         self.assertEqual(len(self.p['archived_files']),80)
         for item in self.p['archived_files']:
-            raw=evidence_path(item['path']).read_bytes()
+            raw=evidence_bytes(item['path'])
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['archived_sha256'],item['path'])
             assert_sanitized_evidence(self,scan_bytes(item['path'],raw))
             if item['path'].endswith('.py'):ast.parse(raw.decode('utf-8'))
@@ -78,7 +78,7 @@ class MappingSequenceEvidenceTest(unittest.TestCase):
 
     def test_literal_scan_normalization_does_not_hide_identity_paths(self):
         path='scripts/FT-58/initial/prepare_evidence.py'
-        raw=(E/path).read_bytes()
+        raw=evidence_bytes(path)
         self.assertEqual(unredacted_identities(scan_bytes(path,raw)),[])
         extra=raw+b'\n'+bytes([92,92])+b'sample-host'+bytes([92])+b'sample-share\n'
         self.assertTrue(unredacted_identities(scan_bytes(path,extra)))
@@ -115,7 +115,7 @@ class MappingSequenceEvidenceTest(unittest.TestCase):
         self.assertEqual(count,324)
 
     def test_original_errors_are_preserved_not_reclassified(self):
-        text=(E/'FT-58_initial_mapping_console_lab_pc.txt').read_text(encoding='utf-8')
+        text=evidence_text('FT-58_initial_mapping_console_lab_pc.txt')
         self.assertEqual(len(text.splitlines()),1152)
         self.assertEqual(len(re.findall(r'^err\s*-',text,re.M)),324)
         self.assertEqual(text.count('at least three points'),162)
@@ -170,11 +170,11 @@ class MappingSequenceEvidenceTest(unittest.TestCase):
                 else:self.assertEqual(m['itrmt']['value'],0)
 
     def test_console_capture_limits_and_partial_excerpt(self):
-        partial=(E/'FT-58_initial_console_partial_pasted_lab_pc.txt').read_text(encoding='utf-8')
+        partial=evidence_text('FT-58_initial_console_partial_pasted_lab_pc.txt')
         self.assertEqual(len(partial.splitlines()),872)
         self.assertEqual(len(re.findall(r'^err\s*-',partial,re.M)),289)
         self.assertNotIn('REMAINING_MAPPING_RESULT_FILE:',partial)
-        final=(E/'FT-58_sequenced_console_pasted_lab_pc.txt').read_text(encoding='utf-8')
+        final=evidence_text('FT-58_sequenced_console_pasted_lab_pc.txt')
         self.assertEqual(len(final.splitlines()),173)
         self.assertEqual([int(x) for x in re.findall(r'^SEQUENCED_MAPPING_PROGRESS: (\d+)/170$',final,re.M)],list(range(1,171)))
         self.assertIn('SEQUENCED_MAPPING_RESULT_FILE:',final);self.assertIn('SEQUENCED_MAPPING_SCRIPTS_ZIP:',final)
@@ -186,12 +186,12 @@ class MappingSequenceEvidenceTest(unittest.TestCase):
     def test_embedded_previous_attempts_and_runtime_provenance(self):
         embedded=load('scripts/FT-58/sequenced/previous_mapping_result.json')
         self.assertEqual(embedded,self.initial)
-        self.assertEqual(evidence_path('scripts/FT-58/sequenced/previous_mapping_console.txt').read_text(encoding='utf-8'),
-            (E/'FT-58_initial_mapping_console_lab_pc.txt').read_text(encoding='utf-8'))
+        self.assertEqual(evidence_text('scripts/FT-58/sequenced/previous_mapping_console.txt'),
+            evidence_text('FT-58_initial_mapping_console_lab_pc.txt'))
         initial=next(r for r in self.p['archived_files'] if r['path']=='FT-58_initial_mapping_lab_pc.json')
         self.assertEqual(initial['supplied_sha256'],self.final['previous_attempt']['json_sha256'])
         self.assertEqual((E/'scripts/FT-58/initial/lab_remaining_mapping_check.py').read_bytes(),
-            evidence_path('scripts/FT-58/sequenced/previous_lab_remaining_mapping_check.py.txt').read_bytes())
+            evidence_bytes('scripts/FT-58/sequenced/previous_lab_remaining_mapping_check.py.txt'))
         a=load('scripts/FT-58/initial/manifest.json');b=load('scripts/FT-58/sequenced/manifest.json')
         shared=set(a)&set(b);self.assertEqual(len(shared),28)
         self.assertTrue(all(a[k]==b[k] for k in shared))

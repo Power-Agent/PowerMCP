@@ -19,6 +19,9 @@
     "yzn_local_batch_frozen.json": "c6164fc9deeaba8ed065ca770e64fdec3ca3c9a5e710c2f928b2efff65e70f2a",
     "native_result.json": "c576b4ca22dc87e741688e1b8d27a67eb140dc11392b631f5cdb3a4a87c9f0f8"
   },
+  "stored_at": {
+    "native_result.json": "native_result.json.gz"
+  },
   "private_artifact_sha256": {
     "before_inventory_json": "8b85ffb158844f79c39d4071fef9cf7aaf53837c8291fe87b728ff0bd48c7be1",
     "after_inventory_json": "8b85ffb158844f79c39d4071fef9cf7aaf53837c8291fe87b728ff0bd48c7be1",

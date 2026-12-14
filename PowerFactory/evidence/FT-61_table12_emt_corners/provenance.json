@@ -12,6 +12,9 @@
     "table12_freeze.py": "66ce549a9dd037591388172c62ce11ddc3393b9d3ec1f6b75aa0512302b0ef4f",
     "table12_frozen.json": "18279430bd9cc3bb0db654fdd5ba00906e0781baf9d75283ea5445fc885c00a6"
   },
+  "stored_at": {
+    "native_result.json": "native_result.json.gz"
+  },
   "supplied_files": {
     "launch1_result.json": {
       "supplied_name": "TABLE12_EMT_20261208T153201Z_e58bf177.json",

@@ -6,7 +6,7 @@ import math
 import re
 import unittest
 from pathlib import Path
-from evidence_files import evidence_path
+from evidence_files import evidence_bytes, evidence_text
 from evidence_privacy import assert_sanitized_evidence
 
 E=Path(__file__).resolve().parents[1]/'evidence'
@@ -15,7 +15,7 @@ TOL=dict(voltage=dict(relative=1e-5,absolute=1e-5),current=dict(relative=.005,ab
 
 
 def load(name):
-    return json.loads(evidence_path(name).read_text(encoding='utf-8'))
+    return json.loads(evidence_text(name))
 
 
 def nodal_reference(c,side,loading):
@@ -56,7 +56,7 @@ class LossyLinearEvidenceTest(unittest.TestCase):
     def test_hashes_runtime_reconciliation_and_sanitization(self):
         self.assertEqual(len(self.p['archived_files']),73)
         for item in self.p['archived_files']:
-            raw=evidence_path(item['path']).read_bytes()
+            raw=evidence_bytes(item['path'])
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['archived_sha256'],item['path'])
             assert_sanitized_evidence(self,raw)
             if item['path'].endswith('.py'):
@@ -174,7 +174,7 @@ class LossyLinearEvidenceTest(unittest.TestCase):
         self.assertEqual(interim['configured_scripts_zip_sha256'],self.d['configured_scripts_zip_sha256'])
 
     def test_console_warnings_calculation_count_and_capture_gap(self):
-        text=(E/'FT-56_revised_lossy_batch_console_lab_pc.txt').read_text(encoding='utf-8')
+        text=evidence_text('FT-56_revised_lossy_batch_console_lab_pc.txt')
         self.assertEqual(text.count('warn - The operation scenario data is incomplete'),2)
         self.assertEqual(text.count('info - Calculating load flow'),624)
         self.assertNotIn('Traceback',text)
@@ -186,7 +186,7 @@ class LossyLinearEvidenceTest(unittest.TestCase):
         self.assertNotIn('LOSSY_LINEAR_ACCURATE_BATCH_RESULT_FILE:',text)
         self.assertNotIn('"success": true',text)
         self.assertIn('omits printed result paths and final JSON summary',self.p['final_console_capture_gap'])
-        earlier=(E/'FT-56_solver_accuracy_console_pasted_lab_pc.txt').read_text(encoding='utf-8')
+        earlier=evidence_text('FT-56_solver_accuracy_console_pasted_lab_pc.txt')
         self.assertEqual(earlier.count('warn - The operation scenario data is incomplete'),2)
 
     def test_support_limits_remain_explicit(self):

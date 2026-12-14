@@ -5,14 +5,14 @@ import json
 import math
 import unittest
 from pathlib import Path
-from evidence_files import evidence_path
+from evidence_files import evidence_bytes, evidence_text
 from evidence_privacy import assert_sanitized_evidence
 
 E = Path(__file__).resolve().parents[1]/'evidence'
 
 
 def load(name):
-    return json.loads((E/name).read_text(encoding='utf-8'))
+    return json.loads(evidence_text(name))
 
 
 def pair(value):
@@ -49,7 +49,7 @@ class PhysicalDeltaEvidenceTest(unittest.TestCase):
         self.assertIn('Physical internal-delta creator support',provenance['unsupported'])
         self.assertEqual(len(provenance['archived_files']),9)
         for item in provenance['archived_files']:
-            raw = evidence_path(item['path']).read_bytes().replace(b'\r\n',b'\n')
+            raw = evidence_bytes(item['path']).replace(b'\r\n',b'\n')
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['archived_sha256'])
             assert_sanitized_evidence(self, raw)
 
@@ -64,7 +64,7 @@ class PhysicalDeltaEvidenceTest(unittest.TestCase):
             self.assertNotIn('supplied_sha256',item)
             self.assertIn('not a separately supplied',item['source_kind'])
             self.assertEqual(item['reconstruction_hash_matches'],item['runtime_sha256']==item['reconstructed_sha256'])
-            compile(evidence_path(item['path']).read_text(encoding='utf-8'),name,'exec')
+            compile(evidence_text(item['path']),name,'exec')
         self.assertFalse(records[-1]['reconstruction_hash_matches'])
 
     def test_mapping_fault_input_hash_and_baseline_chain(self):
@@ -166,7 +166,7 @@ class PhysicalDeltaEvidenceTest(unittest.TestCase):
         self.assertEqual(len(after['calculation_relevant_physical_grids']),11)
 
     def test_complete_console_retains_warnings_and_failed_launcher(self):
-        text = (E/'FT-53_physical_delta_combined_console_lab_pc.txt').read_text(encoding='utf-8')
+        text = evidence_text('FT-53_physical_delta_combined_console_lab_pc.txt')
         warnings = [l for l in text.splitlines() if l.startswith('warn')]
         self.assertEqual(len(warnings),9)
         self.assertTrue(all('operation scenario data is incomplete' in w for w in warnings))

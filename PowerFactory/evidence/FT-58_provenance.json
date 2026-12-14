@@ -5,6 +5,7 @@
   "archived_files": [
     {
       "path": "FT-58_initial_mapping_lab_pc.json",
+      "stored_at": "FT-58_initial_mapping_lab_pc.json.gz",
       "supplied_sha256": "244f77af3229e76cad9a4368c6aa31bdec7247b0aa4d9be5dbb3680d36ad5e24",
       "archived_sha256": "3a56abe2241f687d86871550f062e80bd921fb3d60060b26ee6d936485b2b38e",
       "supplied_name": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495.json",
@@ -121,7 +122,7 @@
     },
     {
       "path": "scripts/FT-58/initial/seed/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
-      "stored_at": "FT-56_lossy_linear_batch_lab_pc.json",
+      "stored_at": "FT-56_lossy_linear_batch_lab_pc.json.gz",
       "supplied_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
       "archived_sha256": "c652289240b958eccf3ff1f667d4ae43083648fcbedd47e36ac41bfb75d76754",
       "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
@@ -131,7 +132,7 @@
     },
     {
       "path": "scripts/FT-58/initial/seed/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
-      "stored_at": "FT-56_solver_accuracy_lab_pc.json",
+      "stored_at": "FT-56_solver_accuracy_lab_pc.json.gz",
       "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
       "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
       "supplied_zip": "REMAINING_TRANSFORMER_MAPPING_20261207T134730Z_fdc42495_scripts.zip",
@@ -403,6 +404,7 @@
     },
     {
       "path": "FT-58_sequenced_mapping_lab_pc.json",
+      "stored_at": "FT-58_sequenced_mapping_lab_pc.json.gz",
       "supplied_sha256": "4005143f152c404d4a9ca13021f2ec51b790619dc69bdf157e346ecbbb3595d5",
       "archived_sha256": "b26e5bd3addd29c6539f8d739fa482cae695daa0bee93bab9b346acdab3a8f40",
       "supplied_name": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36.json",
@@ -469,7 +471,7 @@
     },
     {
       "path": "scripts/FT-58/sequenced/previous_mapping_result.json",
-      "stored_at": "FT-58_initial_mapping_lab_pc.json",
+      "stored_at": "FT-58_initial_mapping_lab_pc.json.gz",
       "supplied_sha256": "244f77af3229e76cad9a4368c6aa31bdec7247b0aa4d9be5dbb3680d36ad5e24",
       "archived_sha256": "3a56abe2241f687d86871550f062e80bd921fb3d60060b26ee6d936485b2b38e",
       "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
@@ -489,7 +491,7 @@
     },
     {
       "path": "scripts/FT-58/sequenced/seed/LOSSY_LINEAR_ACCURATE_BATCH_20261206T151832Z_f8f216a2.json",
-      "stored_at": "FT-56_lossy_linear_batch_lab_pc.json",
+      "stored_at": "FT-56_lossy_linear_batch_lab_pc.json.gz",
       "supplied_sha256": "51c637e1f8f111f0e5a0f5220f515a43fd3db503726d83caf2892f23c491d265",
       "archived_sha256": "c652289240b958eccf3ff1f667d4ae43083648fcbedd47e36ac41bfb75d76754",
       "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",
@@ -499,7 +501,7 @@
     },
     {
       "path": "scripts/FT-58/sequenced/seed/LOSSY_SOLVER_ACCURACY_20261206T145242Z_b662abc0.json",
-      "stored_at": "FT-56_solver_accuracy_lab_pc.json",
+      "stored_at": "FT-56_solver_accuracy_lab_pc.json.gz",
       "supplied_sha256": "a183e7c81985f704e2df2fd6c50c031a61369ec89ca8f139fb7e1ba4b3c490b5",
       "archived_sha256": "2c572928e9b0733a6221b3eb96ec68bd67298760e988cb4e512acc28363fefcf",
       "supplied_zip": "MAPPING_SEQUENCED_20261207T142022Z_6f375a36_scripts.zip",

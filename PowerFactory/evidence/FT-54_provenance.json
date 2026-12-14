@@ -4,6 +4,7 @@
   "archived_files": [
     {
       "path": "FT-54_creator_baseline_lab_pc.json",
+      "stored_at": "FT-54_creator_baseline_lab_pc.json.gz",
       "archived_sha256": "1759ac3ac803044b76ce8668df941b58ac75236dbc8f2d43b6db1493d50de4e3",
       "supplied_name": "PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json",
       "supplied_sha256": "3471773c2830a6a830471cdc95ec39bee1bac7015cde21e8d95871d721a5ec1b",
@@ -11,6 +12,7 @@
     },
     {
       "path": "FT-54_creator_verify_lab_pc.json",
+      "stored_at": "FT-54_creator_verify_lab_pc.json.gz",
       "archived_sha256": "f884b502241c85d077ef2fe99fbe16d56afe849ee1f28a97c16cda0369361c10",
       "supplied_name": "PHYSICAL_DELTA_CREATOR_VERIFY_20261206T123523Z_b2ab0ca5.json",
       "supplied_sha256": "3a0c1bc10bf77ed88b013f3a0cf256d46b2803be98a425c67011cb55aa78fce6",
@@ -356,7 +358,7 @@
     },
     {
       "path": "FT-54_raw/creations/PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json",
-      "stored_at": "FT-54_creator_baseline_lab_pc.json",
+      "stored_at": "FT-54_creator_baseline_lab_pc.json.gz",
       "archived_sha256": "1759ac3ac803044b76ce8668df941b58ac75236dbc8f2d43b6db1493d50de4e3",
       "supplied_zip": "FT54_creation_readbacks_20261206.zip",
       "original_entry": "PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json",

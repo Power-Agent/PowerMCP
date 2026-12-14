@@ -14,6 +14,11 @@
     "launch1_native_result.json": "20e6842e62b0d59a98664c4cf764910e5f50780c324ea9ec373f3d0b1163f691",
     "native_result.json": "78328e04adf2d1e6bc7c5bed45f2dbf4696e3f3fe80b5cd1d00930e800bad929"
   },
+  "stored_at": {
+    "combined_frozen.json": "combined_frozen.json.gz",
+    "launch1_native_result.json": "launch1_native_result.json.gz",
+    "native_result.json": "native_result.json.gz"
+  },
   "sanitisation": {
     "launch1_native_result.json": {
       "raw_sha256": "92282d5abec5ab4590eecfc00534a615931e8b560d36479b33647ae8d6cb31da",

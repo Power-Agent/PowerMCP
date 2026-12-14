@@ -7,6 +7,8 @@ import math
 import unittest
 from pathlib import Path
 
+from evidence_files import evidence_bytes
+
 FT61 = Path(__file__).resolve().parents[1] / "evidence" / "FT-61_table12_emt_corners"
 spec = importlib.util.spec_from_file_location("ft61_table12", FT61 / "lab_table12_emt_corner_check_v2.py")
 probe = importlib.util.module_from_spec(spec)
@@ -21,7 +23,7 @@ class Table12CornerEvidenceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.matrix = json.loads((FT61 / "table12_frozen.json").read_bytes())
-        cls.result = json.loads((FT61 / "native_result.json").read_bytes())
+        cls.result = json.loads(evidence_bytes(FT61 / "native_result.json"))
 
     def test_frozen_matrix_covers_table12_endpoints(self):
         self.assertEqual(probe.MATRIX_SHA256, hashlib.sha256((FT61 / "table12_frozen.json").read_bytes()).hexdigest())
@@ -67,7 +69,7 @@ class Table12CornerEvidenceTest(unittest.TestCase):
     def test_provenance_hashes(self):
         prov = json.loads((FT61 / "provenance.json").read_bytes())
         for name, digest in prov["archived_files"].items():
-            self.assertEqual(hashlib.sha256((FT61 / name).read_bytes()).hexdigest(), digest, name)
+            self.assertEqual(hashlib.sha256(evidence_bytes(FT61 / name)).hexdigest(), digest, name)
         self.assertEqual(prov["script_as_run"]["launch2_supplied_sha256"], self.result["script_sha256"])
 
 

@@ -4,13 +4,13 @@ import json
 import math
 import unittest
 from pathlib import Path
-from evidence_files import evidence_path
+from evidence_files import evidence_bytes, evidence_text
 
 E = Path(__file__).resolve().parents[1] / 'evidence'
 
 
 def load(name):
-    return json.loads((E / name).read_text(encoding='utf-8'))
+    return json.loads(evidence_text(name))
 
 
 def reference(c, r):
@@ -46,7 +46,7 @@ class Table10LinearBlockEvidenceTest(unittest.TestCase):
     def test_provenance(self):
         p = load('FT-55_provenance.json')
         for item in p['archived_files']:
-            self.assertEqual(hashlib.sha256(evidence_path(item['path']).read_bytes()).hexdigest(), item['archived_sha256'])
+            self.assertEqual(hashlib.sha256(evidence_bytes(item['path'])).hexdigest(), item['archived_sha256'])
         self.assertEqual(len(self.d['script_sha256']), 6)
         self.assertEqual(len(p['runtime_hash_reconciliation']), 6)
         self.assertTrue(all(x['matches'] for x in p['runtime_hash_reconciliation']))
@@ -100,7 +100,7 @@ class Table10LinearBlockEvidenceTest(unittest.TestCase):
             self.assertTrue(all(not r['validated_reference'] for r in case['rows']))
 
     def test_console_warnings_and_completion(self):
-        text = (E/'FT-55_complete_powerfactory_console_lab_pc.txt').read_text(encoding='utf-8')
+        text = evidence_text('FT-55_complete_powerfactory_console_lab_pc.txt')
         self.assertEqual(text.count('warn - The operation scenario data is incomplete'), 2)
         self.assertNotIn('Traceback', text)
         self.assertIn('133822Z_d7697c14.json', text)

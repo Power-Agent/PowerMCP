@@ -9,11 +9,14 @@ and a fresh 192-solve balanced loaded Yzn run passed; no creator/default changes
 or full Table 10/Table 12/continuous-range claims follow. Historical sections
 below describe their original evidence stage and are not rewritten as later passes.
 
-Byte-identical files are stored once. A provenance entry with `stored_at` names the
-kept copy, while its `path` and hashes still describe the originally archived file.
-Commit `166a99a` of PR #162 is the last one with every copy under its own path. The
-manifest hashes pinned in the FT-60 batches describe the tree at each run's recorded
-base commit, so later `stored_at` entries in FT-52 and FT-54 do not change them.
+Byte-identical files are stored once, and JSON and TXT records of 256 KiB or more are
+stored as `.gz`. Failed and stopped runs are kept in full. A provenance entry with
+`stored_at` names the stored file, while its `path` and hashes still describe the
+archived, decompressed file. To read a record, run `python -m gzip -d <file>.gz` and
+delete the decompressed copy before committing. Commit `166a99a` of PR #162 is the last
+one with every file under its own path. The manifest hashes pinned in the FT-60 batches
+describe the tree at each run's recorded base commit, so later `stored_at` entries do
+not change them.
 
 Latest follow-up records:
 
@@ -21,15 +24,15 @@ Latest follow-up records:
 
 - [FT-42](FT-42_integrated_saturation_creation_lab_pc.txt): unified restricted native saturation creation and independent readback, with [compiled JSON](FT-42_integrated_saturation_creation_lab_pc.json), sanitized [pasted preview](FT-42_preview_pasted_response.txt)/[creation](FT-42_creation_pasted_response.txt) and [provenance](FT-42_provenance.json). Transformer/buses retained out of service; no calculation on the created transformer; original preview-text defect and capture gaps disclosed.
 
-- [FT-41](FT-41_transformer_saturation_emt_lossy_lab_pc.txt): isolated lossy YNd11 EMT saturation diagnostic with [complete traces](FT-41_transformer_saturation_emt_lossy_lab_pc.json), [provenance](FT-41_provenance.json) and [script](scripts/lab_transformer_emt_lossy_saturation_check.py). Sampled no-load inputs retained; eight response/loss-current checks passed; inferred branch voltage, single-point scope; FT-42 separately records integrated creation/readback without simulation.
+- [FT-41](FT-41_transformer_saturation_emt_lossy_lab_pc.txt): isolated lossy YNd11 EMT saturation diagnostic with [complete traces](FT-41_transformer_saturation_emt_lossy_lab_pc.json.gz), [provenance](FT-41_provenance.json) and [script](scripts/lab_transformer_emt_lossy_saturation_check.py). Sampled no-load inputs retained; eight response/loss-current checks passed; inferred branch voltage, single-point scope; FT-42 separately records integrated creation/readback without simulation.
 
-- [FT-40](FT-40_transformer_saturation_emt_lab_pc.txt): isolated lossless three-limb 60 Hz YNd11 EMT saturation diagnostic, with [original Lab traces](FT-40_transformer_saturation_emt_lab_pc.json), [channel discovery](FT-40_emt_channel_discovery_lab_pc.json), [corrected offline reproduction](FT-40_corrected_reference_reproduction.json) and [provenance](FT-40_provenance.json). Original raw comparison retained; projected-flux reference bounded to the observed configuration. Updated script not yet rerun live; no creator/default changes or full paper/inrush validation.
+- [FT-40](FT-40_transformer_saturation_emt_lab_pc.txt): isolated lossless three-limb 60 Hz YNd11 EMT saturation diagnostic, with [original Lab traces](FT-40_transformer_saturation_emt_lab_pc.json.gz), [channel discovery](FT-40_emt_channel_discovery_lab_pc.json), [corrected offline reproduction](FT-40_corrected_reference_reproduction.json) and [provenance](FT-40_provenance.json). Original raw comparison retained; projected-flux reference bounded to the observed configuration. Updated script not yet rerun live; no creator/default changes or full paper/inrush validation.
 
 - [FT-39](FT-39_round_rotor_creator_retest_lab_pc.txt): corrected unified round-rotor creation/readback retest, with [compiled JSON and three decoded saved responses](FT-39_round_rotor_creator_retest_lab_pc.json). Twelve time-constant comparisons passed; inline capture gaps disclosed; no simulation.
 - [FT-38](FT-38_zip_rms_e2e_lab_pc.txt): real unified MCP preview/confirmation through RMS simulation of the actual two created loads, with [complete result](FT-38_zip_rms_e2e_lab_pc.json), [capture](FT-38_zip_rms_e2e_capture_lab_pc.json), [final state](FT-38_zip_rms_e2e_state_lab_pc.json) and [staged script](scripts/lab_zip_rms_e2e_check.py). Inductive/capacitive settled response passed; restoration and cleanup confirmed.
-- [FT-37](FT-37_zip_rms_multiseed_lab_pc.txt): six sampled ZIP cases covering both Q signs plus six constant-power controls, with [complete JSON](FT-37_zip_rms_multiseed_lab_pc.json) and [standalone script](scripts/lab_zip_rms_multiseed_check.py). Settled balanced 20 kV / 50 Hz response only; not public creator integration.
+- [FT-37](FT-37_zip_rms_multiseed_lab_pc.txt): six sampled ZIP cases covering both Q signs plus six constant-power controls, with [complete JSON](FT-37_zip_rms_multiseed_lab_pc.json.gz) and [standalone script](scripts/lab_zip_rms_multiseed_check.py). Settled balanced 20 kV / 50 Hz response only; not public creator integration.
 - [FT-36](FT-36_integrated_rms_zip_creation_lab_pc.txt): successful `zip_rms` creation/readback, with [supplied compiled JSON capture](FT-36_integrated_rms_zip_creation_lab_pc.json); new load retained out of service, without simulation.
-- [FT-35](FT-35_zip_rms_diagnostic_lab_pc.txt): isolated 50 Hz RMS comparison, with [complete traces/JSON](FT-35_zip_rms_diagnostic_lab_pc.json) and [standalone script](scripts/lab_zip_rms_diagnostic.py). Creator settings behaved as constant impedance; the explicit nonlinear diagnostic matched ZIP.
+- [FT-35](FT-35_zip_rms_diagnostic_lab_pc.txt): isolated 50 Hz RMS comparison, with [complete traces/JSON](FT-35_zip_rms_diagnostic_lab_pc.json.gz) and [standalone script](scripts/lab_zip_rms_diagnostic.py). Creator settings behaved as constant impedance; the explicit nonlinear diagnostic matched ZIP.
 - [FT-34](FT-34_integrated_50hz_transformer_creation_lab_pc.txt): integrated 50 Hz creation/readback, with [compiled JSON extracts](FT-34_integrated_50hz_transformer_creation_lab_pc.json); new transformer retained out of service, no calculation.
 - [FT-33](FT-33_ynd11_two_frequency_reference_lab_pc.txt): 50/60 Hz lossless YNd11 reference checks, with [complete JSON](FT-33_ynd11_two_frequency_reference_lab_pc.json) and [standalone script](scripts/lab_transformer_two_frequency_reference_check.py).
 - [FT-32](FT-32_transformer_earth_fault_reference_lab_pc.txt): independent lossless YNd11 current reference, with [complete JSON](FT-32_transformer_earth_fault_reference_lab_pc.json) and [standalone script](scripts/lab_transformer_earth_fault_reference_check.py).

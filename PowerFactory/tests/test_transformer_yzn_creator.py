@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from Agent_DIgSILENT import DIgSILENTAgent
 import test_transformer_type_library as fixtures
+from evidence_files import evidence_bytes
 import test_transformer_saturation_creator as saturation_fixtures
 
 
@@ -36,7 +37,7 @@ class YznCreatorTest(unittest.TestCase):
         self.assertEqual(listing["creation_parameters"]["zero_sequence_model"]["default"], "unchanged")
         ids = set()
         for batch in ("yzn_linear", "lossy_full", "corners"):
-            evidence = json.loads((results / f"{batch}.json").read_bytes())
+            evidence = json.loads(evidence_bytes(results / f"{batch}.json"))
             self.assertTrue(evidence["success"])
             for row in evidence["mapping_rows"]:
                 control = row["control"]

@@ -4,14 +4,14 @@ import json
 import math
 import unittest
 from pathlib import Path
-from evidence_files import evidence_path
+from evidence_files import evidence_bytes, evidence_path, evidence_text
 from evidence_privacy import assert_sanitized_evidence
 
 E = Path(__file__).resolve().parents[1] / 'evidence'
 
 
 def load(name):
-    return json.loads((E/name).read_text(encoding='utf-8'))
+    return json.loads(evidence_text(name))
 
 
 def documents(path):
@@ -40,7 +40,7 @@ class YnynCreationEvidenceTest(unittest.TestCase):
         provenance = load('FT-52_provenance.json')
         self.assertGreaterEqual(len(provenance['archived_files']), 26)
         for item in provenance['archived_files']:
-            data = evidence_path(item['path']).read_bytes().replace(b'\r\n', b'\n')
+            data = evidence_bytes(item['path']).replace(b'\r\n', b'\n')
             self.assertEqual(hashlib.sha256(data).hexdigest(), item['archived_sha256'], item['path'])
             assert_sanitized_evidence(self, data)
         disclosures = ' '.join(provenance['disclosures'])
