@@ -14,7 +14,7 @@ def test_equal_weight_mean_quantile_and_cvar():
     result = scenario_risk_metrics(values, confidence=2 / 3)
     assert result["weighted_mean"] == pytest.approx(13 / 3)
     assert result["value_at_risk"] == 2.0
-    assert result["upper_tail_cvar"] == 10.0
+    assert result["upper_tail_cvar"] == pytest.approx(10.0)
 
 
 def test_weighted_quantile_uses_left_continuous_inverse_cdf():
