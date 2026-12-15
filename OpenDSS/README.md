@@ -42,6 +42,30 @@ Responses are JSON with `success` and either `payload` (tabular data) or `error`
 | **compile_opendss_file** | `ClearAll` + compile a master DSS file; verifies the resulting circuit has buses and circuit elements before reporting success. A missing `Redirect` that leaves a partial/empty circuit is returned as an error. `payload` includes readiness and engine counts; may skip recompile when the same file is already loaded (unless `force_recompile`). |
 | **clear_all_opendss_memory** | `ClearAll`; resets `circuit_loaded` and `solution_available`. |
 
+By default, compiling the same master path reuses the in-memory circuit.
+The response includes `skipped`, `reuse_policy` and, on reuse, a `reuse_note`.
+With `path_only`, a successful call does not tell you whether files changed.
+Set `force_recompile=true` after editing an unchecked input.
+
+For repeated edits, declare the files to watch on the first call:
+
+```json
+{"dss_file": "feeder/master.dss", "watch_files": ["line.dss", "profiles/load.csv"]}
+```
+
+The `watched_files` policy checks SHA-256 digests of the master and listed
+files on each compile request. Relative names resolve beside the master.
+List any nested `Redirect`, `Compile` or data files explicitly. Use `[]` to
+watch only the master. Omitting the list on later calls for the same master
+retains the selection, including on forced recompilation. Clearing the
+circuit or loading a different master resets it.
+
+Changing the list or a watched file triggers a fresh compile, which discards
+in-memory edits and requires a new snapshot solve. Missing files and inputs
+that change during compilation return an error. Watching does not monitor
+files between requests. Call `compile_opendss_file` again before solving
+after a disk edit.
+
 ### Model
 
 | Tool | Purpose |
