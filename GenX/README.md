@@ -67,6 +67,20 @@ Below is the computation calling this skill executes.
 
     We map GenX results to a $/MW-day price that is comparable to ISO capacity auction convention -- like in the PJM market. This is achieved by normalizing total annual capacity cost by the coincident peak demand of all relevant capacity reserve zones and scaling down to a per-day value. By default every capacity reserve region and zone in the case is included; supply a subset of `capres_regions` / `zones` to restrict the computation.
 
+### Resource groups in capacity and generation reports
+
+Both reports use the name rules in [resources.py](tool_logic/resources.py).
+Capacity summaries return keys such as `natural_gas`. Plots use the matching
+display labels. A `Total` row or column is excluded to avoid double counting.
+
+- Explicit oil or petroleum names take precedence over turbine names.
+  Otherwise, combined cycles, combustion turbines and the `_cc_new` and
+  `_ct_new` suffixes use the natural gas group.
+- Distributed generation (DG) without a named technology has its own group.
+  For example, `MA_distributed_generation_pv` counts as solar.
+- Demand response (`dr`) and biomass are shown separately. Unrecognized
+  resources remain in the totals as `unclassified` (Other).
+
 ## Setup
 
 Requires Python ≥ 3.11 and (for submission) a SLURM cluster with `sbatch` on
