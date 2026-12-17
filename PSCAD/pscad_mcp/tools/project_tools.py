@@ -71,7 +71,7 @@ async def _snapshot_project_outputs(project: Any) -> Optional[Dict[str, tuple]]:
             return None
         snapshot = {}
         for pattern in ("*.psout", "*.out"):
-            for path in glob.glob(os.path.join(folder, pattern)):
+            for path in glob.glob(os.path.join(glob.escape(folder), pattern)):
                 try:
                     stat = os.stat(path)
                 except OSError:

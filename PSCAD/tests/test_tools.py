@@ -56,6 +56,26 @@ class TestAllTools(unittest.IsolatedAsyncioTestCase):
             manager = DocumentationManager("missing/docs")
             self.assertFalse(os.path.exists(manager.base_dir))
 
+    async def test_resolve_psout_in_bracketed_folder(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            folder = root / "Case [A]"
+            folder.mkdir()
+            legacy = folder / "run.out"
+            legacy.write_text("legacy")
+            expected = folder / "run.psout"
+            expected.write_text("output")
+            # A glob character class would select this other project's results.
+            other = root / "Case A"
+            other.mkdir()
+            (other / "run.psout").write_text("unrelated")
+            self.mock_pscad.project.return_value.temp_folder = str(folder)
+
+            with patch.dict(os.environ, {"POWERIO_MCP_ALLOWED_ROOTS": str(root)}):
+                for source in (str(legacy), "test"):
+                    with self.subTest(source=source):
+                        self.assertEqual(Path(await _resolve_psout(source)), expected)
+
     @unittest.skipIf(os.name == "nt", "POSIX symlink semantics")
     async def test_out_sibling_psout_is_checked_after_selection(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -199,7 +219,7 @@ class TestAllTools(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(result["message"].startswith("PSCAD was observed running"))
 
     async def test_run_to_completion_accepts_short_run_between_polls(self):
-        with tempfile.TemporaryDirectory() as output_dir:
+        with tempfile.TemporaryDirectory(prefix="Case [A]") as output_dir:
             mock_project = MagicMock()
             mock_project.temp_folder = output_dir
             output_file = Path(output_dir) / "short.psout"
