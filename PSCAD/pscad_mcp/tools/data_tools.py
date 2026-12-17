@@ -47,7 +47,7 @@ async def _resolve_psout(name_or_file: str) -> str:
             siblings = [
                 checked_path(path, purpose="sibling PSOUT file")
                 for path in glob.glob(
-                    os.path.join(os.path.dirname(candidate), "*.psout")
+                    os.path.join(glob.escape(os.path.dirname(candidate)), "*.psout")
                 )
             ]
             if siblings:
@@ -67,7 +67,7 @@ async def _resolve_psout(name_or_file: str) -> str:
     for folder in filter(None, [temp_folder]):
         folder = checked_read_tree(folder, purpose="PSCAD output tree")
         searched.append(folder)
-        matches = glob.glob(os.path.join(folder, "*.psout"))
+        matches = glob.glob(os.path.join(glob.escape(folder), "*.psout"))
         if matches:
             return max(matches, key=os.path.getmtime)
 
