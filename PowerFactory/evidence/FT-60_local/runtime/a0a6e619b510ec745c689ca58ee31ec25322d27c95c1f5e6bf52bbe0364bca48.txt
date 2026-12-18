@@ -1,0 +1,105 @@
+FULL LOSSY YZN BATCH WITH TIGHTER TEMPORARY BUS CONTROLS - LOCAL SP4 PC
+
+Earlier failed runs, cleanup/solver diagnostics and all raw artifacts are kept
+unchanged. No archiving, repository patch, commit or push is included.
+Do not rerun earlier versions or the leftover-type cleanup script.
+
+What changed:
+Only the owned temporary ComLdf HV/MV/LV bus-error targets are tightened from
+.001 to .0001 kVA, the bus-only diagnostic setting that passed all unchanged
+reference checks. Native metadata/units and retained values are verified before
+every calculation. A stricter native default is never loosened.
+The model-equation control erreq must remain at its verified .1 percent; it is
+read-only, never written. Drift or unexpected metadata blocks calculations.
+No physical inputs, references, acceptance criteria, defaults or creator support
+are changed. All earlier isolation, error-history, short-name and cleanup gates
+are retained. The successful solver diagnostic JSON and scripts ZIP are pinned.
+
+Folder dependencies - do not move, edit or remove:
+  yzn_lossy_accurate_20261207 (this new folder)
+  yzn_lossy_short_20261207 (hash-verified frozen code, plan and references)
+  yzn_solver_accuracy_20261207/results (qualified diagnostic JSON/scripts ZIP)
+  Earlier SP4, Table12 and linear Yzn prerequisites remain required unchanged.
+
+1. OFFLINE TESTS - ORDINARY POWERSHELL OR VS CODE POWERSHELL, NOT COMPYTHON
+
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_lossy_accurate_20261207'
+    $python = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\work\ci-fix-venv\Scripts\python.exe'
+    & $python -B -m unittest test_yzn_lossy_accurate_batch -v
+    if ($LASTEXITCODE -ne 0) { throw 'Batch tests failed. Do not run PowerFactory.' }
+}
+
+Expected: 14 tests, OK. Fake-native tests are not native validation.
+
+2. EXISTING INTERACTIVE POWERFACTORY SESSION
+
+Stop only powerFactoryUnified if it is running; save unrelated work.
+Keep the existing \<user>.IntUser\test.IntPrj project and existing Case 1 active.
+Do not change original grids, scenario N, buses, types, elements or command
+settings. Do not clear output/error history, enable equipment or delete objects.
+The solver diagnostic restored/cleaned successfully, so no additional cleanup
+or project import is needed. No original project calculations are requested.
+
+Reuse Local Read-Only Check (do not create a ComPython object).
+Set its External Script to:
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_lossy_accurate_20261207\local_yzn_lossy_accurate_batch.py
+Keep Interface Version 2. Execute ONCE. Never run test_*.py in ComPython.
+If any hash, qualified-state, cached-helper or solver-control gate fails, STOP
+and return the report; do not bypass it. Do not run other operations meanwhile.
+
+3. EXPECTED BOUNDED PLAN
+
+12 Yzn5 profiles: 160/250 kVA, 20/.4 kV, 50/60 Hz and low/mid/high correlated
+loss/excitation samples. Other positive/zero-sequence inputs remain fixed as in
+the frozen plan. Each profile retains its lossless control and six lossy
+scenarios: baseline, source-X0 change, HV magnetizing ratios 3 and 10, and LV
+neutral R and X. Source-only controls and full no-load gates are retained.
+
+Totals: 12 mappings, 32 source-control rows, 84 fault pairs, 200 ComLdf and
+200 ComShc executions (400 commands), 48 conditioned incremental checks and
+72 decoupling checks. Existing Complete-method template is read-only.
+There are no RMS/EMT calculations or saturation/core-physics certification.
+
+Acceptance is unchanged: .005 relative / 1e-5 kA absolute fault comparisons;
+no-load voltage 1e-5 relative/absolute, current .005 relative / 1e-7 kA absolute,
+power .005 relative / 2e-6 MW/Mvar absolute; conditioned increments .02 relative
+/ 1e-7 kA absolute with minimum reference change 1e-6 kA. In particular the
+zero-reference LV no-load current still must be <=0.100 mA.
+No measured-value fitting, tolerance relaxation or automatic retry is allowed.
+
+Watch YZN_LOSSY_MAPPING_PROGRESS 1/12..12/12 and YZN_LOSSY_PROGRESS 1/12..12/12.
+This is the full 400-command batch, not the five-solve diagnostic. Runtime also
+includes full JSON checkpoints/native reports; no fixed completion time is
+promised. Do not forcibly close PowerFactory while calculations are progressing.
+Native/safety/no-load gate failures stop the run and trigger restoration and
+owned-object cleanup; preserve any failed output and do not rerun automatically.
+
+4. OUTPUTS AND SAFETY CHECKS
+
+The script prints YZN_LOSSY_ACCURATE_BATCH_RESULT_FILE and
+YZN_LOSSY_ACCURATE_BATCH_SCRIPTS_ZIP. Both use unique names under this folder's
+results directory. The scripts ZIP contains the exact new and frozen inputs;
+its inventory/content hashes are checked against the captured input manifest.
+JSON retains the native version, pinned solver proof and earlier failed verdict,
+full plan/references, all measurements/channel metadata, requested/retained
+solver controls, untouched model-equation metadata, timings/native returns,
+write/creation audit, native errors, before/after recorded state/inventory,
+restoration/cleanup, and SHA-256 of every input before/after plus scripts ZIP.
+
+Require ALL true: success, mapping_passed, diagnostic_completed, validation_passed,
+restored, cleanup_ok, strict_non_gui_recorded_state_unchanged, scripts_unchanged,
+solver_evidence_unchanged; require remaining_objects=[] and native_errors_new=[].
+Also retain the full_recorded_state_unchanged field; the only scoped exceptions
+remain the specifically qualified GUI tab-group identities, not equipment.
+success alone is not proof every reference check passed: validation_passed must
+also be true and the actual counts must equal the frozen plan.
+
+Return the final JSON, its matching scripts ZIP and complete PowerFactory console
+output. Preserve both scenario warnings and explicitly disclose any capture gap.
+Do not edit private raw results in place. Old calculation-result caches may be
+invalidated by PowerFactory; equipment inputs/inventory and context are checked
+separately. No automatic support promotion follows even a successful batch.
+Unvalidated ratings, ratios, vector groups, combinations, RMS/EMT/saturation and
+physical core/limb behavior remain unsupported. Archiving remains deferred.

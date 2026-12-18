@@ -1,0 +1,210 @@
+{
+  "success": true,
+  "electrical_passed": true,
+  "inventory_passed": true,
+  "calculation_count": 1,
+  "profile": "Yzn5_0.16_50_low",
+  "script_sha256": "7b22251787e912a93af6650e5edc337da13c1ed4a75a0db5dfdbd0425ccf8dda",
+  "reference_sha256": "670a5f31aa96bae50950c3a01dfc84b2dc4372da01a1eb2ea298e7d1ab9536bf",
+  "capture_scope": "PowerFactory Output Window warning and error categories",
+  "warnings_before": [
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+  ],
+  "errors_before": [],
+  "type_before_split": {
+    "itrdr0": 0.8999999761581421,
+    "itrdl0": 0.8999999761581421,
+    "strn": 0.1599999964237213,
+    "frnom": 50.0,
+    "utrn_h": 20.0,
+    "utrn_l": 0.4000000059604645,
+    "tr2cn_h": "Y",
+    "tr2cn_l": "ZN",
+    "nt2ag": 5.0,
+    "r1pu": 0.017031248658895493,
+    "x1pu": 0.03619304671883583,
+    "r0pu": 0.007664062548428774,
+    "x0pu": 0.002533511258661747,
+    "pfe": 0.0,
+    "curmg": 0.0,
+    "nt2ph": 3,
+    "it0mt": 0,
+    "itrmt": 0,
+    "itrldf": 0,
+    "iIntDelta": 0,
+    "iLimb": 3,
+    "itapch": 0,
+    "iHyster": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "zx0hl_n": 3.0,
+    "rtox0_n": 0.0
+  },
+  "type_after_split": {
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "strn": 0.1599999964237213,
+    "frnom": 50.0,
+    "utrn_h": 20.0,
+    "utrn_l": 0.4000000059604645,
+    "tr2cn_h": "Y",
+    "tr2cn_l": "ZN",
+    "nt2ag": 5.0,
+    "r1pu": 0.017031248658895493,
+    "x1pu": 0.03619304671883583,
+    "r0pu": 0.007664062548428774,
+    "x0pu": 0.002533511258661747,
+    "pfe": 0.0,
+    "curmg": 0.0,
+    "nt2ph": 3,
+    "it0mt": 0,
+    "itrmt": 0,
+    "itrldf": 0,
+    "iIntDelta": 0,
+    "iLimb": 3,
+    "itapch": 0,
+    "iHyster": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "zx0hl_n": 3.0,
+    "rtox0_n": 0.0
+  },
+  "load_technology": "Technology",
+  "load_phase_cubicle": "a",
+  "measured": {
+    "hv_voltage_pu": [
+      [
+        1.000000813888964,
+        -2.117582368135751e-22
+      ],
+      [
+        -0.4999984372422733,
+        -0.8660246989348425
+      ],
+      [
+        -0.500002376646544,
+        0.8660246989348426
+      ]
+    ],
+    "lv_voltage_pu": [
+      [
+        -0.8639403890522024,
+        -0.4935123675764389
+      ],
+      [
+        -0.00020800266441355403,
+        0.9972306884531118
+      ],
+      [
+        0.8658215128461142,
+        -0.5027680911100196
+      ]
+    ],
+    "hv_current_into_transformer_ka": [
+      [
+        0.0006233329332885279,
+        0.00012457170760867155
+      ],
+      [
+        -0.0006233327745164143,
+        -0.00012457198260855152
+      ],
+      [
+        -1.5877209858730299e-10,
+        2.7499979672958725e-10
+      ]
+    ],
+    "lv_current_into_transformer_ka": [
+      [
+        0.05398220097317075,
+        0.010788234159950498
+      ],
+      [
+        3.3061114994013817e-12,
+        -1.5833163011925674e-08
+      ],
+      [
+        -1.3746764019705328e-08,
+        7.982517084197974e-09
+      ]
+    ],
+    "lv_neutral_current_ka": 0.055049635466590904,
+    "hv_zero_current_ka": 2.819582492123913e-17
+  },
+  "inferred_lv_z0_pu": [
+    0.007664062834134748,
+    0.0025335120220740066
+  ],
+  "hypotheses": {
+    "full_type_impedance": {
+      "expected": [
+        0.007664062500000001,
+        0.0025335131665029397
+      ],
+      "absolute_error": 1.1922095506123503e-09,
+      "tolerance": 1e-05,
+      "matches": true
+    },
+    "half_type_impedance": {
+      "expected": [
+        0.0038320312500000004,
+        0.0012667565832514699
+      ],
+      "absolute_error": 0.004035980104459478,
+      "tolerance": 1e-05,
+      "matches": false
+    }
+  },
+  "cleanup_errors": [],
+  "inventory_diff": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "warnings_after": [
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+  ],
+  "errors_after": [],
+  "inventory_before_object_count": 5271,
+  "inventory_before_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+  "inventory_after_object_count": 5271,
+  "inventory_after_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+  "context_restored": true,
+  "original_report_sha256": "db5a9e1558437263b7cfc157dbf8a96e5dc06709003fd40410c1bc7d86738ee7",
+  "archived_comparison": {
+    "hv_voltage_pu": {
+      "max_absolute_difference": 0.0
+    },
+    "lv_voltage_pu": {
+      "max_absolute_difference": 0.0
+    },
+    "hv_current_into_transformer_ka": {
+      "max_absolute_difference": 0.0
+    },
+    "lv_current_into_transformer_ka": {
+      "max_absolute_difference": 0.0
+    },
+    "lv_neutral_current_ka": {
+      "max_absolute_difference": 0.0
+    },
+    "hv_zero_current_ka": {
+      "max_absolute_difference": 0.0
+    }
+  },
+  "scope": "One fresh load-flow solve. The comparison uses the archived 90/10 result, whose failed verdict remains unchanged. Full recorded inventories remain in the private work directory."
+}

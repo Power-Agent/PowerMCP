@@ -1,0 +1,44 @@
+"""Bounded atomic checkpoint replacement; never unlock/delete the destination."""
+import json
+import time
+import uuid
+
+DELAYS=(0.,.1,.25,.5,1.,2.)
+RETRY_WINERRORS={5,32,33}
+
+
+class CheckpointWriteError(RuntimeError):
+    pass
+
+
+def checkpoint(path,data,audit):
+    temporary=path.with_name(path.name+'.'+uuid.uuid4().hex[:8]+'.tmp')
+    created=False
+    for attempt,delay in enumerate(DELAYS,1):
+        if delay:time.sleep(delay)
+        try:
+            # Re-encode after a failed attempt so successful retry captures its
+            # retry events. Never retry a native calculation or widen acceptance.
+            raw=json.dumps(dict(data,checkpoint_io=dict(max_attempts=len(DELAYS),retryable_winerrors=sorted(RETRY_WINERRORS),
+                maximum_backoff_seconds=sum(DELAYS),retry_events=audit)),ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n'
+            with temporary.open('w' if created else 'x',encoding='utf-8') as stream:
+                created=True;stream.write(raw);stream.flush()
+            temporary.replace(path)
+            return
+        except Exception as exc:
+            code=getattr(exc,'winerror',None)
+            retry=bool(isinstance(exc,OSError) and code in RETRY_WINERRORS and attempt<len(DELAYS))
+            audit.append(dict(destination=str(path),temporary=str(temporary),attempt=attempt,error_type=type(exc).__name__,
+                winerror=code,message=str(exc),will_retry=retry))
+            if not retry:raise CheckpointWriteError('Checkpoint write stopped; retained destination/temp for review: '+str(exc)) from exc
+
+
+def emergency(path,data,audit):
+    """New exclusive filename only; failure is explicit, never a successful run."""
+    alternate=path.with_name(path.stem+'.FINAL_WRITE_FAILURE_'+uuid.uuid4().hex[:8]+'.json')
+    payload=dict(data,success=False,validation_passed=False,canonical_checkpoint=str(path),final_output_path=str(alternate),
+        final_checkpoint_failed=True,checkpoint_io=dict(max_attempts=len(DELAYS),retry_events=audit),
+        emergency_output_meaning='New exclusive forensic JSON after bounded checkpoint failure; not validation success.')
+    raw=json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n'
+    with alternate.open('x',encoding='utf-8') as stream:stream.write(raw);stream.flush()
+    return alternate

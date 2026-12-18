@@ -1,0 +1,865 @@
+{
+  "controls": [
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 4.0,
+      "pcu": 2.725,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 3.0,
+      "r1": 0.01703125,
+      "x1": 0.036193045235756276,
+      "r0": 0.007664062500000001,
+      "x0": 0.0025335131665029397,
+      "id": "Yzn5_0.16_50_low",
+      "zero_sample": "low",
+      "author_pfe": 0.4175,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 4.0,
+      "pcu": 2.725,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.495,
+      "x0_x1": 0.09,
+      "mag_ratio": 6.5,
+      "r1": 0.01703125,
+      "x1": 0.036193045235756276,
+      "r0": 0.008430468750000001,
+      "x0": 0.003257374071218065,
+      "id": "Yzn5_0.16_50_mid",
+      "zero_sample": "mid",
+      "author_pfe": 0.4175,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 4.0,
+      "pcu": 2.725,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 10.0,
+      "r1": 0.01703125,
+      "x1": 0.036193045235756276,
+      "r0": 0.009196875000000002,
+      "x0": 0.00398123497593319,
+      "id": "Yzn5_0.16_50_high",
+      "zero_sample": "high",
+      "author_pfe": 0.4175,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 4.0,
+      "pcu": 2.725,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 3.0,
+      "r1": 0.01703125,
+      "x1": 0.036193045235756276,
+      "r0": 0.007664062500000001,
+      "x0": 0.0025335131665029397,
+      "id": "Yzn5_0.16_60_low",
+      "zero_sample": "low",
+      "author_pfe": 0.4175,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 4.0,
+      "pcu": 2.725,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.495,
+      "x0_x1": 0.09,
+      "mag_ratio": 6.5,
+      "r1": 0.01703125,
+      "x1": 0.036193045235756276,
+      "r0": 0.008430468750000001,
+      "x0": 0.003257374071218065,
+      "id": "Yzn5_0.16_60_mid",
+      "zero_sample": "mid",
+      "author_pfe": 0.4175,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 4.0,
+      "pcu": 2.725,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 10.0,
+      "r1": 0.01703125,
+      "x1": 0.036193045235756276,
+      "r0": 0.009196875000000002,
+      "x0": 0.00398123497593319,
+      "id": "Yzn5_0.16_60_high",
+      "zero_sample": "high",
+      "author_pfe": 0.4175,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 5.0,
+      "pcu": 3.475,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 3.0,
+      "r1": 0.013900000000000001,
+      "x1": 0.04802905370710525,
+      "r0": 0.006255,
+      "x0": 0.0033620337594973677,
+      "id": "Yzn5_0.25_50_low",
+      "zero_sample": "low",
+      "author_pfe": 0.5375,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 5.0,
+      "pcu": 3.475,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.495,
+      "x0_x1": 0.09,
+      "mag_ratio": 6.5,
+      "r1": 0.013900000000000001,
+      "x1": 0.04802905370710525,
+      "r0": 0.0068805,
+      "x0": 0.004322614833639472,
+      "id": "Yzn5_0.25_50_mid",
+      "zero_sample": "mid",
+      "author_pfe": 0.5375,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 5.0,
+      "pcu": 3.475,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 10.0,
+      "r1": 0.013900000000000001,
+      "x1": 0.04802905370710525,
+      "r0": 0.007506000000000001,
+      "x0": 0.005283195907781577,
+      "id": "Yzn5_0.25_50_high",
+      "zero_sample": "high",
+      "author_pfe": 0.5375,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 5.0,
+      "pcu": 3.475,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 3.0,
+      "r1": 0.013900000000000001,
+      "x1": 0.04802905370710525,
+      "r0": 0.006255,
+      "x0": 0.0033620337594973677,
+      "id": "Yzn5_0.25_60_low",
+      "zero_sample": "low",
+      "author_pfe": 0.5375,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 5.0,
+      "pcu": 3.475,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.495,
+      "x0_x1": 0.09,
+      "mag_ratio": 6.5,
+      "r1": 0.013900000000000001,
+      "x1": 0.04802905370710525,
+      "r0": 0.0068805,
+      "x0": 0.004322614833639472,
+      "id": "Yzn5_0.25_60_mid",
+      "zero_sample": "mid",
+      "author_pfe": 0.5375,
+      "author_curmg": 1.4000000000000001
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20.0,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60.0,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3.0,
+        10.0
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "mid",
+      "uk": 5.0,
+      "pcu": 3.475,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 10.0,
+      "r1": 0.013900000000000001,
+      "x1": 0.04802905370710525,
+      "r0": 0.007506000000000001,
+      "x0": 0.005283195907781577,
+      "id": "Yzn5_0.25_60_high",
+      "zero_sample": "high",
+      "author_pfe": 0.5375,
+      "author_curmg": 1.4000000000000001
+    }
+  ],
+  "source": {
+    "commit": "c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad",
+    "blob": "b3893c4d3161a1725464f0b6eddd63be3c468647",
+    "sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+    "url": "https://github.com/EvEMTBench/evemtbench-dataset/blob/c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad/parameter_sampling/generate_trafo_lib.py"
+  },
+  "scenarios": [
+    {
+      "id": "baseline",
+      "source_zero_ratio": 1.0,
+      "rscale": 1.0,
+      "xscale": 1.0,
+      "mag": null,
+      "rn_pu": 0.0,
+      "xn_pu": 0.0
+    },
+    {
+      "id": "source_X0_x4",
+      "source_zero_ratio": 4.0,
+      "rscale": 1.0,
+      "xscale": 1.0,
+      "mag": null,
+      "rn_pu": 0.0,
+      "xn_pu": 0.0
+    },
+    {
+      "id": "HV_magnetising_ratio_3",
+      "source_zero_ratio": 1.0,
+      "rscale": 1.0,
+      "xscale": 1.0,
+      "mag": 3.0,
+      "rn_pu": 0.0,
+      "xn_pu": 0.0
+    },
+    {
+      "id": "HV_magnetising_ratio_10",
+      "source_zero_ratio": 1.0,
+      "rscale": 1.0,
+      "xscale": 1.0,
+      "mag": 10.0,
+      "rn_pu": 0.0,
+      "xn_pu": 0.0
+    },
+    {
+      "id": "diagnostic_R0_x2",
+      "source_zero_ratio": 1.0,
+      "rscale": 2.0,
+      "xscale": 1.0,
+      "mag": null,
+      "rn_pu": 0.0,
+      "xn_pu": 0.0
+    },
+    {
+      "id": "diagnostic_X0_x2",
+      "source_zero_ratio": 1.0,
+      "rscale": 1.0,
+      "xscale": 2.0,
+      "mag": null,
+      "rn_pu": 0.0,
+      "xn_pu": 0.0
+    },
+    {
+      "id": "LV_neutral_R",
+      "source_zero_ratio": 1.0,
+      "rscale": 1.0,
+      "xscale": 1.0,
+      "mag": null,
+      "rn_pu": 0.1,
+      "xn_pu": 0.0
+    },
+    {
+      "id": "LV_neutral_X",
+      "source_zero_ratio": 1.0,
+      "rscale": 1.0,
+      "xscale": 1.0,
+      "mag": null,
+      "rn_pu": 0.0,
+      "xn_pu": 0.1
+    }
+  ],
+  "reference_pdf": {
+    "sha256": "bde57c883013d2fab8803f3d0b822ed0ee99d5668c2e9e849c38e0555ca9a3c7",
+    "title": "PowerFactory 2026 ElmTr2/TypTr2, 2026-02-13 Revision 2",
+    "sections": "Section 8.2.4/Figure 8.3, printed p.59: zero-sequence sides decoupled; section 4.2 Complete method; section 1.3 impedance input aliases",
+    "redistributed": false
+  },
+  "topology": "Ungrounded Y HV and grounded zigzag LV: no HV/LV zero-sequence transfer. LV driving-point zero impedance is local LV zigzag leakage plus 3*LV neutral impedance.",
+  "equations": {
+    "z1": "r1+j*x1+zs; zs=(0.1+j)*0.1/sqrt(1.01), Z2=Z1",
+    "z0": "r0*rscale+j*x0*xscale+3*(rn_pu+j*xn_pu); no HV source Z0 or HV magnetising branch",
+    "three_phase": "Ib/abs(z1)",
+    "earth_fault": "3*Ib/abs(z1+z2+z0)",
+    "lv_I0": "earth_fault/3",
+    "hv_I0": "0",
+    "Ib": "Sn/(sqrt(3)*LV_kV)"
+  },
+  "source_controls": {
+    "voltages_pu": [
+      1.0,
+      0.97
+    ],
+    "zero_ratios": [
+      1.0,
+      4.0
+    ],
+    "kinds": [
+      "3psc",
+      "spgf"
+    ],
+    "source_c": 1.0,
+    "source_sk_over_sn": 10.0,
+    "source_rx": 0.1,
+    "z2_z1": 1.0,
+    "repeat": "once per rating/frequency; transformer out of service"
+  },
+  "acceptance": {
+    "relative": 0.005,
+    "absolute_ka": 1e-05,
+    "no_load_voltage_relative": 1e-05,
+    "no_load_voltage_absolute_pu": 1e-05
+  },
+  "planned_counts": {
+    "mapping_types": 12,
+    "source_control_rows": 32,
+    "fault_pairs": 96,
+    "ComLdf": 224,
+    "ComShc": 224,
+    "total_calculation_commands": 448,
+    "earth_fault_increment_checks": 48,
+    "decoupling_checks": 72
+  },
+  "no_emt_or_rms_simulation": true,
+  "defaults_changed": false,
+  "creator_support_changed": false,
+  "limitations": [
+    "Only lossless no-load 160/250 kVA 20/0.4 kV Yzn5, three-limb selectors, 50/60 Hz and the declared diagonal zero-ratio controls.",
+    "Author midpoint positive leakage is retained; pfe/curmg are disabled only on owned test types. Source author no-load values remain recorded, not claimed electrically validated here.",
+    "R0 x2 and X0 x2 are explicit engineering sensitivities outside some author bounds, not additional paper samples.",
+    "No continuous-range, every cross-combination, clock-angle/phasor, physical core/limb, loaded, lossy, RMS/EMT or saturation certification.",
+    "No creator/catalog/default changes; all unvalidated configurations remain unsupported even if this bounded diagnostic passes."
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "success": true,
+  "electrical_passed": true,
+  "inventory_passed": true,
+  "calculation_count": 2,
+  "command_executions": [
+    "ComLdf",
+    "ComShc"
+  ],
+  "profile": "Yzn5_0.25_60_low",
+  "script_sha256": "fddd24522fbabbb2c6083e9d9d0dd15ecb4338acc8e28bab4843885be60d100a",
+  "reference_sha256": "618bf58ad3380e9a13ff94d7915dc67940f7f0eab24d0d967dd6e4f6b8621068",
+  "capture_scope": "PowerFactory Output Window warning and error categories",
+  "warnings_before": [
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+  ],
+  "errors_before": [],
+  "creator_type_readback": {
+    "strn": 0.25,
+    "frnom": 60.0,
+    "utrn_h": 20.0,
+    "utrn_l": 0.4000000059604645,
+    "tr2cn_h": "Y",
+    "tr2cn_l": "ZN",
+    "nt2ag": 5.0,
+    "r1pu": 0.013899999670684338,
+    "x1pu": 0.04802905395627022,
+    "r0pu": 0.006254999432712793,
+    "x0pu": 0.0033620339818298817,
+    "pfe": 0.0,
+    "curmg": 0.0,
+    "itrdr0": 0.8999999761581421,
+    "itrdl0": 0.8999999761581421
+  },
+  "source_c_factors": {
+    "cmax": 1.0,
+    "cmin": 1.0
+  },
+  "command_modes": {
+    "iopt_mde": {
+      "value": 3,
+      "description": "Method"
+    },
+    "iopt_cur": {
+      "value": 0,
+      "description": "Calculate"
+    },
+    "iopt_shc": {
+      "value": "spgf",
+      "description": "Fault Type"
+    },
+    "iopt_allbus": {
+      "value": 0,
+      "description": "Fault Location: At:User Selection:Busbars and Junction Nodes:All Busbars"
+    }
+  },
+  "prefault_checks": {
+    "lv_voltage_pu": {
+      "actual": 0.9858676564253416,
+      "expected": 0.98586765709534,
+      "absolute_error": 6.699983901015116e-10,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    "load_mw": {
+      "actual": 0.09111890962364956,
+      "expected": 0.0911189097474989,
+      "absolute_error": 1.2384933356646144e-10,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    "load_mvar": {
+      "actual": 0.04555945481182479,
+      "expected": 0.04555945487374945,
+      "absolute_error": 6.192465984433682e-11,
+      "tolerance": 1e-05,
+      "passed": true
+    }
+  },
+  "fault_checks": {
+    "retained_delta_load": {
+      "fault_current_ka": {
+        "actual": 3.423763914176396,
+        "expected": 3.4237639645790683,
+        "absolute_error": 5.040267225808748e-08,
+        "tolerance": 0.017118819822895343,
+        "passed": true
+      },
+      "transformer_lv_i0_ka": {
+        "actual": 1.1412546377447021,
+        "expected": 1.1412546548596894,
+        "absolute_error": 1.7114987205246734e-08,
+        "tolerance": 0.005706273274298447,
+        "passed": true
+      },
+      "transformer_hv_i0_ka": {
+        "actual": 0.0,
+        "expected": 0.0,
+        "absolute_error": 0.0,
+        "tolerance": 1e-07,
+        "passed": true
+      }
+    },
+    "omitted_incremental_load": {
+      "fault_current_ka": {
+        "actual": 3.423763914176396,
+        "expected": 3.340900522548897,
+        "absolute_error": 0.082863391627499,
+        "tolerance": 0.016704502612744487,
+        "passed": false
+      },
+      "transformer_lv_i0_ka": {
+        "actual": 1.1412546377447021,
+        "expected": 1.113633507516299,
+        "absolute_error": 0.027621130228403068,
+        "tolerance": 0.0055681675375814955,
+        "passed": false
+      },
+      "transformer_hv_i0_ka": {
+        "actual": 0.0,
+        "expected": 0.0,
+        "absolute_error": 0.0,
+        "tolerance": 1e-07,
+        "passed": true
+      }
+    }
+  },
+  "matching_fault_models": [
+    "retained_delta_load"
+  ],
+  "cleanup_errors": [],
+  "inventory_diff": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "warnings_after": [
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+  ],
+  "errors_after": [],
+  "inventory_before_count": 5271,
+  "inventory_before_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+  "inventory_after_count": 5271,
+  "inventory_after_sha256": "9706cc3b85ee75322c7ae3760f22dc29b39bfa26a9355e384717e0ddfdd2ecde",
+  "context_restored": true,
+  "original_native_report_sha256": "7e17d946c762315f91bebd05eb3b563a85c6097874f3450f50e2dd51b312cb1c",
+  "frozen_pre_run_manifest_sha256": "5210e5284ecb8f31dc0d41c9e3ee49870cc22fa0b46621bc67fd034bf94b31d6",
+  "scope": "One local 250 kVA 60 Hz Yzn5 case. Original full inventories remain in the private work directory."
+}

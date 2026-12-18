@@ -295,11 +295,14 @@ class EvEMTBenchTransformerTest(unittest.TestCase):
         high_voltage=110.0,
         low_voltage=20.0,
         with_type_folder=True,
+        frequency=60.0,
     ):
         folder = FakeObject(None, "IntPrjfolder", "Equipment Type Library")
         if with_type_folder:
             folder.CreateObject("IntPrjfolder", "Transformer Types")
         grid = FakeObject(None, "ElmNet", "Grid")
+        # Restricted modes require the grid to run at the planned frequency (call() defaults to 60 Hz).
+        grid.SetAttribute("frnom", frequency)
         high_bus = grid.CreateObject("ElmTerm", "HV Bus")
         low_bus = grid.CreateObject("ElmTerm", "LV Bus")
         high_bus.SetAttribute("uknom", high_voltage)
@@ -310,6 +313,24 @@ class EvEMTBenchTransformerTest(unittest.TestCase):
     def transformer_types(folder):
         type_folders = folder["IntPrjfolder"]
         return type_folders[0]["TypTr2"] if type_folders else []
+
+    def direct(self, **kwargs):
+        """Call the creator without patching _get_application, for rejected-before-connection tests."""
+        arguments = {
+            "voltage_class": "110/20",
+            "rated_power_mva": 20.0,
+            "nominal_frequency_hz": 60.0,
+            "vector_group": "YNd",
+            "clock_number": 11,
+            "transformer_name": "Research Transformer",
+            "type_name": "Research Transformer Type",
+            "high_voltage_bus_name": "HV Bus",
+            "low_voltage_bus_name": "LV Bus",
+            "seed": 42,
+            "open_digsilent": False,
+        }
+        arguments.update(kwargs)
+        return agent_module.DIgSILENTAgent.create_evemtbench_transformer(**arguments)
 
     def call(self, app, **kwargs):
         arguments = {

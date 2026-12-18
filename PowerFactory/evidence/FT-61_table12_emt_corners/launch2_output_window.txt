@@ -1,0 +1,1130 @@
+info - Activating Project    test...
+info - Operation Scenario    N activated.
+info - Study Case    Case 1 activated.
+info - Project    test activated.
+info - Python Script 'MCP EMT Lossy Saturation Check' started
+info - Study Case    Case 1 deactivated.
+info - Study Case    MCP T12 EMT 14355e83 activated.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.20-x1uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.20-x1uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.20-x2uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.20-x2uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.25-x1uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.25-x1uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.25-x2uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.25-x2uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.20-x1uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.20-x1uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.20-x2uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.20-x2uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.25-x1uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.25-x1uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.25-x2uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 50,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-50-loss-psi1.25-x2uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.20-x1uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.20-x1uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.20-x2uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.20-x2uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.25-x1uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.25-x1uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.25-x2uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.25-x2uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.20-x1uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.20-x1uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.20-x2uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.20-x2uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.25-x1uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.25-x1uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.25-x2uk at 0.8 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - '\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\MCP T12 EMT 14355e83.IntCase\EMT current flux.ElmRes': Data deleted
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Calculating initial conditions...
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Element '   Isolated stiff HV supply' is local reference in separated area of '   HV 110'
+info - Element '   Isolated stiff HV supply' is reference in 60,0 Hz-system
+info - (t=000:000 ms) Initial conditions calculated.
+info - (t=000:000 ms) Executing simulation...
+info - (t=100:000 ms) Simulation successfully executed.
+Table 12 corner T12-60-loss-psi1.25-x2uk at 1.6 pu: passed=True
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - Study Case    MCP T12 EMT 14355e83 deactivated.
+info - Operation Scenario    N activated.
+info - Study Case    Case 1 activated.
+TABLE12_EMT_RESULT_FILE: \\<lab-host>\EES\Studenten\<user>\PowerMCP\PowerFactory\table12_lab_package\lab_results\TABLE12_EMT_V2_20261208T153552Z_cff36c20.json
+{"success": true, "error": null, "restored": true, "cleanup_ok": true, "remaining_objects": []}
+info - Python Script 'MCP EMT Lossy Saturation Check' successfully executed

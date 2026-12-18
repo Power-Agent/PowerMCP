@@ -1,0 +1,43 @@
+{
+  "classification": "Sanitized complete supplied Lab JSON; not an independent rerun",
+  "supplied_attachments": [
+    {
+      "label": "preflight",
+      "filename": "BLOCK_VOLTAGE_MAPPING_20261202T171022Z_d605919a.json",
+      "supplied_sha256": "276e451cd7ce243511cc6956a7b22c21fc7c10f3ffbfc36a963bfed425553f6b"
+    },
+    {
+      "label": "mapping",
+      "filename": "BLOCK_VOLTAGE_MAPPING_20261202T172147Z_529034c5.json",
+      "supplied_sha256": "c5bf85af0aa9eda2763c5e8a765535b34ce191a170450911333bcab8de48910f"
+    }
+  ],
+  "archived_hash_basis": "UTF-8 bytes with CRLF normalized to LF only",
+  "transformations": [
+    "Recursive account/path sanitization",
+    "JSON pretty printing; original numeric/status values retained",
+    "Archived helper renamed and runner import/hash filename adapted; recorded runtime hashes unchanged"
+  ],
+  "archived_files": [
+    {
+      "path": "FT-46_block_voltage_preflight_lab_pc.json",
+      "archived_sha256": "9810ecf05adfad5fff581bcc3ab6b4e69428b54b86ff35d3efa47e39b873291f"
+    },
+    {
+      "path": "FT-46_block_voltage_mapping_lab_pc.json",
+      "archived_sha256": "f0bfc2e1d264fbcc5fb0cc4d5e2faacccddaf15594f4e9da1272d76530e9204f"
+    },
+    {
+      "path": "scripts/lab_block_transformer_voltage_check.py",
+      "archived_sha256": "4d3870abca46254e5fb1adb5ac2184383f1c70adc7d9d0ceb63545b8ddc93f51"
+    },
+    {
+      "path": "scripts/lab_block_voltage_mapping_helpers.py",
+      "archived_sha256": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718"
+    },
+    {
+      "path": "FT-46_block_voltage_mapping_lab_pc.txt",
+      "archived_sha256": "103d869b6c3fdbefee917eccf0857948a6f6951aad52d80e7a1be566bf58307b"
+    }
+  ]
+}

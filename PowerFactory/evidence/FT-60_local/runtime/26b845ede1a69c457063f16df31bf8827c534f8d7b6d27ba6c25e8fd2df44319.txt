@@ -1,0 +1,9 @@
+"""ONLY this file is the ComPython External Script. Interface Version 2."""
+import sys
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import lab_lossy_fault_response_check as runner
+if Path(runner.__file__).resolve()!=HERE/'lab_lossy_fault_response_check.py':
+    raise RuntimeError('Cached runner from another folder; restart interactive PowerFactory')
+if __name__=='__main__':runner.main()

@@ -1,0 +1,77 @@
+"""Input-defined Yzn sequence reference; no PF calls or measured-result fitting."""
+import math
+import yzn_author as author
+
+REL=.005
+ABS_KA=1e-5
+SCENARIOS=[dict(id='baseline',source_zero_ratio=1.,rscale=1.,xscale=1.,mag=None,rn_pu=0.,xn_pu=0.),
+ dict(id='source_X0_x4',source_zero_ratio=4.,rscale=1.,xscale=1.,mag=None,rn_pu=0.,xn_pu=0.),
+ dict(id='HV_magnetising_ratio_3',source_zero_ratio=1.,rscale=1.,xscale=1.,mag=3.,rn_pu=0.,xn_pu=0.),
+ dict(id='HV_magnetising_ratio_10',source_zero_ratio=1.,rscale=1.,xscale=1.,mag=10.,rn_pu=0.,xn_pu=0.),
+ dict(id='diagnostic_R0_x2',source_zero_ratio=1.,rscale=2.,xscale=1.,mag=None,rn_pu=0.,xn_pu=0.),
+ dict(id='diagnostic_X0_x2',source_zero_ratio=1.,rscale=1.,xscale=2.,mag=None,rn_pu=0.,xn_pu=0.),
+ dict(id='LV_neutral_R',source_zero_ratio=1.,rscale=1.,xscale=1.,mag=None,rn_pu=.1,xn_pu=0.),
+ dict(id='LV_neutral_X',source_zero_ratio=1.,rscale=1.,xscale=1.,mag=None,rn_pu=0.,xn_pu=.1)]
+
+
+def make_plan(folder):
+    mappings,_,source=author.profiles(folder)
+    bases=[c for c in mappings if c['rule_id']=='LV:Yzn' and c['position']=='mid']
+    if len(bases)!=4 or {c['sn'] for c in bases}!={.16,.25}:raise ValueError('Pinned author Yzn source inventory changed')
+    controls=[]
+    for base in bases:
+        for label,q in (('low',0.),('mid',.5),('high',1.)):
+            c=author.resolve(base,'mid',.5,.5,.5)
+            c['r0_r1']=author.blend(base['rr'],q);c['x0_x1']=author.blend(base['xr'],q);c['mag_ratio']=author.blend(base['mag'],q)
+            c['r0']=c['r1']*c['r0_r1'];c['x0']=c['x1']*c['x0_x1']
+            c['id']=f"Yzn5_{c['sn']:g}_{c['frequency_hz']:g}_{label}"
+            c['zero_sample']=label;c['author_pfe']=c['pfe'];c['author_curmg']=c['curmg'];c['pfe']=0.;c['curmg']=0.
+            controls.append(c)
+    return dict(controls=controls,source=source,scenarios=SCENARIOS,
+        reference_pdf=dict(sha256='bde57c883013d2fab8803f3d0b822ed0ee99d5668c2e9e849c38e0555ca9a3c7',
+            title='PowerFactory 2026 ElmTr2/TypTr2, 2026-02-13 Revision 2',
+            sections='Section 8.2.4/Figure 8.3, printed p.59: zero-sequence sides decoupled; section 4.2 Complete method; section 1.3 impedance input aliases',redistributed=False),
+        topology='Ungrounded Y HV and grounded zigzag LV: no HV/LV zero-sequence transfer. LV driving-point zero impedance is local LV zigzag leakage plus 3*LV neutral impedance.',
+        equations=dict(z1='r1+j*x1+zs; zs=(0.1+j)*0.1/sqrt(1.01), Z2=Z1',
+            z0='r0*rscale+j*x0*xscale+3*(rn_pu+j*xn_pu); no HV source Z0 or HV magnetising branch',
+            three_phase='Ib/abs(z1)',earth_fault='3*Ib/abs(z1+z2+z0)',lv_I0='earth_fault/3',hv_I0='0',Ib='Sn/(sqrt(3)*LV_kV)'),
+        source_controls=dict(voltages_pu=[1.,.97],zero_ratios=[1.,4.],kinds=['3psc','spgf'],
+            source_c=1.,source_sk_over_sn=10.,source_rx=.1,z2_z1=1.,repeat='once per rating/frequency; transformer out of service'),
+        acceptance=dict(relative=REL,absolute_ka=ABS_KA,no_load_voltage_relative=1e-5,no_load_voltage_absolute_pu=1e-5),
+        planned_counts=dict(mapping_types=12,source_control_rows=32,fault_pairs=96,ComLdf=224,ComShc=224,total_calculation_commands=448,earth_fault_increment_checks=48,decoupling_checks=72),
+        no_emt_or_rms_simulation=True,defaults_changed=False,creator_support_changed=False,
+        limitations=['Only lossless no-load 160/250 kVA 20/0.4 kV Yzn5, three-limb selectors, 50/60 Hz and the declared diagonal zero-ratio controls.',
+            'Author midpoint positive leakage is retained; pfe/curmg are disabled only on owned test types. Source author no-load values remain recorded, not claimed electrically validated here.',
+            'R0 x2 and X0 x2 are explicit engineering sensitivities outside some author bounds, not additional paper samples.',
+            'No continuous-range, every cross-combination, clock-angle/phasor, physical core/limb, loaded, lossy, RMS/EMT or saturation certification.',
+            'No creator/catalog/default changes; all unvalidated configurations remain unsupported even if this bounded diagnostic passes.'])
+
+
+def impedance(c,s):
+    if c['high']!='Y' or c['low']!='ZN' or c['clock']!=5 or c['sn'] not in (.16,.25) or c['hv']!=20. or c['lv']!=.4:
+        raise ValueError('Unsupported reference configuration')
+    values=[c[k] for k in ('r1','x1','r0','x0')]+[s[k] for k in ('rscale','xscale','rn_pu','xn_pu')]
+    if not all(math.isfinite(v) and v>=0 for v in values):raise ValueError('Invalid reference impedance')
+    zs=.1*complex(.1,1)/math.sqrt(1.01)
+    z1=complex(c['r1'],c['x1'])+zs
+    z0=complex(c['r0']*s['rscale'],c['x0']*s['xscale'])+3*complex(s['rn_pu'],s['xn_pu'])
+    return z1,z1,z0
+
+
+def reference(c,s):
+    z1,z2,z0=impedance(c,s);ib=c['sn']/(math.sqrt(3)*c['lv'])
+    if abs(z1)==0 or abs(z1+z2+z0)==0:raise ValueError('Singular reference')
+    i0=ib/abs(z1+z2+z0)
+    return dict(three_phase_ka=ib/abs(z1),earth_fault_ka=3*i0,hv_I0_ka=0.,lv_I0_ka=i0)
+
+
+def source_reference(c,kind,voltage,zero_ratio):
+    if kind not in ('3psc','spgf') or voltage not in (1.,.97) or zero_ratio not in (1.,4.):raise ValueError('Undeclared source control')
+    base=voltage*10*c['sn']/(math.sqrt(3)*c['hv'])
+    return base if kind=='3psc' else base*3/(2+zero_ratio)
+
+
+def compare(actual,expected):
+    if set(actual)!=set(expected):raise ValueError('Missing or additional comparison channels')
+    return {key:dict(actual=actual[key],reference=value,absolute_error_ka=abs(actual[key]-value),
+        passed=math.isfinite(actual[key]) and math.isclose(actual[key],value,rel_tol=REL,abs_tol=ABS_KA)) for key,value in expected.items()}

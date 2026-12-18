@@ -1,0 +1,33 @@
+{
+  "classification": "Sanitized complete supplied Lab JSON; not an independent rerun",
+  "supplied_filename": "TRANSFORMER_Z0_FAULT_20261202T160309Z_654d4286.json",
+  "supplied_sha256": "28691bf96626df3c339b25c9e73ebd1fb55600d0342be4b4666c862ab90412cd",
+  "archived_hash_basis": "UTF-8 bytes with CRLF normalized to LF only",
+  "transformations": [
+    "Recursive account/path sanitization in JSON keys and values",
+    "JSON pretty printing; numerical values and historical claims preserved",
+    "Archived scripts use sanitized PROJECT/account placeholders; recorded runtime hashes not rewritten",
+    "FT-44 updated helper renamed to lab_transformer_broader_earth_fault_reference_check.py; archived runner import/hash filename adapted; historical helper preserved"
+  ],
+  "dependencies": [
+    "FT-43 scripts/lab_transformer_zero_sequence_mapping_check.py"
+  ],
+  "archived_files": [
+    {
+      "path": "FT-44_zero_sequence_fault_reference_lab_pc.json",
+      "archived_sha256": "320a984a4ce396542dfc819467d40212b615cccc14dcb5afe291c6f84d6364b0"
+    },
+    {
+      "path": "scripts/lab_transformer_z0_fault_response_check.py",
+      "archived_sha256": "db4530e0939e06c649ad9e1f981a8600d0c26204b95f44d2f9051447e10fb9f1"
+    },
+    {
+      "path": "scripts/lab_transformer_broader_earth_fault_reference_check.py",
+      "archived_sha256": "bb7cd5214a856c671fe4fe0a992742dbd787b8f44d852acf83ecfe64518910a6"
+    },
+    {
+      "path": "FT-44_zero_sequence_fault_reference_lab_pc.txt",
+      "archived_sha256": "875791d44624bba875aae53210b190e294377eea520edda80d47d942392071ba"
+    }
+  ]
+}

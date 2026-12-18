@@ -1,0 +1,178 @@
+{
+  "success": false,
+  "runner_sha256": "6a7732c0dfae2f1abe3de2b8360069563648176124bbb02c1ef8521b8b6cb224",
+  "matrix_sha256": "dc292b213c175b903c3508cc1f493fef534dd121d47d81426ddd6c918ae4bfb9",
+  "reference_sha256": "70ccaf1623604a6b82dc754d9f484a61e8f6659e73870894d4580b5798df9c53",
+  "inventory_before_count": 5272,
+  "inventory_before_sha256": "65793593db3efc88deac7efa14b0bb0e392277cf43e2747ede5a286602e8c057",
+  "capture_scope": "PowerFactory warning and error categories",
+  "warnings_before": [
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+  ],
+  "errors_before": [],
+  "rows": [
+    {
+      "profile": "N01-50",
+      "family": "Dyn5",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:grounded-SLG"
+      ],
+      "inventory_passed": false,
+      "element_readback": {
+        "outserv": 1,
+        "neutConfig": 0,
+        "cgnd_l": 0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "type_readback": {
+        "strn": 0.4000000059604645,
+        "frnom": 50.0,
+        "utrn_h": 20.0,
+        "utrn_l": 0.4000000059604645,
+        "r1pu": 0.009759432636201382,
+        "x1pu": 0.05187854543328285,
+        "pfe": 0.6980090141296387,
+        "curmg": 1.0116050243377686,
+        "gm1": 0.001745022600516677,
+        "xmlin": 100.35722351074219,
+        "r0pu": 0.014639148488640785,
+        "x0pu": 0.05058157444000244,
+        "tr2cn_h": "D",
+        "tr2cn_l": "YN",
+        "nt2ag": 5.0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "iLimb": 3,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0,
+        "ur0tr": 1.4639148712158203,
+        "uk0tr": 5.2657389640808105,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5
+      },
+      "load_flow": {
+        "success": true,
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9863790845927058,
+            "expected": 0.9863790848721748,
+            "absolute_error": 2.7946900349462567e-10,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 0.14730746427075658,
+            "expected": 0.14730745355955963,
+            "absolute_error": 1.0711196957169378e-08,
+            "tolerance": 0.0007365372677977982,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 0.08050303321659458,
+            "expected": 0.0805030326913505,
+            "absolute_error": 5.252440704595074e-10,
+            "tolerance": 0.0004025151634567525,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -0.1459415654805899,
+            "expected": -0.1459415548609904,
+            "absolute_error": 1.0619599505323762e-08,
+            "tolerance": 0.000729707774304952,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -0.07297077738874523,
+            "expected": -0.0729707774304952,
+            "absolute_error": 4.174996459660463e-11,
+            "tolerance": 0.000364853887152476,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.0013658987901666864,
+            "expected": 0.0013658986985692345,
+            "absolute_error": 9.15974518456153e-11,
+            "tolerance": 6.8294934928461725e-06,
+            "passed": true
+          }
+        }
+      },
+      "fault": {
+        "success": true,
+        "checks": {
+          "retained_delta_load": {
+            "fault_current_ka": {
+              "actual": 4.7064244524736685,
+              "expected": 4.7064243181890735,
+              "absolute_error": 1.342845949992011e-07,
+              "tolerance": 0.02353212159094537,
+              "passed": true
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 1.5688081501929907,
+              "expected": 1.5688081060630246,
+              "absolute_error": 4.412996612579434e-08,
+              "tolerance": 0.007844040530315123,
+              "passed": true
+            }
+          },
+          "omitted_incremental_load": {
+            "fault_current_ka": {
+              "actual": 4.7064244524736685,
+              "expected": 4.605177065693222,
+              "absolute_error": 0.10124738678044665,
+              "tolerance": 0.023025885328466108,
+              "passed": false
+            },
+            "transformer_hv_i0_ka": {
+              "actual": 0.0,
+              "expected": 0.0,
+              "absolute_error": 0.0,
+              "tolerance": 1e-07,
+              "passed": true
+            },
+            "transformer_lv_i0_ka": {
+              "actual": 1.5688081501929907,
+              "expected": 1.5350590218977407,
+              "absolute_error": 0.03374912829525001,
+              "tolerance": 0.007675295109488703,
+              "passed": false
+            }
+          }
+        },
+        "matching_fault_models": [
+          "retained_delta_load"
+        ]
+      },
+      "cleanup_errors": [],
+      "inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": false
+    }
+  ],
+  "stopped_after": "N01-50",
+  "inventory_after_sha256": "b9e9c9bfd366221a4c25b54bcc06ebb64d89cea6ea0934e7fbf48415a7183614",
+  "context_restored": true,
+  "inventory_passed": false,
+  "warnings_after": [
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+  ],
+  "errors_after": []
+}

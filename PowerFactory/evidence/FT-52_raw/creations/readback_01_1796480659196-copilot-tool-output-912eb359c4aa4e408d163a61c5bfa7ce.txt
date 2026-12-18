@@ -1,0 +1,639 @@
+{
+  "success": true,
+  "query": "MCP YNyn C*.ElmTr2",
+  "variables": [
+    "e:outserv",
+    "nph",
+    "strn",
+    "utrn_h",
+    "utrn_l",
+    "uktr",
+    "pcutr",
+    "pfe",
+    "curmg",
+    "iIntDelta",
+    "typ_id"
+  ],
+  "total_count": 8,
+  "returned_count": 8,
+  "results": [
+    {
+      "name": "MCP YNyn C3N 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn C3N 50.ElmTr2",
+      "values": {
+        "e:outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNyn Type C3N 50.TypTr2</l3>"
+      },
+      "errors": {
+        "nph": "'DataObject' object has no attribute 'nph'",
+        "strn": "'DataObject' object has no attribute 'strn'",
+        "utrn_h": "'DataObject' object has no attribute 'utrn_h'",
+        "utrn_l": "'DataObject' object has no attribute 'utrn_l'",
+        "uktr": "'DataObject' object has no attribute 'uktr'",
+        "pcutr": "'DataObject' object has no attribute 'pcutr'",
+        "pfe": "'DataObject' object has no attribute 'pfe'",
+        "curmg": "'DataObject' object has no attribute 'curmg'",
+        "iIntDelta": "'DataObject' object has no attribute 'iIntDelta'"
+      },
+      "metadata": {
+        "e:outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "nph": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "strn": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_h": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_l": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "uktr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pcutr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pfe": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "curmg": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "iIntDelta": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        }
+      }
+    },
+    {
+      "name": "MCP YNyn C3S 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn C3S 50.ElmTr2",
+      "values": {
+        "e:outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNyn Type C3S 50.TypTr2</l3>"
+      },
+      "errors": {
+        "nph": "'DataObject' object has no attribute 'nph'",
+        "strn": "'DataObject' object has no attribute 'strn'",
+        "utrn_h": "'DataObject' object has no attribute 'utrn_h'",
+        "utrn_l": "'DataObject' object has no attribute 'utrn_l'",
+        "uktr": "'DataObject' object has no attribute 'uktr'",
+        "pcutr": "'DataObject' object has no attribute 'pcutr'",
+        "pfe": "'DataObject' object has no attribute 'pfe'",
+        "curmg": "'DataObject' object has no attribute 'curmg'",
+        "iIntDelta": "'DataObject' object has no attribute 'iIntDelta'"
+      },
+      "metadata": {
+        "e:outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "nph": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "strn": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_h": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_l": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "uktr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pcutr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pfe": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "curmg": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "iIntDelta": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        }
+      }
+    },
+    {
+      "name": "MCP YNyn C5N 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn C5N 50.ElmTr2",
+      "values": {
+        "e:outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNyn Type C5N 50.TypTr2</l3>"
+      },
+      "errors": {
+        "nph": "'DataObject' object has no attribute 'nph'",
+        "strn": "'DataObject' object has no attribute 'strn'",
+        "utrn_h": "'DataObject' object has no attribute 'utrn_h'",
+        "utrn_l": "'DataObject' object has no attribute 'utrn_l'",
+        "uktr": "'DataObject' object has no attribute 'uktr'",
+        "pcutr": "'DataObject' object has no attribute 'pcutr'",
+        "pfe": "'DataObject' object has no attribute 'pfe'",
+        "curmg": "'DataObject' object has no attribute 'curmg'",
+        "iIntDelta": "'DataObject' object has no attribute 'iIntDelta'"
+      },
+      "metadata": {
+        "e:outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "nph": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "strn": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_h": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_l": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "uktr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pcutr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pfe": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "curmg": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "iIntDelta": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        }
+      }
+    },
+    {
+      "name": "MCP YNyn C5S 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn C5S 50.ElmTr2",
+      "values": {
+        "e:outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNyn Type C5S 50.TypTr2</l3>"
+      },
+      "errors": {
+        "nph": "'DataObject' object has no attribute 'nph'",
+        "strn": "'DataObject' object has no attribute 'strn'",
+        "utrn_h": "'DataObject' object has no attribute 'utrn_h'",
+        "utrn_l": "'DataObject' object has no attribute 'utrn_l'",
+        "uktr": "'DataObject' object has no attribute 'uktr'",
+        "pcutr": "'DataObject' object has no attribute 'pcutr'",
+        "pfe": "'DataObject' object has no attribute 'pfe'",
+        "curmg": "'DataObject' object has no attribute 'curmg'",
+        "iIntDelta": "'DataObject' object has no attribute 'iIntDelta'"
+      },
+      "metadata": {
+        "e:outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "nph": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "strn": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_h": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_l": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "uktr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pcutr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pfe": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "curmg": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "iIntDelta": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        }
+      }
+    },
+    {
+      "name": "MCP YNyn C3N 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn C3N 60.ElmTr2",
+      "values": {
+        "e:outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNyn Type C3N 60.TypTr2</l3>"
+      },
+      "errors": {
+        "nph": "'DataObject' object has no attribute 'nph'",
+        "strn": "'DataObject' object has no attribute 'strn'",
+        "utrn_h": "'DataObject' object has no attribute 'utrn_h'",
+        "utrn_l": "'DataObject' object has no attribute 'utrn_l'",
+        "uktr": "'DataObject' object has no attribute 'uktr'",
+        "pcutr": "'DataObject' object has no attribute 'pcutr'",
+        "pfe": "'DataObject' object has no attribute 'pfe'",
+        "curmg": "'DataObject' object has no attribute 'curmg'",
+        "iIntDelta": "'DataObject' object has no attribute 'iIntDelta'"
+      },
+      "metadata": {
+        "e:outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "nph": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "strn": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_h": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_l": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "uktr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pcutr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pfe": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "curmg": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "iIntDelta": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        }
+      }
+    },
+    {
+      "name": "MCP YNyn C3S 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn C3S 60.ElmTr2",
+      "values": {
+        "e:outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNyn Type C3S 60.TypTr2</l3>"
+      },
+      "errors": {
+        "nph": "'DataObject' object has no attribute 'nph'",
+        "strn": "'DataObject' object has no attribute 'strn'",
+        "utrn_h": "'DataObject' object has no attribute 'utrn_h'",
+        "utrn_l": "'DataObject' object has no attribute 'utrn_l'",
+        "uktr": "'DataObject' object has no attribute 'uktr'",
+        "pcutr": "'DataObject' object has no attribute 'pcutr'",
+        "pfe": "'DataObject' object has no attribute 'pfe'",
+        "curmg": "'DataObject' object has no attribute 'curmg'",
+        "iIntDelta": "'DataObject' object has no attribute 'iIntDelta'"
+      },
+      "metadata": {
+        "e:outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "nph": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "strn": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_h": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_l": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "uktr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pcutr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pfe": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "curmg": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "iIntDelta": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        }
+      }
+    },
+    {
+      "name": "MCP YNyn C5N 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn C5N 60.ElmTr2",
+      "values": {
+        "e:outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNyn Type C5N 60.TypTr2</l3>"
+      },
+      "errors": {
+        "nph": "'DataObject' object has no attribute 'nph'",
+        "strn": "'DataObject' object has no attribute 'strn'",
+        "utrn_h": "'DataObject' object has no attribute 'utrn_h'",
+        "utrn_l": "'DataObject' object has no attribute 'utrn_l'",
+        "uktr": "'DataObject' object has no attribute 'uktr'",
+        "pcutr": "'DataObject' object has no attribute 'pcutr'",
+        "pfe": "'DataObject' object has no attribute 'pfe'",
+        "curmg": "'DataObject' object has no attribute 'curmg'",
+        "iIntDelta": "'DataObject' object has no attribute 'iIntDelta'"
+      },
+      "metadata": {
+        "e:outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "nph": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "strn": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_h": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_l": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "uktr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pcutr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pfe": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "curmg": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "iIntDelta": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        }
+      }
+    },
+    {
+      "name": "MCP YNyn C5S 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn C5S 60.ElmTr2",
+      "values": {
+        "e:outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNyn Type C5S 60.TypTr2</l3>"
+      },
+      "errors": {
+        "nph": "'DataObject' object has no attribute 'nph'",
+        "strn": "'DataObject' object has no attribute 'strn'",
+        "utrn_h": "'DataObject' object has no attribute 'utrn_h'",
+        "utrn_l": "'DataObject' object has no attribute 'utrn_l'",
+        "uktr": "'DataObject' object has no attribute 'uktr'",
+        "pcutr": "'DataObject' object has no attribute 'pcutr'",
+        "pfe": "'DataObject' object has no attribute 'pfe'",
+        "curmg": "'DataObject' object has no attribute 'curmg'",
+        "iIntDelta": "'DataObject' object has no attribute 'iIntDelta'"
+      },
+      "metadata": {
+        "e:outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "nph": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "strn": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_h": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "utrn_l": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "uktr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pcutr": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "pfe": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "curmg": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "iIntDelta": {
+          "type": -1,
+          "unit": null,
+          "description": null
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        }
+      }
+    }
+  ]
+}
+
+{"result":"{\n  \"success\": true,\n  \"query\": \"MCP YNyn C*.ElmTr2\",\n  \"variables\": [\n    \"e:outserv\",\n    \"nph\",\n    \"strn\",\n    \"utrn_h\",\n    \"utrn_l\",\n    \"uktr\",\n    \"pcutr\",\n    \"pfe\",\n    \"curmg\",\n    \"iIntDelta\",\n    \"typ_id\"\n  ],\n  \"total_count\": 8,\n  \"returned_count\": 8,\n  \"results\": [\n    {\n      \"name\": \"MCP YNyn C3N 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 50Hz.ElmNet\\\\MCP YNyn C3N 50.ElmTr2\",\n      \"values\": {\n        \"e:outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP YNyn Type C3N 50.TypTr2</l3>\"\n      },\n      \"errors\": {\n        \"nph\": \"'DataObject' object has no attribute 'nph'\",\n        \"strn\": \"'DataObject' object has no attribute 'strn'\",\n        \"utrn_h\": \"'DataObject' object has no attribute 'utrn_h'\",\n        \"utrn_l\": \"'DataObject' object has no attribute 'utrn_l'\",\n        \"uktr\": \"'DataObject' object has no attribute 'uktr'\",\n        \"pcutr\": \"'DataObject' object has no attribute 'pcutr'\",\n        \"pfe\": \"'DataObject' object has no attribute 'pfe'\",\n        \"curmg\": \"'DataObject' object has no attribute 'curmg'\",\n        \"iIntDelta\": \"'DataObject' object has no attribute 'iIntDelta'\"\n      },\n      \"metadata\": {\n        \"e:outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"nph\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"strn\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_h\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_l\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"uktr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pcutr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pfe\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"curmg\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"iIntDelta\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP YNyn C3S 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 50Hz.ElmNet\\\\MCP YNyn C3S 50.ElmTr2\",\n      \"values\": {\n        \"e:outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP YNyn Type C3S 50.TypTr2</l3>\"\n      },\n      \"errors\": {\n        \"nph\": \"'DataObject' object has no attribute 'nph'\",\n        \"strn\": \"'DataObject' object has no attribute 'strn'\",\n        \"utrn_h\": \"'DataObject' object has no attribute 'utrn_h'\",\n        \"utrn_l\": \"'DataObject' object has no attribute 'utrn_l'\",\n        \"uktr\": \"'DataObject' object has no attribute 'uktr'\",\n        \"pcutr\": \"'DataObject' object has no attribute 'pcutr'\",\n        \"pfe\": \"'DataObject' object has no attribute 'pfe'\",\n        \"curmg\": \"'DataObject' object has no attribute 'curmg'\",\n        \"iIntDelta\": \"'DataObject' object has no attribute 'iIntDelta'\"\n      },\n      \"metadata\": {\n        \"e:outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"nph\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"strn\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_h\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_l\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"uktr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pcutr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pfe\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"curmg\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"iIntDelta\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP YNyn C5N 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 50Hz.ElmNet\\\\MCP YNyn C5N 50.ElmTr2\",\n      \"values\": {\n        \"e:outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP YNyn Type C5N 50.TypTr2</l3>\"\n      },\n      \"errors\": {\n        \"nph\": \"'DataObject' object has no attribute 'nph'\",\n        \"strn\": \"'DataObject' object has no attribute 'strn'\",\n        \"utrn_h\": \"'DataObject' object has no attribute 'utrn_h'\",\n        \"utrn_l\": \"'DataObject' object has no attribute 'utrn_l'\",\n        \"uktr\": \"'DataObject' object has no attribute 'uktr'\",\n        \"pcutr\": \"'DataObject' object has no attribute 'pcutr'\",\n        \"pfe\": \"'DataObject' object has no attribute 'pfe'\",\n        \"curmg\": \"'DataObject' object has no attribute 'curmg'\",\n        \"iIntDelta\": \"'DataObject' object has no attribute 'iIntDelta'\"\n      },\n      \"metadata\": {\n        \"e:outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"nph\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"strn\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_h\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_l\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"uktr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pcutr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pfe\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"curmg\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"iIntDelta\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP YNyn C5S 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 50Hz.ElmNet\\\\MCP YNyn C5S 50.ElmTr2\",\n      \"values\": {\n        \"e:outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP YNyn Type C5S 50.TypTr2</l3>\"\n      },\n      \"errors\": {\n        \"nph\": \"'DataObject' object has no attribute 'nph'\",\n        \"strn\": \"'DataObject' object has no attribute 'strn'\",\n        \"utrn_h\": \"'DataObject' object has no attribute 'utrn_h'\",\n        \"utrn_l\": \"'DataObject' object has no attribute 'utrn_l'\",\n        \"uktr\": \"'DataObject' object has no attribute 'uktr'\",\n        \"pcutr\": \"'DataObject' object has no attribute 'pcutr'\",\n        \"pfe\": \"'DataObject' object has no attribute 'pfe'\",\n        \"curmg\": \"'DataObject' object has no attribute 'curmg'\",\n        \"iIntDelta\": \"'DataObject' object has no attribute 'iIntDelta'\"\n      },\n      \"metadata\": {\n        \"e:outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"nph\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"strn\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_h\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_l\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"uktr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pcutr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pfe\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"curmg\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"iIntDelta\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP YNyn C3N 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 60Hz.ElmNet\\\\MCP YNyn C3N 60.ElmTr2\",\n      \"values\": {\n        \"e:outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP YNyn Type C3N 60.TypTr2</l3>\"\n      },\n      \"errors\": {\n        \"nph\": \"'DataObject' object has no attribute 'nph'\",\n        \"strn\": \"'DataObject' object has no attribute 'strn'\",\n        \"utrn_h\": \"'DataObject' object has no attribute 'utrn_h'\",\n        \"utrn_l\": \"'DataObject' object has no attribute 'utrn_l'\",\n        \"uktr\": \"'DataObject' object has no attribute 'uktr'\",\n        \"pcutr\": \"'DataObject' object has no attribute 'pcutr'\",\n        \"pfe\": \"'DataObject' object has no attribute 'pfe'\",\n        \"curmg\": \"'DataObject' object has no attribute 'curmg'\",\n        \"iIntDelta\": \"'DataObject' object has no attribute 'iIntDelta'\"\n      },\n      \"metadata\": {\n        \"e:outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"nph\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"strn\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_h\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_l\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"uktr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pcutr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pfe\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"curmg\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"iIntDelta\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP YNyn C3S 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 60Hz.ElmNet\\\\MCP YNyn C3S 60.ElmTr2\",\n      \"values\": {\n        \"e:outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP YNyn Type C3S 60.TypTr2</l3>\"\n      },\n      \"errors\": {\n        \"nph\": \"'DataObject' object has no attribute 'nph'\",\n        \"strn\": \"'DataObject' object has no attribute 'strn'\",\n        \"utrn_h\": \"'DataObject' object has no attribute 'utrn_h'\",\n        \"utrn_l\": \"'DataObject' object has no attribute 'utrn_l'\",\n        \"uktr\": \"'DataObject' object has no attribute 'uktr'\",\n        \"pcutr\": \"'DataObject' object has no attribute 'pcutr'\",\n        \"pfe\": \"'DataObject' object has no attribute 'pfe'\",\n        \"curmg\": \"'DataObject' object has no attribute 'curmg'\",\n        \"iIntDelta\": \"'DataObject' object has no attribute 'iIntDelta'\"\n      },\n      \"metadata\": {\n        \"e:outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"nph\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"strn\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_h\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_l\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"uktr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pcutr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pfe\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"curmg\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"iIntDelta\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP YNyn C5N 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 60Hz.ElmNet\\\\MCP YNyn C5N 60.ElmTr2\",\n      \"values\": {\n        \"e:outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP YNyn Type C5N 60.TypTr2</l3>\"\n      },\n      \"errors\": {\n        \"nph\": \"'DataObject' object has no attribute 'nph'\",\n        \"strn\": \"'DataObject' object has no attribute 'strn'\",\n        \"utrn_h\": \"'DataObject' object has no attribute 'utrn_h'\",\n        \"utrn_l\": \"'DataObject' object has no attribute 'utrn_l'\",\n        \"uktr\": \"'DataObject' object has no attribute 'uktr'\",\n        \"pcutr\": \"'DataObject' object has no attribute 'pcutr'\",\n        \"pfe\": \"'DataObject' object has no attribute 'pfe'\",\n        \"curmg\": \"'DataObject' object has no attribute 'curmg'\",\n        \"iIntDelta\": \"'DataObject' object has no attribute 'iIntDelta'\"\n      },\n      \"metadata\": {\n        \"e:outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"nph\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"strn\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_h\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_l\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"uktr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pcutr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pfe\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"curmg\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"iIntDelta\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP YNyn C5S 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 60Hz.ElmNet\\\\MCP YNyn C5S 60.ElmTr2\",\n      \"values\": {\n        \"e:outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP YNyn Type C5S 60.TypTr2</l3>\"\n      },\n      \"errors\": {\n        \"nph\": \"'DataObject' object has no attribute 'nph'\",\n        \"strn\": \"'DataObject' object has no attribute 'strn'\",\n        \"utrn_h\": \"'DataObject' object has no attribute 'utrn_h'\",\n        \"utrn_l\": \"'DataObject' object has no attribute 'utrn_l'\",\n        \"uktr\": \"'DataObject' object has no attribute 'uktr'\",\n        \"pcutr\": \"'DataObject' object has no attribute 'pcutr'\",\n        \"pfe\": \"'DataObject' object has no attribute 'pfe'\",\n        \"curmg\": \"'DataObject' object has no attribute 'curmg'\",\n        \"iIntDelta\": \"'DataObject' object has no attribute 'iIntDelta'\"\n      },\n      \"metadata\": {\n        \"e:outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"nph\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"strn\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_h\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"utrn_l\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"uktr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pcutr\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"pfe\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"curmg\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"iIntDelta\": {\n          \"type\": -1,\n          \"unit\": null,\n          \"description\": null\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        }\n      }\n    }\n  ]\n}"}

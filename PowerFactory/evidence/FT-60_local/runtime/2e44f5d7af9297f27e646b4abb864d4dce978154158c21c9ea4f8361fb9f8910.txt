@@ -1,0 +1,250 @@
+"""Private loaded runner; use local_yzn_loaded_pq_batch.py only."""
+import json
+import math
+import sys
+import time
+import uuid
+from collections import Counter
+from datetime import datetime,timezone
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import yz2_support as support
+import yp_reference as ref
+import yz2_native as native
+
+name=support.name
+FIELDS=('nt2ph','strn','frnom','utrn_h','utrn_l','tr2cn_h','tr2cn_l','nt2ag','it0mt','itrmt','itrldf','iHyster','iIntDelta','iLimb','itapch',
+ 'pfe','curmg','xmlin','gm1','r1pu','x1pu','r0pu','x0pu','uktr','pcutr','ur0tr','uk0tr','itrdr','itrdl','itrdr0','itrdl0','zx0hl_n','rtox0_n','nntap0')
+
+
+def read(obj,key,unit,captures):
+    row=dict(object=name(obj),attribute=key,expected_unit=unit);captures.append(row)
+    try:
+        row.update(unit=str(obj.GetAttributeUnit(key)).strip(),description=str(obj.GetAttributeDescription(key)),raw_value=float(obj.GetAttribute(key)))
+        if row['unit']!=unit or not math.isfinite(row['raw_value']):raise RuntimeError('Wrong unit or nonfinite value')
+        row['value']=abs(row['raw_value']) if unit=='kA' else row['raw_value']
+        return row['value']
+    except Exception as exc:row['error']=str(exc);raise RuntimeError('Required result channel failed: '+key) from exc
+
+
+MAX_LABEL=32  # Below the observed native 40-character limit; never truncate silently.
+
+
+def create_owned(owner,cls,label,root,report,guard):
+    if not isinstance(label,str) or not label.isascii() or not 0<len(label)<=MAX_LABEL:
+        raise ValueError('Native label must be nonempty ASCII and at most 32 characters; no creation attempted')
+    parent=name(owner);expected=parent+'\\'+label+'.'+cls
+    before={name(o) for o in owner.GetContents('*',0) or []}
+    if expected in before or owner.GetContents(label+'.'+cls,0):raise RuntimeError('Temporary name collision')
+    attempt=dict(parent=parent,class_name=cls,requested_label=label,requested_path=expected,
+        requested_absent_before=True,root=root,before_child_count=len(before),identity_verified=False)
+    report['creation_attempts'].append(attempt)
+    obj=None
+    try:obj=owner.CreateObject(cls,label)
+    finally:
+        after={name(o) for o in owner.GetContents('*',0) or []}
+        attempt['new_direct_child_paths']=sorted(after-before)
+    actual=name(obj);attempt['returned_path']=actual;attempt['returned_was_preexisting']=actual in before
+    if obj is not None:attempt.update(returned_class=obj.GetClassName(),returned_parent=name(obj.GetParent()))
+    if (obj is None or actual!=expected or actual in before or actual not in after-before
+        or obj.GetClassName()!=cls or name(obj.GetParent())!=parent):
+        raise RuntimeError('Foreign/truncated created identity; no input write or automatic deletion of unverified objects')
+    attempt['identity_verified']=True
+    if root:report['owned_root_paths'].append(actual)
+    guard()
+    return obj
+
+
+
+
+def run(app,save):
+    report=dict(success=False,diagnostic_completed=False,validation_passed=False,mapping_passed=False,phase='preflight',
+        mapping_rows=[],source_controls=[],cases=[],execution_log=[],writes=[],creation_attempts=[],owned_root_paths=[],remaining_objects=[],
+        restored=False,cleanup_ok=False,creator_support_changed=False,defaults_changed=False,
+        success_meaning='All declared measurements completed with scoped preservation/cleanup; validation_passed additionally requires every independent loaded-reference and voltage-regulation check')
+    before=project=original_case=None;guard=None;case=grid=None;roots=report['owned_root_paths']
+    tag='YP_'+uuid.uuid4().hex[:8]
+    report['name_policy']=dict(run_tag=tag,max_label_characters=MAX_LABEL,type_labels='run_tag + _T00.._T31; scientific IDs remain in JSON only')
+    try:
+        before=support.preflight(app,report);project=app.GetActiveProject();original_case=app.GetActiveStudyCase()
+        template=[o for o in original_case.GetContents('*.ComShc',0) or [] if name(o)==support.state_reader.METHOD]
+        if len(template)!=1 or template[0].GetAttribute('iopt_mde')!=3:raise RuntimeError('Existing verified Complete-method template code 3 required; never create/change it to bypass')
+        report['read_only_method_template']=dict(path=name(template[0]),iopt_mde=3)
+        guard=support.error_guard(app,report);guard()
+        plan=ref.make_plan(HERE);report['plan']=plan;report['limitations']=plan['limitations']
+        if plan!=json.loads((HERE/'plan.json').read_text()):raise RuntimeError('Frozen plan mismatch')
+        source=[o for o in project.GetContents('*.TypTr2',1) or [] if name(o)==support.state_reader.SOURCE]
+        if len(source)!=1:raise RuntimeError('Exact existing type-library parent absent or ambiguous')
+        def create(owner,cls,label,root=False):
+            return create_owned(owner,cls,label,root,report,guard)
+        def write(obj,values):
+            if not any(name(obj)==p or name(obj).startswith(p+'\\') for p in roots):raise RuntimeError('Refuse input writes outside owned roots')
+            support.set_values(obj,values,report['writes'],guard)
+        types={};report['phase']='mapping'
+        for i,c in enumerate(plan['controls']):
+            typ=create(source[0].GetParent(),'TypTr2',tag+'_T'+str(i).zfill(2),True);types[c['id']]=typ
+            row=dict(control=c,path=name(typ),passed=False);report['mapping_rows'].append(row)
+            write(typ,dict(pfe=0.,curmg=c['curmg']))
+            write(typ,dict(nt2ph=3,strn=c['sn'],frnom=c['frequency_hz'],utrn_h=20.,utrn_l=.4,tr2cn_h='Y',tr2cn_l='ZN',nt2ag=5,
+                it0mt=0,itrmt=0,itrldf=0,iHyster=0,iIntDelta=0,iLimb=3,itapch=0,
+                r1pu=c['r1'],x1pu=c['x1'],r0pu=c['r0'],x0pu=c['x0'],itrdr=.5,itrdl=.5,zx0hl_n=c['mag_ratio'],rtox0_n=0.))
+            write(typ,dict(pfe=c['pfe']))
+            units={k:str(typ.GetAttributeUnit(k)).strip() for k in ('strn','frnom','utrn_h','utrn_l','r1pu','x1pu','r0pu','x0pu')}
+            if units!=dict(strn='MVA',frnom='Hz',utrn_h='kV',utrn_l='kV',r1pu='p.u.',x1pu='p.u.',r0pu='p.u.',x0pu='p.u.'):
+                raise RuntimeError('Native type parameter units unverified')
+            aliases=dict(uktr=c['uk'],pcutr=c['pcu'],ur0tr=100*c['r0'],uk0tr=100*math.hypot(c['r0'],c['x0']))
+            if any(not support.equal(typ.GetAttribute(k),v) for k,v in aliases.items()):raise RuntimeError('Independent uk/pcu/zero-sequence alias mapping mismatch')
+            if not support.equal(typ.GetAttribute('gm1'),c['pfe']/(1000*c['sn'])) or not support.equal(typ.GetAttribute('xmlin'),ref.corners.xmlin(c)):
+                raise RuntimeError('Independent no-load admittance mapping mismatch')
+            row.update(metadata=support.metadata(typ,FIELDS),units=units,alias_reference=aliases,passed=True)
+            save(report);app.PrintPlain('YZN_LOADED_MAPPING_PROGRESS: '+str(i+1)+'/'+str(len(plan['controls']))+', no calculations yet')
+        report['mapping_passed']=True;save(report)
+        study=app.GetProjectFolder('study',0);netdat=app.GetProjectFolder('netdat',0)
+        if study is None or netdat is None:raise RuntimeError('Existing project folders missing; not created')
+        case=create(study,'IntCase',tag,True);native.command(case,'Activate')
+        for old in [o for o in app.GetCalcRelevantObjects('*.ElmNet') or [] if name(o) in support.active_grids(app)]:native.command(old,'Deactivate')
+        grid=create(netdat,'ElmNet',tag,True);native.command(grid,'Activate')
+        def isolated():
+            if (name(app.GetActiveProject())!=support.state_reader.PROJECT or name(app.GetActiveStudyCase())!=name(case)
+                or app.GetActiveScenario() is not None or support.active_grids(app)!=[name(grid)]):raise RuntimeError('Isolation lost; original equipment must never be calculated')
+            guard()
+        isolated()
+        buses={side:create(grid,'ElmTerm',side) for side in ('HV','LV')}
+        for side,kv in (('HV',20.),('LV',.4)):write(buses[side],dict(uknom=kv,outserv=0))
+        def cubic(bus,label):
+            cub=create(bus,'StaCubic',label);switch=create(cub,'StaSwitch','Switch');write(switch,dict(aUsage='cbk',on_off=1));return cub
+        tr=create(grid,'ElmTr2','Isolated linear Yzn5')
+        write(tr,dict(outserv=1,bushv=cubic(buses['HV'],'Transformer'),buslv=cubic(buses['LV'],'Transformer'),neutConfig=0,
+            cgnd_h=1,cgnd_l=0,re0tr_h=0.,xe0tr_h=0.,re0tr_l=0.,xe0tr_l=0.))
+        supplies={};loads={};report['fresh_load_metadata']={};report['native_pq_mode_verification']={}
+        rload_fields=('bus1','typ_id','outserv','mode_inp','plini','qlini','scale0')
+        for side in ('HV','LV'):
+            supplies[side]=create(grid,'ElmXnet','Slack '+side)
+            write(supplies[side],dict(bus1=cubic(buses[side],'Supply'),bustp='SL',outserv=1,usetp=1.))
+            loads[side]=create(grid,'ElmLod','PQ '+side)
+            write(loads[side],dict(bus1=cubic(buses[side],'Load'),outserv=1,typ_id=None,plini=0.,qlini=0.,scale0=1.))
+            report['fresh_load_metadata'][side]=support.metadata(loads[side],rload_fields)
+            mode=support.metadata(loads[side],('mode_inp',))[0]
+            report['native_pq_mode_verification'][side]=dict(object=name(loads[side]),before=mode,passed=False)
+            if not (mode.get('available') and mode.get('value') in ('DEF','PQ') and
+                'input' in str(mode.get('description','')).casefold() and 'mode' in str(mode.get('description','')).casefold()):
+                raise RuntimeError('Native load input-mode metadata/default unknown; no calculation')
+            if loads[side].GetAttribute('outserv')!=1:raise RuntimeError('Verify PQ mode only while owned load is out of service')
+            write(loads[side],dict(mode_inp='PQ'))
+            retained=support.metadata(loads[side],rload_fields)
+            report['native_pq_mode_verification'][side].update(after=retained,passed=loads[side].GetAttribute('mode_inp')=='PQ')
+            if not report['native_pq_mode_verification'][side]['passed']:raise RuntimeError('Native PQ token not retained; no calculation')
+            if str(loads[side].GetAttributeUnit('plini')).strip()!='MW' or str(loads[side].GetAttributeUnit('qlini')).strip()!='Mvar':
+                raise RuntimeError('Constant-PQ load power units unknown')
+        if set(report['native_pq_mode_verification'])!={'HV','LV'} or not all(v['passed'] for v in report['native_pq_mode_verification'].values()):
+            raise RuntimeError('Both owned load modes must be natively verified before any calculation')
+        ldf=create(case,'ComLdf','Owned Yzn load flow');write(ldf,dict(iopt_net=0,iopt_at=0,iopt_pq=0))
+        report['solver_accuracy']=[]
+        for level,key in (('HV','errlf'),('MV','allowedBusErrMv'),('LV','allowedBusErrLv')):
+            unit=str(ldf.GetAttributeUnit(key)).strip();description=str(ldf.GetAttributeDescription(key));value=ldf.GetAttribute(key)
+            if unit!='kVA' or 'bus' not in description.casefold() or 'equation' not in description.casefold() or '('+level.casefold()+')' not in description.casefold() or not isinstance(value,(int,float)) or not math.isfinite(value) or value<=0:raise RuntimeError('Unverified '+level+' solver bus-equation control')
+            report['solver_accuracy'].append(dict(attribute=key,unit=unit,description=description,original=value,target=min(value,.0001)))
+        for e in report['solver_accuracy']:write(ldf,{e['attribute']:e['target']})
+        model=support.metadata(ldf,('erreq',))[0];report['model_equation_setting_read_only']=model
+        if not (model.get('available') and str(model.get('unit','')).strip()=='%'
+            and 'model' in str(model.get('description','')).casefold() and 'equation' in str(model.get('description','')).casefold()
+            and isinstance(model.get('value'),(int,float)) and not isinstance(model['value'],bool) and math.isfinite(model['value'])
+            and math.isclose(model['value'],.1,rel_tol=1e-6,abs_tol=0.)):
+            raise RuntimeError('Model-equation setting differs from verified .1 percent; never change it to bypass')
+        def execute(cmd):
+            isolated()
+            if cmd is not ldf or cmd.GetParent()!=case or any(ldf.GetAttribute(k)!=0 for k in ('iopt_net','iopt_at','iopt_pq')):
+                raise RuntimeError('Owned balanced load-flow settings changed')
+            if support.metadata(ldf,('erreq',))[0]!=model:raise RuntimeError('Read-only model-equation setting changed; no calculation')
+            for e in report['solver_accuracy']:
+                value=float(ldf.GetAttribute(e['attribute']))
+                if str(ldf.GetAttributeUnit(e['attribute'])).strip()!=e['unit'] or str(ldf.GetAttributeDescription(e['attribute']))!=e['description'] or not 0<value<=.0001*(1+1e-6) or not math.isclose(value,e['target'],rel_tol=1e-6):raise RuntimeError('Temporary solver accuracy changed; no calculation allowed')
+            entry=dict(number=len(report['execution_log'])+1,class_name=cmd.GetClassName(),command=name(cmd),phase=report['phase'],
+                inputs=support.metadata(cmd,('iopt_net','iopt_at','iopt_pq','errlf','allowedBusErrMv','allowedBusErrLv','erreq')),
+                started_at_utc=datetime.now(timezone.utc).isoformat())
+            report['execution_log'].append(entry);start=time.monotonic()
+            try:
+                code=cmd.Execute();entry['native_return']=code
+                if code not in (0,None):raise RuntimeError('Native calculation failed: '+cmd.GetClassName()+' '+str(code))
+                isolated()
+            except Exception as exc:entry['error']=str(exc);raise
+            finally:entry['elapsed_seconds']=time.monotonic()-start
+        for index,c in enumerate(plan['controls']):
+            isolated();typ=types[c['id']];report['phase']='configure_'+c['id']
+            write(tr,dict(outserv=1));write(grid,dict(frnom=c['frequency_hz']))
+            write(tr,dict(typ_id=typ,nntap=typ.GetAttribute('nntap0'),re0tr_l=0.,xe0tr_l=0.))
+            result=dict(control=c,rows=[],regulation=[],reference_passed=False);report['cases'].append(result)
+            for spec in plan['load_cases']:
+                side=spec['supply_side'];loading=spec['loading_pu'];other='LV' if side=='HV' else 'HV'
+                report['phase']=c['id']+'_'+side+'_'+str(loading)
+                for port in ('HV','LV'):
+                    write(supplies[port],dict(outserv=1));write(loads[port],dict(outserv=1,plini=0.,qlini=0.))
+                expected,details=ref.reference(c,side,loading)
+                write(supplies[side],dict(outserv=0,usetp=1.));write(loads[other],dict(plini=details['load_p_mw'],qlini=details['load_q_mvar'],outserv=1 if loading==0 else 0))
+                write(tr,dict(outserv=0))
+                if any(loads[p].GetAttribute('mode_inp')!='PQ' or loads[p].GetAttribute('typ_id') is not None or loads[p].GetAttribute('scale0')!=1. for p in loads):
+                    raise RuntimeError('Constant-PQ load configuration drift')
+                if not (supplies[side].GetAttribute('outserv')==0 and supplies[other].GetAttribute('outserv')==1
+                    and loads[side].GetAttribute('outserv')==1 and loads[other].GetAttribute('outserv')==(1 if loading==0 else 0)):
+                    raise RuntimeError('Supply/load isolation drift')
+                row=dict(spec,reference=expected,reference_details=details,channels=[],reference_passed=False,
+                    retained_type=support.metadata(typ,FIELDS),
+                    retained_element=support.metadata(tr,('typ_id','bushv','buslv','outserv','neutConfig','cgnd_h','cgnd_l','re0tr_l','xe0tr_l','nntap')),
+                    retained_loads={p:support.metadata(loads[p],rload_fields) for p in loads},
+                    retained_supplies={p:support.metadata(supplies[p],('bus1','bustp','outserv','usetp')) for p in supplies})
+                result['rows'].append(row);save(report);execute(ldf)
+                measured={}
+                for port,busport in (('HV','bushv'),('LV','buslv')):
+                    measured[port+'_u_pu']=read(buses[port],'m:u','p.u.',row['channels'])
+                    for field,suffix,unit in (('I','i_ka','kA'),('P','p_mw','MW'),('Q','q_mvar','Mvar')):
+                        measured[port+'_'+suffix]=read(tr,'m:'+field+':'+busport,unit,row['channels'])
+                measured['p_loss_mw']=measured['HV_p_mw']+measured['LV_p_mw'];measured['q_loss_mvar']=measured['HV_q_mvar']+measured['LV_q_mvar']
+                row.update(actual=measured,checks=ref.compare(measured,expected))
+                row['reference_passed']=all(v['passed'] for v in row['checks'].values());save(report)
+                if not row['reference_passed']:raise RuntimeError('Independent loaded T-circuit gate failed; stop, never fit parameters')
+            result['regulation']=ref.regulation_checks(result['rows'])
+            result['reference_passed']=all(row['reference_passed'] for row in result['rows']) and all(row['passed'] for row in result['regulation'])
+            save(report)
+            if not result['reference_passed']:raise RuntimeError('Independent voltage-regulation gate failed')
+            app.PrintPlain('YZN_LOADED_PROGRESS: '+str(index+1)+'/'+str(len(plan['controls']))+' profiles, '+str(len(report['execution_log']))+'/192 load flows')
+        report['actual_counts']=dict(mapping_types=len(report['mapping_rows']),profiles=len(report['cases']),result_rows=sum(len(c['rows']) for c in report['cases']),
+            regulation_checks=sum(len(c['regulation']) for c in report['cases']),ComLdf=len(report['execution_log']),ComShc=0,total_calculation_commands=len(report['execution_log']))
+        if report['actual_counts']!=plan['planned_counts']:raise RuntimeError('Frozen loaded plan incomplete')
+        report.update(diagnostic_completed=True,validation_passed=True,phase='completed')
+    except Exception as exc:report['error']=str(exc)
+    finally:
+        errors=[]
+        if before is not None:
+            try:
+                if name(app.GetActiveStudyCase())!=support.state_reader.CASE:native.command(original_case,'Activate')
+                if (name(app.GetActiveProject())!=support.state_reader.PROJECT or name(app.GetActiveStudyCase())!=support.state_reader.CASE
+                    or name(app.GetActiveScenario())!=(None if before['scenario'] is None else before['scenario']['path']) or support.active_grids(app)!=before['active_physical_grids']):raise RuntimeError('Original context/grid set not restored; retain owned objects')
+                report['restored']=True
+            except Exception as exc:errors.append('Restoration: '+str(exc))
+            if report['restored']:
+                for path in sorted(roots,key=lambda p:0 if p.endswith('.ElmNet') else 1 if p.endswith('.IntCase') else 2):
+                    try:
+                        for obj in [o for o in project.GetContents('*',1) or [] if name(o)==path]:
+                            if path.endswith('.TypTr2') and any(name(t.GetAttribute('typ_id'))==path for t in project.GetContents('*.ElmTr2',1) or []):raise RuntimeError('Retain referenced type')
+                            native.command(obj,'Delete')
+                    except Exception as exc:errors.append(path+': '+str(exc))
+            try:
+                inventory={name(o) for o in project.GetContents('*',1) or []}
+                original_paths={r['path'] for r in before['objects']}
+                report['remaining_objects']=sorted((inventory-original_paths-support.GUI_PATHS)|(set(roots)&inventory))
+                report['remaining_objects_scope']='All newly added non-GUI project identities plus any surviving verified roots, not merely requested names'
+                after=support.state_reader.snapshot(app);report['existing_after']=after
+                report['full_recorded_state_unchanged']=before==after
+                report['strict_non_gui_recorded_state_unchanged']=support.projected(before)==support.projected(after)
+                a={r['path']:r for r in before['objects']};b={r['path']:r for r in after['objects']}
+                report['all_inventory_changes']=dict(added=sorted(b.keys()-a.keys()),removed=sorted(a.keys()-b.keys()),changed=sorted(k for k in a.keys()&b.keys() if a[k]!=b[k]))
+            except Exception as exc:errors.append('Preservation: '+str(exc))
+            report['cleanup_ok']=bool(report['restored'] and not errors and report['remaining_objects']==[] and report.get('strict_non_gui_recorded_state_unchanged'))
+        if guard is not None:
+            try:guard()
+            except Exception as exc:report['native_final_error_check']=str(exc);report['validation_passed']=False
+        report['cleanup_errors']=errors;report['executed_command_counts']=dict(Counter(e['class_name'] for e in report['execution_log']))
+        report['success']=bool(report['diagnostic_completed'] and report['cleanup_ok'] and report.get('strict_non_gui_recorded_state_unchanged') and not report.get('error') and not report.get('native_final_error_check'))
+        report['validation_passed']=report['validation_passed'] and report['success'];save(report)
+    return report

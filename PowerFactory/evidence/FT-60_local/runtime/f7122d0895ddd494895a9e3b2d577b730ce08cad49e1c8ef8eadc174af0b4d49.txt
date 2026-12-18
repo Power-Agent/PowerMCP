@@ -1,0 +1,97 @@
+"""Private local gate and complete recorded-state preservation for SP4 only."""
+import hashlib
+import json
+import sys
+from pathlib import Path
+import local_read_only_baseline as baseline
+
+HERE=Path(__file__).resolve().parent
+BASELINE_HASH='44826dfc6d5ee3e61a0991a9b39b515590ecb2663b2c2ac5f90ea2a2b938c85b'
+BASELINE_SCRIPT_HASH='48f8580ae5b9d9099f158ceb50d5f4c95722aa63b7d1a9e21ec3310e9ccfc5fd'
+
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def load_baseline():
+    path=HERE/'local_baseline.json'
+    if sha(path)!=BASELINE_HASH:raise RuntimeError('Pinned local baseline JSON hash mismatch')
+    if sha(HERE/'local_read_only_baseline.py')!=BASELINE_SCRIPT_HASH:
+        raise RuntimeError('Read-only baseline helper hash mismatch')
+    data=json.loads(path.read_text(encoding='utf-8-sig'))
+    if not all(data.get(k) is True for k in ('success','inventory_query_complete','state_reads_complete','state_unchanged','script_file_unchanged')):
+        raise RuntimeError('Local read-only baseline is incomplete or failed')
+    if data['before']!=data['after']:raise RuntimeError('Baseline states differ')
+    return data
+
+
+def state(app):
+    captured=baseline.snapshot(app)
+    if captured['attribute_read_errors']:raise RuntimeError('Recorded-state read failed; stop before calculations')
+    return dict(project=captured['project']['path'],case=captured['case']['path'],
+        scenario=None if captured['scenario'] is None else captured['scenario']['path'],
+        active_physical_grids=captured['active_physical_grids'],scoped_snapshot=captured)
+
+
+def verify_environment(environment):
+    binary=environment.get('powerfactory_binary',{})
+    if not (environment.get('version_verified') is True and binary.get('verified') is True
+        and binary.get('file_version_numbers')==[26,0,6,0]
+        and binary.get('product_version_numbers')==[26,0,6,26035]
+        and any(s.get('FileDescription')=='PowerFactory 2026 SP4 (x64)' for s in binary.get('strings',[]))):
+        raise RuntimeError('This bundle requires the baseline-verified PowerFactory 2026 SP4 build')
+    host=environment.get('host_process_image','')
+    if Path(host).name.casefold()!='powerfactory.exe':
+        raise RuntimeError('Run inside interactive PowerFactory, not external Python/engine')
+
+
+def verify_snapshot(current,prior):
+    if current!=prior:raise RuntimeError('Imported recorded inputs/inventory/context differ from pinned baseline; do not bypass')
+
+
+def preflight(app,audit=None):
+    import powerfactory
+    if audit is None:audit={}
+    prior=load_baseline()
+    audit['local_baseline_sha256']=BASELINE_HASH
+    for path in HERE.glob('*.py'):
+        module=sys.modules.get(path.stem)
+        if module is not None and Path(module.__file__).resolve()!=path.resolve():
+            raise RuntimeError('Cached helper from another folder; save and restart interactive PowerFactory')
+    environment=baseline.environment(app,powerfactory)
+    audit['environment']=environment
+    verify_environment(environment)
+    current=state(app)
+    audit['current_recorded_snapshot_sha256']=baseline.digest(current['scoped_snapshot'])
+    try:verify_snapshot(current['scoped_snapshot'],prior['after'])
+    except Exception:
+        audit['rejected_current_snapshot']=current['scoped_snapshot']
+        raise
+    audit.update(imported_snapshot_matches=True,
+        baseline_limit='Recorded native inputs/inventory/context only; not every hidden field, result cache or proof of the PFD import transaction')
+    return audit
+
+
+def errors(app):
+    import powerfactory
+    window=app.GetOutputWindow()
+    window.Flush()
+    result=window.GetContent(powerfactory.OutputWindow.MessageType.Error)
+    if not isinstance(result,(list,tuple)) or not all(isinstance(s,str) for s in result):
+        raise RuntimeError('Unknown native Error-history return shape; no silent acceptance')
+    return list(result)
+
+
+def error_guard(app,report):
+    old=errors(app)
+    report['native_errors_before']=old
+    report['native_errors_new']=[]
+    report['native_error_checks']=0
+    def check():
+        current=errors(app)
+        report['native_error_checks']+=1
+        if current[:len(old)]!=old:
+            raise RuntimeError('Native Error history cleared/reordered; preserve console, do not accept')
+        report['native_errors_new']=current[len(old):]
+        if report['native_errors_new']:raise RuntimeError('New native errors; preserve diagnostic and do not accept')
+    return check

@@ -1,0 +1,45 @@
+{
+  "classification": "Compiled contributor-pasted previews, creation summaries and subsequent readbacks; not a complete raw client capture",
+  "archived_hash_basis": "UTF-8 bytes with CRLF normalized to LF only",
+  "supplied_attachments": [
+    {
+      "label": "preview",
+      "supplied_sha256": "82c6f482b1e7fba49b4d0b7d8f061e50bbd3c7c0e4b85b2e930a9cdcf8adf238"
+    },
+    {
+      "label": "creation",
+      "supplied_sha256": "f125b48bffcc1ddc99df73426cf14425f059155846d84081299bd54238ebc8d0"
+    },
+    {
+      "label": "readback",
+      "supplied_sha256": "b02869eb1b53a7d6084e9bd127575ebb6a5c8c1d08ca0ab8a85d16418122b850"
+    }
+  ],
+  "transformations": [
+    "Recursive account/path sanitization, including forward-slash local paths",
+    "Parsed JSON compiled without reconstructing missing responses",
+    "Transcript trailing spaces stripped; JSON values/tokens retained"
+  ],
+  "archived_files": [
+    {
+      "path": "FT-45_integrated_broader_zero_sequence_creation_lab_pc.json",
+      "archived_sha256": "10feed40a53b1fddd704a5eb787146ecf48298f872c74a1269ce50770fa65f7e"
+    },
+    {
+      "path": "FT-45_preview_pasted_response.txt",
+      "archived_sha256": "85f0fa21ab3e2ff0585e66eec7f2cbc61ebda79a929eb817395c5e4c914adaa8"
+    },
+    {
+      "path": "FT-45_creation_pasted_response.txt",
+      "archived_sha256": "94024063c189eaf2b93c31d2690cbefe5cb34f2dec4de9a70fe359367ea20c68"
+    },
+    {
+      "path": "FT-45_readback_pasted_response.txt",
+      "archived_sha256": "3f099da0196223009d7f45ae4c24d6138037d3a410b231b1f19d1fdfa4207200"
+    },
+    {
+      "path": "FT-45_integrated_broader_zero_sequence_creation_lab_pc.txt",
+      "archived_sha256": "67b715093db012135eaebf24cd7efcfca5c8b02baf959b00b790e622ba04e941"
+    }
+  ]
+}

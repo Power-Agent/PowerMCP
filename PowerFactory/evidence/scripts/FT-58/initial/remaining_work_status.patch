@@ -1,0 +1,26 @@
+diff --git a/PowerFactory/references/remaining_transformer_validation.md b/PowerFactory/references/remaining_transformer_validation.md
+new file mode 100644
+--- /dev/null
++++ b/PowerFactory/references/remaining_transformer_validation.md
+@@ -0,0 +1,21 @@
++# Remaining transformer validation gates
++
++This status document does not enable any transformer configuration or change defaults.
++
++The isolated FT-57 lossy fault-response diagnostic is awaiting Lab evidence review.
++Endpoint fault candidates preserve its acceptance limits and require its complete
++passing result, exact configured runtime hashes and restoration/cleanup checks.
++
++Temporary Yzn and author saturation-table readback diagnostics are mapping only.
++The author scalar characteristic recipe must not be relabelled an RMS integral.
++Native table semantics, zigzag magnetic equations, complex winding conventions
++and physical core state require independent references before response claims.
++
++Unvalidated Yzn, broader ratios/ratings/sampling, physical core/limb behavior,
++loaded or nonlinear combined faults, remanence/hysteresis/inrush, phasor coverage,
++general Block sizing and full Table 12 response remain unsupported. Existing
++bounded opt-ins remain unchanged; no diagnostic result automatically widens them.
++
++Archive real results only after warning/capture-gap disclosure and privacy/hash
++reconciliation. Preserve failed attempts. Do not rewrite history or fit parameters
++to obtain acceptance. No equipment activation or fault rerun is authorized here.

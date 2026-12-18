@@ -1,0 +1,449 @@
+info - Python Script 'Local Read-Only Check' started
+YZN_LOSSY_MAPPING_PROGRESS: 1/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 2/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 3/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 4/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 5/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 6/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 7/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 8/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 9/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 10/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 11/12, no calculations yet
+YZN_LOSSY_MAPPING_PROGRESS: 12/12, no calculations yet
+info - Study Case    Case 1 deactivated.
+info - Study Case    YL_e64e82bd activated.
+info - Grid split into 1 isolated areas
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Short-circuit calculation started...
+info - Short-circuit calculated at Terminal Settings\Temp\Recycle Bin\HV.ElmTerm
+info - Short-circuit calculation successfully executed.
+-----------------------------------------------------------------------------------------------------------------------------------
+|                 |                                                                |   DIgSILENT   | Project:                     |
+|                 |                                                                | PowerFactory  |-------------------------------
+|                 |                                                                |    2026 SP4   | Date:  07/12/2026            |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Fault Locations with Feeders                                                                                                    |
+| Short-Circuit Calculation / Method : complete                            3-Phase Short-Circuit    / Max. Short-Circuit Currents |
+-----------------------------------------------------------------------------------------------------------------------------------
+| Short-Circuit Duration                 | Fault Impedance                         |                                              |
+|    Break Time                   0,10 s |     Resistance, Rf             0,00 Ohm |                                              |
+|    Fault Clearing Time (Ith)    1,00 s |     Reactance, Xf              0,00 Ohm |                                              |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Grid: YL_e64e82bd          System Stage: YL_e64e82bd     |                                       | Annex:            / 1        |
+-----------------------------------------------------------------------------------------------------------------------------------
+|                      rtd.V.     Voltage      c-       Sk"             Ik"              Ik'         ip        Ib      ib     Ith |
+|                      [kV]    [kV]   [deg] Factor     [MVA]       [kA]    [deg]    [kA]   [deg]    [kA]      [kA]    [kA]    [kA]|
+-----------------------------------------------------------------------------------------------------------------------------------
+|                                                                                                                                 |
+|HV                   20,00    0,00    0,00            1,60 MVA   0,05 kA  -84,3    0,05  -84,3    0,11 kA    0,05    0,07   0,05 |
+|    HV reference su                                   1,60 MVA   0,05 kA  -84,3    0,05  -84,3    0,11 kA                        |
+-----------------------------------------------------------------------------------------------------------------------------------
+info - Grid split into 1 isolated areas
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Short-circuit calculation started...
+info - Short-circuit calculated at Terminal Settings\Temp\Recycle Bin\HV.ElmTerm
+info - Short-circuit calculation successfully executed.
+-----------------------------------------------------------------------------------------------------------------------------------
+|                 |                                                                |   DIgSILENT   | Project:                     |
+|                 |                                                                | PowerFactory  |-------------------------------
+|                 |                                                                |    2026 SP4   | Date:  07/12/2026            |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Fault Locations with Feeders                                                                                                    |
+| Short-Circuit Calculation / Method : complete                            Single Phase to Ground   / Max. Short-Circuit Currents |
+-----------------------------------------------------------------------------------------------------------------------------------
+| Short-Circuit Duration                 | Fault Impedance                         |                                              |
+|    Break Time                   0,10 s |     Resistance, Rf             0,00 Ohm |                                              |
+|    Fault Clearing Time (Ith)    1,00 s |     Reactance, Xf              0,00 Ohm |                                              |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Grid: YL_e64e82bd          System Stage: YL_e64e82bd     |                                       | Annex:            / 1        |
+-----------------------------------------------------------------------------------------------------------------------------------
+|                  rtd.V.       Voltage      c-            Sk"              Ik"           Ik'       ip        Ib       ib     EFF |
+|                   [kV]     [kV]   [deg] Factor          [MVA]       [kA]     [deg]     [kA]      [kA]       [kA]     [kA]   [-] |
+-----------------------------------------------------------------------------------------------------------------------------------
+|HV           A    20,00     0,00    0,00               0,53 MVA     0,05 kA  -84,3      0,05      0,11 kA    0,05     0,07   0,00|
+|             B             11,55 -120,00               0,00 MVA     0,00 kA    0,0      0,00      0,00 kA    0,00     0,00   1,00|
+|             C             11,55  120,00               0,00 MVA     0,00 kA    0,0      0,00      0,00 kA    0,00     0,00   1,00|
+|                                                                                                                                 |
+|  HV referen                                   A       0,53 MVA     0,05 kA  -84,3      0,05      0,11 kA                        |
+|                                               B       0,00 MVA     0,00 kA    0,0      0,00      0,00 kA                        |
+|                                               C       0,00 MVA     0,00 kA    0,0      0,00      0,00 kA                        |
+|                                                                                                                                 |
+-----------------------------------------------------------------------------------------------------------------------------------
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - Grid split into 1 isolated areas
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Short-circuit calculation started...
+info - Short-circuit calculated at Terminal Settings\Temp\Recycle Bin\HV.ElmTerm
+info - Short-circuit calculation successfully executed.
+-----------------------------------------------------------------------------------------------------------------------------------
+|                 |                                                                |   DIgSILENT   | Project:                     |
+|                 |                                                                | PowerFactory  |-------------------------------
+|                 |                                                                |    2026 SP4   | Date:  07/12/2026            |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Fault Locations with Feeders                                                                                                    |
+| Short-Circuit Calculation / Method : complete                            3-Phase Short-Circuit    / Max. Short-Circuit Currents |
+-----------------------------------------------------------------------------------------------------------------------------------
+| Short-Circuit Duration                 | Fault Impedance                         |                                              |
+|    Break Time                   0,10 s |     Resistance, Rf             0,00 Ohm |                                              |
+|    Fault Clearing Time (Ith)    1,00 s |     Reactance, Xf              0,00 Ohm |                                              |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Grid: YL_e64e82bd          System Stage: YL_e64e82bd     |                                       | Annex:            / 1        |
+-----------------------------------------------------------------------------------------------------------------------------------
+|                      rtd.V.     Voltage      c-       Sk"             Ik"              Ik'         ip        Ib      ib     Ith |
+|                      [kV]    [kV]   [deg] Factor     [MVA]       [kA]    [deg]    [kA]   [deg]    [kA]      [kA]    [kA]    [kA]|
+-----------------------------------------------------------------------------------------------------------------------------------
+|                                                                                                                                 |
+|HV                   20,00    0,00    0,00            1,60 MVA   0,05 kA  -84,3    0,05  -84,3    0,11 kA    0,05    0,07   0,05 |
+|    HV reference su                                   1,60 MVA   0,05 kA  -84,3    0,05  -84,3    0,11 kA                        |
+-----------------------------------------------------------------------------------------------------------------------------------
+info - Grid split into 1 isolated areas
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Short-circuit calculation started...
+info - Short-circuit calculated at Terminal Settings\Temp\Recycle Bin\HV.ElmTerm
+info - Short-circuit calculation successfully executed.
+-----------------------------------------------------------------------------------------------------------------------------------
+|                 |                                                                |   DIgSILENT   | Project:                     |
+|                 |                                                                | PowerFactory  |-------------------------------
+|                 |                                                                |    2026 SP4   | Date:  07/12/2026            |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Fault Locations with Feeders                                                                                                    |
+| Short-Circuit Calculation / Method : complete                            Single Phase to Ground   / Max. Short-Circuit Currents |
+-----------------------------------------------------------------------------------------------------------------------------------
+| Short-Circuit Duration                 | Fault Impedance                         |                                              |
+|    Break Time                   0,10 s |     Resistance, Rf             0,00 Ohm |                                              |
+|    Fault Clearing Time (Ith)    1,00 s |     Reactance, Xf              0,00 Ohm |                                              |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Grid: YL_e64e82bd          System Stage: YL_e64e82bd     |                                       | Annex:            / 1        |
+-----------------------------------------------------------------------------------------------------------------------------------
+|                  rtd.V.       Voltage      c-            Sk"              Ik"           Ik'       ip        Ib       ib     EFF |
+|                   [kV]     [kV]   [deg] Factor          [MVA]       [kA]     [deg]     [kA]      [kA]       [kA]     [kA]   [-] |
+-----------------------------------------------------------------------------------------------------------------------------------
+|HV           A    20,00     0,00    0,00               0,27 MVA     0,02 kA  -84,3      0,02      0,06 kA    0,02     0,03   0,00|
+|             B             15,28 -139,11               0,00 MVA     0,00 kA    0,0      0,00      0,00 kA    0,00     0,00   1,32|
+|             C             15,28  139,11               0,00 MVA     0,00 kA    0,0      0,00      0,00 kA    0,00     0,00   1,32|
+|                                                                                                                                 |
+|  HV referen                                   A       0,27 MVA     0,02 kA  -84,3      0,02      0,06 kA                        |
+|                                               B       0,00 MVA     0,00 kA    0,0      0,00      0,00 kA                        |
+|                                               C       0,00 MVA     0,00 kA    0,0      0,00      0,00 kA                        |
+|                                                                                                                                 |
+-----------------------------------------------------------------------------------------------------------------------------------
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - Grid split into 1 isolated areas
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Short-circuit calculation started...
+info - Short-circuit calculated at Terminal Settings\Temp\Recycle Bin\HV.ElmTerm
+info - Short-circuit calculation successfully executed.
+-----------------------------------------------------------------------------------------------------------------------------------
+|                 |                                                                |   DIgSILENT   | Project:                     |
+|                 |                                                                | PowerFactory  |-------------------------------
+|                 |                                                                |    2026 SP4   | Date:  07/12/2026            |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Fault Locations with Feeders                                                                                                    |
+| Short-Circuit Calculation / Method : complete                            3-Phase Short-Circuit    / Max. Short-Circuit Currents |
+-----------------------------------------------------------------------------------------------------------------------------------
+| Short-Circuit Duration                 | Fault Impedance                         |                                              |
+|    Break Time                   0,10 s |     Resistance, Rf             0,00 Ohm |                                              |
+|    Fault Clearing Time (Ith)    1,00 s |     Reactance, Xf              0,00 Ohm |                                              |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Grid: YL_e64e82bd          System Stage: YL_e64e82bd     |                                       | Annex:            / 1        |
+-----------------------------------------------------------------------------------------------------------------------------------
+|                      rtd.V.     Voltage      c-       Sk"             Ik"              Ik'         ip        Ib      ib     Ith |
+|                      [kV]    [kV]   [deg] Factor     [MVA]       [kA]    [deg]    [kA]   [deg]    [kA]      [kA]    [kA]    [kA]|
+-----------------------------------------------------------------------------------------------------------------------------------
+|                                                                                                                                 |
+|HV                   20,00    0,00    0,00            1,55 MVA   0,04 kA  -84,3    0,04  -84,3    0,11 kA    0,04    0,07   0,05 |
+|    HV reference su                                   1,55 MVA   0,04 kA  -84,3    0,04  -84,3    0,11 kA                        |
+-----------------------------------------------------------------------------------------------------------------------------------
+info - Grid split into 1 isolated areas
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Short-circuit calculation started...
+info - Short-circuit calculated at Terminal Settings\Temp\Recycle Bin\HV.ElmTerm
+info - Short-circuit calculation successfully executed.
+-----------------------------------------------------------------------------------------------------------------------------------
+|                 |                                                                |   DIgSILENT   | Project:                     |
+|                 |                                                                | PowerFactory  |-------------------------------
+|                 |                                                                |    2026 SP4   | Date:  07/12/2026            |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Fault Locations with Feeders                                                                                                    |
+| Short-Circuit Calculation / Method : complete                            Single Phase to Ground   / Max. Short-Circuit Currents |
+-----------------------------------------------------------------------------------------------------------------------------------
+| Short-Circuit Duration                 | Fault Impedance                         |                                              |
+|    Break Time                   0,10 s |     Resistance, Rf             0,00 Ohm |                                              |
+|    Fault Clearing Time (Ith)    1,00 s |     Reactance, Xf              0,00 Ohm |                                              |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Grid: YL_e64e82bd          System Stage: YL_e64e82bd     |                                       | Annex:            / 1        |
+-----------------------------------------------------------------------------------------------------------------------------------
+|                  rtd.V.       Voltage      c-            Sk"              Ik"           Ik'       ip        Ib       ib     EFF |
+|                   [kV]     [kV]   [deg] Factor          [MVA]       [kA]     [deg]     [kA]      [kA]       [kA]     [kA]   [-] |
+-----------------------------------------------------------------------------------------------------------------------------------
+|HV           A    20,00     0,00    0,00               0,52 MVA     0,04 kA  -84,3      0,04      0,11 kA    0,04     0,07   0,00|
+|             B             11,20 -120,00               0,00 MVA     0,00 kA    0,0      0,00      0,00 kA    0,00     0,00   1,00|
+|             C             11,20  120,00               0,00 MVA     0,00 kA    0,0      0,00      0,00 kA    0,00     0,00   1,00|
+|                                                                                                                                 |
+|  HV referen                                   A       0,52 MVA     0,04 kA  -84,3      0,04      0,11 kA                        |
+|                                               B       0,00 MVA     0,00 kA    0,0      0,00      0,00 kA                        |
+|                                               C       0,00 MVA     0,00 kA    0,0      0,00      0,00 kA                        |
+|                                                                                                                                 |
+-----------------------------------------------------------------------------------------------------------------------------------
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - Grid split into 1 isolated areas
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Short-circuit calculation started...
+info - Short-circuit calculated at Terminal Settings\Temp\Recycle Bin\HV.ElmTerm
+info - Short-circuit calculation successfully executed.
+-----------------------------------------------------------------------------------------------------------------------------------
+|                 |                                                                |   DIgSILENT   | Project:                     |
+|                 |                                                                | PowerFactory  |-------------------------------
+|                 |                                                                |    2026 SP4   | Date:  07/12/2026            |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Fault Locations with Feeders                                                                                                    |
+| Short-Circuit Calculation / Method : complete                            3-Phase Short-Circuit    / Max. Short-Circuit Currents |
+-----------------------------------------------------------------------------------------------------------------------------------
+| Short-Circuit Duration                 | Fault Impedance                         |                                              |
+|    Break Time                   0,10 s |     Resistance, Rf             0,00 Ohm |                                              |
+|    Fault Clearing Time (Ith)    1,00 s |     Reactance, Xf              0,00 Ohm |                                              |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Grid: YL_e64e82bd          System Stage: YL_e64e82bd     |                                       | Annex:            / 1        |
+-----------------------------------------------------------------------------------------------------------------------------------
+|                      rtd.V.     Voltage      c-       Sk"             Ik"              Ik'         ip        Ib      ib     Ith |
+|                      [kV]    [kV]   [deg] Factor     [MVA]       [kA]    [deg]    [kA]   [deg]    [kA]      [kA]    [kA]    [kA]|
+-----------------------------------------------------------------------------------------------------------------------------------
+|                                                                                                                                 |
+|HV                   20,00    0,00    0,00            1,55 MVA   0,04 kA  -84,3    0,04  -84,3    0,11 kA    0,04    0,07   0,05 |
+|    HV reference su                                   1,55 MVA   0,04 kA  -84,3    0,04  -84,3    0,11 kA                        |
+-----------------------------------------------------------------------------------------------------------------------------------
+info - Grid split into 1 isolated areas
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Short-circuit calculation started...
+info - Short-circuit calculated at Terminal Settings\Temp\Recycle Bin\HV.ElmTerm
+info - Short-circuit calculation successfully executed.
+-----------------------------------------------------------------------------------------------------------------------------------
+|                 |                                                                |   DIgSILENT   | Project:                     |
+|                 |                                                                | PowerFactory  |-------------------------------
+|                 |                                                                |    2026 SP4   | Date:  07/12/2026            |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Fault Locations with Feeders                                                                                                    |
+| Short-Circuit Calculation / Method : complete                            Single Phase to Ground   / Max. Short-Circuit Currents |
+-----------------------------------------------------------------------------------------------------------------------------------
+| Short-Circuit Duration                 | Fault Impedance                         |                                              |
+|    Break Time                   0,10 s |     Resistance, Rf             0,00 Ohm |                                              |
+|    Fault Clearing Time (Ith)    1,00 s |     Reactance, Xf              0,00 Ohm |                                              |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Grid: YL_e64e82bd          System Stage: YL_e64e82bd     |                                       | Annex:            / 1        |
+-----------------------------------------------------------------------------------------------------------------------------------
+|                  rtd.V.       Voltage      c-            Sk"              Ik"           Ik'       ip        Ib       ib     EFF |
+|                   [kV]     [kV]   [deg] Factor          [MVA]       [kA]     [deg]     [kA]      [kA]       [kA]     [kA]   [-] |
+-----------------------------------------------------------------------------------------------------------------------------------
+|HV           A    20,00     0,00    0,00               0,26 MVA     0,02 kA  -84,3      0,02      0,06 kA    0,02     0,03   0,00|
+|             B             14,82 -139,11               0,00 MVA     0,00 kA    0,0      0,00      0,00 kA    0,00     0,00   1,32|
+|             C             14,82  139,11               0,00 MVA     0,00 kA    0,0      0,00      0,00 kA    0,00     0,00   1,32|
+|                                                                                                                                 |
+|  HV referen                                   A       0,26 MVA     0,02 kA  -84,3      0,02      0,06 kA                        |
+|                                               B       0,00 MVA     0,00 kA    0,0      0,00      0,00 kA                        |
+|                                               C       0,00 MVA     0,00 kA    0,0      0,00      0,00 kA                        |
+|                                                                                                                                 |
+-----------------------------------------------------------------------------------------------------------------------------------
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - Element '   HV reference supply' is local reference in separated area of '   HV'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Short-circuit calculation started...
+info - Short-circuit calculated at Terminal Settings\Temp\Recycle Bin\LV.ElmTerm
+info - Short-circuit calculation successfully executed.
+-----------------------------------------------------------------------------------------------------------------------------------
+|                 |                                                                |   DIgSILENT   | Project:                     |
+|                 |                                                                | PowerFactory  |-------------------------------
+|                 |                                                                |    2026 SP4   | Date:  07/12/2026            |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Fault Locations with Feeders                                                                                                    |
+| Short-Circuit Calculation / Method : complete                            3-Phase Short-Circuit    / Max. Short-Circuit Currents |
+-----------------------------------------------------------------------------------------------------------------------------------
+| Short-Circuit Duration                 | Fault Impedance                         |                                              |
+|    Break Time                   0,10 s |     Resistance, Rf             0,00 Ohm |                                              |
+|    Fault Clearing Time (Ith)    1,00 s |     Reactance, Xf              0,00 Ohm |                                              |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Grid: YL_e64e82bd          System Stage: YL_e64e82bd     |                                       | Annex:            / 1        |
+-----------------------------------------------------------------------------------------------------------------------------------
+|                      rtd.V.     Voltage      c-       Sk"             Ik"              Ik'         ip        Ib      ib     Ith |
+|                      [kV]    [kV]   [deg] Factor     [MVA]       [kA]    [deg]    [kA]   [deg]    [kA]      [kA]    [kA]    [kA]|
+-----------------------------------------------------------------------------------------------------------------------------------
+|                                                                                                                                 |
+|LV                    0,40    0,00    0,00            1,16 MVA   1,67 kA  131,2    1,67  131,2    3,68 kA    1,67    2,37   1,68 |
+|    Isolated linear  HV                               1,16 MVA   1,67 kA  -48,8    1,67  -48,8    3,68 kA                        |
+-----------------------------------------------------------------------------------------------------------------------------------
+info - Element '   HV reference supply' is local reference in separated area of '   HV'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Short-circuit calculation started...
+info - Short-circuit calculated at Terminal Settings\Temp\Recycle Bin\LV.ElmTerm
+info - Short-circuit calculation successfully executed.
+-----------------------------------------------------------------------------------------------------------------------------------
+|                 |                                                                |   DIgSILENT   | Project:                     |
+|                 |                                                                | PowerFactory  |-------------------------------
+|                 |                                                                |    2026 SP4   | Date:  07/12/2026            |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Fault Locations with Feeders                                                                                                    |
+| Short-Circuit Calculation / Method : complete                            Single Phase to Ground   / Max. Short-Circuit Currents |
+-----------------------------------------------------------------------------------------------------------------------------------
+| Short-Circuit Duration                 | Fault Impedance                         |                                              |
+|    Break Time                   0,10 s |     Resistance, Rf             0,00 Ohm |                                              |
+|    Fault Clearing Time (Ith)    1,00 s |     Reactance, Xf              0,00 Ohm |                                              |
+-----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------
+| Grid: YL_e64e82bd          System Stage: YL_e64e82bd     |                                       | Annex:            / 1        |
+-----------------------------------------------------------------------------------------------------------------------------------
+|                  rtd.V.       Voltage      c-            Sk"              Ik"           Ik'       ip        Ib       ib     EFF |
+|                   [kV]     [kV]   [deg] Factor          [MVA]       [kA]     [deg]     [kA]      [kA]       [kA]     [kA]   [-] |
+-----------------------------------------------------------------------------------------------------------------------------------
+|LV           A     0,40     0,00    0,00               0,57 MVA     2,46 kA  132,8      2,46      5,43 kA    2,46     3,49   0,00|
+|             B              0,19  118,14               0,00 MVA     0,00 kA    0,0      0,00      0,00 kA    0,00     0,00   0,83|
+|             C              0,21  -58,30               0,00 MVA     0,00 kA    0,0      0,00      0,00 kA    0,00     0,00   0,91|
+|                                                                                                                                 |
+|  Isolated l      HV                           A       0,57 MVA     2,46 kA  -47,2      2,46      5,43 kA                        |
+|                                               B       0,00 MVA     0,00 kA    0,0      0,00      0,00 kA                        |
+|                                               C       0,00 MVA     0,00 kA    0,0      0,00      0,00 kA                        |
+|                                                                                                                                 |
+-----------------------------------------------------------------------------------------------------------------------------------
+info - A calculation relevant object was changed.
+info - The calculation results have been deleted.
+info - Element '   HV reference supply' is local reference in separated area of '   HV'
+info - Calculating load flow...
+info - -------------------------------------------------------------------------------------
+info - Start Newton-Raphson Algorithm...
+info - Load flow iteration: 0
+info - Load flow iteration: 1
+info - Newton-Raphson converged with 1 iterations.
+info - Load flow calculation successful.
+info - -------------------------------------------------------------------------------------
+            Report of Control Condition for Relevant Controllers
+       -------------------------------------------------------------------------------------
+info - Control conditions for all controllers of interest are fulfilled.
+info - Study Case    YL_e64e82bd deactivated.
+warn - The operation scenario data is incomplete (see operation scenario report for details).
+info - Operation Scenario    N activated.
+info - Study Case    Case 1 activated.
+YZN_LOSSY_RESULT_FILE: C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_lossy_short_20261207\results\YZN_LOSSY_20261207T212029Z_fadc3912.json
+{"success": false, "mapping_passed": true, "diagnostic_completed": false, "validation_passed": false, "error": "Independent no-load T-circuit gate failed; no further faults allowed", "phase": "fault_Yzn5_lossy_0.16_50_low_lossy_baseline", "executed_command_counts": {"ComLdf": 11, "ComShc": 10}, "restored": true, "cleanup_ok": true, "remaining_objects": [], "full_recorded_state_unchanged": true, "strict_non_gui_recorded_state_unchanged": true}
+info - Python Script 'Local Read-Only Check' successfully executed

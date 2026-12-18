@@ -1,0 +1,421 @@
+"""ONLY ComPython entry point. Isolated mapping -> linear -> nonlinear EMT gates."""
+import copy
+import hashlib
+import json
+import math
+import sys
+import time
+import uuid
+from collections import Counter
+from datetime import datetime,timezone
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import table12_reference as ref
+import table12_native as native
+import table12_state as state_reader
+
+ROOT=HERE.parent
+PREREQUISITES={
+ 'SP4_run':(ROOT/'sp4_qualification_20261207/lab_results/SP4_QUALIFICATION_20261207T194943Z_592a305b.json','ee929c9aa4d71c250239a8b3132a3b7d1911bd12e2e4fbea6ab77f293f64874b'),
+ 'SP4_assessment':(ROOT/'sp4_assessment_20261207/results/SP4_SCOPED_ASSESSMENT_20261207T195837Z_e4f68e1b.json','c23fbc9db467516972bcd2ad9f9546d2c0d8bff70303dc3c890995b96817cf98')}
+GUI_PARENT=state_reader.CASE+r'\Graphics Board.SetDesktop'
+GUI_PATHS={GUI_PARENT+'\\'+s+'.SetTabgroup' for s in ('Docked Tab Group','Docked Tab Group (1)','Floating Tab Group (1)')}
+TYPE_FIELDS=('nt2ph','strn','frnom','utrn_h','utrn_l','tr2cn_h','tr2cn_l','nt2ag','uktr','pcutr','pfe','curmg','r1pu','x1pu','r0pu','x0pu',
+ 'itrldf','itrmt','iLimb','iIntDelta','iHyster','it0mt','itapch','psi0','ksat','xmlin','xmair','itrdr','itrdl','nntap0','gm1','satcur','satflux','iInterPol','smoothfac')
+
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def name(obj):return None if obj is None else obj.GetFullName()
+
+
+def reset(app):
+    code=app.ResetCalculation()
+    if code not in (0,None):raise RuntimeError('Reset of owned temporary calculation failed: '+str(code))
+
+
+def encode(value):
+    if hasattr(value,'GetFullName'):return name(value)
+    if isinstance(value,(list,tuple)):return [encode(v) for v in value]
+    if isinstance(value,dict):return {k:encode(v) for k,v in value.items()}
+    return value
+
+
+def equal(actual,expected):
+    if isinstance(expected,(int,float)):
+        return isinstance(actual,(int,float)) and math.isfinite(actual) and math.isclose(actual,expected,rel_tol=1e-5,abs_tol=1e-8)
+    if isinstance(expected,list):return isinstance(actual,(list,tuple)) and len(actual)==len(expected) and all(equal(a,b) for a,b in zip(actual,expected))
+    return encode(actual)==encode(expected)
+
+
+def projected(state):
+    if state['attribute_read_errors']:raise RuntimeError('Existing declared-input read failed')
+    result=copy.deepcopy(state);objects=result['objects']
+    if len({r['path'] for r in objects})!=len(objects) or result['object_count']!=len(objects) or result['class_counts']!=dict(Counter(r['class_name'] for r in objects)):
+        raise RuntimeError('Original inventory count/identity mismatch')
+    for r in objects:
+        if r['path'] in GUI_PATHS:
+            label=r['path'].rsplit('\\',1)[-1].removesuffix('.SetTabgroup')
+            if (r['class_name']!='SetTabgroup' or r['parent']!=GUI_PARENT or r['attributes']!={'loc_name':dict(available=True,value=label,unit=' ',description='Name')}):
+                raise RuntimeError('Unexpected fields/class/parent in specifically permitted GUI identity')
+    result['objects']=[r for r in objects if r['path'] not in GUI_PATHS]
+    result['object_count']=len(result['objects'])
+    result['class_counts']=dict(sorted(Counter(r['class_name'] for r in result['objects']).items()))
+    return result
+
+
+def preflight(app,report):
+    import powerfactory
+    report['prerequisites']={}
+    docs={}
+    for key,(path,digest) in PREREQUISITES.items():
+        if sha(path)!=digest:raise RuntimeError('Pinned local prerequisite hash mismatch: '+key)
+        docs[key]=json.loads(path.read_text(encoding='utf-8-sig'))
+        report['prerequisites'][key]=dict(path=str(path),sha256=digest)
+    prior,assessment=docs['SP4_run'],docs['SP4_assessment']
+    if prior['success'] is not False or assessment['scoped_assessment_passed'] is not True or assessment['native_verdict_overridden'] is not False:
+        raise RuntimeError('Original failed SP4 verdict and separate scoped qualification must remain intact')
+    report['prior_SP4_original_verdict']={k:prior[k] for k in ('success','validation_passed','existing_recorded_fields_and_inventory_unchanged')}
+    env=state_reader.environment(app,powerfactory);report['environment']=env
+    binary=env.get('powerfactory_binary',{})
+    if not (env.get('version_verified') and binary.get('verified') and binary.get('file_version_numbers')==[26,0,6,0]
+        and binary.get('product_version_numbers')==[26,0,6,26035] and any(s.get('FileDescription')=='PowerFactory 2026 SP4 (x64)' for s in binary.get('strings',[]))
+        and Path(env.get('host_process_image','')).name.casefold()=='powerfactory.exe'):
+        raise RuntimeError('Expected interactive baseline-verified PowerFactory 2026 SP4 build')
+    for filename in HERE.glob('table12_*.py'):
+        mod=sys.modules.get(filename.stem)
+        if mod is not None and Path(mod.__file__).resolve()!=filename.resolve():raise RuntimeError('Cached helper from another folder; restart interactive PowerFactory')
+    current=state_reader.snapshot(app);report['existing_before']=current
+    if projected(current)!=projected(prior['existing_after']['scoped_snapshot']):
+        raise RuntimeError('Recorded original equipment/input/context differs from qualified local state; no creation')
+    report['preflight_passed']=True
+    return current
+
+
+def error_guard(app,report):
+    import powerfactory
+    output=app.GetOutputWindow()
+    def read():
+        output.Flush();rows=output.GetContent(powerfactory.OutputWindow.MessageType.Error)
+        if not isinstance(rows,(list,tuple)) or not all(isinstance(r,str) for r in rows):raise RuntimeError('Unknown native error-history shape')
+        return list(rows)
+    old=read();report['native_errors_before']=old;report['native_errors_new']=[];report['native_error_checks']=0
+    def guard():
+        now=read();report['native_error_checks']+=1
+        if now[:len(old)]!=old:raise RuntimeError('Native error history cleared/reordered; do not accept')
+        report['native_errors_new']=now[len(old):]
+        if report['native_errors_new']:raise RuntimeError('New native errors; stop without fitting')
+    return guard
+
+
+def set_values(obj,values,audit,guard,commit=True):
+    for key,value in values.items():
+        entry=dict(object=name(obj),attribute=key,requested=encode(value));audit.append(entry)
+        code=obj.SetAttribute(key,value);entry['native_return']=code
+        if code not in (0,None):raise RuntimeError('Native write rejected: '+key)
+        guard()
+        if commit:
+            code=obj.WriteChangesToDb();entry['commit_return']=code
+            if code not in (0,None):raise RuntimeError('Native commit rejected: '+key)
+            guard()
+        if commit:
+            entry['retained']=encode(obj.GetAttribute(key))
+            if not equal(obj.GetAttribute(key),value):raise RuntimeError('Readback mismatch: '+key)
+        else:entry['readback_deferred_until_complete_inactive_pair']=True
+
+
+def metadata(obj,fields):
+    rows=[]
+    for key in fields:
+        entry=dict(attribute=key);rows.append(entry)
+        try:
+            if not obj.HasAttribute(key):entry['available']=False;continue
+            entry.update(available=True,value=encode(obj.GetAttribute(key)),unit=str(obj.GetAttributeUnit(key)),description=str(obj.GetAttributeDescription(key)))
+        except Exception as exc:entry['error']=str(exc)
+    return rows
+
+
+def table_write(typ,c,audit,guard):
+    ref.validate_table(c['satcur'],c['satflux'])
+    if typ.GetAttribute('itrmt')!=0:raise RuntimeError('Populate complete paired table only in owned linear mode')
+    set_values(typ,dict(satcur=c['satcur'],satflux=c['satflux'],iInterPol=1,smoothfac=10.),audit,guard,commit=False)
+    code=typ.WriteChangesToDb();audit.append(dict(operation='commit_complete_inactive_pair',native_return=code))
+    if code not in (0,None):raise RuntimeError('Inactive paired-table commit failed')
+    guard()
+    for key,value in dict(satcur=c['satcur'],satflux=c['satflux'],iInterPol=1,smoothfac=10.).items():
+        retained=typ.GetAttribute(key)
+        audit.append(dict(operation='read_complete_inactive_pair',object=name(typ),attribute=key,retained=encode(retained)))
+        if not equal(retained,value):raise RuntimeError('Inactive paired-table retention failure: '+key)
+    set_values(typ,dict(itrmt=3),audit,guard)
+    for key,term in (('satcur','current (peak)'),('satflux','flux (peak)')):
+        if str(typ.GetAttributeUnit(key)).strip()!='p.u.' or term not in str(typ.GetAttributeDescription(key)).casefold():raise RuntimeError('Table peak-axis metadata not verified: '+key)
+        if not equal(typ.GetAttribute(key),c[key]):raise RuntimeError('Final table readback mismatch')
+    description=str(typ.GetAttributeDescription('iInterPol')).casefold()
+    if ':spline:piecewise linear' not in description:raise RuntimeError('Interpolation enum metadata changed; do not guess piecewise-linear mode')
+
+
+def active_grids(app):
+    folder=app.GetProjectFolder('netdat',0)
+    if folder is None:raise RuntimeError('Existing Network Data folder missing')
+    prefix=name(folder)+'\\'
+    return sorted(name(o) for o in app.GetCalcRelevantObjects('*.ElmNet') or [] if name(o).startswith(prefix))
+
+
+def step_field(inc):
+    rows=[]
+    for key in sorted(set(dir(inc))|{'dtemt','dtgrd'}):
+        if key.startswith('_'):continue
+        try:
+            description=str(inc.GetAttributeDescription(key));unit=str(inc.GetAttributeUnit(key)).strip()
+            if 'electromagnetic' in description.casefold() and 'step' in description.casefold() and unit=='s':rows.append(dict(attribute=key,description=description,unit=unit))
+        except Exception:continue
+    if len(rows)!=1:raise RuntimeError('Need one metadata-verified EMT time-step field; not an RMS step')
+    return rows[0]
+
+
+def read_trace(result,tr,channels,row):
+    native.command(result,'Load')
+    try:
+        columns=[result.FindColumn(tr,v) for v in channels]
+        row['native_result_columns']=columns;row['native_result_row_count']=result.GetNumberOfRows()
+        if any(c<0 for c in columns) or not 100<=row['native_result_row_count']<=100000:raise RuntimeError('Missing channels or invalid full trace length; never truncate')
+        row['trace']=[]
+        for i in range(row['native_result_row_count']):
+            values=[]
+            for col in [-1]+columns:
+                code,value=result.GetValue(i,col)
+                if code!=0 or not math.isfinite(value):
+                    row['trace_read_failure']=dict(row=i,column=col,native_return=code,value=str(value))
+                    raise RuntimeError('Unreadable/nonfinite sample; partial trace retained, not accepted')
+                values.append(value)
+            row['trace'].append(values)
+        row['trace_complete']=True
+    finally:native.command(result,'Release')
+
+
+def run(app,save):
+    report=dict(success=False,validation_passed=False,diagnostic_completed=False,phase='preflight',preflight_passed=False,
+        mapping_passed=False,linear_controls_passed=False,rows=[],mapping_rows=[],execution_log=[],writes=[],owned_root_paths=[],
+        restored=False,cleanup_ok=False,remaining_objects=[],defaults_changed=False,creator_support_changed=False,
+        success_meaning='Bounded recorded non-GUI state preservation plus all frozen mapping/EMT references; not full paper/creator certification')
+    before=project=original_case=None;guard=None;case=grid=None
+    tag='MCP T12 '+uuid.uuid4().hex[:8];roots=report['owned_root_paths']
+    try:
+        before=preflight(app,report);project=app.GetActiveProject();original_case=app.GetActiveStudyCase()
+        guard=error_guard(app,report);guard()
+        plan=ref.make_plan(HERE);report['plan']=plan;report['limitations']=plan['limitations']
+        if plan!=json.loads((HERE/'plan.json').read_text(encoding='utf-8')):raise RuntimeError('Frozen plan mismatch')
+        source=[o for o in project.GetContents('*.TypTr2',1) or [] if name(o)==state_reader.SOURCE]
+        if len(source)!=1:raise RuntimeError('Exact existing type-library parent absent or ambiguous')
+        parent=source[0].GetParent()
+        def create(owner,cls,label,root=False):
+            path=name(owner)+'\\'+label+'.'+cls
+            if owner.GetContents(label+'.'+cls,0):raise RuntimeError('Owned name collision')
+            if root:roots.append(path)
+            obj=owner.CreateObject(cls,label)
+            if obj is None or name(obj)!=path:raise RuntimeError('Unknown created identity; never write/delete a foreign object')
+            guard();return obj
+        def write(obj,values):
+            if not any(name(obj)==p or name(obj).startswith(p+'\\') for p in roots):raise RuntimeError('Refuse write outside owned roots')
+            set_values(obj,values,report['writes'],guard)
+        types={}
+        report['phase']='mapping'
+        for index,c in enumerate(plan['controls']):
+            typ=create(parent,'TypTr2',tag+' '+c['id'],True);types[c['id']]=typ
+            row=dict(control=c,path=name(typ),mapping_passed=False);report['mapping_rows'].append(row)
+            write(typ,dict(nt2ph=3,strn=c['sn'],frnom=c['frequency_hz'],utrn_h=c['hv'],utrn_l=c['lv'],tr2cn_h='YN',tr2cn_l='D',nt2ag=11,
+                itrmt=0,itrldf=0,iHyster=0,iIntDelta=0,iLimb=3,it0mt=0,itapch=0,
+                r1pu=c['r1'],x1pu=c['x1'],r0pu=c['r0'],x0pu=c['x0'],pfe=c['pfe'],curmg=c['curmg'],
+                itrdr=.5,itrdl=.5,psi0=c['psi0'],ksat=15,xmair=c['xmair']))
+            units={k:str(typ.GetAttributeUnit(k)).strip() for k in ('strn','frnom','utrn_h','utrn_l','pfe','curmg','xmlin','r1pu','x1pu','xmair')}
+            if units!=dict(strn='MVA',frnom='Hz',utrn_h='kV',utrn_l='kV',pfe='kW',curmg='%',xmlin='p.u.',r1pu='p.u.',x1pu='p.u.',xmair='p.u.'):
+                raise RuntimeError('Unverified type parameter units')
+            if not equal(typ.GetAttribute('xmlin'),c['xmlin_reference']) or not equal(typ.GetAttribute('gm1'),c['pfe']/(1000*c['sn'])):raise RuntimeError('Independent xmlin/gm mapping mismatch')
+            table_write(typ,c,report['writes'],guard)
+            row.update(metadata=metadata(typ,TYPE_FIELDS),input_units=units,mapping_passed=True)
+            save(report);app.PrintPlain('TABLE12_MAPPING_PROGRESS: '+str(index+1)+'/6, no calculations yet')
+        report['mapping_passed']=True;guard();save(report)
+        study=app.GetProjectFolder('study',0);netdat=app.GetProjectFolder('netdat',0)
+        if study is None or netdat is None:raise RuntimeError('Existing project folders missing; not created')
+        case=create(study,'IntCase',tag,True);native.command(case,'Activate')
+        for old in [o for o in app.GetCalcRelevantObjects('*.ElmNet') or [] if name(o) in active_grids(app)]:native.command(old,'Deactivate')
+        grid=create(netdat,'ElmNet',tag,True);native.command(grid,'Activate')
+        def isolated():
+            if (name(app.GetActiveProject())!=state_reader.PROJECT or name(app.GetActiveStudyCase())!=name(case)
+                or app.GetActiveScenario() is not None or active_grids(app)!=[name(grid)]):raise RuntimeError('Isolation lost; original equipment must never be calculated')
+            guard()
+        isolated()
+        buses={side:create(grid,'ElmTerm',side) for side in ('HV','LV')}
+        for side,kv in (('HV',110.),('LV',20.)):write(buses[side],dict(uknom=kv,outserv=0))
+        def cubic(bus,label):
+            cub=create(bus,'StaCubic',label);sw=create(cub,'StaSwitch','Switch');write(sw,dict(aUsage='cbk',on_off=1));return cub
+        supply=create(grid,'ElmXnet','Stiff HV supply')
+        if str(supply.GetAttributeUnit('snss')).strip()!='MVA':raise RuntimeError('Source Sk units unknown')
+        write(supply,dict(bus1=cubic(buses['HV'],'Supply'),bustp='SL',outserv=0,usetp=.8,snss=100000.,snssmin=100000.,rntxn=.1,rntxnmin=.1,x0tx1=1.,r0tx0=.1,z2tz1=1.))
+        tr=create(grid,'ElmTr2','Isolated no-load YNd11')
+        write(tr,dict(outserv=1,bushv=cubic(buses['HV'],'Transformer'),buslv=cubic(buses['LV'],'Transformer'),neutConfig=0,cgnd_h=0,re0tr_h=0.,xe0tr_h=0.))
+        ldf=create(case,'ComLdf','Owned EMT load flow');write(ldf,dict(iopt_net=0,iopt_at=0,iopt_pq=0))
+        report['temporary_solver_accuracy']=[]
+        for level,key in (('HV','errlf'),('MV','allowedBusErrMv'),('LV','allowedBusErrLv')):
+            description=str(ldf.GetAttributeDescription(key));unit=str(ldf.GetAttributeUnit(key)).strip();original=ldf.GetAttribute(key)
+            if unit!='kVA' or 'bus' not in description.casefold() or 'equation' not in description.casefold() or ('('+level.casefold()+')') not in description.casefold() or not isinstance(original,(int,float)) or not math.isfinite(original) or original<=0:
+                raise RuntimeError('Unverified temporary '+level+' solver bus-equation control')
+            report['temporary_solver_accuracy'].append(dict(level=level,attribute=key,unit=unit,description=description,original=original,target=min(original,.001)))
+        for e in report['temporary_solver_accuracy']:write(ldf,{e['attribute']:e['target']})
+        events=create(case,'IntEvt','Empty events');result=create(case,'ElmRes','Full EMT flux current')
+        inc=create(case,'ComInc','Owned EMT initialization');sim=create(case,'ComSim','Owned EMT simulation')
+        write(inc,dict(iopt_sim='ins',iopt_net='rst',iopt_show=0,iopt_adapt=0,tstart=0.,p_event=events,p_resvar=result))
+        write(sim,dict(tstop=ref.STOP))
+        step=step_field(inc);report['emt_step_metadata']=step
+        if inc.HasAttribute('p_ldf'):
+            write(inc,dict(p_ldf=ldf));report['loadflow_binding']='Explicit owned p_ldf reference'
+        else:
+            owned=case.GetContents('*.ComLdf',1) or []
+            if len(owned)!=1 or name(owned[0])!=name(ldf):raise RuntimeError('No unique owned load-flow command; no auto-create lookup allowed')
+            report['loadflow_binding']='Only ComLdf in new owned active case; no GetFromStudyCase used'
+        def execute(cmd):
+            isolated()
+            if cmd.GetParent()!=case:raise RuntimeError('Foreign calculation command')
+            if inc.GetAttribute('iopt_sim')!='ins' or inc.GetAttribute('iopt_net')!='rst' or inc.GetAttribute('iopt_adapt')!=0 or not equal(sim.GetAttribute('tstop'),ref.STOP):raise RuntimeError('Frozen EMT command setting changed')
+            if not any(equal(inc.GetAttribute(step['attribute']),dt) for dt in ref.STEPS):raise RuntimeError('Unverified EMT step')
+            for e in report['temporary_solver_accuracy']:
+                value=float(ldf.GetAttribute(e['attribute']))
+                if (str(ldf.GetAttributeUnit(e['attribute'])).strip()!=e['unit'] or str(ldf.GetAttributeDescription(e['attribute']))!=e['description'] or not 0<value<=.001*(1+1e-6) or not math.isclose(value,e['target'],rel_tol=1e-6)):
+                    raise RuntimeError('Temporary solver accuracy changed; no calculation allowed')
+            entry=dict(number=len(report['execution_log'])+1,class_name=cmd.GetClassName(),command=name(cmd),phase=report['phase'],
+                inputs=metadata(cmd,('iopt_net','iopt_at','iopt_pq','errlf','allowedBusErrMv','allowedBusErrLv','erreq') if cmd==ldf else ('iopt_sim','iopt_net','iopt_adapt','tstart',step['attribute'],'p_event','p_resvar') if cmd==inc else ('tstop',)),
+                started_at_utc=datetime.now(timezone.utc).isoformat())
+            report['execution_log'].append(entry);start=time.monotonic()
+            try:
+                code=cmd.Execute();entry['native_return']=code
+                if code not in (0,None):raise RuntimeError('Native calculation failed: '+cmd.GetClassName()+' '+str(code))
+                isolated()
+            except Exception as exc:entry['error']=str(exc);raise
+            finally:entry['elapsed_seconds']=time.monotonic()-start
+        def configure(c,mode,voltage,dt):
+            isolated();reset(app);guard()
+            typ=types[c['id']];write(tr,dict(outserv=1));write(grid,dict(frnom=c['frequency_hz']))
+            write(typ,dict(itrmt=mode));write(tr,dict(typ_id=typ,nntap=typ.GetAttribute('nntap0'),outserv=0))
+            write(supply,dict(usetp=voltage));write(inc,{step['attribute']:dt})
+            expected=dict(strn=c['sn'],frnom=c['frequency_hz'],utrn_h=110.,utrn_l=20.,tr2cn_h='YN',tr2cn_l='D',nt2ag=11,iLimb=3,iHyster=0,iIntDelta=0,itrldf=0,itrmt=mode,
+                pfe=c['pfe'],curmg=c['curmg'],xmlin=c['xmlin_reference'],psi0=c['psi0'],ksat=15,xmair=c['xmair'],itrdr=.5,itrdl=.5)
+            if any(not equal(typ.GetAttribute(k),v) for k,v in expected.items()):raise RuntimeError('Frozen run type inputs changed/clamped')
+            if mode==3 and any(not equal(typ.GetAttribute(k),c[k]) for k in ('satcur','satflux','iInterPol','smoothfac')):raise RuntimeError('Table changed after mapping')
+            return typ
+        first=next(c for c in plan['controls'] if c['frequency_hz']==50. and c['parameter_position']=='mid')
+        configure(first,0,.8,ref.STEPS[0]);report['phase']='initialize_and_discover'
+        execute(ldf);execute(inc)
+        report['channel_discovery']=[];channels=native.find_channels(tr,report['channel_discovery'])
+        report['result_registration']=[]
+        for channel in channels:
+            code=result.AddVariable(tr,channel);report['result_registration'].append(dict(channel=channel,native_return=code))
+            if code not in (0,None):raise RuntimeError('EMT result channel registration failed')
+            guard()
+        report['trace_columns']=['time_s']+channels
+        def response(c,mode,voltage,dt):
+            report['phase']='EMT_'+c['id']+'_mode'+str(mode)+'_'+str(dt)
+            typ=configure(c,mode,voltage,dt)
+            row=dict(control=c,mode=mode,voltage_pu=voltage,dt_s=dt,trace_complete=False,passed=False,
+                retained_type=metadata(typ,TYPE_FIELDS),
+                retained_element=metadata(tr,('typ_id','bushv','buslv','outserv','neutConfig','cgnd_h','cgnd_l','re0tr_h','xe0tr_h','re0tr_l','xe0tr_l','nntap')),
+                retained_supply=metadata(supply,('bus1','bustp','outserv','usetp','phiini','snss','snssmin','rntxn','rntxnmin','x0tx1','r0tx0','z2tz1')))
+            report['rows'].append(row);save(report)
+            native.command(result,'Clear');execute(ldf);execute(inc);execute(sim)
+            read_trace(result,tr,channels,row);guard()
+            row['analysis']=ref.analyze(row['trace'],c,mode,dt)
+            row['passed']=row['analysis']['reference_passed'] and (mode==0 or row['analysis']['saturation_exercised'])
+            save(report)
+            app.PrintPlain('TABLE12_EMT_PROGRESS: '+str(len(report['rows']))+'/32 runs; mode '+str(mode))
+            if not row['passed']:raise RuntimeError('Independent EMT characteristic/loss/coverage mismatch; do not fit, rescale or loosen tolerances')
+        report['phase']='linear_controls'
+        for hz in plan['frequency_hz']:
+            c=next(c for c in plan['controls'] if c['frequency_hz']==hz and c['parameter_position']=='mid')
+            for voltage in plan['linear_voltages_pu']:
+                for dt in ref.STEPS:response(c,0,voltage,dt)
+        report['linear_controls_passed']=True;save(report)
+        for c in plan['controls']:
+            for mode in (2,3):
+                for dt in ref.STEPS:response(c,mode,plan['nonlinear_voltage_pu'],dt)
+        report['step_refinement_checks']=ref.refinement(report['rows'])
+        if not all(c['passed'] for c in report['step_refinement_checks']):raise RuntimeError('Step refinement failed at unchanged current tolerance')
+        counts=Counter(e['class_name'] for e in report['execution_log'])
+        actual=dict(mapping_types=len(report['mapping_rows']),linear_emt_runs=sum(r['mode']==0 for r in report['rows']),polynomial_emt_runs=sum(r['mode']==2 for r in report['rows']),table_emt_runs=sum(r['mode']==3 for r in report['rows']),total_emt_runs=len(report['rows']),
+            explicit_ComLdf=counts['ComLdf'],explicit_ComInc=counts['ComInc'],explicit_ComSim=counts['ComSim'],explicit_calculation_commands=len(report['execution_log']))
+        report['actual_counts']=actual
+        if actual!=plan['planned_counts']:raise RuntimeError('Frozen mapping/EMT plan incomplete')
+        report.update(diagnostic_completed=True,validation_passed=True,phase='completed')
+    except Exception as exc:report['error']=str(exc)
+    finally:
+        errors=[]
+        if before is not None:
+            try:
+                if name(app.GetActiveStudyCase())!=state_reader.CASE:
+                    if case is not None and name(app.GetActiveStudyCase())==name(case):reset(app)
+                    native.command(original_case,'Activate')
+                if (name(app.GetActiveProject())!=state_reader.PROJECT or name(app.GetActiveStudyCase())!=state_reader.CASE
+                    or name(app.GetActiveScenario())!=(None if before['scenario'] is None else before['scenario']['path']) or active_grids(app)!=before['active_physical_grids']):
+                    raise RuntimeError('Original context/grid set not restored; retain owned objects')
+                report['restored']=True
+            except Exception as exc:errors.append('Restoration: '+str(exc))
+            if report['restored']:
+                for path in sorted(roots,key=lambda p:0 if p.endswith('.ElmNet') else 1 if p.endswith('.IntCase') else 2):
+                    try:
+                        for obj in [o for o in project.GetContents('*',1) or [] if name(o)==path]:
+                            if path.endswith('.TypTr2') and any(name(t.GetAttribute('typ_id'))==path for t in project.GetContents('*.ElmTr2',1) or []):raise RuntimeError('Retain type referenced by surviving transformer')
+                            native.command(obj,'Delete')
+                    except Exception as exc:errors.append(path+': '+str(exc))
+            try:
+                inventory={name(o) for o in project.GetContents('*',1) or []}
+                report['remaining_objects']=[p for p in roots if p in inventory]
+                after=state_reader.snapshot(app);report['existing_after']=after
+                report['full_recorded_state_unchanged']=before==after
+                report['strict_non_gui_recorded_state_unchanged']=projected(before)==projected(after)
+                a={r['path']:r for r in before['objects']};b={r['path']:r for r in after['objects']}
+                report['all_inventory_changes']=dict(added=sorted(b.keys()-a.keys()),removed=sorted(a.keys()-b.keys()),changed=sorted(k for k in a.keys()&b.keys() if a[k]!=b[k]))
+            except Exception as exc:errors.append('Preservation: '+str(exc))
+            report['cleanup_ok']=report['restored'] and not errors and report['remaining_objects']==[]
+        if guard is not None:
+            try:guard()
+            except Exception as exc:report['native_final_error_check']=str(exc);report['validation_passed']=False
+        report['cleanup_errors']=errors
+        report['executed_command_counts']=dict(Counter(e['class_name'] for e in report['execution_log']))
+        report['completed_emt_runs']=sum(row['passed'] for row in report['rows'])
+        report['success']=bool(report['validation_passed'] and report['cleanup_ok'] and report.get('strict_non_gui_recorded_state_unchanged') and not report.get('error'))
+        report['validation_passed']=report['success']
+        save(report)
+    return report
+
+
+def checkpoint(path,data):
+    raw=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n'
+    temporary=path.with_name(path.name+'.'+uuid.uuid4().hex[:8]+'.tmp')
+    with temporary.open('x',encoding='utf-8') as stream:stream.write(raw);stream.flush()
+    temporary.replace(path)
+
+
+def main():
+    import powerfactory
+    manifest=json.loads((HERE/'manifest.json').read_text())
+    for filename,digest in manifest.items():
+        if sha(HERE/filename)!=digest:raise RuntimeError('Bundle hash mismatch: '+filename)
+    app=powerfactory.GetApplication()
+    if app is None:raise RuntimeError('Use the existing interactive PowerFactory session')
+    folder=HERE/'results';folder.mkdir(exist_ok=True)
+    output=folder/('TABLE12_STAGED_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]+'.json')
+    with output.open('x',encoding='utf-8') as stream:stream.write('{"success":false,"status":"Started, incomplete"}\n')
+    started=datetime.now(timezone.utc).isoformat()
+    def save(report):checkpoint(output,dict(report,script_sha256_before=manifest,started_at_utc=started,updated_at_utc=datetime.now(timezone.utc).isoformat(),private_raw_capture=True,repository_archiving_deferred=True))
+    report=run(app,save)
+    report['script_sha256_after']={}
+    for filename in manifest:
+        try:report['script_sha256_after'][filename]=sha(HERE/filename)
+        except Exception as exc:report['script_sha256_after'][filename]=dict(read_error=str(exc))
+    report['scripts_unchanged']=report['script_sha256_after']==manifest
+    if not report['scripts_unchanged']:report.update(success=False,validation_passed=False,error='Bundle input changed during run')
+    save(report)
+    app.PrintPlain('TABLE12_STAGED_RESULT_FILE: '+str(output))
+    app.PrintPlain(json.dumps({k:report.get(k) for k in ('success','mapping_passed','linear_controls_passed','validation_passed','error','phase','completed_emt_runs','restored','cleanup_ok','remaining_objects','full_recorded_state_unchanged','strict_non_gui_recorded_state_unchanged')}))
+
+
+if __name__=='__main__':main()

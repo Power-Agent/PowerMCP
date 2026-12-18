@@ -1,0 +1,155 @@
+TABLE 12 — ONE STAGED LOCAL RUN, NO REPOSITORY ARCHIVING
+
+Prepared for this PC only: \<user>.IntUser\test.IntPrj -> existing Case 1,
+interactive PowerFactory 2026 SP4, verified file version 26.0.6.0 and product
+numeric version 26.0.6.26035. No username replacement or Lab drive is needed.
+
+1. Run the offline tests in ordinary PowerShell / VS Code terminal:
+
+& {
+    $ErrorActionPreference = 'Stop'
+    $python = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\work\ci-fix-venv\Scripts\python.exe'
+    Set-Location -LiteralPath 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\table12_staged_20261207'
+    & $python -B -m unittest test_table12_staged -v
+    if ($LASTEXITCODE -ne 0) { throw 'Offline tests failed. Do not execute the PowerFactory stage.' }
+}
+
+Expected: 24 tests, OK. The full fake-native workflow, source-data parsing,
+independent signal reference, staging gates and cleanup paths are tested here.
+This command does NOT launch PowerFactory or run native calculations.
+
+2. In your existing interactive PowerFactory session:
+
+- Save unrelated work and stop powerFactoryUnified if it is running. Do not call
+  PSCAD, enable equipment, run other calculations or change the project's grids.
+- Keep/activate the EXISTING <user>/test -> Case 1. Keep scenario N and the same
+  active physical-grid set as your reviewed SP4 run. Do not recreate anything.
+- Reuse your EXISTING ComPython object Local Read-Only Check, without renaming it.
+  Set External Script to this EXACT file and keep Interface Version 2:
+
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\table12_staged_20261207\local_table12_staged.py
+
+ONLY local_table12_staged.py is the entry point. Never select test_*.py,
+table12_native.py, table12_state.py, or the author generator text. Do not edit
+any bundled file. No .ps1 extractor, execution-policy change or ZIP is needed.
+The helper module names are new; restarting PowerFactory is not required unless
+the script specifically reports a cached helper from another folder.
+
+The old failed SP4 JSON and the separate passing scoped assessment must remain at
+their existing locations; their hashes are checked read-only. No failure flag is
+rewritten. The new current-state gate compares every recorded non-GUI input and
+inventory identity against the qualified SP4 after-state. Only the same three
+previously reviewed tab-group identities are excepted, with strict class/parent/
+name metadata checks. Full before/after state and all GUI changes remain in JSON.
+Any other state mismatch stops before creation. Do not bypass that gate.
+
+3. Execute once. Do not interact with the project while it runs.
+
+Stage A: six owned temporary types, zero calculations. Validate the literal author
+source tables, independent xmlin/gm, monotone 15-point scalar curves, parameter
+units, inactive paired-array writes, final mode/arrays, peak-axis metadata and
+piecewise-linear interpolation metadata. Existing types are never edited.
+The two arrays are populated and committed while itrmt=0, and only then is
+itrmt=3 selected. Native error history is checked without clearing old errors.
+
+Stage B proceeds automatically ONLY after all six mapping checks pass. Create
+one owned temporary case/grid and an isolated no-load transformer. Run eight
+linear EMT controls first; a failed linear control prevents all nonlinear runs.
+
+Stage C proceeds automatically ONLY after the linear controls pass. Run twelve
+polynomial and twelve author peak-table EMT cases. There are 32 short EMT runs
+in total, each 0.1 s, with both 50 and 25 microsecond steps, at 50 and 60 Hz.
+The bundle logs 98 explicit calculation calls: 33 ComLdf, 33 ComInc, 32 ComSim.
+ComInc may internally call load flow too; those are not additional explicit
+script Execute calls. Progress prints six mapping messages followed by 1/32
+through 32/32 EMT messages. Do not assume a fixed wall-clock duration.
+
+All equipment is temporary: six new types and the owned MCP T12 <random> case/
+grid. The grid set is independently checked before/after every calculation.
+Owned load-flow HV/MV/LV bus-equation controls are metadata-verified and tightened
+to at most 0.001 kVA; stricter defaults are retained. Original commands/settings
+are never edited. EMT integration remains fixed-step with no automatic adaptation.
+
+Any native error, missing channel, unit/step mismatch, failed reference, missing
+saturation coverage or failed refinement stops the run, then attempts safe
+restoration and cleanup. A referenced type is retained if its transformer cannot
+be deleted. Do not rerun or manually remove retained objects before review.
+
+4. Save/return local results only — no archiving or Git commands now.
+
+The output window prints:
+TABLE12_STAGED_RESULT_FILE: ...\table12_staged_20261207\results\TABLE12_STAGED_<UTC>_<id>.json
+
+Return that FINAL JSON and the console output from script start through its final
+summary, including ALL warnings and any errors. Save the console as a UTF-8 text
+file. If a capture starts late, is filtered or is truncated, disclose that limit.
+Do not clear the console or rerun to obtain a nicer capture. Do not edit a live
+JSON file; it is atomically checkpointed and never intentionally truncated.
+Partial/failure JSON is evidence too; do not delete or overwrite it.
+
+The complete private JSON contains the frozen source plan, prerequisite hashes,
+all owned writes/readbacks, command inputs/native returns/timings, per-phase raw
+flux/current traces without decimation, independently calculated reference traces,
+errors/coverage/refinement, preserved native-error history, full original input/
+inventory snapshots, GUI changes, restoration/cleanup and all script hashes before/
+after. Compact JSON formatting reduces disk writes without removing samples.
+No scripts ZIP, evidence patch, repository commit or push is produced by this run.
+The input manifest seals the complete local bundle; scripts_unchanged must be true.
+
+Success requires mapping_passed=true, linear_controls_passed=true, all 32 EMT
+rows passed, all 48 per-phase step-refinement checks passed, scripts unchanged,
+no NEW native errors, restored=true, cleanup_ok=true, remaining_objects=[], and
+strict_non_gui_recorded_state_unchanged=true. full_recorded_state_unchanged may
+be false ONLY for the narrowly disclosed GUI identity changes; no other state
+change is accepted. success is explicitly a scoped bounded result.
+
+REFERENCE AND ACCEPTANCE — PREDECLARED, NOT FITTED
+
+- Rating: one pinned author midpoint 25 MVA 110/20 kV, three-limb YNd11 profile,
+  at 50/60 Hz. Keep its positive winding resistance, pfe and curmg. Fixed native
+  half-leakage splits. The six cases pair psi0=(1.2,1.225,1.25) with
+  xmair/uk_pu=(1,1.5,2). These are diagonal controls, NOT all nine combinations,
+  all ratings, or a claim of author RNG-stream reproduction.
+- Linear controls: 0.8/1.6 pu source setpoints at both steps/frequencies.
+  Nonlinear controls: 1.6 pu; each sinusoid exercises both lower and saturated
+  characteristic ranges, with explicit below/above-knee sample requirements.
+- The author generator is never imported/executed. Its literal data are parsed
+  from a pinned Git blob (commit/blob/URL/hash are in plan.json). The source calls
+  its helper poly_to_rms_table, but actually evaluates an instantaneous scalar
+  law at scalar voltage labels. That recipe is preserved, not silently replaced
+  by an RMS integral. Native itrmt=3 is Current/Flux peak values; iInterPol=1 is
+  piecewise linear, verified from live metadata. smoothfac=10 is retained exactly;
+  no undocumented smoothing model is fitted to measurements.
+- Technical reference: supplied PowerFactory 2026 ElmTr2/TypTr2, 2026-02-13 Rev 2,
+  section 6.2.1.1 equations 134-146 and section 6.2.1.2, printed pp.43-46.
+  Its inspected SHA-256 is recorded in plan.json; the PDF is not redistributed.
+- The polynomial reference uses the documented nonlinear law. The table reference
+  uses an independently implemented odd piecewise-linear curve and final-segment
+  continuation. Peak-table axes use sqrt(2)-scaled nominal reference bases, so
+  the predeclared internal-current law is sqrt(2)*table(psi_projected/sqrt(2)).
+  This conversion is documented, never selected/fitted after seeing results.
+- Nonlinear branch flux is raw phase flux minus its three-phase mean, as a
+  bounded hypothesis tested here; loss current uses the RAW phase-flux derivative
+  times gm/(2*pi*f), with gm=pfe/(1000*Sn). Output current is their sum.
+- Total characteristic error: 1e-5 pu + 1% of reference peak. Loss-branch error:
+  1e-7 pu + 2% of loss peak, with nonzero loss conditioning and discrimination
+  against omitted loss. These are unchanged prior EMT thresholds. Both steps
+  must independently pass; their per-phase RMS difference must also satisfy the
+  same 1e-5 pu + 1% reference-RMS threshold. No rescaling, phase/time shift,
+  measured-current fitting, smoothing fit or tolerance widening is allowed.
+
+This validates a constitutive branch law conditioned on measured flux, not an
+independent prediction of every network transient from source voltage alone.
+A finite table is not asserted equivalent to the continuous polynomial between
+knots, a true RMS characteristic, spline or the complete paper model. A failed
+native mapping/base-conversion/interpolation hypothesis remains a failed result.
+
+Existing equipment inputs are unchanged within the recorded scope, not every
+hidden/unavailable native attribute or result cache. Native cached results can
+be invalidated by isolated case changes. Prior/new warnings are preserved, not
+silenced. Raw paths and results contain private local data; do not publish them.
+
+Defaults and creator support stay unchanged. Yzn, other ratings/vector groups,
+arbitrary parameter sampling, physical core/limb/tertiary behavior, RMS saturation,
+loaded faults, inrush, remanence and hysteresis remain unvalidated/unsupported.
+Review this run before broadening coverage. Repository archiving is deferred.

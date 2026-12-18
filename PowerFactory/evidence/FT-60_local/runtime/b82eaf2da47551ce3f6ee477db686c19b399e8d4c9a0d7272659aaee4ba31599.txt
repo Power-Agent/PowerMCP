@@ -1,0 +1,2227 @@
+{
+  "controls": [
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.35,
+      "pfe": 0.375,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.014687500000000001,
+      "x1": 0.037205877811845804,
+      "r0": 0.006609375000000001,
+      "x0": 0.0026044114468292065,
+      "id": "Yzn5_corner_0.16_50_000",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 0,
+        "x0_ratio": 0,
+        "iron_loss": 0,
+        "excitation": 0,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.35,
+      "pfe": 0.375,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.45,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.014687500000000001,
+      "x1": 0.037205877811845804,
+      "r0": 0.006609375000000001,
+      "x0": 0.004092646559303039,
+      "id": "Yzn5_corner_0.16_50_001",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 0,
+        "x0_ratio": 1,
+        "iron_loss": 0,
+        "excitation": 1,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.35,
+      "pfe": 0.46,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.54,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.014687500000000001,
+      "x1": 0.037205877811845804,
+      "r0": 0.00793125,
+      "x0": 0.0026044114468292065,
+      "id": "Yzn5_corner_0.16_50_010",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 1,
+        "x0_ratio": 0,
+        "iron_loss": 1,
+        "excitation": 0,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.35,
+      "pfe": 0.46,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.014687500000000001,
+      "x1": 0.037205877811845804,
+      "r0": 0.00793125,
+      "x0": 0.004092646559303039,
+      "id": "Yzn5_corner_0.16_50_011",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 1,
+        "x0_ratio": 1,
+        "iron_loss": 1,
+        "excitation": 1,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 3.1,
+      "pfe": 0.46,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.019375,
+      "x1": 0.034994419197923544,
+      "r0": 0.00871875,
+      "x0": 0.0024496093438546485,
+      "id": "Yzn5_corner_0.16_50_100",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 0,
+        "x0_ratio": 0,
+        "iron_loss": 1,
+        "excitation": 1,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 3.1,
+      "pfe": 0.46,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.45,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.019375,
+      "x1": 0.034994419197923544,
+      "r0": 0.00871875,
+      "x0": 0.00384938611177159,
+      "id": "Yzn5_corner_0.16_50_101",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 0,
+        "x0_ratio": 1,
+        "iron_loss": 1,
+        "excitation": 0,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 3.1,
+      "pfe": 0.375,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.54,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.019375,
+      "x1": 0.034994419197923544,
+      "r0": 0.010462500000000001,
+      "x0": 0.0024496093438546485,
+      "id": "Yzn5_corner_0.16_50_110",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 1,
+        "x0_ratio": 0,
+        "iron_loss": 0,
+        "excitation": 1,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 3.1,
+      "pfe": 0.375,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.019375,
+      "x1": 0.034994419197923544,
+      "r0": 0.010462500000000001,
+      "x0": 0.00384938611177159,
+      "id": "Yzn5_corner_0.16_50_111",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 1,
+        "x0_ratio": 1,
+        "iron_loss": 0,
+        "excitation": 0,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.35,
+      "pfe": 0.375,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.014687500000000001,
+      "x1": 0.037205877811845804,
+      "r0": 0.006609375000000001,
+      "x0": 0.0026044114468292065,
+      "id": "Yzn5_corner_0.16_60_000",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 0,
+        "x0_ratio": 0,
+        "iron_loss": 0,
+        "excitation": 0,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.35,
+      "pfe": 0.375,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.45,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.014687500000000001,
+      "x1": 0.037205877811845804,
+      "r0": 0.006609375000000001,
+      "x0": 0.004092646559303039,
+      "id": "Yzn5_corner_0.16_60_001",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 0,
+        "x0_ratio": 1,
+        "iron_loss": 0,
+        "excitation": 1,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.35,
+      "pfe": 0.46,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.54,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.014687500000000001,
+      "x1": 0.037205877811845804,
+      "r0": 0.00793125,
+      "x0": 0.0026044114468292065,
+      "id": "Yzn5_corner_0.16_60_010",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 1,
+        "x0_ratio": 0,
+        "iron_loss": 1,
+        "excitation": 0,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.35,
+      "pfe": 0.46,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.014687500000000001,
+      "x1": 0.037205877811845804,
+      "r0": 0.00793125,
+      "x0": 0.004092646559303039,
+      "id": "Yzn5_corner_0.16_60_011",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 1,
+        "x0_ratio": 1,
+        "iron_loss": 1,
+        "excitation": 1,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 3.1,
+      "pfe": 0.46,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.019375,
+      "x1": 0.034994419197923544,
+      "r0": 0.00871875,
+      "x0": 0.0024496093438546485,
+      "id": "Yzn5_corner_0.16_60_100",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 0,
+        "x0_ratio": 0,
+        "iron_loss": 1,
+        "excitation": 1,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 3.1,
+      "pfe": 0.46,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.45,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.019375,
+      "x1": 0.034994419197923544,
+      "r0": 0.00871875,
+      "x0": 0.00384938611177159,
+      "id": "Yzn5_corner_0.16_60_101",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 0,
+        "x0_ratio": 1,
+        "iron_loss": 1,
+        "excitation": 0,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 3.1,
+      "pfe": 0.375,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.54,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.019375,
+      "x1": 0.034994419197923544,
+      "r0": 0.010462500000000001,
+      "x0": 0.0024496093438546485,
+      "id": "Yzn5_corner_0.16_60_110",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 1,
+        "x0_ratio": 0,
+        "iron_loss": 0,
+        "excitation": 1,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.16,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 160,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.04
+        },
+        "P_k": {
+          "min": 2.35,
+          "max": 3.1
+        },
+        "P_l": {
+          "min": 0.375,
+          "max": 0.46
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 3.1,
+      "pfe": 0.375,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.019375,
+      "x1": 0.034994419197923544,
+      "r0": 0.010462500000000001,
+      "x0": 0.00384938611177159,
+      "id": "Yzn5_corner_0.16_60_111",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 1,
+        "x0_ratio": 1,
+        "iron_loss": 0,
+        "excitation": 0,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.75,
+      "pfe": 0.425,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.011,
+      "x1": 0.03845776904605882,
+      "r0": 0.0049499999999999995,
+      "x0": 0.0026920438332241176,
+      "id": "Yzn5_corner_0.25_50_000",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 0,
+        "x0_ratio": 0,
+        "iron_loss": 0,
+        "excitation": 0,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 6,
+      "pcu": 2.75,
+      "pfe": 0.425,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.45,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.011,
+      "x1": 0.05898304841223451,
+      "r0": 0.0049499999999999995,
+      "x0": 0.006488135325345795,
+      "id": "Yzn5_corner_0.25_50_001",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 0,
+        "x0_ratio": 1,
+        "iron_loss": 0,
+        "excitation": 1,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 6,
+      "pcu": 2.75,
+      "pfe": 0.65,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.54,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.011,
+      "x1": 0.05898304841223451,
+      "r0": 0.00594,
+      "x0": 0.004128813388856416,
+      "id": "Yzn5_corner_0.25_50_010",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 1,
+        "x0_ratio": 0,
+        "iron_loss": 1,
+        "excitation": 0,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.75,
+      "pfe": 0.65,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.011,
+      "x1": 0.03845776904605882,
+      "r0": 0.00594,
+      "x0": 0.0042303545950664705,
+      "id": "Yzn5_corner_0.25_50_011",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 1,
+        "x0_ratio": 1,
+        "iron_loss": 1,
+        "excitation": 1,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 4.2,
+      "pfe": 0.65,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.016800000000000002,
+      "x1": 0.03630096417452297,
+      "r0": 0.007560000000000002,
+      "x0": 0.0025410674922166083,
+      "id": "Yzn5_corner_0.25_50_100",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 0,
+        "x0_ratio": 0,
+        "iron_loss": 1,
+        "excitation": 1,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 6,
+      "pcu": 4.2,
+      "pfe": 0.65,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.45,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.016800000000000002,
+      "x1": 0.0576,
+      "r0": 0.007560000000000002,
+      "x0": 0.006336,
+      "id": "Yzn5_corner_0.25_50_101",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 0,
+        "x0_ratio": 1,
+        "iron_loss": 1,
+        "excitation": 0,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 6,
+      "pcu": 4.2,
+      "pfe": 0.425,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.54,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.016800000000000002,
+      "x1": 0.0576,
+      "r0": 0.009072000000000002,
+      "x0": 0.004032,
+      "id": "Yzn5_corner_0.25_50_110",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 1,
+        "x0_ratio": 0,
+        "iron_loss": 0,
+        "excitation": 1,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 50,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 4.2,
+      "pfe": 0.425,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.016800000000000002,
+      "x1": 0.03630096417452297,
+      "r0": 0.009072000000000002,
+      "x0": 0.003993106059197527,
+      "id": "Yzn5_corner_0.25_50_111",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 1,
+        "x0_ratio": 1,
+        "iron_loss": 0,
+        "excitation": 0,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.75,
+      "pfe": 0.425,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.011,
+      "x1": 0.03845776904605882,
+      "r0": 0.0049499999999999995,
+      "x0": 0.0026920438332241176,
+      "id": "Yzn5_corner_0.25_60_000",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 0,
+        "x0_ratio": 0,
+        "iron_loss": 0,
+        "excitation": 0,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 6,
+      "pcu": 2.75,
+      "pfe": 0.425,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.45,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.011,
+      "x1": 0.05898304841223451,
+      "r0": 0.0049499999999999995,
+      "x0": 0.006488135325345795,
+      "id": "Yzn5_corner_0.25_60_001",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 0,
+        "x0_ratio": 1,
+        "iron_loss": 0,
+        "excitation": 1,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 6,
+      "pcu": 2.75,
+      "pfe": 0.65,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.54,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.011,
+      "x1": 0.05898304841223451,
+      "r0": 0.00594,
+      "x0": 0.004128813388856416,
+      "id": "Yzn5_corner_0.25_60_010",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 1,
+        "x0_ratio": 0,
+        "iron_loss": 1,
+        "excitation": 0,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 2.75,
+      "pfe": 0.65,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.011,
+      "x1": 0.03845776904605882,
+      "r0": 0.00594,
+      "x0": 0.0042303545950664705,
+      "id": "Yzn5_corner_0.25_60_011",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 0,
+        "r0_ratio": 1,
+        "x0_ratio": 1,
+        "iron_loss": 1,
+        "excitation": 1,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 4.2,
+      "pfe": 0.65,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.45,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.016800000000000002,
+      "x1": 0.03630096417452297,
+      "r0": 0.007560000000000002,
+      "x0": 0.0025410674922166083,
+      "id": "Yzn5_corner_0.25_60_100",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 0,
+        "x0_ratio": 0,
+        "iron_loss": 1,
+        "excitation": 1,
+        "short_circuit_voltage": 0
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 6,
+      "pcu": 4.2,
+      "pfe": 0.65,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.45,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.016800000000000002,
+      "x1": 0.0576,
+      "r0": 0.007560000000000002,
+      "x0": 0.006336,
+      "id": "Yzn5_corner_0.25_60_101",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 0,
+        "x0_ratio": 1,
+        "iron_loss": 1,
+        "excitation": 0,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 6,
+      "pcu": 4.2,
+      "pfe": 0.425,
+      "curmg": 1.7000000000000002,
+      "r0_r1": 0.54,
+      "x0_x1": 0.07,
+      "mag_ratio": 6.5,
+      "r1": 0.016800000000000002,
+      "x1": 0.0576,
+      "r0": 0.009072000000000002,
+      "x0": 0.004032,
+      "id": "Yzn5_corner_0.25_60_110",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 1,
+        "x0_ratio": 0,
+        "iron_loss": 0,
+        "excitation": 1,
+        "short_circuit_voltage": 1
+      }
+    },
+    {
+      "family": "LV",
+      "rule_id": "LV:Yzn",
+      "sn": 0.25,
+      "hv": 20,
+      "lv": 0.4,
+      "high": "Y",
+      "low": "ZN",
+      "clock": 5,
+      "limbs": 3,
+      "frequency_hz": 60,
+      "rr": [
+        0.45,
+        0.54
+      ],
+      "xr": [
+        0.07,
+        0.11
+      ],
+      "mag": [
+        3,
+        10
+      ],
+      "delta_sampling_label": null,
+      "source_nameplate": {
+        "sn": 250,
+        "u_k": {
+          "min": 0.04,
+          "max": 0.06
+        },
+        "P_k": {
+          "min": 2.75,
+          "max": 4.2
+        },
+        "P_l": {
+          "min": 0.425,
+          "max": 0.65
+        },
+        "I_l": {
+          "min": 0.011,
+          "max": 0.017
+        }
+      },
+      "position": "declared_corner",
+      "uk": 4,
+      "pcu": 4.2,
+      "pfe": 0.425,
+      "curmg": 1.0999999999999999,
+      "r0_r1": 0.54,
+      "x0_x1": 0.11,
+      "mag_ratio": 6.5,
+      "r1": 0.016800000000000002,
+      "x1": 0.03630096417452297,
+      "r0": 0.009072000000000002,
+      "x0": 0.003993106059197527,
+      "id": "Yzn5_corner_0.25_60_111",
+      "loss_sample": "independent_selected_endpoints",
+      "corner_bits": {
+        "copper_loss": 1,
+        "r0_ratio": 1,
+        "x0_ratio": 1,
+        "iron_loss": 0,
+        "excitation": 0,
+        "short_circuit_voltage": 0
+      }
+    }
+  ],
+  "source": {
+    "commit": "c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad",
+    "blob": "b3893c4d3161a1725464f0b6eddd63be3c468647",
+    "sha256": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+    "url": "https://github.com/EvEMTBench/evemtbench-dataset/blob/c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad/parameter_sampling/generate_trafo_lib.py"
+  },
+  "reference_pdf": {
+    "sha256": "bde57c883013d2fab8803f3d0b822ed0ee99d5668c2e9e849c38e0555ca9a3c7",
+    "title": "PowerFactory 2026 ElmTr2/TypTr2, 2026-02-13 Revision 2",
+    "sections": "Section 8.2.4/Figure 8.3, printed p.59: zero-sequence sides decoupled; section 4.2 Complete method; section 1.1.1/Figure 1.1 full positive/negative T circuit and shunts; section 1.3 input aliases",
+    "redistributed": false
+  },
+  "corner_design": {
+    "factors": [
+      "copper_loss",
+      "r0_ratio",
+      "x0_ratio",
+      "iron_loss",
+      "excitation",
+      "short_circuit_voltage"
+    ],
+    "coded_endpoints": "0=min, 1=max; A=copper, B=R0/R1, C=X0/X1, D=A xor B, E=A xor C, F=B xor C",
+    "purpose": "Eight-run strength-two design per rating/frequency; all copper/R0/X0 triples and every pair of factor endpoints.",
+    "exclusions": "Not the full five/six-variable Cartesian set, not interaction identification, not exact author RNG or continuous sampling; 160 kVA u_k is constant.",
+    "fixed": {
+      "hv_kv": 20,
+      "lv_kv": 0.4,
+      "clock": 5,
+      "high": "Y",
+      "low": "ZN",
+      "limbs_selector": 3,
+      "mag_ratio": 6.5
+    }
+  },
+  "acceptance": {
+    "voltage": {
+      "relative": 0.00001,
+      "absolute": 0.00001
+    },
+    "current": {
+      "relative": 0.005,
+      "absolute": 1e-7
+    },
+    "power": {
+      "relative": 0.005,
+      "absolute": 0.000002
+    }
+  },
+  "load_cases": [
+    {
+      "supply_side": "HV",
+      "loading_pu": 0,
+      "power_factor": 0.95,
+      "reactive_sign": "lagging"
+    },
+    {
+      "supply_side": "HV",
+      "loading_pu": 0.25,
+      "power_factor": 0.95,
+      "reactive_sign": "lagging"
+    },
+    {
+      "supply_side": "HV",
+      "loading_pu": 0.75,
+      "power_factor": 0.95,
+      "reactive_sign": "lagging"
+    },
+    {
+      "supply_side": "LV",
+      "loading_pu": 0,
+      "power_factor": 0.95,
+      "reactive_sign": "lagging"
+    },
+    {
+      "supply_side": "LV",
+      "loading_pu": 0.25,
+      "power_factor": 0.95,
+      "reactive_sign": "lagging"
+    },
+    {
+      "supply_side": "LV",
+      "loading_pu": 0.75,
+      "power_factor": 0.95,
+      "reactive_sign": "lagging"
+    }
+  ],
+  "equations": {
+    "reference": "Frozen independent Thevenin T circuit with constant-PQ demand; centre shunt and half leakage splits.",
+    "load": "S=loading*Sn*(0.95+j*sqrt(1-0.95^2)); source terminal=1 pu, not measured voltage.",
+    "regulation": "Receiving no-load voltage magnitude minus receiving loaded voltage magnitude, in pu.",
+    "powers": "Transformer terminal powers positive into transformer; receiving terminal power is negative demand.",
+    "losses": "Sum of transformer terminal P/Q, checked against independent copper, iron and reactive absorption."
+  },
+  "planned_counts": {
+    "mapping_types": 32,
+    "profiles": 32,
+    "result_rows": 192,
+    "regulation_checks": 128,
+    "ComLdf": 192,
+    "ComShc": 0,
+    "total_calculation_commands": 192
+  },
+  "no_emt_or_rms_simulation": true,
+  "defaults_changed": false,
+  "creator_support_changed": false,
+  "limitations": [
+    "Only the same 32 declared Yzn5 corners, balanced constant-PQ loading 0/.25/.75 pu at .95 lagging PF, both supply directions.",
+    "Source terminal is stiff 1 pu, fixed neutral arrangement/tap and equal leakage splits. No continuous operating envelope or thermal sizing.",
+    "Magnitude and signed terminal-power checks do not certify winding phasors/clock angles, unbalance, loaded faults or protection behavior.",
+    "No RMS/EMT, saturation, physical core/limbs, additional ratings/vector groups or creator/catalog/default changes."
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "identity": "MCP PD C3D1 50",
+    "original_plan_sha256": "6e1f4b76b83ace8efacd5a6aaf7199d4fe3f82247d4d0821b1ed180dab344c6b",
+    "archived_sanitized_plan_sha256": "5d198b499b7b04e04273dd6654f9fae1b2a5b27730673ed31e93da104cb442fc",
+    "original_hash_verified_before_sanitization": true
+  },
+  {
+    "identity": "MCP PD C3D4 50",
+    "original_plan_sha256": "3134c17a6c280d2e4c4345f8aa9e9648fa13d024974e6a3f972a2e5158fdd630",
+    "archived_sanitized_plan_sha256": "ca698d8fa7ab315eb3df20590eba8b0774542caa92e2c404627fd95cc1558e84",
+    "original_hash_verified_before_sanitization": true
+  },
+  {
+    "identity": "MCP PD C5D1 50",
+    "original_plan_sha256": "8767a883fb1887cc0009984d603e654a1f6da6501ca98f9832b8ec00e8a3cc3d",
+    "archived_sanitized_plan_sha256": "90a8709fa8502491ecf4a138b495c118309425da450dc25b77bea774d0ede246",
+    "original_hash_verified_before_sanitization": true
+  },
+  {
+    "identity": "MCP PD C5D4 50",
+    "original_plan_sha256": "9d161a21b65500323a989068a183fa57fb740895feee7b5deaf508d1108331ba",
+    "archived_sanitized_plan_sha256": "f005f4cf25d01a1879d1abcd23aa1ceb4a2c10a744c14eb70713e489dbf11c97",
+    "original_hash_verified_before_sanitization": true
+  },
+  {
+    "identity": "MCP PD C3D1 60",
+    "original_plan_sha256": "d389a9725f25ac826803f7ffbd1ebc136e6e967fcc17d1a6c8f69a73b2e56815",
+    "archived_sanitized_plan_sha256": "66d872b02f3e0b09cbacf5854532b4e594f188fcf18f3954eea852d34107ce6d",
+    "original_hash_verified_before_sanitization": true
+  },
+  {
+    "identity": "MCP PD C3D4 60",
+    "original_plan_sha256": "6f49234e242c4f61b977d9c8c448c3fb43527caa14dce6b89d066fd95d0a5037",
+    "archived_sanitized_plan_sha256": "e4bd7c62735465ceef3da801adefe9b4c617c1bc689f720bfd821ce99ed6df83",
+    "original_hash_verified_before_sanitization": true
+  },
+  {
+    "identity": "MCP PD C5D1 60",
+    "original_plan_sha256": "ccdf3f8b7d92e4a4ef044f381548f1ab1f14015237b818725336b20c8a62ff97",
+    "archived_sanitized_plan_sha256": "ad451b6e25aed2b942ef0ef4ca6aaf128333cf78fd434b1962394b3df2638169",
+    "original_hash_verified_before_sanitization": true
+  },
+  {
+    "identity": "MCP PD C5D4 60",
+    "original_plan_sha256": "8e9f6e6e6c8def4c80772f7671ec3c8308e923cd4d5fdfd6e5f773f71116a327",
+    "archived_sanitized_plan_sha256": "8173dcd9281636b2c5b5894eb3b51088d35ed705d29c1da54bc7b483ce26a961",
+    "original_hash_verified_before_sanitization": true
+  }
+]

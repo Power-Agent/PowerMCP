@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "name": "Case 1",
+  "full_name": "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase"
+}

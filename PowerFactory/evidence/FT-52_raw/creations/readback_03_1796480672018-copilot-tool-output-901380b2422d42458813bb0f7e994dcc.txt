@@ -1,0 +1,161 @@
+{
+  "success": true,
+  "query": "MCP YNyn Type C3N 50",
+  "variables": [
+    "frnom",
+    "strn",
+    "utrn_h",
+    "utrn_l",
+    "uktr",
+    "pcutr",
+    "pfe",
+    "curmg",
+    "iIntDelta",
+    "itrmt",
+    "itrdr",
+    "itrdl",
+    "tr2cn_h",
+    "tr2cn_l",
+    "nt2ag",
+    "iLimb",
+    "r0pu",
+    "x0pu",
+    "rtox0_n",
+    "zx0hl_n"
+  ],
+  "total_count": 1,
+  "returned_count": 1,
+  "results": [
+    {
+      "name": "MCP YNyn Type C3N 50",
+      "class_name": "TypTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP YNyn Type C3N 50.TypTr2",
+      "values": {
+        "frnom": 50.0,
+        "strn": 100.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "uktr": 15.000000953674316,
+        "pcutr": 405.0000305175781,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "iIntDelta": 0,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0.0,
+        "iLimb": 3,
+        "r0pu": 0.004050000105053186,
+        "x0pu": 1.1245899200439453,
+        "rtox0_n": 0.0,
+        "zx0hl_n": 6.5
+      },
+      "metadata": {
+        "frnom": {
+          "type": 2,
+          "unit": "Hz",
+          "description": "Nominal Frequency"
+        },
+        "strn": {
+          "type": 2,
+          "unit": "MVA",
+          "description": "Rated Power"
+        },
+        "utrn_h": {
+          "type": 2,
+          "unit": "kV",
+          "description": "Rated Voltage: HV-Side"
+        },
+        "utrn_l": {
+          "type": 2,
+          "unit": "kV",
+          "description": "Rated Voltage: LV-Side"
+        },
+        "uktr": {
+          "type": 2,
+          "unit": "%",
+          "description": "Positive Sequence Impedance: Short-Circuit Voltage uk"
+        },
+        "pcutr": {
+          "type": 2,
+          "unit": "kW",
+          "description": "Positive Sequence Impedance: Copper Losses"
+        },
+        "pfe": {
+          "type": 2,
+          "unit": "kW",
+          "description": "Magnetising Impedance: No Load Losses"
+        },
+        "curmg": {
+          "type": 2,
+          "unit": "%",
+          "description": "Magnetising Impedance: No Load Current"
+        },
+        "iIntDelta": {
+          "type": 0,
+          "unit": " ",
+          "description": "Vector Group: Internal Delta Winding"
+        },
+        "itrmt": {
+          "type": 0,
+          "unit": " ",
+          "description": "Magnetising Reactance: Type"
+        },
+        "itrdr": {
+          "type": 2,
+          "unit": " ",
+          "description": "Distribution of Leakage Resistances (p.u.): r,Pos.Seq. HV-Side"
+        },
+        "itrdl": {
+          "type": 2,
+          "unit": " ",
+          "description": "Distribution of Leakage Reactances (p.u.): x,Pos.Seq. HV-Side"
+        },
+        "tr2cn_h": {
+          "type": 7,
+          "unit": " ",
+          "description": "Vector Group: HV-Side:Y :YN:Z :ZN:D"
+        },
+        "tr2cn_l": {
+          "type": 7,
+          "unit": " ",
+          "description": "Vector Group: LV-Side:Y :YN:Z :ZN:D"
+        },
+        "nt2ag": {
+          "type": 2,
+          "unit": "*30deg",
+          "description": "Vector Group: Phase Shift"
+        },
+        "iLimb": {
+          "type": 0,
+          "unit": " ",
+          "description": "Magnetising Reactance: Core:&3&3 Limb:&5&5 Limb"
+        },
+        "r0pu": {
+          "type": 2,
+          "unit": "p.u.",
+          "description": "Zero Sequence Impedance: Resistance r0"
+        },
+        "x0pu": {
+          "type": 2,
+          "unit": "p.u.",
+          "description": "Zero Sequence Impedance: Reactance x0"
+        },
+        "rtox0_n": {
+          "type": 2,
+          "unit": " ",
+          "description": "Zero Sequence Magnetising Impedance: Mag. R/X"
+        },
+        "zx0hl_n": {
+          "type": 2,
+          "unit": " ",
+          "description": "Zero Sequence Magnetising Impedance: Mag. Impedance/uk0"
+        }
+      }
+    }
+  ]
+}
+
+{"result":"{\n  \"success\": true,\n  \"query\": \"MCP YNyn Type C3N 50\",\n  \"variables\": [\n    \"frnom\",\n    \"strn\",\n    \"utrn_h\",\n    \"utrn_l\",\n    \"uktr\",\n    \"pcutr\",\n    \"pfe\",\n    \"curmg\",\n    \"iIntDelta\",\n    \"itrmt\",\n    \"itrdr\",\n    \"itrdl\",\n    \"tr2cn_h\",\n    \"tr2cn_l\",\n    \"nt2ag\",\n    \"iLimb\",\n    \"r0pu\",\n    \"x0pu\",\n    \"rtox0_n\",\n    \"zx0hl_n\"\n  ],\n  \"total_count\": 1,\n  \"returned_count\": 1,\n  \"results\": [\n    {\n      \"name\": \"MCP YNyn Type C3N 50\",\n      \"class_name\": \"TypTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP YNyn Type C3N 50.TypTr2\",\n      \"values\": {\n        \"frnom\": 50.0,\n        \"strn\": 100.0,\n        \"utrn_h\": 380.0,\n        \"utrn_l\": 110.0,\n        \"uktr\": 15.000000953674316,\n        \"pcutr\": 405.0000305175781,\n        \"pfe\": 0.0,\n        \"curmg\": 0.0,\n        \"iIntDelta\": 0,\n        \"itrmt\": 0,\n        \"itrdr\": 0.5,\n        \"itrdl\": 0.5,\n        \"tr2cn_h\": \"YN\",\n        \"tr2cn_l\": \"YN\",\n        \"nt2ag\": 0.0,\n        \"iLimb\": 3,\n        \"r0pu\": 0.004050000105053186,\n        \"x0pu\": 1.1245899200439453,\n        \"rtox0_n\": 0.0,\n        \"zx0hl_n\": 6.5\n      },\n      \"metadata\": {\n        \"frnom\": {\n          \"type\": 2,\n          \"unit\": \"Hz\",\n          \"description\": \"Nominal Frequency\"\n        },\n        \"strn\": {\n          \"type\": 2,\n          \"unit\": \"MVA\",\n          \"description\": \"Rated Power\"\n        },\n        \"utrn_h\": {\n          \"type\": 2,\n          \"unit\": \"kV\",\n          \"description\": \"Rated Voltage: HV-Side\"\n        },\n        \"utrn_l\": {\n          \"type\": 2,\n          \"unit\": \"kV\",\n          \"description\": \"Rated Voltage: LV-Side\"\n        },\n        \"uktr\": {\n          \"type\": 2,\n          \"unit\": \"%\",\n          \"description\": \"Positive Sequence Impedance: Short-Circuit Voltage uk\"\n        },\n        \"pcutr\": {\n          \"type\": 2,\n          \"unit\": \"kW\",\n          \"description\": \"Positive Sequence Impedance: Copper Losses\"\n        },\n        \"pfe\": {\n          \"type\": 2,\n          \"unit\": \"kW\",\n          \"description\": \"Magnetising Impedance: No Load Losses\"\n        },\n        \"curmg\": {\n          \"type\": 2,\n          \"unit\": \"%\",\n          \"description\": \"Magnetising Impedance: No Load Current\"\n        },\n        \"iIntDelta\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Vector Group: Internal Delta Winding\"\n        },\n        \"itrmt\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Magnetising Reactance: Type\"\n        },\n        \"itrdr\": {\n          \"type\": 2,\n          \"unit\": \" \",\n          \"description\": \"Distribution of Leakage Resistances (p.u.): r,Pos.Seq. HV-Side\"\n        },\n        \"itrdl\": {\n          \"type\": 2,\n          \"unit\": \" \",\n          \"description\": \"Distribution of Leakage Reactances (p.u.): x,Pos.Seq. HV-Side\"\n        },\n        \"tr2cn_h\": {\n          \"type\": 7,\n          \"unit\": \" \",\n          \"description\": \"Vector Group: HV-Side:Y :YN:Z :ZN:D\"\n        },\n        \"tr2cn_l\": {\n          \"type\": 7,\n          \"unit\": \" \",\n          \"description\": \"Vector Group: LV-Side:Y :YN:Z :ZN:D\"\n        },\n        \"nt2ag\": {\n          \"type\": 2,\n          \"unit\": \"*30deg\",\n          \"description\": \"Vector Group: Phase Shift\"\n        },\n        \"iLimb\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Magnetising Reactance: Core:&3&3 Limb:&5&5 Limb\"\n        },\n        \"r0pu\": {\n          \"type\": 2,\n          \"unit\": \"p.u.\",\n          \"description\": \"Zero Sequence Impedance: Resistance r0\"\n        },\n        \"x0pu\": {\n          \"type\": 2,\n          \"unit\": \"p.u.\",\n          \"description\": \"Zero Sequence Impedance: Reactance x0\"\n        },\n        \"rtox0_n\": {\n          \"type\": 2,\n          \"unit\": \" \",\n          \"description\": \"Zero Sequence Magnetising Impedance: Mag. R/X\"\n        },\n        \"zx0hl_n\": {\n          \"type\": 2,\n          \"unit\": \" \",\n          \"description\": \"Zero Sequence Magnetising Impedance: Mag. Impedance/uk0\"\n        }\n      }\n    }\n  ]\n}"}

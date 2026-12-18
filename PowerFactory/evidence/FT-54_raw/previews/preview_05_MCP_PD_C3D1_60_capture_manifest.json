@@ -1,0 +1,28 @@
+{
+  "capture_kind": "FT-54 read-only creator preview",
+  "identity": "MCP PD C3D1 60",
+  "component_type": "transformer",
+  "native_target": {
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet",
+    "transformer_name": "MCP PD C3D1 60",
+    "type_name": "MCP PD Type C3D1 60",
+    "high_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm",
+    "low_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm",
+    "out_of_service": true
+  },
+  "input_file": "preview_05_MCP_PD_C3D1_60_input.json",
+  "input_sha256": "217DA456B7CF41E49B39273103F68AD8574465079A1FBACE316908F118DA4D09",
+  "original_tool_output_offload": "preview_05_MCP_PD_C3D1_60_tool_output_offload.txt",
+  "original_tool_output_offload_bytes": 17183,
+  "original_tool_output_offload_sha256": "67F1F963791D1C8B0ED0FDA20EA4B4BA48751BBCD88D603B6B8D3531F80A5072",
+  "extracted_native_response": "preview_05_MCP_PD_C3D1_60_native_response_from_offload.json",
+  "native_response_sha256": "4EB1E9C65A6B6CEA095B35D0F5EDD06128185A3A861B5E6F50C0184EA9CE042B",
+  "extracted_client_envelope": "preview_05_MCP_PD_C3D1_60_client_envelope_from_offload.json",
+  "client_envelope_sha256": "2B3972A0A8041E728F2AD2B23F274EB7E004DF455D33EB1533FF8586038A28C7",
+  "extraction_note": "Original tool output offload preserved byte-for-byte. Native response and client envelope are extracted client-output sections, not an immutable native audit export.",
+  "success": true,
+  "applied": false,
+  "type_created": false,
+  "transformer_created": false,
+  "confirmation_required": "CREATE MCP PD C3D1 60 WITH MCP PD Type C3D1 60 380/110 100MVA YNyn0 60Hz seed=42 grid=MCP YNyn Creator 60Hz buses=MCP YNyn HV 380 60->MCP YNyn LV 110 60 out_of_service=1 plan=d389a9725f25ac826803f7ffbd1ebc136e6e967fcc17d1a6c8f69a73b2e56815"
+}

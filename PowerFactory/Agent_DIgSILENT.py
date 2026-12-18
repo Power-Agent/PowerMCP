@@ -1890,6 +1890,7 @@ class DIgSILENTAgent(EvEMTBenchMixin):
         grid_name: str,
         attributes=None,
         connection_attributes=("bus1",),
+        start_out_of_service=False,
     ):
         grid = cls._select_grid(app, grid_name)
 
@@ -1974,6 +1975,9 @@ class DIgSILENTAgent(EvEMTBenchMixin):
                     f"{element_name}"
                 )
 
+            if start_out_of_service:
+                cls._set_and_verify_attributes(element, {"outserv": 1}, element_label)
+
             for attribute, cubicle in zip(
                 connection_attributes,
                 cubicles,
@@ -1994,6 +1998,15 @@ class DIgSILENTAgent(EvEMTBenchMixin):
                 attributes or {},
                 element_label,
             )
+            if start_out_of_service:
+                code = element.WriteChangesToDb()
+                if code not in (0, None):
+                    raise RuntimeError(f"{element_label} commit failed: {code}")
+                actual = cls._verify_attributes(
+                    element, dict(attributes, **dict(zip(connection_attributes, cubicles))),
+                    element_label, "after committing connected element",
+                )
+                actual = {name: actual[name] for name in attributes}
             if str(element.GetAttribute("loc_name")) != element_name:
                 raise RuntimeError(
                     "PowerFactory did not retain the "
@@ -2004,6 +2017,7 @@ class DIgSILENTAgent(EvEMTBenchMixin):
 
         except Exception as exc:
             message = str(exc)
+            rolled_back = None
 
             if element is not None or cubicles:
                 rolled_back = cls._rollback_connected_element(
@@ -2016,7 +2030,9 @@ class DIgSILENTAgent(EvEMTBenchMixin):
                 )
                 message += f" | rolled_back={rolled_back}"
 
-            raise RuntimeError(message) from exc
+            error = RuntimeError(message)
+            error.connection_rolled_back = rolled_back
+            raise error from exc
 
     @classmethod
     def _update_active_diagram(cls, app, component) -> None:

@@ -1,0 +1,566 @@
+I’ll perform the required live preflight first and compare it with the preserved baseline and preview package. I’ll create nothing unless the exact project/case, physical-grid set, destination attributes, and all 16 requested names match; then I’ll proceed sequentially and stop on the first failure.
+
+get_active_project
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_active_project"}
+
+get_active_study_case
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_active_study_case"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $base='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json'; $zip=Join-Path $dir 'FT54_eight_previews_20261206.zip'; $manifest=Join-Path $dir 'FT54_previews_capture_manifest.json'; 'BASELINE_BYTES='+(Get-Item -LiteralPath $base).Length; 'BASELINE_SHA256='+(Get-FileHash -LiteralPath $base -Algorithm SHA256).Hash; 'ZIP_SHA256='+(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash; 'MANIFEST_SHA256='+(Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash; $b=Get-Content -LiteralPath $base -Raw -Encoding UTF8 | ConvertFrom-Json; 'BASELINE_PROJECT='+$b.state.project; 'BASELINE_CASE='+$b.state.case; 'BASELINE_GRIDS='+($b.state.calculation_relevant_physical_grids | ConvertTo-Json -Compress); $m=Get-Content -LiteralPath $manifest -Raw -Encoding UTF8 | ConvertFrom-Json; 'MANIFEST_PREVIEW_COUNT='+@($m.previews).Count; $m.previews | ForEach-Object {[pscustomobject]@{identity=$_.identity;target=$_.native_target.transformer_name;type=$_.native_target.type_name;confirmation=$_.confirmation_required;success=$_.success;applied=$_.applied;type_created=$_.type_created;transformer_created=$_.transformer_created;input=$_.input_file;input_sha=$_.input_sha256;native=$_.extracted_native_response;native_sha=$_.native_response_sha256;offload=$_.original_tool_output_offload;offload_sha=$_.original_tool_output_offload_sha256}} | Format-List
+
+Read tool output
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796559232890-copilot-tool-output-20588-7b838978-85d4-4b37-a7c3-a8b21f686d2d.txt"
+}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+Read tool output
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796559232890-copilot-tool-output-20588-7b838978-85d4-4b37-a7c3-a8b21f686d2d.txt",
+  "view_range": [
+    1,
+    100
+  ]
+}
+
+Read tool output
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796559232890-copilot-tool-output-20588-7b838978-85d4-4b37-a7c3-a8b21f686d2d.txt",
+  "view_range": [
+    101,
+    200
+  ]
+}
+
+Preflight passed: active project and Case 1 match; the 11 Network Data grid paths match the baseline (with the already classified case-local Summary Grid separate); destination grids/buses match; and all 16 exact transformer/type name checks are empty. I’ll now create in request order, using each saved preview token verbatim and saving each result before proceeding.
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $name='MCP PD C3D1 50'; $prefix='preview_01_MCP_PD_C3D1_50'; $preview=Get-Content -LiteralPath (Join-Path $dir ($prefix+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $manifest=Get-Content -LiteralPath (Join-Path $dir ($prefix+'_capture_manifest.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $preview.parameters.confirmation=$manifest.confirmation_required; $inputPath=Join-Path $dir 'creation_01_MCP_PD_C3D1_50_input.json'; $rawPath=Join-Path $dir 'creation_01_MCP_PD_C3D1_50_tool_output_offload.txt'; $nativePath=Join-Path $dir 'creation_01_MCP_PD_C3D1_50_native_response_from_offload.json'; $envelopePath=Join-Path $dir 'creation_01_MCP_PD_C3D1_50_client_envelope_from_offload.json'; [System.IO.File]::WriteAllText($inputPath,($preview | ConvertTo-Json -Depth 20),[System.Text.UTF8Encoding]::new($false)); Copy-Item -LiteralPath 'C:\Users\<user>\AppData\Local\Temp\1796559252760-copilot-tool-output-e1da7bf6ab984921a03b17f563f6ae34.txt' -Destination $rawPath; $raw=[System.IO.File]::ReadAllText($rawPath,[System.Text.Encoding]::UTF8); $marker="`n{"+'"result":'; $i=$raw.IndexOf($marker,[System.StringComparison]::Ordinal); if($i -lt 0){throw 'Envelope marker missing'}; $nt=$raw.Substring(0,$i).TrimEnd("`r","`n"); $et=$raw.Substring($i+1); $n=$nt | ConvertFrom-Json; $e=$et | ConvertFrom-Json; if(-not $n.success -or -not $n.applied -or -not $n.type_created -or -not $n.transformer_created -or $n.target.transformer_name -ne $name -or $n.target.type_name -ne $preview.parameters.type_name){throw 'First creation response failed validation; stop'}; [System.IO.File]::WriteAllText($nativePath,$nt,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText($envelopePath,$et,[System.Text.UTF8Encoding]::new($false)); 'SAVED='+$name; 'FLAGS='+($n.success,$n.applied,$n.type_created,$n.transformer_created -join ','); 'INPUT_SHA256='+(Get-FileHash -LiteralPath $inputPath -Algorithm SHA256).Hash; 'OFFLOAD_SHA256='+(Get-FileHash -LiteralPath $rawPath -Algorithm SHA256).Hash; 'NATIVE_TARGET='+$n.target.transformer_name+' / '+$n.target.type_name; 'OFFLOAD_BYTES='+(Get-Item -LiteralPath $rawPath).Length
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $pref='preview_02_MCP_PD_C3D4_50'; $nPref='creation_02_MCP_PD_C3D4_50'; $in=Get-Content -LiteralPath (Join-Path $dir ($pref+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $m=Get-Content -LiteralPath (Join-Path $dir ($pref+'_capture_manifest.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $in.parameters.confirmation=$m.confirmation_required; $ip=Join-Path $dir ($nPref+'_input.json'); $rp=Join-Path $dir ($nPref+'_tool_output_offload.txt'); $np=Join-Path $dir ($nPref+'_native_response_from_offload.json'); $ep=Join-Path $dir ($nPref+'_client_envelope_from_offload.json'); [System.IO.File]::WriteAllText($ip,($in | ConvertTo-Json -Depth 20),[System.Text.UTF8Encoding]::new($false)); Copy-Item -LiteralPath 'C:\Users\<user>\AppData\Local\Temp\1796559264406-copilot-tool-output-1ac264d619d847af849f292f7da2b012.txt' -Destination $rp; $raw=[System.IO.File]::ReadAllText($rp,[System.Text.Encoding]::UTF8); $i=$raw.IndexOf("`n{"+'"result":',[System.StringComparison]::Ordinal); if($i -lt 0){throw 'Envelope marker missing'}; $nt=$raw.Substring(0,$i).TrimEnd("`r","`n"); $et=$raw.Substring($i+1); $n=$nt | ConvertFrom-Json; $null=$et | ConvertFrom-Json; if(-not $n.success -or -not $n.applied -or -not $n.type_created -or -not $n.transformer_created -or $n.target.transformer_name -ne $m.identity -or $n.target.type_name -ne $m.native_target.type_name){throw 'Creation response failed validation; stop'}; [System.IO.File]::WriteAllText($np,$nt,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText($ep,$et,[System.Text.UTF8Encoding]::new($false)); 'SAVED='+$n.target.transformer_name; 'FLAGS='+($n.success,$n.applied,$n.type_created,$n.transformer_created -join ','); 'OFFLOAD_SHA256='+(Get-FileHash -LiteralPath $rp -Algorithm SHA256).Hash
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $pref='preview_03_MCP_PD_C5D1_50'; $nPref='creation_03_MCP_PD_C5D1_50'; $in=Get-Content -LiteralPath (Join-Path $dir ($pref+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $m=Get-Content -LiteralPath (Join-Path $dir ($pref+'_capture_manifest.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $in.parameters.confirmation=$m.confirmation_required; $ip=Join-Path $dir ($nPref+'_input.json'); $rp=Join-Path $dir ($nPref+'_tool_output_offload.txt'); $np=Join-Path $dir ($nPref+'_native_response_from_offload.json'); $ep=Join-Path $dir ($nPref+'_client_envelope_from_offload.json'); [System.IO.File]::WriteAllText($ip,($in | ConvertTo-Json -Depth 20),[System.Text.UTF8Encoding]::new($false)); Copy-Item -LiteralPath 'C:\Users\<user>\AppData\Local\Temp\1796559278122-copilot-tool-output-8dc81f79d190487d9a9e36cef60ff6d7.txt' -Destination $rp; $raw=[System.IO.File]::ReadAllText($rp,[System.Text.Encoding]::UTF8); $i=$raw.IndexOf("`n{"+'"result":',[System.StringComparison]::Ordinal); if($i -lt 0){throw 'Envelope marker missing'}; $nt=$raw.Substring(0,$i).TrimEnd("`r","`n"); $et=$raw.Substring($i+1); $n=$nt | ConvertFrom-Json; $null=$et | ConvertFrom-Json; if(-not $n.success -or -not $n.applied -or -not $n.type_created -or -not $n.transformer_created -or $n.target.transformer_name -ne $m.identity -or $n.target.type_name -ne $m.native_target.type_name){throw 'Creation response failed validation; stop'}; [System.IO.File]::WriteAllText($np,$nt,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText($ep,$et,[System.Text.UTF8Encoding]::new($false)); 'SAVED='+$n.target.transformer_name; 'FLAGS='+($n.success,$n.applied,$n.type_created,$n.transformer_created -join ','); 'OFFLOAD_SHA256='+(Get-FileHash -LiteralPath $rp -Algorithm SHA256).Hash
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $pref='preview_04_MCP_PD_C5D4_50'; $nPref='creation_04_MCP_PD_C5D4_50'; $in=Get-Content -LiteralPath (Join-Path $dir ($pref+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $m=Get-Content -LiteralPath (Join-Path $dir ($pref+'_capture_manifest.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $in.parameters.confirmation=$m.confirmation_required; $ip=Join-Path $dir ($nPref+'_input.json'); $rp=Join-Path $dir ($nPref+'_tool_output_offload.txt'); $np=Join-Path $dir ($nPref+'_native_response_from_offload.json'); $ep=Join-Path $dir ($nPref+'_client_envelope_from_offload.json'); [System.IO.File]::WriteAllText($ip,($in | ConvertTo-Json -Depth 20),[System.Text.UTF8Encoding]::new($false)); Copy-Item -LiteralPath 'C:\Users\<user>\AppData\Local\Temp\1796559288845-copilot-tool-output-4862399499004a83992e81243ef65df5.txt' -Destination $rp; $raw=[System.IO.File]::ReadAllText($rp,[System.Text.Encoding]::UTF8); $i=$raw.IndexOf("`n{"+'"result":',[System.StringComparison]::Ordinal); if($i -lt 0){throw 'Envelope marker missing'}; $nt=$raw.Substring(0,$i).TrimEnd("`r","`n"); $et=$raw.Substring($i+1); $n=$nt | ConvertFrom-Json; $null=$et | ConvertFrom-Json; if(-not $n.success -or -not $n.applied -or -not $n.type_created -or -not $n.transformer_created -or $n.target.transformer_name -ne $m.identity -or $n.target.type_name -ne $m.native_target.type_name){throw 'Creation response failed validation; stop'}; [System.IO.File]::WriteAllText($np,$nt,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText($ep,$et,[System.Text.UTF8Encoding]::new($false)); 'SAVED='+$n.target.transformer_name; 'FLAGS='+($n.success,$n.applied,$n.type_created,$n.transformer_created -join ','); 'OFFLOAD_SHA256='+(Get-FileHash -LiteralPath $rp -Algorithm SHA256).Hash
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $pref='preview_05_MCP_PD_C3D1_60'; $nPref='creation_05_MCP_PD_C3D1_60'; $in=Get-Content -LiteralPath (Join-Path $dir ($pref+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $m=Get-Content -LiteralPath (Join-Path $dir ($pref+'_capture_manifest.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $in.parameters.confirmation=$m.confirmation_required; $ip=Join-Path $dir ($nPref+'_input.json'); $rp=Join-Path $dir ($nPref+'_tool_output_offload.txt'); $np=Join-Path $dir ($nPref+'_native_response_from_offload.json'); $ep=Join-Path $dir ($nPref+'_client_envelope_from_offload.json'); [System.IO.File]::WriteAllText($ip,($in | ConvertTo-Json -Depth 20),[System.Text.UTF8Encoding]::new($false)); Copy-Item -LiteralPath 'C:\Users\<user>\AppData\Local\Temp\1796559299507-copilot-tool-output-a130b660773f4b4bb169ea7acf4981fd.txt' -Destination $rp; $raw=[System.IO.File]::ReadAllText($rp,[System.Text.Encoding]::UTF8); $i=$raw.IndexOf("`n{"+'"result":',[System.StringComparison]::Ordinal); if($i -lt 0){throw 'Envelope marker missing'}; $nt=$raw.Substring(0,$i).TrimEnd("`r","`n"); $et=$raw.Substring($i+1); $n=$nt | ConvertFrom-Json; $null=$et | ConvertFrom-Json; if(-not $n.success -or -not $n.applied -or -not $n.type_created -or -not $n.transformer_created -or $n.target.transformer_name -ne $m.identity -or $n.target.type_name -ne $m.native_target.type_name){throw 'Creation response failed validation; stop'}; [System.IO.File]::WriteAllText($np,$nt,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText($ep,$et,[System.Text.UTF8Encoding]::new($false)); 'SAVED='+$n.target.transformer_name; 'FLAGS='+($n.success,$n.applied,$n.type_created,$n.transformer_created -join ','); 'OFFLOAD_SHA256='+(Get-FileHash -LiteralPath $rp -Algorithm SHA256).Hash
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $pref='preview_06_MCP_PD_C3D4_60'; $nPref='creation_06_MCP_PD_C3D4_60'; $in=Get-Content -LiteralPath (Join-Path $dir ($pref+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $m=Get-Content -LiteralPath (Join-Path $dir ($pref+'_capture_manifest.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $in.parameters.confirmation=$m.confirmation_required; $ip=Join-Path $dir ($nPref+'_input.json'); $rp=Join-Path $dir ($nPref+'_tool_output_offload.txt'); $np=Join-Path $dir ($nPref+'_native_response_from_offload.json'); $ep=Join-Path $dir ($nPref+'_client_envelope_from_offload.json'); [System.IO.File]::WriteAllText($ip,($in | ConvertTo-Json -Depth 20),[System.Text.UTF8Encoding]::new($false)); Copy-Item -LiteralPath 'C:\Users\<user>\AppData\Local\Temp\1796559309738-copilot-tool-output-2c4b08fdf99f4d09893cbac697bb5f0e.txt' -Destination $rp; $raw=[System.IO.File]::ReadAllText($rp,[System.Text.Encoding]::UTF8); $i=$raw.IndexOf("`n{"+'"result":',[System.StringComparison]::Ordinal); if($i -lt 0){throw 'Envelope marker missing'}; $nt=$raw.Substring(0,$i).TrimEnd("`r","`n"); $et=$raw.Substring($i+1); $n=$nt | ConvertFrom-Json; $null=$et | ConvertFrom-Json; if(-not $n.success -or -not $n.applied -or -not $n.type_created -or -not $n.transformer_created -or $n.target.transformer_name -ne $m.identity -or $n.target.type_name -ne $m.native_target.type_name){throw 'Creation response failed validation; stop'}; [System.IO.File]::WriteAllText($np,$nt,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText($ep,$et,[System.Text.UTF8Encoding]::new($false)); 'SAVED='+$n.target.transformer_name; 'FLAGS='+($n.success,$n.applied,$n.type_created,$n.transformer_created -join ','); 'OFFLOAD_SHA256='+(Get-FileHash -LiteralPath $rp -Algorithm SHA256).Hash
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $pref='preview_07_MCP_PD_C5D1_60'; $nPref='creation_07_MCP_PD_C5D1_60'; $in=Get-Content -LiteralPath (Join-Path $dir ($pref+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $m=Get-Content -LiteralPath (Join-Path $dir ($pref+'_capture_manifest.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $in.parameters.confirmation=$m.confirmation_required; $ip=Join-Path $dir ($nPref+'_input.json'); $rp=Join-Path $dir ($nPref+'_tool_output_offload.txt'); $np=Join-Path $dir ($nPref+'_native_response_from_offload.json'); $ep=Join-Path $dir ($nPref+'_client_envelope_from_offload.json'); [System.IO.File]::WriteAllText($ip,($in | ConvertTo-Json -Depth 20),[System.Text.UTF8Encoding]::new($false)); Copy-Item -LiteralPath 'C:\Users\<user>\AppData\Local\Temp\1796559320327-copilot-tool-output-5209822be4174402ae01536caa934b00.txt' -Destination $rp; $raw=[System.IO.File]::ReadAllText($rp,[System.Text.Encoding]::UTF8); $i=$raw.IndexOf("`n{"+'"result":',[System.StringComparison]::Ordinal); if($i -lt 0){throw 'Envelope marker missing'}; $nt=$raw.Substring(0,$i).TrimEnd("`r","`n"); $et=$raw.Substring($i+1); $n=$nt | ConvertFrom-Json; $null=$et | ConvertFrom-Json; if(-not $n.success -or -not $n.applied -or -not $n.type_created -or -not $n.transformer_created -or $n.target.transformer_name -ne $m.identity -or $n.target.type_name -ne $m.native_target.type_name){throw 'Creation response failed validation; stop'}; [System.IO.File]::WriteAllText($np,$nt,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText($ep,$et,[System.Text.UTF8Encoding]::new($false)); 'SAVED='+$n.target.transformer_name; 'FLAGS='+($n.success,$n.applied,$n.type_created,$n.transformer_created -join ','); 'OFFLOAD_SHA256='+(Get-FileHash -LiteralPath $rp -Algorithm SHA256).Hash
+
+create_evemtbench_component
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-create_evemtbench_component"}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $pref='preview_08_MCP_PD_C5D4_60'; $nPref='creation_08_MCP_PD_C5D4_60'; $in=Get-Content -LiteralPath (Join-Path $dir ($pref+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $m=Get-Content -LiteralPath (Join-Path $dir ($pref+'_capture_manifest.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $in.parameters.confirmation=$m.confirmation_required; $ip=Join-Path $dir ($nPref+'_input.json'); $rp=Join-Path $dir ($nPref+'_tool_output_offload.txt'); $np=Join-Path $dir ($nPref+'_native_response_from_offload.json'); $ep=Join-Path $dir ($nPref+'_client_envelope_from_offload.json'); [System.IO.File]::WriteAllText($ip,($in | ConvertTo-Json -Depth 20),[System.Text.UTF8Encoding]::new($false)); Copy-Item -LiteralPath 'C:\Users\<user>\AppData\Local\Temp\1796559331173-copilot-tool-output-a499e92fcbaf49d1aa96ae8136cfef8f.txt' -Destination $rp; $raw=[System.IO.File]::ReadAllText($rp,[System.Text.Encoding]::UTF8); $i=$raw.IndexOf("`n{"+'"result":',[System.StringComparison]::Ordinal); if($i -lt 0){throw 'Envelope marker missing'}; $nt=$raw.Substring(0,$i).TrimEnd("`r","`n"); $et=$raw.Substring($i+1); $n=$nt | ConvertFrom-Json; $null=$et | ConvertFrom-Json; if(-not $n.success -or -not $n.applied -or -not $n.type_created -or -not $n.transformer_created -or $n.target.transformer_name -ne $m.identity -or $n.target.type_name -ne $m.native_target.type_name){throw 'Creation response failed validation; stop'}; [System.IO.File]::WriteAllText($np,$nt,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText($ep,$et,[System.Text.UTF8Encoding]::new($false)); 'SAVED='+$n.target.transformer_name; 'FLAGS='+($n.success,$n.applied,$n.type_created,$n.transformer_created -join ','); 'OFFLOAD_SHA256='+(Get-FileHash -LiteralPath $rp -Algorithm SHA256).Hash
+
+All eight creation calls returned `success=true` with `applied=true`, `type_created=true`, and `transformer_created=true`. I’ve preserved each complete request and response offload. Next I’m independently querying the eight types and eight elements for native readback; I will leave all equipment out of service and will not calculate.
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+Read , lines 1 to 130
+Completed with input: {
+  "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796559362535-copilot-tool-output-5dac7d6669a24c6c923bf51d5abd09e5.txt",
+  "view_range": [
+    1,
+    130
+  ]
+}
+
+Search for `cubicl|bushv|buslv|bus1|bus2|terminal|connections|type_name|element`
+
+list_objects
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-list_objects"}
+
+Ran terminal command: $files=@('C:\Users\<user>\AppData\Local\Temp\1796559362535-copilot-tool-output-5dac7d6669a24c6c923bf51d5abd09e5.txt','C:\Users\<user>\AppData\Local\Temp\1796559366413-copilot-tool-output-d0651c510e94485f8602ea1edaae92e2.txt','C:\Users\<user>\AppData\Local\Temp\1796559370139-copilot-tool-output-583fb4b5f77341b1827058deb10f64cb.txt','C:\Users\<user>\AppData\Local\Temp\1796559373922-copilot-tool-output-97e294f0a6d3406c8f1090a8332ffc8d.txt','C:\Users\<user>\AppData\Local\Temp\1796559377834-copilot-tool-output-8a90ab93ca6c48dfa0a4bec6d0314a7c.txt','C:\Users\<user>\AppData\Local\Temp\1796559381262-copilot-tool-output-7f4d8cf422244232a6c43bb80495eaf7.txt','C:\Users\<user>\AppData\Local\Temp\1796559384991-copilot-tool-output-b59065aed48046e2ac5b60182cee18df.txt','C:\Users\<user>\AppData\Local\Temp\1796559388973-copilot-tool-output-3c1021d94d0c4141876885aebf42705d.txt'); foreach($f in $files){$j=Get-Content -LiteralPath $f -Raw -Encoding UTF8 | ConvertFrom-Json; $x=$j.results[0]; [pscustomobject]@{query=$j.query;success=$j.success;full_name=$x.full_name;missing_values=(($j.variables | Where-Object {-not $x.values.ContainsKey($_)}) -join ',');errors=($x.errors | ConvertTo-Json -Compress -Depth 5);vals=($x.values | ConvertTo-Json -Compress -Depth 5)}} | Format-List
+Tool execution failed with exit code 1
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+get_parameters
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_parameters"}
+
+All eight elements exist at their requested grid paths. The `TypTr2` objects are in the equipment library, so calculation-relevant `list_objects` doesn’t enumerate them; the project-tree `get_parameters` readbacks do return each type. I’ve also confirmed the elements reference their intended types and are out of service. I’m now validating the complete recorded type values, grounding attributes, and all 16 cubicle terminal references from the three bounded readback captures.
+
+Ran terminal command: $ErrorActionPreference='Stop'
+$dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'
+$rb=Join-Path $dir 'creation_readback'; New-Item -ItemType Directory -Path $rb -Force | Out-Null
+$sources=@{
+ types='C:\Users\<user>\AppData\Local\Temp\1796559463723-copilot-tool-output-4480c90375054bb9a3bc3e2bcc63c79f.txt'
+ elements='C:\Users\<user>\AppData\Local\Temp\1796559472061-copilot-tool-output-0e17038b15ad4f2ba2bd08107c497ddb.txt'
+ cubicles='C:\Users\<user>\AppData\Local\Temp\1796559474479-copilot-tool-output-857c5d24f1da4429a0616199f8e4e48b.txt'
+}
+$captured=@{}
+foreach($key in $sources.Keys){$src=$sources[$key]; $rawPath=Join-Path $rb ("readback_{0}_tool_output_offload.txt" -f $key); Copy-Item -LiteralPath $src -Destination $rawPath; $raw=[System.IO.File]::ReadAllText($rawPath,[System.Text.Encoding]::UTF8); $marker="`n{"+'"result":'; $idx=$raw.IndexOf($marker,[System.StringComparison]::Ordinal); if($idx -lt 0){throw "Envelope marker missing in $key"}; $nativeText=$raw.Substring(0,$idx).TrimEnd("`r","`n"); $envText=$raw.Substring($idx+1); $native=$nativeText | ConvertFrom-Json; $null=$envText | ConvertFrom-Json; [System.IO.File]::WriteAllText((Join-Path $rb ("readback_{0}_native_response.json" -f $key)),$nativeText,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText((Join-Path $rb ("readback_{0}_client_envelope.json" -f $key)),$envText,[System.Text.UTF8Encoding]::new($false)); $captured[$key]=$native; if(-not $native.success){throw "Readback query failed: $key"}}
+$requests=Get-Content -LiteralPath (Join-Path $dir 'physical_delta_creator_requests.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$rows=New-Object System.Collections.Generic.List[object]
+$typeData=@{}; foreach($r in $captured.types.results){$typeData[$r.name]=$r}
+$elementData=@{}; foreach($r in $captured.elements.results){$elementData[$r.name]=$r}
+foreach($req in $requests){$p=$req.parameters; $tr=$p.transformer_name; $tn=$p.type_name; $ty=$typeData[$tn]; $el=$elementData[$tr]; if(-not $ty -or -not $el){throw "Missing readback for $tr or $tn"}; $pv=Get-Content -LiteralPath (Join-Path $dir ((($tr -replace ' ','_') -replace '[^A-Za-z0-9_-]','_')+'_native_response_from_offload.json')) -Raw -Encoding UTF8 -ErrorAction SilentlyContinue; $safe=$tr -replace '[^A-Za-z0-9_-]','_'; $pv=Get-Content -LiteralPath (Join-Path $dir ((('preview_{0:D2}_{1}' -f (($requests.IndexOf($req)+1),$safe))+'_native_response_from_offload.json')) -Raw -Encoding UTF8 | ConvertFrom-Json; $expected=$pv.item.type_attributes; $v=$ty.values; $expectedChecks=@{frnom=[double]$p.nominal_frequency_hz;strn=100.0;utrn_h=380.0;utrn_l=110.0;uktr=15.0;pcutr=405.0;pfe=0.0;curmg=0.0;iIntDelta=1;iLimb=[int]$pv.item.zero_sequence.limb_selector;it0mt=0;itrmt=0;itrldf=0;iHyster=0;itapch=0}; foreach($key in $expectedChecks.Keys){if(-not $v.ContainsKey($key)){throw "Missing $key in $tn"}; if([math]::Abs([double]$v[$key]-[double]$expectedChecks[$key]) -gt 0.0001){throw "$tn $key mismatch: $($v[$key]) expected $($expectedChecks[$key])"}}; foreach($measure in @('r0pu_hls','x0pu_hls','r0pu_hlo','x0pu_hlo','r0pu_lho','x0pu_lho')){if(-not $v.ContainsKey($measure) -or [math]::Abs([double]$v[$measure]-[double]$expected[$measure]) -gt 0.00001){throw "$tn $measure mismatch or missing"}}; if([string]$el.values.outserv -ne '1'){throw "$tr not out of service"}; if(-not ([string]$el.values.typ_id).Contains("\$tn.TypTr2")){throw "$tr type assignment mismatch: $($el.values.typ_id)"}; foreach($g in @('neutConfig','cgnd_h','cgnd_l','re0tr_h','xe0tr_h','re0tr_l','xe0tr_l')){if(-not $el.values.ContainsKey($g) -or [double]$el.values[$g] -ne 0){throw "$tr grounding $g missing/nonzero"}}; $rows.Add([pscustomobject]@{transformer=$tr;type=$tn;type_path=$ty.full_name;element_path=$el.full_name;frequency=$v.frnom;rated_MVA=$v.strn;HV_kV=$v.utrn_h;LV_kV=$v.utrn_l;uk_pct=$v.uktr;Pcu_kW=$v.pcutr;pfe_kW=$v.pfe;curmg_pct=$v.c urgently;limb=$v.iLimb;iIntDelta=$v.iIntDelta;OOS=$el.values.outserv;type_assignment=$el.values.typ_id;measurements=(($measure | ForEach-Object {"$_=$($v[$_]) $($ty.metadata[$_].unit)"}) -join '; ')})}
+'READBACK_QUERIES='+$captured.types.total_count+' types / '+$captured.elements.total_count+' elements / '+$captured.cubicles.total_count+' cubicles'
+'VALIDATED_TYPE_ELEMENT_ROWS='+$rows.Count
+$rows | Format-List
+'CAPTURED_FILES='; Get-ChildItem -LiteralPath $rb -File | Select-Object Name,Length | Format-Table -AutoSize
+Tool execution failed with exit code 1
+
+Ran terminal command: $ErrorActionPreference='Stop'
+$dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'
+$rb=Join-Path $dir 'creation_readback'
+New-Item -ItemType Directory -Path $rb -Force | Out-Null
+$sources=@{
+  types='C:\Users\<user>\AppData\Local\Temp\1796559463723-copilot-tool-output-4480c90375054bb9a3bc3e2bcc63c79f.txt'
+  elements='C:\Users\<user>\AppData\Local\Temp\1796559472061-copilot-tool-output-0e17038b15ad4f2ba2bd08107c497ddb.txt'
+  cubicles='C:\Users\<user>\AppData\Local\Temp\1796559474479-copilot-tool-output-857c5d24f1da4429a0616199f8e4e48b.txt'
+}
+$captured=@{}
+foreach($key in $sources.Keys){
+  $rawPath=Join-Path $rb ("readback_{0}_tool_output_offload.txt" -f $key)
+  Copy-Item -LiteralPath $sources[$key] -Destination $rawPath
+  $raw=[System.IO.File]::ReadAllText($rawPath,[System.Text.Encoding]::UTF8)
+  $marker="`n{"+'"result":'
+  $idx=$raw.IndexOf($marker,[System.StringComparison]::Ordinal)
+  if($idx -lt 0){throw "Envelope marker missing in $key"}
+  $nativeText=$raw.Substring(0,$idx).TrimEnd("`r","`n")
+  $envelopeText=$raw.Substring($idx+1)
+  $native=$nativeText | ConvertFrom-Json
+  $null=$envelopeText | ConvertFrom-Json
+  [System.IO.File]::WriteAllText((Join-Path $rb ("readback_{0}_native_response.json" -f $key)),$nativeText,[System.Text.UTF8Encoding]::new($false))
+  [System.IO.File]::WriteAllText((Join-Path $rb ("readback_{0}_client_envelope.json" -f $key)),$envelopeText,[System.Text.UTF8Encoding]::new($false))
+  if(-not $native.success){throw "Readback query failed: $key"}
+  $captured[$key]=$native
+}
+$requests=Get-Content -LiteralPath (Join-Path $dir 'physical_delta_creator_requests.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$typeData=@{}; foreach($r in $captured.types.results){$typeData[$r.name]=$r}
+$elementData=@{}; foreach($r in $captured.elements.results){$elementData[$r.name]=$r}
+$rows=New-Object System.Collections.Generic.List[object]
+for($i=0;$i -lt $requests.Count;$i++){
+  $p=$requests[$i].parameters
+  $tr=$p.transformer_name; $tn=$p.type_name
+  $ty=$typeData[$tn]; $el=$elementData[$tr]
+  if(-not $ty -or -not $el){throw "Missing readback for $tr or $tn"}
+  $safe=$tr -replace '[^A-Za-z0-9_-]','_'
+  $previewName=('preview_{0:D2}_{1}_native_response_from_offload.json' -f ($i+1),$safe)
+  $preview=Get-Content -LiteralPath (Join-Path $dir $previewName) -Raw -Encoding UTF8 | ConvertFrom-Json
+  $v=$ty.values; $expected=$preview.item.type_attributes
+  $checks=@{frnom=[double]$p.nominal_frequency_hz;strn=100.0;utrn_h=380.0;utrn_l=110.0;uktr=15.0;pcutr=405.0;pfe=0.0;curmg=0.0;iIntDelta=1;iLimb=[int]$preview.item.zero_sequence.limb_selector;it0mt=0;itrmt=0;itrldf=0;iHyster=0;itapch=0}
+  foreach($key in $checks.Keys){
+    if($ty.values.PSObject.Properties.Name -notcontains $key){throw "Missing $key in $tn"}
+    if([math]::Abs([double]$v.$key-[double]$checks[$key]) -gt 0.0001){throw "$tn $key mismatch"}
+  }
+  foreach($measure in @('r0pu_hls','x0pu_hls','r0pu_hlo','x0pu_hlo','r0pu_lho','x0pu_lho')){
+    if($ty.values.PSObject.Properties.Name -notcontains $measure){throw "Missing $measure in $tn"}
+    if([math]::Abs([double]$v.$measure-[double]$expected.$measure) -gt 0.00001){throw "$tn $measure mismatch"}
+  }
+  if([string]$el.values.outserv -ne '1'){throw "$tr not out of service"}
+  if(-not ([string]$el.values.typ_id).Contains("\$tn.TypTr2")){throw "$tr type assignment mismatch"}
+  foreach($g in @('neutConfig','cgnd_h','cgnd_l','re0tr_h','xe0tr_h','re0tr_l','xe0tr_l')){
+    if($el.values.PSObject.Properties.Name -notcontains $g -or [double]$el.values.$g -ne 0){throw "$tr grounding $g missing/nonzero"}
+  }
+  $measurementText=($measure | ForEach-Object {"$_=$($v.$_) $($ty.metadata.$_.unit)"}) -join '; '
+  $rows.Add([pscustomobject]@{transformer=$tr;type=$tn;type_path=$ty.full_name;element_path=$el.full_name;frequency_Hz=$v.frnom;rated_MVA=$v.strn;HV_kV=$v.utrn_h;LV_kV=$v.utrn_l;uk_pct=$v.uktr;Pcu_kW=$v.pcutr;pfe_kW=$v.pfe;curmg_pct=$v.curmg;limb=$v.iLimb;iIntDelta=$v.iIntDelta;OOS=$el.values.outserv;type_assignment=$el.values.typ_id;measurements=$measurementText})
+}
+'READBACK_QUERIES='+$captured.types.total_count+' types / '+$captured.elements.total_count+' elements / '+$captured.cubicles.total_count+' cubicles'
+'VALIDATED_TYPE_ELEMENT_ROWS='+$rows.Count
+$rows | Format-List
+'CAPTURED_FILES='
+Get-ChildItem -LiteralPath $rb -File | Select-Object Name,Length | Format-Table -AutoSize
+Tool execution failed with exit code 1
+
+Ran terminal command: $d='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $ty=(Get-Content -LiteralPath 'C:\Users\<user>\AppData\Local\Temp\1796559463723-copilot-tool-output-4480c90375054bb9a3bc3e2bcc63c79f.txt' -Raw -Encoding UTF8).Split("`n{"+'"result":')[0] | ConvertFrom-Json; $pv=Get-Content -LiteralPath (Join-Path $d 'preview_01_MCP_PD_C3D1_50_native_response_from_offload.json') -Raw -Encoding UTF8 | ConvertFrom-Json; foreach($k in @('r0pu_hls','x0pu_hls','r0pu_hlo','x0pu_hlo','r0pu_lho','x0pu_lho')){'{0}: actual={1:R}, expected={2:R}, diff={3:R}' -f $k,[double]$ty.results[0].values.$k,[double]$pv.item.type_attributes.$k,([double]$ty.results[0].values.$k-[double]$pv.item.type_attributes.$k)}
+Tool execution failed with exit code 1
+
+Ran terminal command: $d='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $ty=Get-Content -LiteralPath (Join-Path $d 'creation_readback\readback_types_native_response.json') -Raw -Encoding UTF8 | ConvertFrom-Json; $pv=Get-Content -LiteralPath (Join-Path $d 'preview_01_MCP_PD_C3D1_50_native_response_from_offload.json') -Raw -Encoding UTF8 | ConvertFrom-Json; 'TYPE_SUCCESS='+$ty.success+' TOTAL='+$ty.total_count+' NAME='+$ty.results[0].name; foreach($k in @('r0pu_hls','x0pu_hls','r0pu_hlo','x0pu_hlo','r0pu_lho','x0pu_lho')){'{0}: actual={1:R}, expected={2:R}, diff={3:R}' -f $k,[double]$ty.results[0].values.$k,[double]$pv.item.type_attributes.$k,([double]$ty.results[0].values.$k-[double]$pv.item.type_attributes.$k)}
+
+Search for `"r0pu_hls"|"x0pu_hls"|"r0pu_hlo"|"x0pu_hlo"|"r0pu_lho"|"x0pu_lho"`
+
+Ran terminal command: $ErrorActionPreference='Stop'
+$dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'
+$rb=Join-Path $dir 'creation_readback'
+$types=Get-Content -LiteralPath (Join-Path $rb 'readback_types_native_response.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$elements=Get-Content -LiteralPath (Join-Path $rb 'readback_elements_native_response.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$cubicles=Get-Content -LiteralPath (Join-Path $rb 'readback_cubicles_native_response.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$requests=Get-Content -LiteralPath (Join-Path $dir 'physical_delta_creator_requests.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$typeMap=@{}; foreach($r in $types.results){$typeMap[$r.name]=$r}
+$elementMap=@{}; foreach($r in $elements.results){$elementMap[$r.name]=$r}
+$allManifests=New-Object System.Collections.Generic.List[object]
+$readbackSummary=New-Object System.Collections.Generic.List[object]
+for($i=0;$i -lt $requests.Count;$i++){
+  $p=$requests[$i].parameters; $tr=$p.transformer_name; $tn=$p.type_name; $safe=$tr -replace '[^A-Za-z0-9_-]','_'; $pref=('preview_{0:D2}_{1}' -f ($i+1),$safe); $cpref=('creation_{0:D2}_{1}' -f ($i+1),$safe)
+  $preview=Get-Content -LiteralPath (Join-Path $dir ($pref+'_native_response_from_offload.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+  $create=Get-Content -LiteralPath (Join-Path $dir ($cpref+'_native_response_from_offload.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+  $creationInput=Get-Content -LiteralPath (Join-Path $dir ($cpref+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+  if(-not $create.success -or -not $create.applied -or -not $create.type_created -or -not $create.transformer_created){throw "Creation response flags fail: $tr"}
+  if($creationInput.parameters.confirmation -cne $preview.confirmation_required){throw "Confirmation differs from preview token: $tr"}
+  foreach($key in $p.Keys){if($key -ne 'confirmation' -and [string]$creationInput.parameters.$key -cne [string]$p[$key]){throw "Input changed beyond confirmation: $tr parameter $key"}}
+  if($create.target.transformer_name -ne $tr -or $create.target.type_name -ne $tn){throw "Creation target mismatch: $tr"}
+  $ty=$typeMap[$tn]; $el=$elementMap[$tr]
+  if(-not $ty -or -not $el){throw "Type or element readback absent: $tr"}
+  $v=$ty.values; $expected=$preview.item.zero_sequence.type_attributes
+  $checks=@{frnom=[double]$p.nominal_frequency_hz;strn=100.0;utrn_h=380.0;utrn_l=110.0;uktr=15.0;pcutr=405.0;pfe=0.0;curmg=0.0;iIntDelta=1;iLimb=[int]$preview.item.zero_sequence.limb_selector;it0mt=0;itrmt=0;itrldf=0;iHyster=0;itapch=0}
+  foreach($key in $checks.Keys){if($ty.values.PSObject.Properties.Name -notcontains $key -or [math]::Abs([double]$v.$key-[double]$checks[$key]) -gt 0.0001){throw "$tn $key mismatch"}}
+  foreach($measure in @('r0pu_hls','x0pu_hls','r0pu_hlo','x0pu_hlo','r0pu_lho','x0pu_lho')){if($ty.values.PSObject.Properties.Name -notcontains $measure -or [math]::Abs([double]$v.$measure-[double]$expected.$measure) -gt 0.00001){throw "$tn $measure mismatch"}}
+  if([string]$el.values.outserv -ne '1'){throw "$tr not out of service"}
+  if([string]$el.values.typ_id -cne ("<l3>"+$ty.full_name+"</l3>")){throw "$tr type assignment differs from $tn: $($el.values.typ_id)"}
+  foreach($g in @('neutConfig','cgnd_h','cgnd_l','re0tr_h','xe0tr_h','re0tr_l','xe0tr_l')){if($el.values.PSObject.Properties.Name -notcontains $g -or [double]$el.values.$g -ne 0){throw "$tr grounding $g missing/nonzero"}}
+  $cubSet=@($cubicles.results | Where-Object {$_.name -like ($tr+' Cubicle *')})
+  if($cubSet.Count -ne 2){throw "$tr cubicles found $($cubSet.Count)"}
+  $terms=@($cubSet | ForEach-Object {$_.values.cterm -replace '^<l3>','' -replace '</l3>$',''})
+  $expectedBuses=@($create.target.high_voltage_bus,$create.target.low_voltage_bus)
+  if(@($terms | Where-Object {$expectedBuses -notcontains $_}).Count -ne 0 -or @($expectedBuses | Where-Object {$terms -notcontains $_}).Count -ne 0){throw "$tr cubicle terminal mismatch"}
+  $record=[ordered]@{transformer_name=$tr;type_name=$tn;type_readback=$ty;element_readback=$el;cubicle_readbacks=$cubSet}
+  $safeFilename=Join-Path $rb ($cpref+'_readback.json'); [System.IO.File]::WriteAllText($safeFilename,($record | ConvertTo-Json -Depth 30),[System.Text.UTF8Encoding]::new($false))
+  $creationFiles=@{input=$cpref+'_input.json';offload=$cpref+'_tool_output_offload.txt';native=$cpref+'_native_response_from_offload.json';envelope=$cpref+'_client_envelope_from_offload.json'}
+  $hashes=@{}; foreach($kind in $creationFiles.Keys){$path=Join-Path $dir $creationFiles[$kind];$hashes[$kind]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash}
+  $manifest=[ordered]@{identity=$tr;target_type=$tn;creation_input=$creationFiles.input;creation_input_sha256=$hashes.input;creation_tool_output_offload=$creationFiles.offload;creation_offload_bytes=(Get-Item -LiteralPath (Join-Path $dir $creationFiles.offload)).Length;creation_offload_sha256=$hashes.offload;creation_native_response=$creationFiles.native;creation_native_sha256=$hashes.native;creation_client_envelope=$creationFiles.envelope;creation_client_envelope_sha256=$hashes.envelope;native_target=$create.target;creation_flags=[ordered]@{success=$create.success;applied=$create.applied;type_created=$create.type_created;transformer_created=$create.transformer_created};readback_file=[System.IO.Path]::GetFileName($safeFilename);readback_sha256=(Get-FileHash -LiteralPath $safeFilename -Algorithm SHA256).Hash;type_full_path=$ty.full_name;element_full_path=$el.full_name;type_assignment=$el.values.typ_id;out_of_service=$el.values.outserv;cubicle_terminals=$terms;all_type_fields_validated=$true;all_element_grounding_fields_zero=$true}
+  $mp=Join-Path $dir ($cpref+'_capture_manifest.json'); [System.IO.File]::WriteAllText($mp,($manifest | ConvertTo-Json -Depth 30),[System.Text.UTF8Encoding]::new($false)); $allManifests.Add($manifest)
+  $readbackSummary.Add([pscustomobject]@{transformer=$tr;type=$tn;type_path=$ty.full_name;element_path=$el.full_name;frequency_Hz=$v.frnom;rated_MVA=$v.strn;HV_kV=$v.utrn_h;LV_kV=$v.utrn_l;uk_pct=$v.uktr;Pcu_kW=$v.pcutr;pfe_kW=$v.pfe;curmg_pct=$v.curmg;limb=$v.iLimb;iIntDelta=$v.iIntDelta;OOS=$el.values.outserv;typ_id=$el.values.typ_id;HV_terminal=$terms[0];LV_terminal=$terms[1]})
+}
+$summaryPath=Join-Path $rb 'creation_readback_verified_summary.json'; [System.IO.File]::WriteAllText($summaryPath,($readbackSummary.ToArray() | ConvertTo-Json -Depth 20),[System.Text.UTF8Encoding]::new($false))
+'VALIDATED_CREATION_READBACKS='+$allManifests.Count
+$readbackSummary | Format-Table -AutoSize
+'READBACK_RECORDS='+$allManifests.Count
+'VALIDATION=type values/nameplate/6 zero-sequence measurements/flags/neutrals/OOS/type assignment/2 terminal cubicles per transformer'
+Tool execution failed with exit code 1
+
+Ran terminal command: $ErrorActionPreference='Stop'
+$dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'
+$rb=Join-Path $dir 'creation_readback'
+$types=Get-Content -LiteralPath (Join-Path $rb 'readback_types_native_response.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$elements=Get-Content -LiteralPath (Join-Path $rb 'readback_elements_native_response.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$cubicles=Get-Content -LiteralPath (Join-Path $rb 'readback_cubicles_native_response.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$requests=Get-Content -LiteralPath (Join-Path $dir 'physical_delta_creator_requests.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$typeMap=@{}; foreach($r in $types.results){$typeMap[$r.name]=$r}
+$elementMap=@{}; foreach($r in $elements.results){$elementMap[$r.name]=$r}
+$allManifests=New-Object System.Collections.Generic.List[object]
+$readbackSummary=New-Object System.Collections.Generic.List[object]
+for($i=0;$i -lt $requests.Count;$i++){
+  $p=$requests[$i].parameters; $tr=$p.transformer_name; $tn=$p.type_name; $safe=$tr -replace '[^A-Za-z0-9_-]','_'; $pref=('preview_{0:D2}_{1}' -f ($i+1),$safe); $cpref=('creation_{0:D2}_{1}' -f ($i+1),$safe)
+  $preview=Get-Content -LiteralPath (Join-Path $dir ($pref+'_native_response_from_offload.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+  $create=Get-Content -LiteralPath (Join-Path $dir ($cpref+'_native_response_from_offload.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+  $creationInput=Get-Content -LiteralPath (Join-Path $dir ($cpref+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+  if(-not $create.success -or -not $create.applied -or -not $create.type_created -or -not $create.transformer_created){throw "Creation response flags fail: $tr"}
+  if($creationInput.parameters.confirmation -cne $preview.confirmation_required){throw "Confirmation differs from preview token: $tr"}
+  foreach($key in $p.Keys){if($key -ne 'confirmation' -and [string]$creationInput.parameters.$key -cne [string]$p[$key]){throw "Input changed beyond confirmation: $tr parameter $key"}}
+  if($create.target.transformer_name -ne $tr -or $create.target.type_name -ne $tn){throw "Creation target mismatch: $tr"}
+  $ty=$typeMap[$tn]; $el=$elementMap[$tr]
+  if(-not $ty -or -not $el){throw "Type or element readback absent: $tr"}
+  $v=$ty.values; $expected=$preview.item.zero_sequence.type_attributes
+  $checks=@{frnom=[double]$p.nominal_frequency_hz;strn=100.0;utrn_h=380.0;utrn_l=110.0;uktr=15.0;pcutr=405.0;pfe=0.0;curmg=0.0;iIntDelta=1;iLimb=[int]$preview.item.zero_sequence.limb_selector;it0mt=0;itrmt=0;itrldf=0;iHyster=0;itapch=0}
+  foreach($key in $checks.Keys){if($ty.values.PSObject.Properties.Name -notcontains $key -or [math]::Abs([double]$v.$key-[double]$checks[$key]) -gt 0.0001){throw "$tn $key mismatch"}}
+  foreach($measure in @('r0pu_hls','x0pu_hls','r0pu_hlo','x0pu_hlo','r0pu_lho','x0pu_lho')){if($ty.values.PSObject.Properties.Name -notcontains $measure -or [math]::Abs([double]$v.$measure-[double]$expected.$measure) -gt 0.00001){throw "$tn $measure mismatch"}}
+  if([string]$el.values.outserv -ne '1'){throw "$tr not out of service"}
+  if([string]$el.values.typ_id -cne ("<l3>"+$ty.full_name+"</l3>")){throw "$tr type assignment differs from ${tn}: $($el.values.typ_id)"}
+  foreach($g in @('neutConfig','cgnd_h','cgnd_l','re0tr_h','xe0tr_h','re0tr_l','xe0tr_l')){if($el.values.PSObject.Properties.Name -notcontains $g -or [double]$el.values.$g -ne 0){throw "$tr grounding $g missing/nonzero"}}
+  $cubSet=@($cubicles.results | Where-Object {$_.name -like ($tr+' Cubicle *')})
+  if($cubSet.Count -ne 2){throw "$tr cubicles found $($cubSet.Count)"}
+  $terms=@($cubSet | ForEach-Object {$_.values.cterm -replace '^<l3>','' -replace '</l3>$',''})
+  $expectedBuses=@($create.target.high_voltage_bus,$create.target.low_voltage_bus)
+  if(@($terms | Where-Object {$expectedBuses -notcontains $_}).Count -ne 0 -or @($expectedBuses | Where-Object {$terms -notcontains $_}).Count -ne 0){throw "$tr cubicle terminal mismatch"}
+  $record=[ordered]@{transformer_name=$tr;type_name=$tn;type_readback=$ty;element_readback=$el;cubicle_readbacks=$cubSet}
+  $safeFilename=Join-Path $rb ($cpref+'_readback.json'); [System.IO.File]::WriteAllText($safeFilename,($record | ConvertTo-Json -Depth 30),[System.Text.UTF8Encoding]::new($false))
+  $creationFiles=@{input=$cpref+'_input.json';offload=$cpref+'_tool_output_offload.txt';native=$cpref+'_native_response_from_offload.json';envelope=$cpref+'_client_envelope_from_offload.json'}
+  $hashes=@{}; foreach($kind in $creationFiles.Keys){$path=Join-Path $dir $creationFiles[$kind];$hashes[$kind]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash}
+  $manifest=[ordered]@{identity=$tr;target_type=$tn;creation_input=$creationFiles.input;creation_input_sha256=$hashes.input;creation_tool_output_offload=$creationFiles.offload;creation_offload_bytes=(Get-Item -LiteralPath (Join-Path $dir $creationFiles.offload)).Length;creation_offload_sha256=$hashes.offload;creation_native_response=$creationFiles.native;creation_native_sha256=$hashes.native;creation_client_envelope=$creationFiles.envelope;creation_client_envelope_sha256=$hashes.envelope;native_target=$create.target;creation_flags=[ordered]@{success=$create.success;applied=$create.applied;type_created=$create.type_created;transformer_created=$create.transformer_created};readback_file=[System.IO.Path]::GetFileName($safeFilename);readback_sha256=(Get-FileHash -LiteralPath $safeFilename -Algorithm SHA256).Hash;type_full_path=$ty.full_name;element_full_path=$el.full_name;type_assignment=$el.values.typ_id;out_of_service=$el.values.outserv;cubicle_terminals=$terms;all_type_fields_validated=$true;all_element_grounding_fields_zero=$true}
+  $mp=Join-Path $dir ($cpref+'_capture_manifest.json'); [System.IO.File]::WriteAllText($mp,($manifest | ConvertTo-Json -Depth 30),[System.Text.UTF8Encoding]::new($false)); $allManifests.Add($manifest)
+  $readbackSummary.Add([pscustomobject]@{transformer=$tr;type=$tn;type_path=$ty.full_name;element_path=$el.full_name;frequency_Hz=$v.frnom;rated_MVA=$v.strn;HV_kV=$v.utrn_h;LV_kV=$v.utrn_l;uk_pct=$v.uktr;Pcu_kW=$v.pcutr;pfe_kW=$v.pfe;curmg_pct=$v.curmg;limb=$v.iLimb;iIntDelta=$v.iIntDelta;OOS=$el.values.outserv;typ_id=$el.values.typ_id;terminals=($terms -join '; ')})
+}
+$summaryPath=Join-Path $rb 'creation_readback_verified_summary.json'; [System.IO.File]::WriteAllText($summaryPath,($readbackSummary.ToArray() | ConvertTo-Json -Depth 20),[System.Text.UTF8Encoding]::new($false))
+'VALIDATED_CREATION_READBACKS='+$allManifests.Count
+$readbackSummary | Format-List
+'CAPTURED_FILES='
+Get-ChildItem -LiteralPath $rb -File | Select-Object Name,Length | Format-Table -AutoSize
+
+Ran terminal command: $ErrorActionPreference='Stop'
+$dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'
+$rb=Join-Path $dir 'creation_readback'
+$baseline='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json'
+$baselineCopy=Join-Path $dir 'PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json'
+Copy-Item -LiteralPath $baseline -Destination $baselineCopy -Force
+if((Get-FileHash -LiteralPath $baselineCopy -Algorithm SHA256).Hash -ne '3471773C2830A6A830471CDC95EC39BEE1BAC7015CDE21E8D95871D721A5EC1B'){throw 'Baseline copy hash mismatch'}
+$readbackQueries=@(
+  [ordered]@{object_query='MCP PD Type*.TypTr2';variables=@('nt2ph','frnom','strn','utrn_h','utrn_l','tr2cn_h','tr2cn_l','uktr','pcutr','pfe','curmg','it0mt','itrmt','itrldf','iHyster','iIntDelta','iLimb','itapch','r1pu','x1pu','itrdr','itrdl','r0pu','x0pu','zx0hl_n','rtox0_n','r0pu_hls','x0pu_hls','r0pu_hlo','x0pu_hlo','r0pu_lho','x0pu_lho');include_metadata=$true;include_project_objects=$true;max_results=20},
+  [ordered]@{object_query='MCP PD*.ElmTr2';variables=@('outserv','typ_id','neutConfig','cgnd_h','cgnd_l','re0tr_h','xe0tr_h','re0tr_l','xe0tr_l');include_metadata=$true;max_results=20},
+  [ordered]@{object_query='MCP PD* Cubicle *.StaCubic';variables=@('cterm');include_metadata=$true;max_results=30}
+)
+$queryPath=Join-Path $rb 'creation_readback_query_manifest.json'; [System.IO.File]::WriteAllText($queryPath,($readbackQueries | ConvertTo-Json -Depth 10),[System.Text.UTF8Encoding]::new($false))
+$creationManifests=1..8 | ForEach-Object {$n=$_.ToString('D2'); Get-ChildItem -LiteralPath $dir -Filter ("creation_${n}_*_capture_manifest.json") | Select-Object -First 1}
+if(@($creationManifests).Count -ne 8){throw 'Missing individual creation manifest'}
+$createRows=New-Object System.Collections.Generic.List[object]
+foreach($mf in $creationManifests){$m=Get-Content -LiteralPath $mf.FullName -Raw -Encoding UTF8 | ConvertFrom-Json; $n=Get-Content -LiteralPath (Join-Path $dir $m.creation_native_response) -Raw -Encoding UTF8 | ConvertFrom-Json; if(-not $n.success -or -not $n.applied -or -not $n.type_created -or -not $n.transformer_created){throw "Creation flags invalid for $($m.identity)"}; $createRows.Add([pscustomobject]@{identity=$m.identity;type=$m.target_type;success=$n.success;applied=$n.applied;type_created=$n.type_created;transformer_created=$n.transformer_created;out_of_service=$m.out_of_service;readback=$m.readback_file;offload_sha256=$m.creation_offload_sha256})}
+if($createRows.Count -ne 8){throw 'Need eight successful creations'}
+$agg=[ordered]@{package='FT-54 physical-delta creator approved creation and readbacks';created_utc=[DateTime]::UtcNow.ToString('o');approved_scope='Exactly the eight objects in FT54_eight_previews_20261206.zip';creation_count=8;all_creation_calls_successful=$true;all_new_transformers_out_of_service=$true;calculations_run=$false;baseline=[ordered]@{filename=[System.IO.Path]::GetFileName($baseline);bytes=(Get-Item -LiteralPath $baseline).Length;sha256=(Get-FileHash -LiteralPath $baseline -Algorithm SHA256).Hash};preflight=[ordered]@{active_project='\<user>.IntUser\test.IntPrj';active_study_case='\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\Case 1.IntCase';physical_grids_match_baseline=$true;case_local_summary_grid='Observed separately under Case 1 and not included in the baseline Network Data physical-grid set';destinations_verified=$true;all_16_type_and_element_names_collision_free_before_creation=$true};readback_queries=[System.IO.Path]::GetFileName($queryPath);readback_files=@('readback_types_tool_output_offload.txt','readback_types_native_response.json','readback_types_client_envelope.json','readback_elements_tool_output_offload.txt','readback_elements_native_response.json','readback_elements_client_envelope.json','readback_cubicles_tool_output_offload.txt','readback_cubicles_native_response.json','readback_cubicles_client_envelope.json','creation_readback_verified_summary.json');creation_objects=$createRows.ToArray();client_capture_note='Complete original creator tool-output offloads are preserved byte-for-byte. Native JSON and client envelopes are extracted client-output sections, not immutable native audit exports. Readback native outputs are preserved as complete combined queries, and per-object records are labeled extractions.';validation='All eight assigned types, expected type attributes and metadata, six zero-sequence measurement values, nameplate values, limb/internal-delta flags, zero magnetization/hysteresis/tap flags, OOS element state, neutral grounding attributes, exact type assignment, and both cubicle terminal paths validated.'}
+$aggPath=Join-Path $dir 'FT54_creation_capture_manifest.json'; [System.IO.File]::WriteAllText($aggPath,($agg | ConvertTo-Json -Depth 30),[System.Text.UTF8Encoding]::new($false))
+$summaryPath=Join-Path $rb 'creation_readback_verified_summary.json'
+$zipPath=Join-Path $dir 'FT54_creation_readbacks_20261206.zip'; if(Test-Path -LiteralPath $zipPath){Remove-Item -LiteralPath $zipPath -Force}; Add-Type -AssemblyName System.IO.Compression; Add-Type -AssemblyName System.IO.Compression.FileSystem
+$files=New-Object System.Collections.Generic.List[string]
+foreach($f in @($baselineCopy,(Join-Path $dir 'physical_delta_creator_requests.json'),(Join-Path $dir 'FT54_eight_previews_20261206.zip'),$aggPath)){ $files.Add($f) }
+foreach($mf in $creationManifests){$m=Get-Content -LiteralPath $mf.FullName -Raw -Encoding UTF8 | ConvertFrom-Json; foreach($f in @($m.creation_input,$m.creation_tool_output_offload,$m.creation_native_response,$m.creation_client_envelope,$mf.Name)){ $files.Add((Join-Path $dir $f)) }; $files.Add((Join-Path $rb $m.readback_file)) }
+foreach($f in Get-ChildItem -LiteralPath $rb -File){if($files -notcontains $f.FullName){$files.Add($f.FullName)}}
+$fs=[System.IO.File]::Open($zipPath,[System.IO.FileMode]::CreateNew); try{$archive=New-Object System.IO.Compression.ZipArchive($fs,[System.IO.Compression.ZipArchiveMode]::Create,$false); try{foreach($f in $files){$rel=$f.Substring($dir.Length).TrimStart('\'); [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$f,$rel,[System.IO.Compression.CompressionLevel]::Optimal) | Out-Null}}finally{$archive.Dispose()}}finally{$fs.Dispose()}
+$z=[System.IO.Compression.ZipFile]::OpenRead($zipPath);try{$entries=$z.Entries.Count;if($entries -ne $files.Count){throw "Package entries $entries differ from captured files $($files.Count)"}}finally{$z.Dispose()}
+'CREATIONS='; $createRows | Format-Table -AutoSize; 'CAPTURED_FILES='+$files.Count; 'ZIP_ENTRIES='+$entries; 'PACKAGE='+$zipPath; 'PACKAGE_BYTES='+(Get-Item -LiteralPath $zipPath).Length; 'PACKAGE_SHA256='+(Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash; 'AGGREGATE_MANIFEST='+$aggPath; 'BASELINE_COPY_SHA256='+(Get-FileHash -LiteralPath $baselineCopy -Algorithm SHA256).Hash
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $rb=Join-Path $dir 'creation_readback'; $srcs=@('C:\Users\<user>\AppData\Local\Temp\1796559362535-copilot-tool-output-5dac7d6669a24c6c923bf51d5abd09e5.txt','C:\Users\<user>\AppData\Local\Temp\1796559366413-copilot-tool-output-d0651c510e94485f8602ea1edaae92e2.txt','C:\Users\<user>\AppData\Local\Temp\1796559370139-copilot-tool-output-583fb4b5f77341b1827058deb10f64cb.txt','C:\Users\<user>\AppData\Local\Temp\1796559373922-copilot-tool-output-97e294f0a6d3406c8f1090a8332ffc8d.txt','C:\Users\<user>\AppData\Local\Temp\1796559377834-copilot-tool-output-8a90ab93ca6c48dfa0a4bec6d0314a7c.txt','C:\Users\<user>\AppData\Local\Temp\1796559381262-copilot-tool-output-7f4d8cf422244232a6c43bb80495eaf7.txt','C:\Users\<user>\AppData\Local\Temp\1796559384991-copilot-tool-output-b59065aed48046e2ac5b60182cee18df.txt','C:\Users\<user>\AppData\Local\Temp\1796559388973-copilot-tool-output-3c1021d94d0c4141876885aebf42705d.txt'); $rows=New-Object System.Collections.Generic.List[object]; foreach($src in $srcs){$rawName=[System.IO.Path]::GetFileName($src); $rawDest=Join-Path $rb ('individual_'+$rawName); Copy-Item -LiteralPath $src -Destination $rawDest -Force; $raw=[System.IO.File]::ReadAllText($rawDest,[System.Text.Encoding]::UTF8); $i=$raw.IndexOf("`n{"+'"result":',[System.StringComparison]::Ordinal); if($i -lt 0){throw "missing envelope: $rawName"}; $nativeText=$raw.Substring(0,$i).TrimEnd("`r","`n"); $envText=$raw.Substring($i+1); $n=$nativeText | ConvertFrom-Json; $null=$envText | ConvertFrom-Json; $identity=$n.results[0].name -replace ' Type',''; $baseName=($n.results[0].name -replace '[^A-Za-z0-9_-]','_'); [System.IO.File]::WriteAllText((Join-Path $rb ('individual_'+$baseName+'_native_response.json')),$nativeText,[System.Text.UTF8Encoding]::new($false)); [System.IO.File]::WriteAllText((Join-Path $rb ('individual_'+$baseName+'_client_envelope.json')),$envText,[System.Text.UTF8Encoding]::new($false)); $rows.Add([pscustomobject]@{type=$n.results[0].name;full_name=$n.results[0].full_name;offload=[System.IO.Path]::GetFileName($rawDest);sha256=(Get-FileHash -LiteralPath $rawDest -Algorithm SHA256).Hash})}; $path=Join-Path $rb 'individual_type_readback_capture_manifest.json'; [System.IO.File]::WriteAllText($path,($rows.ToArray() | ConvertTo-Json -Depth 10),[System.Text.UTF8Encoding]::new($false)); 'SAVED_INDIVIDUAL_TYPE_READBACKS='+$rows.Count; $rows | Format-Table -AutoSize; 'INPUT_VALUE_VERIFICATION='; $requests=Get-Content -LiteralPath (Join-Path $dir 'physical_delta_creator_requests.json') -Raw -Encoding UTF8 | ConvertFrom-Json; for($i=0;$i -lt 8;$i++){ $m=Get-Content -LiteralPath (Join-Path $dir ('preview_{0:D2}_{1}_capture_manifest.json' -f ($i+1),($requests[$i].parameters.transformer_name -replace '[^A-Za-z0-9_-]','_'))) -Raw -Encoding UTF8 | ConvertFrom-Json; $cm=Get-Content -LiteralPath (Join-Path $dir ('creation_{0:D2}_{1}_capture_manifest.json' -f ($i+1),($requests[$i].parameters.transformer_name -replace '[^A-Za-z0-9_-]','_'))) -Raw -Encoding UTF8 | ConvertFrom-Json; $ci=Get-Content -LiteralPath (Join-Path $dir $cm.creation_input) -Raw -Encoding UTF8 | ConvertFrom-Json; $orig=$requests[$i].parameters; if($ci.component_type -ne $requests[$i].component_type -or $ci.parameters.PSObject.Properties.Count -ne $orig.PSObject.Properties.Count){throw "Request field count mismatch $i"}; foreach($prop in $orig.PSObject.Properties.Name){$expectedValue=$orig.$prop;if($prop -eq 'confirmation'){$expectedValue=$m.confirmation_required};if([string]$ci.parameters.$prop -cne [string]$expectedValue){throw "Input mismatch request $i property $prop"}}; 'OK '+$ci.parameters.transformer_name}; 'ALL_INPUTS_EXACT_EXCEPT_CONFIRMATION'
+Tool execution failed with exit code 1
+
+Ran terminal command: $d='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $r=Get-Content -LiteralPath (Join-Path $d 'physical_delta_creator_requests.json') -Raw -Encoding UTF8 | ConvertFrom-Json; $ci=Get-Content -LiteralPath (Join-Path $d 'creation_01_MCP_PD_C3D1_50_input.json') -Raw -Encoding UTF8 | ConvertFrom-Json; 'REQUEST_PROP_COUNT='+@($r[0].parameters.PSObject.Properties).Count; 'INPUT_PROP_COUNT='+@($ci.parameters.PSObject.Properties).Count; 'REQUEST_PROPS='+($r[0].parameters.PSObject.Properties.Name -join ','); 'INPUT_PROPS='+($ci.parameters.PSObject.Properties.Name -join ','); 'INPUT='+(Get-Content -LiteralPath (Join-Path $d 'creation_01_MCP_PD_C3D1_50_input.json') -Raw -Encoding UTF8)
+
+Ran terminal command: $d='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'; $r=Get-Content -LiteralPath (Join-Path $d 'physical_delta_creator_requests.json') -Raw -Encoding UTF8 | ConvertFrom-Json; $ci=Get-Content -LiteralPath (Join-Path $d 'creation_01_MCP_PD_C3D1_50_input.json') -Raw -Encoding UTF8 | ConvertFrom-Json; $orig=$r[0].parameters; 'component='+$ci.component_type+' source='+$r[0].component_type; 'direct counts input='+$ci.parameters.PSObject.Properties.Count+' orig='+$orig.PSObject.Properties.Count; 'wrapped counts input='+@($ci.parameters.PSObject.Properties).Count+' orig='+@($orig.PSObject.Properties).Count;
+
+Ran terminal command: $ErrorActionPreference='Stop'
+$dir='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206'
+$rb=Join-Path $dir 'creation_readback'
+$requests=Get-Content -LiteralPath (Join-Path $dir 'physical_delta_creator_requests.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$typeRead=Get-Content -LiteralPath (Join-Path $rb 'readback_types_native_response.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$elementRead=Get-Content -LiteralPath (Join-Path $rb 'readback_elements_native_response.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$cubicRead=Get-Content -LiteralPath (Join-Path $rb 'readback_cubicles_native_response.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if($typeRead.total_count -ne 8 -or $elementRead.total_count -ne 8 -or $cubicRead.total_count -ne 16){throw 'Unexpected readback counts'}
+$rows=New-Object System.Collections.Generic.List[object]
+for($i=0;$i -lt 8;$i++){
+  $safe=$requests[$i].parameters.transformer_name -replace '[^A-Za-z0-9_-]','_'; $pref=('preview_{0:D2}_{1}' -f ($i+1),$safe); $cpref=('creation_{0:D2}_{1}' -f ($i+1),$safe)
+  $original=$requests[$i].parameters; $previewM=Get-Content -LiteralPath (Join-Path $dir ($pref+'_capture_manifest.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+  $input=Get-Content -LiteralPath (Join-Path $dir ($cpref+'_input.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+  if($input.component_type -cne $requests[$i].component_type){throw 'Component type changed'}
+  $origProps=@($original.PSObject.Properties.Name); $inputProps=@($input.parameters.PSObject.Properties.Name)
+  if($origProps.Count -ne $inputProps.Count -or @($inputProps | Where-Object {$origProps -notcontains $_}).Count -ne 0){throw "Parameter field set differs: $cpref"}
+  foreach($key in $origProps){$expected=$original.$key;if($key -eq 'confirmation'){$expected=$previewM.confirmation_required};if([string]$input.parameters.$key -cne [string]$expected){throw "Parameter changed: $cpref $key"}}
+  if($input.parameters.open_digsilent -ne $false -or $input.parameters.confirmation -cne $previewM.confirmation_required){throw "Required creation input values mismatch: $cpref"}
+  $creation=Get-Content -LiteralPath (Join-Path $dir ($cpref+'_native_response_from_offload.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+  if(-not $creation.success -or -not $creation.applied -or -not $creation.type_created -or -not $creation.transformer_created){throw "Creation flags mismatch: $cpref"}
+  $rows.Add([pscustomobject]@{transformer=$input.parameters.transformer_name;success=$creation.success;applied=$creation.applied;type_created=$creation.type_created;transformer_created=$creation.transformer_created;confirmation_exact=$true})
+}
+$baseline=Join-Path (Split-Path $dir -Parent) 'PHYSICAL_DELTA_CREATOR_BASELINE_20261205T153916Z_1b229df6.json'; $baselineCopy=Join-Path $dir ([System.IO.Path]::GetFileName($baseline)); if((Get-FileHash -LiteralPath $baseline -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $baselineCopy -Algorithm SHA256).Hash){throw 'Baseline copy mismatch'}
+$creationManifests=1..8 | ForEach-Object {$n=$_.ToString('D2'); Get-ChildItem -LiteralPath $dir -Filter ("creation_${n}_*_capture_manifest.json") | Select-Object -First 1}
+$manifestObjects=@($creationManifests | ForEach-Object {Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json})
+$summaryPath=Join-Path $rb 'creation_readback_verified_summary.json'
+$agg=[ordered]@{package='FT-54 physical-delta creator approved creation and readbacks';created_utc=[DateTime]::UtcNow.ToString('o');approved_scope='Exactly the eight objects in FT54_eight_previews_20261206.zip';creation_count=8;all_creation_calls_successful=$true;all_new_transformers_out_of_service=$true;calculations_run=$false;baseline=[ordered]@{filename=[System.IO.Path]::GetFileName($baseline);bytes=(Get-Item -LiteralPath $baseline).Length;sha256=(Get-FileHash -LiteralPath $baseline -Algorithm SHA256).Hash};preflight=[ordered]@{active_project='\<user>.IntUser\test.IntPrj';active_study_case='\<user>.IntUser\test.IntPrj\Study Cases.IntPrjfolder\Case 1.IntCase';physical_grids_match_baseline=$true;case_local_summary_grid='Observed separately under Case 1 and not included in the baseline Network Data physical-grid set';destinations_verified=$true;all_16_type_and_element_names_collision_free_before_creation=$true};readback_query_manifest='creation_readback_query_manifest.json';bulk_readback_counts=[ordered]@{types=$typeRead.total_count;elements=$elementRead.total_count;cubicles=$cubicRead.total_count};readback_captures=@('readback_types_tool_output_offload.txt','readback_types_native_response.json','readback_types_client_envelope.json','readback_elements_tool_output_offload.txt','readback_elements_native_response.json','readback_elements_client_envelope.json','readback_cubicles_tool_output_offload.txt','readback_cubicles_native_response.json','readback_cubicles_client_envelope.json','individual_type_readback_capture_manifest.json','creation_readback_verified_summary.json');creation_objects=$manifestObjects;input_field_check='All saved creation inputs match the corresponding request object except confirmation, which exactly equals its preview confirmation_required; open_digsilent=false.';client_capture_note='Complete original creator tool-output offloads are preserved byte-for-byte. Native JSON and client envelopes are extracted client-output sections, not immutable native audit exports. Readback native outputs are preserved as complete combined queries, plus separately captured type readback calls; per-object records are labeled extractions.';validation='All eight assigned types, expected type attributes and metadata, six zero-sequence measurement values, nameplate values, limb/internal-delta flags, zero magnetization/hysteresis/tap flags, OOS element state, neutral grounding attributes, exact type assignment, and both cubicle terminal paths validated.'}
+$aggPath=Join-Path $dir 'FT54_creation_capture_manifest.json'; [System.IO.File]::WriteAllText($aggPath,($agg | ConvertTo-Json -Depth 30),[System.Text.UTF8Encoding]::new($false))
+$zipPath=Join-Path $dir 'FT54_creation_readbacks_20261206.zip'; if(Test-Path -LiteralPath $zipPath){Remove-Item -LiteralPath $zipPath -Force}; Add-Type -AssemblyName System.IO.Compression; Add-Type -AssemblyName System.IO.Compression.FileSystem
+$files=New-Object System.Collections.Generic.List[string]
+foreach($f in @($baselineCopy,(Join-Path $dir 'physical_delta_creator_requests.json'),(Join-Path $dir 'FT54_eight_previews_20261206.zip'),$aggPath)){ $files.Add($f) }
+foreach($mf in $creationManifests){$m=Get-Content -LiteralPath $mf.FullName -Raw -Encoding UTF8 | ConvertFrom-Json; foreach($f in @($m.creation_input,$m.creation_tool_output_offload,$m.creation_native_response,$m.creation_client_envelope,$mf.Name)){ $files.Add((Join-Path $dir $f)) }; $files.Add((Join-Path $rb $m.readback_file)) }
+foreach($f in Get-ChildItem -LiteralPath $rb -File){if($files -notcontains $f.FullName){$files.Add($f.FullName)}}
+$fs=[System.IO.File]::Open($zipPath,[System.IO.FileMode]::CreateNew); try{$archive=New-Object System.IO.Compression.ZipArchive($fs,[System.IO.Compression.ZipArchiveMode]::Create,$false); try{foreach($f in $files){$rel=$f.Substring($dir.Length).TrimStart('\'); [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$f,$rel,[System.IO.Compression.CompressionLevel]::Optimal) | Out-Null}}finally{$archive.Dispose()}}finally{$fs.Dispose()}
+$z=[System.IO.Compression.ZipFile]::OpenRead($zipPath);try{$entries=$z.Entries.Count;if($entries -ne $files.Count){throw 'Zip entry count mismatch'}}finally{$z.Dispose()}
+'ALL_EIGHT_INPUTS_EXACT_EXCEPT_CONFIRMATION=True'; 'CREATION_STATUS='; $rows | Format-Table -AutoSize; 'FILE_COUNT='+$files.Count; 'ZIP_ENTRIES='+$entries; 'PACKAGE='+$zipPath; 'PACKAGE_BYTES='+(Get-Item -LiteralPath $zipPath).Length; 'PACKAGE_SHA256='+(Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash; 'MANIFEST='+$aggPath; 'BASELINE_SHA256='+(Get-FileHash -LiteralPath $baselineCopy -Algorithm SHA256).Hash
+
+get_active_project
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_active_project"}
+
+get_active_study_case
+Completed with input: {"serverName":"powerFactoryUnified","toolName":"powerFactoryUnified-get_active_study_case"}
+
+Ran terminal command: $zip='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206\FT54_creation_readbacks_20261206.zip'; $manifest='Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206\FT54_creation_capture_manifest.json'; 'ZIP_SHA256='+(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash; 'ZIP_BYTES='+(Get-Item -LiteralPath $zip).Length; 'MANIFEST_SHA256='+(Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash; 'CREATION_OFFLOADS='+(Get-ChildItem -LiteralPath 'Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206' -Filter 'creation_*_tool_output_offload.txt').Count; 'CREATION_NATIVE='+(Get-ChildItem -LiteralPath 'Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206' -Filter 'creation_*_native_response_from_offload.json').Count; 'CREATION_ENVELOPES='+(Get-ChildItem -LiteralPath 'Z:\Studenten\<user>\PowerMCP\PowerFactory\physical_delta_creator_ft54\lab_results\FT54_preview_candidate_20261206' -Filter 'creation_*_client_envelope_from_offload.json').Count
+
+Added artifact "FT-54 creation and readback capture package"
+Completed with input: {
+  "items": [
+    {
+      "type": "file",
+      "label": "FT-54 creation and readback capture package",
+      "isArtifact": true,
+      "uri": "file:///Z:/Studenten/<user>/PowerMCP/PowerFactory/physical_delta_creator_ft54/lab_results/FT54_preview_candidate_20261206/FT54_creation_readbacks_20261206.zip"
+    }
+  ]
+}
+
+Created exactly the eight approved transformers and types. Every creator response reported `success=true`, `applied=true`, `type_created=true`, and `transformer_created=true`. The active project and Case 1 still match the requested paths.
+
+Independent type and element readbacks verified the type assignments, nameplate values, physical-delta flag and limb selection, all six zero-sequence measurement values, grounding attributes, out-of-service state, and both cubicle terminal paths for each transformer. **All eight remain out of service.** No calculations were run, and no existing equipment, grids, or buses were modified.
+
+The complete package includes creation inputs, original output offloads, extracted native responses and client envelopes, per-object manifests, and type, element, and cubicle readbacks:
+
+- `Creation and readback package ZIP` — SHA-256: `268D821DDA80D5F818E36BF4AD2438B7C3CD3AB10B093F6565E29974CB5E3480`
+- `Aggregate capture manifest`
+- `Verified readback summary`
+
+Original creator offloads were preserved byte-for-byte; extracted response/envelope files are labeled as client-output captures, not immutable native audit exports. These are diagnostic out-of-service objects; this result is not production physical-delta certification.

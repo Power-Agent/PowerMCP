@@ -1,0 +1,38 @@
+--- a/lab_lossy_linear_response_check.py
++++ b/lab_lossy_linear_response_check.py
+@@ -111,7 +111,7 @@
+     return checks
+ 
+ 
+-def run(app, save):
++def run(app, save, command_preflight=None):
+     report=dict(test='FT-56 lossy linear-response candidate',success=False,phase='preflight',
+         environment=dict(python_version=sys.version,python_executable=sys.executable,
+                          declared_target='Lab PowerFactory 2026; other versions not validated'),
+@@ -126,6 +126,7 @@
+             'Original recorded fields/context/inventories are checked, not every native attribute. Native result caches may be invalidated.',
+             'Stop on any unit/channel/reference failure; retain partial JSON and cleanup results. Never fit inputs/tolerances to measurements.'])
+     roots=[]
++    accuracy_guard=None
+     before=original_case=project=None
+     try:
+         origins()
+@@ -172,6 +173,8 @@
+             if (engine.name(app.GetActiveStudyCase())!=engine.name(case) or app.GetActiveScenario() is not None
+                     or engine.active_grids(app)!=[engine.name(grid)]):
+                 raise RuntimeError('Isolation lost; do not calculate original networks')
++            if accuracy_guard is not None:
++                accuracy_guard()
+         isolated()
+         buses={side:create(grid,'ElmTerm',side) for side in ('HV','LV')}
+         def cub(bus,label):
+@@ -192,6 +195,9 @@
+         ldf=create(case,'ComLdf','Balanced lossy reference')
+         engine.set_values(ldf,dict(iopt_net=0,iopt_at=0,iopt_pq=0))
+         report['temporary_command']=dict(path=engine.name(ldf),inputs={k:ldf.GetAttribute(k) for k in ('iopt_net','iopt_at','iopt_pq')})
++        if command_preflight is not None:
++            report['phase']='solver_accuracy_preflight'
++            accuracy_guard=command_preflight(ldf,report,save)
+         for index,c in enumerate(declared['controls']):
+             report['phase']='configure_'+c['id']
+             engine.set_values(tr,dict(outserv=1))

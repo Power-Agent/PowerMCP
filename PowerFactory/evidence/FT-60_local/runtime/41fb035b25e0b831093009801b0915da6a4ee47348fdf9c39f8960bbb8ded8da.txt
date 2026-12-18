@@ -1,0 +1,155 @@
+"""ComPython: explicit owned-load PQ mode verified before 192 isolated load flows."""
+import hashlib
+import json
+import sys
+import uuid
+import zipfile
+from datetime import datetime,timezone
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+BASE=HERE.parent/'yzn_lossy_short_20261207'
+FAILED_FOLDER=HERE.parent/'yzn_loaded_20261207'
+FAILED=FAILED_FOLDER/'results/YZN_LOADED_BATCH_20261207T220002Z_d3de6582.json'
+FAILED_SHA='b6a2065ba8b9d0d7bef6bf6fce2b8fb4dac054ec41bf2a547aae3fa91b51e49d'
+FAILED_MANIFEST_SHA='f00fcd1e78ef25fcc6a75fb9b3a8a1f8cda6d993895532c6e5a5b0bfb150b30e'
+PREVIOUS=HERE.parent/'yzn_corners_20261207/results/YZN_CORNER_BATCH_20261207T214630Z_6724ce85.json'
+PREVIOUS_SHA='d53773a81cc410faa798d6bbfa00390f7d0d61b518ec4699a15473cc036825da'
+PREVIOUS_FOLDER=HERE.parent/'yzn_corners_20261207'
+PREVIOUS_MANIFEST_SHA='d1ee87ce7904e46d7f2ea2cc3abc378ff2d5d4acf88d62245aef99c55c3d21fb'
+BASE_MANIFEST_SHA='4b9b04dd4f901765fbcc3a8580fa0060788f634896a490ca1c097cca64f54a01'
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def base_inputs():
+    if sha(BASE/'manifest.json')!=BASE_MANIFEST_SHA:raise RuntimeError('Frozen base manifest changed')
+    manifest=json.loads((BASE/'manifest.json').read_text())
+    for filename,digest in manifest.items():
+        if sha(BASE/filename)!=digest:raise RuntimeError('Frozen base input changed: '+filename)
+    if sha(PREVIOUS_FOLDER/'manifest.json')!=PREVIOUS_MANIFEST_SHA:raise RuntimeError('Previous runtime manifest changed')
+    for filename,digest in json.loads((PREVIOUS_FOLDER/'manifest.json').read_text()).items():
+        if sha(PREVIOUS_FOLDER/filename)!=digest:raise RuntimeError('Previous runtime file changed: '+filename)
+    if sha(FAILED_FOLDER/'manifest.json')!=FAILED_MANIFEST_SHA:raise RuntimeError('Original failed runtime manifest changed')
+    for filename,digest in json.loads((FAILED_FOLDER/'manifest.json').read_text()).items():
+        if sha(FAILED_FOLDER/filename)!=digest:raise RuntimeError('Original failed runtime changed: '+filename)
+    return manifest
+
+
+base_inputs()
+sys.path.insert(0,str(BASE))
+sys.path.insert(0,str(PREVIOUS_FOLDER))
+sys.path.insert(0,str(HERE))
+import yp_core as core
+if Path(core.__file__).resolve()!=HERE/'yp_core.py':raise RuntimeError('Cached batch from another folder; restart interactive PowerFactory')
+if Path(core.ref.__file__).resolve()!=HERE/'yp_reference.py':raise RuntimeError('Cached loaded reference from another folder')
+if Path(core.ref.corners.__file__).resolve()!=PREVIOUS_FOLDER/'yc_reference.py':raise RuntimeError('Cached frozen corner reference from another folder')
+for mod in (core.support,core.ref.corners.linear,core.native,core.support.state_reader):
+    if Path(mod.__file__).resolve().parent!=BASE:raise RuntimeError('Cached base helper from another folder; restart interactive PowerFactory')
+
+
+def failed_attempt():
+    if sha(FAILED)!=FAILED_SHA:raise RuntimeError('Original failed loaded JSON changed; preserve it')
+    d=json.loads(FAILED.read_text(encoding='utf-8-sig'))
+    modes=[r for r in d['fresh_load_metadata']['HV'] if r['attribute']=='mode_inp']
+    if not (d['success'] is False and d['mapping_passed'] is True and d['validation_passed'] is False
+        and d['execution_log']==[] and d['executed_command_counts']=={}
+        and all(d[k] is True for k in ('restored','cleanup_ok','full_recorded_state_unchanged','strict_non_gui_recorded_state_unchanged','scripts_unchanged'))
+        and d['remaining_objects']==[] and d['native_errors_new']==[]
+        and len(modes)==1 and modes[0]['value']=='DEF' and modes[0]['description']=='Input Mode'):
+        raise RuntimeError('Original failed loaded attempt/provenance differs')
+    if sha(Path(d['scripts_zip']))!=d['scripts_zip_sha256']:raise RuntimeError('Original failed scripts ZIP changed')
+    return dict(json_path=str(FAILED),json_sha256=FAILED_SHA,
+        verdict={k:d[k] for k in ('success','error','phase','validation_passed','executed_command_counts')},
+        fresh_load_metadata=d['fresh_load_metadata'],scripts_zip=d['scripts_zip'],scripts_zip_sha256=d['scripts_zip_sha256'])
+
+def qualification():
+    failed=failed_attempt()
+    if sha(PREVIOUS)!=PREVIOUS_SHA:raise RuntimeError('Pinned successful full-batch JSON changed')
+    d=json.loads(PREVIOUS.read_text(encoding='utf-8-sig'))
+    if not (all(d.get(k) is True for k in ('success','mapping_passed','diagnostic_completed','validation_passed','restored','cleanup_ok',
+        'full_recorded_state_unchanged','strict_non_gui_recorded_state_unchanged','scripts_unchanged','previous_batch_unchanged'))
+        and d['remaining_objects']==[] and d['native_errors_new']==[] and d['cleanup_errors']==[]
+        and d['actual_counts']==d['plan']['planned_counts'] and d['actual_counts']['total_calculation_commands']==960
+        and len(d['cases'])==32 and all(row['reference_passed'] for row in d['cases'])
+        and not any(w['attribute']=='erreq' for w in d['writes'])):
+        raise RuntimeError('Previous full-batch validation/preservation gate failed; no creation')
+    expected=core.ref.corners.make_plan()
+    if d['plan']!=expected:raise RuntimeError('Previous frozen physical plan/acceptance changed')
+    for row in d['solver_accuracy']:
+        if row['target']!=.0001:raise RuntimeError('Previous bus-only setting differs')
+    if sha(Path(d['scripts_zip']))!=d['scripts_zip_sha256']:raise RuntimeError('Previous scripts ZIP changed')
+    return dict(failed_loaded_attempt=failed,json_path=str(PREVIOUS),json_sha256=PREVIOUS_SHA,actual_counts=d['actual_counts'],
+        prior_limitations=d['limitations'],prior_acceptance=d['plan']['acceptance'],
+        retained_model_setting=d['model_equation_setting_read_only'],
+        earlier_failure_and_solver_diagnostic_chain=d['previous_batch_qualification'],
+        scripts_zip=d['scripts_zip'],scripts_zip_sha256=d['scripts_zip_sha256'])
+
+
+def run(app,save):
+    try:evidence=qualification()
+    except Exception as exc:
+        r=dict(success=False,diagnostic_completed=False,validation_passed=False,phase='previous_batch_preflight',error=str(exc),
+            calculations_run=False,model_writes_performed=False,executed_command_counts={},remaining_objects=[],
+            cleanup_required=False,creator_support_changed=False,defaults_changed=False)
+        save(r);return r
+    def capture(r):save(dict(r,previous_batch_qualification=evidence,repository_archiving_deferred=True))
+    r=core.run(app,capture);r['previous_batch_qualification']=evidence
+    if 'limitations' in r:r['limitations']=list(r['limitations'])+['Previous no-load corner validation does not certify loaded response; this run must independently pass. No broader support is enabled.']
+    save(r);return r
+
+
+def inputs():
+    local=json.loads((HERE/'manifest.json').read_text());base=base_inputs()
+    paths={str((HERE/n).relative_to(HERE.parent)):digest for n,digest in local.items()}
+    paths.update({str((BASE/n).relative_to(HERE.parent)):digest for n,digest in base.items()})
+    prior=json.loads((PREVIOUS_FOLDER/'manifest.json').read_text())
+    paths.update({str((PREVIOUS_FOLDER/n).relative_to(HERE.parent)):digest for n,digest in prior.items()})
+    paths[str((PREVIOUS_FOLDER/'manifest.json').relative_to(HERE.parent))]=PREVIOUS_MANIFEST_SHA
+    failed=json.loads((FAILED_FOLDER/'manifest.json').read_text())
+    paths.update({str((FAILED_FOLDER/n).relative_to(HERE.parent)):digest for n,digest in failed.items()})
+    paths[str((FAILED_FOLDER/'manifest.json').relative_to(HERE.parent))]=FAILED_MANIFEST_SHA
+    paths[str((BASE/'manifest.json').relative_to(HERE.parent))]=BASE_MANIFEST_SHA
+    paths[str((HERE/'manifest.json').relative_to(HERE.parent))]=sha(HERE/'manifest.json')
+    for filename,digest in paths.items():
+        if sha(HERE.parent/filename)!=digest:raise RuntimeError('Input hash mismatch: '+filename)
+    return paths
+
+
+def main():
+    hashes=inputs()
+    import powerfactory
+    app=powerfactory.GetApplication()
+    if app is None:raise RuntimeError('Use the existing interactive PowerFactory session')
+    folder=HERE/'results';folder.mkdir(exist_ok=True)
+    stem='YZN_LOADED_PQ_BATCH_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]
+    output=folder/(stem+'.json');archive=folder/(stem+'_scripts.zip')
+    with output.open('x',encoding='utf-8') as stream:stream.write('{"success":false,"status":"Started, incomplete"}\n')
+    started=datetime.now(timezone.utc).isoformat()
+    def save(r):core.support.checkpoint(output,dict(r,script_sha256_before=hashes,started_at_utc=started,
+        updated_at_utc=datetime.now(timezone.utc).isoformat(),private_raw_capture=True,repository_archiving_deferred=True))
+    r=run(app,save);r['script_sha256_after']={}
+    for filename in hashes:
+        try:r['script_sha256_after'][filename]=sha(HERE.parent/filename)
+        except Exception as exc:r['script_sha256_after'][filename]=dict(read_error=str(exc))
+    r['scripts_unchanged']=hashes==r['script_sha256_after']
+    try:r['previous_batch_unchanged']=sha(PREVIOUS)==PREVIOUS_SHA
+    except Exception:r['previous_batch_unchanged']=False
+    try:
+        failed=failed_attempt()
+        r['failed_loaded_attempt_preserved']=sha(FAILED)==FAILED_SHA and sha(Path(failed['scripts_zip']))==failed['scripts_zip_sha256']
+    except Exception:r['failed_loaded_attempt_preserved']=False
+    if not r['scripts_unchanged'] or not r['previous_batch_unchanged'] or not r['failed_loaded_attempt_preserved']:r.update(success=False,validation_passed=False,error='Inputs/evidence changed during batch')
+    try:
+        with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED) as z:
+            for filename in hashes:z.write(HERE.parent/filename,filename)
+        with zipfile.ZipFile(archive) as z:
+            if set(z.namelist())!={Path(n).as_posix() for n in hashes}:raise RuntimeError('Scripts ZIP inventory differs')
+            for filename,digest in hashes.items():
+                if hashlib.sha256(z.read(Path(filename).as_posix())).hexdigest()!=digest:raise RuntimeError('Scripts ZIP hash mismatch: '+filename)
+        r.update(scripts_zip=str(archive),scripts_zip_sha256=sha(archive))
+    except Exception as exc:r.update(success=False,validation_passed=False,scripts_zip_error=str(exc))
+    save(r);app.PrintPlain('YZN_LOADED_PQ_BATCH_RESULT_FILE: '+str(output));app.PrintPlain('YZN_LOADED_PQ_BATCH_SCRIPTS_ZIP: '+str(archive))
+    app.PrintPlain(json.dumps({k:r.get(k) for k in ('success','mapping_passed','diagnostic_completed','validation_passed','error','phase',
+        'executed_command_counts','restored','cleanup_ok','remaining_objects','full_recorded_state_unchanged','strict_non_gui_recorded_state_unchanged','scripts_unchanged')}))
+
+
+if __name__=='__main__':main()

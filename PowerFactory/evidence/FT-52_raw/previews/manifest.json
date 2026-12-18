@@ -1,0 +1,224 @@
+{
+  "project": "test",
+  "study_case": "Case 1",
+  "tool": "powerFactoryUnified.create_evemtbench_component",
+  "preserved_original_offload_files": "The eight previous preview offloads ending 1796479462967, 1796479462973, 1796479462981, 1796479462987, 1796479462995, 1796479463002, 1796479463009, 1796479463014 were not modified or deleted.",
+  "previews": [
+    {
+      "filename": "01_C3N_50_native_response.txt",
+      "source_offload": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796479675504-copilot-tool-output-fd5a114a19eb48cab524301d10deaa35.txt",
+      "tool_input": {
+        "component_type": "transformer",
+        "parameters": {
+          "voltage_class": "380/110",
+          "rated_power_mva": 100.0,
+          "nominal_frequency_hz": 50.0,
+          "vector_group": "YNyn",
+          "clock_number": 0,
+          "transformer_name": "MCP YNyn C3N 50",
+          "type_name": "MCP YNyn Type C3N 50",
+          "high_voltage_bus_name": "MCP YNyn HV 380 50",
+          "low_voltage_bus_name": "MCP YNyn LV 110 50",
+          "grid_name": "MCP YNyn Creator 50Hz",
+          "seed": 42,
+          "out_of_service": true,
+          "saturation_model": "unchanged",
+          "zero_sequence_model": "ynyn_author_equivalent",
+          "r0_r1_ratio": 1.0,
+          "x0_x1_ratio": 7.5,
+          "confirmation": "",
+          "open_digsilent": false
+        }
+      }
+    },
+    {
+      "filename": "02_C3S_50_native_response.txt",
+      "source_offload": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796479675515-copilot-tool-output-91e55219145a4bfdabfc09735616d0ca.txt",
+      "tool_input": {
+        "component_type": "transformer",
+        "parameters": {
+          "voltage_class": "380/110",
+          "rated_power_mva": 100.0,
+          "nominal_frequency_hz": 50.0,
+          "vector_group": "YNyn",
+          "clock_number": 0,
+          "transformer_name": "MCP YNyn C3S 50",
+          "type_name": "MCP YNyn Type C3S 50",
+          "high_voltage_bus_name": "MCP YNyn HV 380 50",
+          "low_voltage_bus_name": "MCP YNyn LV 110 50",
+          "grid_name": "MCP YNyn Creator 50Hz",
+          "seed": 42,
+          "out_of_service": true,
+          "saturation_model": "unchanged",
+          "zero_sequence_model": "ynyn_author_equivalent",
+          "r0_r1_ratio": 1.0,
+          "x0_x1_ratio": 2.4,
+          "confirmation": "",
+          "open_digsilent": false
+        }
+      }
+    },
+    {
+      "filename": "03_C5N_50_native_response.txt",
+      "source_offload": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796479675522-copilot-tool-output-2ef948e048574ee6b2dce52de4bb3655.txt",
+      "tool_input": {
+        "component_type": "transformer",
+        "parameters": {
+          "voltage_class": "380/110",
+          "rated_power_mva": 100.0,
+          "nominal_frequency_hz": 50.0,
+          "vector_group": "YNyn",
+          "clock_number": 0,
+          "transformer_name": "MCP YNyn C5N 50",
+          "type_name": "MCP YNyn Type C5N 50",
+          "high_voltage_bus_name": "MCP YNyn HV 380 50",
+          "low_voltage_bus_name": "MCP YNyn LV 110 50",
+          "grid_name": "MCP YNyn Creator 50Hz",
+          "seed": 42,
+          "out_of_service": true,
+          "saturation_model": "unchanged",
+          "zero_sequence_model": "ynyn_author_equivalent",
+          "r0_r1_ratio": 1.0,
+          "x0_x1_ratio": 55.0,
+          "confirmation": "",
+          "open_digsilent": false
+        }
+      }
+    },
+    {
+      "filename": "04_C5S_50_native_response.txt",
+      "source_offload": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796479675530-copilot-tool-output-6ad45da36a584c12be8a991e6da701d5.txt",
+      "tool_input": {
+        "component_type": "transformer",
+        "parameters": {
+          "voltage_class": "380/110",
+          "rated_power_mva": 100.0,
+          "nominal_frequency_hz": 50.0,
+          "vector_group": "YNyn",
+          "clock_number": 0,
+          "transformer_name": "MCP YNyn C5S 50",
+          "type_name": "MCP YNyn Type C5S 50",
+          "high_voltage_bus_name": "MCP YNyn HV 380 50",
+          "low_voltage_bus_name": "MCP YNyn LV 110 50",
+          "grid_name": "MCP YNyn Creator 50Hz",
+          "seed": 42,
+          "out_of_service": true,
+          "saturation_model": "unchanged",
+          "zero_sequence_model": "ynyn_author_equivalent",
+          "r0_r1_ratio": 1.0,
+          "x0_x1_ratio": 3.5,
+          "confirmation": "",
+          "open_digsilent": false
+        }
+      }
+    },
+    {
+      "filename": "05_C3N_60_native_response.txt",
+      "source_offload": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796479675537-copilot-tool-output-31963bf2cd31438792208330d66bef9d.txt",
+      "tool_input": {
+        "component_type": "transformer",
+        "parameters": {
+          "voltage_class": "380/110",
+          "rated_power_mva": 100.0,
+          "nominal_frequency_hz": 60.0,
+          "vector_group": "YNyn",
+          "clock_number": 0,
+          "transformer_name": "MCP YNyn C3N 60",
+          "type_name": "MCP YNyn Type C3N 60",
+          "high_voltage_bus_name": "MCP YNyn HV 380 60",
+          "low_voltage_bus_name": "MCP YNyn LV 110 60",
+          "grid_name": "MCP YNyn Creator 60Hz",
+          "seed": 42,
+          "out_of_service": true,
+          "saturation_model": "unchanged",
+          "zero_sequence_model": "ynyn_author_equivalent",
+          "r0_r1_ratio": 1.0,
+          "x0_x1_ratio": 7.5,
+          "confirmation": "",
+          "open_digsilent": false
+        }
+      }
+    },
+    {
+      "filename": "06_C3S_60_native_response.txt",
+      "source_offload": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796479675544-copilot-tool-output-9bc8295ebc2347cdb524ead255f7c70e.txt",
+      "tool_input": {
+        "component_type": "transformer",
+        "parameters": {
+          "voltage_class": "380/110",
+          "rated_power_mva": 100.0,
+          "nominal_frequency_hz": 60.0,
+          "vector_group": "YNyn",
+          "clock_number": 0,
+          "transformer_name": "MCP YNyn C3S 60",
+          "type_name": "MCP YNyn Type C3S 60",
+          "high_voltage_bus_name": "MCP YNyn HV 380 60",
+          "low_voltage_bus_name": "MCP YNyn LV 110 60",
+          "grid_name": "MCP YNyn Creator 60Hz",
+          "seed": 42,
+          "out_of_service": true,
+          "saturation_model": "unchanged",
+          "zero_sequence_model": "ynyn_author_equivalent",
+          "r0_r1_ratio": 1.0,
+          "x0_x1_ratio": 2.4,
+          "confirmation": "",
+          "open_digsilent": false
+        }
+      }
+    },
+    {
+      "filename": "07_C5N_60_native_response.txt",
+      "source_offload": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796479675551-copilot-tool-output-603c9f0fa7a44b9e86a1bfb3c1a2c975.txt",
+      "tool_input": {
+        "component_type": "transformer",
+        "parameters": {
+          "voltage_class": "380/110",
+          "rated_power_mva": 100.0,
+          "nominal_frequency_hz": 60.0,
+          "vector_group": "YNyn",
+          "clock_number": 0,
+          "transformer_name": "MCP YNyn C5N 60",
+          "type_name": "MCP YNyn Type C5N 60",
+          "high_voltage_bus_name": "MCP YNyn HV 380 60",
+          "low_voltage_bus_name": "MCP YNyn LV 110 60",
+          "grid_name": "MCP YNyn Creator 60Hz",
+          "seed": 42,
+          "out_of_service": true,
+          "saturation_model": "unchanged",
+          "zero_sequence_model": "ynyn_author_equivalent",
+          "r0_r1_ratio": 1.0,
+          "x0_x1_ratio": 55.0,
+          "confirmation": "",
+          "open_digsilent": false
+        }
+      }
+    },
+    {
+      "filename": "08_C5S_60_native_response.txt",
+      "source_offload": "C:\\Users\\<user>\\AppData\\Local\\Temp\\1796479675556-copilot-tool-output-8b16f82c9a7341b687e47bf898ec1fae.txt",
+      "tool_input": {
+        "component_type": "transformer",
+        "parameters": {
+          "voltage_class": "380/110",
+          "rated_power_mva": 100.0,
+          "nominal_frequency_hz": 60.0,
+          "vector_group": "YNyn",
+          "clock_number": 0,
+          "transformer_name": "MCP YNyn C5S 60",
+          "type_name": "MCP YNyn Type C5S 60",
+          "high_voltage_bus_name": "MCP YNyn HV 380 60",
+          "low_voltage_bus_name": "MCP YNyn LV 110 60",
+          "grid_name": "MCP YNyn Creator 60Hz",
+          "seed": 42,
+          "out_of_service": true,
+          "saturation_model": "unchanged",
+          "zero_sequence_model": "ynyn_author_equivalent",
+          "r0_r1_ratio": 1.0,
+          "x0_x1_ratio": 3.5,
+          "confirmation": "",
+          "open_digsilent": false
+        }
+      }
+    }
+  ]
+}

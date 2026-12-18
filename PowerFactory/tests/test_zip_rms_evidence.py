@@ -12,6 +12,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+from evidence_files import archived_name, evidence_text, stored_files
+
 EVIDENCE = Path(__file__).resolve().parents[1] / "evidence"
 SPEC = importlib.util.spec_from_file_location(
     "zip_rms_diagnostic", EVIDENCE / "scripts" / "lab_zip_rms_diagnostic.py")
@@ -23,13 +25,13 @@ class RmsZipEvidenceTest(unittest.TestCase):
     def test_evidence_paths_are_sanitized_and_scripts_are_portable(self):
         # Check both ordinary paths and JSON-escaped paths, including embedded text.
         private_path = re.compile(r'[A-Za-z]:[\\/]+(?:Studenten|Users)[\\/]+(?!<user>)[^\\/"\s]+')
-        for path in EVIDENCE.rglob("*"):
-            if path.suffix not in (".json", ".txt", ".py"):
+        for path in map(archived_name, stored_files()):  # compressed files are scanned decompressed
+            if not path.endswith((".json", ".txt", ".py")):
                 continue
-            text = path.read_text(encoding="utf-8")
-            self.assertNotRegex(text, private_path, str(path))
-            self.assertNotIn("LAB_" + "USER", text, str(path))
-            self.assertNotIn("ic84" + "yhos", text, str(path))
+            text = evidence_text(path)
+            self.assertNotRegex(text, private_path, path)
+            self.assertNotIn("LAB_" + "USER", text, path)
+            self.assertNotIn("ic84" + "yhos", text, path)
         final = json.loads((EVIDENCE / "FT-38_zip_rms_e2e_state_lab_pc.json").read_text(encoding="utf-8"))
         self.assertTrue(final["result_file"].startswith("\\\\<lab-host>\\"))
         self.assertIn("\\<user>\\", final["result_file"])
@@ -167,7 +169,7 @@ class RmsZipEvidenceTest(unittest.TestCase):
             "zip_rms_multiseed", EVIDENCE / "scripts/lab_zip_rms_multiseed_check.py")
         multi = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(multi)
-        report = json.loads((EVIDENCE / "FT-37_zip_rms_multiseed_lab_pc.json").read_text(encoding="utf-8"))
+        report = json.loads(evidence_text("FT-37_zip_rms_multiseed_lab_pc.json"))
         self.assertTrue(report["success"])
         self.assertTrue(report["restored"])
         self.assertTrue(report["cleanup_ok"])
@@ -211,7 +213,7 @@ class RmsZipEvidenceTest(unittest.TestCase):
             "zip_rms_multiseed", EVIDENCE / "scripts/lab_zip_rms_multiseed_check.py")
         multi = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(multi)
-        report = json.loads((EVIDENCE / "FT-37_zip_rms_multiseed_lab_pc.json").read_text(encoding="utf-8"))
+        report = json.loads(evidence_text("FT-37_zip_rms_multiseed_lab_pc.json"))
         run = next(r for r in report["runs"] if r["seed"] == 7 and r["mode"] == "nonlinear_zip")
         for sample in run["trace"]:
             if 1 <= sample["time_s"] < 3:
@@ -284,8 +286,7 @@ class RmsZipEvidenceTest(unittest.TestCase):
         self.assertEqual(responses["grid_frequency_reread"]["results"][0]["values"]["frnom"], 50)
 
     def test_complete_traces_reproduce_all_settled_window_findings(self):
-        report = json.loads((EVIDENCE / "FT-35_zip_rms_diagnostic_lab_pc.json")
-                            .read_text(encoding="utf-8"))
+        report = json.loads(evidence_text("FT-35_zip_rms_diagnostic_lab_pc.json"))
         self.assertTrue(report["success"])
         self.assertFalse(report["creator_rms_zip_validated"])
         self.assertEqual([run["mode"] for run in report["runs"]], list(probe.MODES))

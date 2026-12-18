@@ -1,0 +1,16 @@
+{
+  "lab_lossy_linear_response_check.py": "edea5c42b1f40629b6aa1a87a063d6ab2abaf3766901222820a5f56bc17487be",
+  "lab_lossy_linear_plan.py": "7a3d63d4579ab8133b24098487c619c772ff5977099abb177fc8553a117bca5b",
+  "lab_lossy_linear_reference.py": "05d2fdedac2bca447a0aa4f4d8da40e0109d09322cf9bd0d91ba9a7ac1746060",
+  "lab_table10_linear_block_check.py": "aa465e2dc4db0c16048a06ac4869ba0066017e19f8e0e25f3476a3fad09372d5",
+  "lab_linear_transformer_plan.py": "154b9b3043a77fb612d3dcee7667f088776c4b917adb265d72cc6adc9ee5a5bb",
+  "lab_transformer_zero_sequence_mapping_check.py": "40161e1b08779c7ffeacf63d93061f7522bdd53edff52cf1a9d321582fb36718",
+  "lab_transformer_earth_fault_reference_check.py": "12b15a23ccd78f3922561a701c59e2e73023588856278ced12f70f62b317b0ad",
+  "lab_ynyn_physical_delta_check.py": "65998b33c67480b41c2ecfd13ee76a282b6766b90f5f3e765972c0f1f34ad6a1",
+  "lab_ynyn_internal_delta_mapping_check.py": "ae8a27b4d67646957a2fc6a41235553f10f089acdec3226a6871e1196fa8f167",
+  "evemtbench_author_generate_trafo_lib.py.txt": "54befbe995ed5f16a1163354d35fc125b0389688686143e78a92ad10e0229ca1",
+  "lossy_linear_validation_plan.json": "50f09130283641fbc9cd88686fb4ce5607beb52df6432d8ea4fff988bd08bd09",
+  "lab_lossy_config.json": "4ed14ad38993a1ad69705247255b456c525b967835d7e9d7346ba9cd4bd2a0fe",
+  "lab_lossy_solver_accuracy_check.py": "50fe2bd07d9cebce02c1b6dcc11013e1f772b1dfa337b40ecf7272363bb8ab59",
+  "LOSSY_LINEAR_RESPONSE_20261206T143623Z_113d05f5.json": "1643502905b65da70f31aaf4fe555fcf26a82413e9d2300feaabd381ca2b3fa7"
+}

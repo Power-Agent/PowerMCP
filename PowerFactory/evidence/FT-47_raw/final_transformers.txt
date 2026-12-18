@@ -1,0 +1,209 @@
+{
+  "success": true,
+  "query": "MCP Block *.ElmTr2",
+  "variables": [
+    "loc_name",
+    "typ_id",
+    "outserv",
+    "bushv",
+    "buslv"
+  ],
+  "total_count": 16,
+  "returned_count": 16,
+  "results": [
+    {
+      "name": "MCP Block 40 HV110 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block 40 HV110 50.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 40 HV110 50",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 40 HV110 50.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV110 50.ElmTerm\\MCP Block 40 HV110 50 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV6.3 50.ElmTerm\\MCP Block 40 HV110 50 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 40 HV345 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block 40 HV345 50.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 40 HV345 50",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 40 HV345 50.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV345 50.ElmTerm\\MCP Block 40 HV345 50 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV6.3 50.ElmTerm\\MCP Block 40 HV345 50 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 200 HV110 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block 200 HV110 50.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 200 HV110 50",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 200 HV110 50.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV110 50.ElmTerm\\MCP Block 200 HV110 50 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV10.5 50.ElmTerm\\MCP Block 200 HV110 50 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 200 HV345 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block 200 HV345 50.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 200 HV345 50",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 200 HV345 50.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV345 50.ElmTerm\\MCP Block 200 HV345 50 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV10.5 50.ElmTerm\\MCP Block 200 HV345 50 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 800 HV110 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block 800 HV110 50.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 800 HV110 50",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 800 HV110 50.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV110 50.ElmTerm\\MCP Block 800 HV110 50 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV21 50.ElmTerm\\MCP Block 800 HV110 50 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 800 HV345 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block 800 HV345 50.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 800 HV345 50",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 800 HV345 50.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV345 50.ElmTerm\\MCP Block 800 HV345 50 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV21 50.ElmTerm\\MCP Block 800 HV345 50 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 1200 HV110 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block 1200 HV110 50.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 1200 HV110 50",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 1200 HV110 50.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV110 50.ElmTerm\\MCP Block 1200 HV110 50 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV27 50.ElmTerm\\MCP Block 1200 HV110 50 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 1200 HV345 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block 1200 HV345 50.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 1200 HV345 50",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 1200 HV345 50.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV345 50.ElmTerm\\MCP Block 1200 HV345 50 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV27 50.ElmTerm\\MCP Block 1200 HV345 50 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 40 HV110 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block 40 HV110 60.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 40 HV110 60",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 40 HV110 60.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV110 60.ElmTerm\\MCP Block 40 HV110 60 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV6.3 60.ElmTerm\\MCP Block 40 HV110 60 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 40 HV345 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block 40 HV345 60.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 40 HV345 60",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 40 HV345 60.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV345 60.ElmTerm\\MCP Block 40 HV345 60 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV6.3 60.ElmTerm\\MCP Block 40 HV345 60 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 200 HV110 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block 200 HV110 60.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 200 HV110 60",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 200 HV110 60.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV110 60.ElmTerm\\MCP Block 200 HV110 60 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV10.5 60.ElmTerm\\MCP Block 200 HV110 60 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 200 HV345 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block 200 HV345 60.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 200 HV345 60",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 200 HV345 60.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV345 60.ElmTerm\\MCP Block 200 HV345 60 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV10.5 60.ElmTerm\\MCP Block 200 HV345 60 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 800 HV110 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block 800 HV110 60.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 800 HV110 60",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 800 HV110 60.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV110 60.ElmTerm\\MCP Block 800 HV110 60 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV21 60.ElmTerm\\MCP Block 800 HV110 60 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 800 HV345 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block 800 HV345 60.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 800 HV345 60",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 800 HV345 60.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV345 60.ElmTerm\\MCP Block 800 HV345 60 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV21 60.ElmTerm\\MCP Block 800 HV345 60 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 1200 HV110 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block 1200 HV110 60.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 1200 HV110 60",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 1200 HV110 60.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV110 60.ElmTerm\\MCP Block 1200 HV110 60 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV27 60.ElmTerm\\MCP Block 1200 HV110 60 Cubicle 2.StaCubic</l3>"
+      }
+    },
+    {
+      "name": "MCP Block 1200 HV345 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block 1200 HV345 60.ElmTr2",
+      "values": {
+        "loc_name": "MCP Block 1200 HV345 60",
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP Block Type 1200 HV345 60.TypTr2</l3>",
+        "outserv": 1,
+        "bushv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV345 60.ElmTerm\\MCP Block 1200 HV345 60 Cubicle 1.StaCubic</l3>",
+        "buslv": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV27 60.ElmTerm\\MCP Block 1200 HV345 60 Cubicle 2.StaCubic</l3>"
+      }
+    }
+  ]
+}
+
+{"result":"{\n  \"success\": true,\n  \"query\": \"MCP Block *.ElmTr2\",\n  \"variables\": [\n    \"loc_name\",\n    \"typ_id\",\n    \"outserv\",\n    \"bushv\",\n    \"buslv\"\n  ],\n  \"total_count\": 16,\n  \"returned_count\": 16,\n  \"results\": [\n    {\n      \"name\": \"MCP Block 40 HV110 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block 40 HV110 50.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 40 HV110 50\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 40 HV110 50.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV110 50.ElmTerm\\\\MCP Block 40 HV110 50 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV6.3 50.ElmTerm\\\\MCP Block 40 HV110 50 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 40 HV345 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block 40 HV345 50.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 40 HV345 50\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 40 HV345 50.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV345 50.ElmTerm\\\\MCP Block 40 HV345 50 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV6.3 50.ElmTerm\\\\MCP Block 40 HV345 50 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 200 HV110 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block 200 HV110 50.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 200 HV110 50\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 200 HV110 50.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV110 50.ElmTerm\\\\MCP Block 200 HV110 50 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV10.5 50.ElmTerm\\\\MCP Block 200 HV110 50 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 200 HV345 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block 200 HV345 50.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 200 HV345 50\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 200 HV345 50.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV345 50.ElmTerm\\\\MCP Block 200 HV345 50 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV10.5 50.ElmTerm\\\\MCP Block 200 HV345 50 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 800 HV110 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block 800 HV110 50.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 800 HV110 50\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 800 HV110 50.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV110 50.ElmTerm\\\\MCP Block 800 HV110 50 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV21 50.ElmTerm\\\\MCP Block 800 HV110 50 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 800 HV345 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block 800 HV345 50.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 800 HV345 50\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 800 HV345 50.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV345 50.ElmTerm\\\\MCP Block 800 HV345 50 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV21 50.ElmTerm\\\\MCP Block 800 HV345 50 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 1200 HV110 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block 1200 HV110 50.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 1200 HV110 50\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 1200 HV110 50.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV110 50.ElmTerm\\\\MCP Block 1200 HV110 50 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV27 50.ElmTerm\\\\MCP Block 1200 HV110 50 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 1200 HV345 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block 1200 HV345 50.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 1200 HV345 50\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 1200 HV345 50.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV345 50.ElmTerm\\\\MCP Block 1200 HV345 50 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV27 50.ElmTerm\\\\MCP Block 1200 HV345 50 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 40 HV110 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block 40 HV110 60.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 40 HV110 60\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 40 HV110 60.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV110 60.ElmTerm\\\\MCP Block 40 HV110 60 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV6.3 60.ElmTerm\\\\MCP Block 40 HV110 60 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 40 HV345 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block 40 HV345 60.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 40 HV345 60\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 40 HV345 60.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV345 60.ElmTerm\\\\MCP Block 40 HV345 60 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV6.3 60.ElmTerm\\\\MCP Block 40 HV345 60 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 200 HV110 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block 200 HV110 60.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 200 HV110 60\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 200 HV110 60.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV110 60.ElmTerm\\\\MCP Block 200 HV110 60 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV10.5 60.ElmTerm\\\\MCP Block 200 HV110 60 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 200 HV345 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block 200 HV345 60.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 200 HV345 60\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 200 HV345 60.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV345 60.ElmTerm\\\\MCP Block 200 HV345 60 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV10.5 60.ElmTerm\\\\MCP Block 200 HV345 60 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 800 HV110 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block 800 HV110 60.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 800 HV110 60\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 800 HV110 60.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV110 60.ElmTerm\\\\MCP Block 800 HV110 60 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV21 60.ElmTerm\\\\MCP Block 800 HV110 60 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 800 HV345 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block 800 HV345 60.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 800 HV345 60\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 800 HV345 60.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV345 60.ElmTerm\\\\MCP Block 800 HV345 60 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV21 60.ElmTerm\\\\MCP Block 800 HV345 60 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 1200 HV110 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block 1200 HV110 60.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 1200 HV110 60\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 1200 HV110 60.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV110 60.ElmTerm\\\\MCP Block 1200 HV110 60 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV27 60.ElmTerm\\\\MCP Block 1200 HV110 60 Cubicle 2.StaCubic</l3>\"\n      }\n    },\n    {\n      \"name\": \"MCP Block 1200 HV345 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block 1200 HV345 60.ElmTr2\",\n      \"values\": {\n        \"loc_name\": \"MCP Block 1200 HV345 60\",\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP Block Type 1200 HV345 60.TypTr2</l3>\",\n        \"outserv\": 1,\n        \"bushv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV345 60.ElmTerm\\\\MCP Block 1200 HV345 60 Cubicle 1.StaCubic</l3>\",\n        \"buslv\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV27 60.ElmTerm\\\\MCP Block 1200 HV345 60 Cubicle 2.StaCubic</l3>\"\n      }\n    }\n  ]\n}"}

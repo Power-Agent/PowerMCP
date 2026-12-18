@@ -1,0 +1,301 @@
+"""Independent nodal constant-PQ circuit and fake-native ownership regressions."""
+import copy
+import json
+import math
+import sys
+import tempfile
+import types
+import unittest
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+import local_yzn_loaded_retry_batch as batch
+import yr_checkpoint as writer
+from test_yzn_lossy import Node,World,solve
+
+
+def nodal_loaded(c,side,loading):
+    # Solve both unknown T-circuit nodes explicitly, without the reference's
+    # Thevenin reduction. No native measurements enter the independent model.
+    z=complex(c['r1'],c['x1'])/2;g=c['pfe']/(1000*c['sn'])
+    y=complex(g,-math.sqrt((c['curmg']/100)**2-g*g))
+    demand=complex(.95,math.sqrt(1-.95**2))*loading;v=1+0j
+    for iteration in range(1000):
+        current=(demand/v).conjugate()
+        vr,vm=solve([[1/z,-1/z],[-1/z,2/z+y]],[-current,1/z])
+        if abs(vr-v)<1e-14:break
+        v=vr
+    else:raise AssertionError('Nodal reference did not converge')
+    feed=(1-vm)/z;receive=(vm-vr)/z
+    powers={side:feed.conjugate()*c['sn'],('LV' if side=='HV' else 'HV'):-vr*receive.conjugate()*c['sn']}
+    receiving='LV' if side=='HV' else 'HV';result={}
+    for port in ('HV','LV'):
+        voltage=1. if port==side else abs(vr);current=feed if port==side else receive
+        result.update({port+'_u_pu':voltage,port+'_i_ka':abs(current)*c['sn']/(math.sqrt(3)*c['hv' if port=='HV' else 'lv']),
+            port+'_p_mw':powers[port].real,port+'_q_mvar':powers[port].imag})
+    result['p_loss_mw']=sum(p.real for p in powers.values());result['q_loss_mvar']=sum(p.imag for p in powers.values())
+    return result
+
+
+class LoadedTest(unittest.TestCase):
+    def run_world(self,w,save=None):
+        old_init=Node.__init__;old_desc=Node.GetAttributeDescription;old_unit=Node.GetAttributeUnit
+        def init(obj,*args):
+            old_init(obj,*args)
+            if obj.cls=='ElmLod':obj.values.update(mode_inp='DEF',typ_id=None,scale0=1.,plini=0.,qlini=0.,outserv=1)
+        def description(obj,key):
+            if obj.cls=='ComLdf' and key=='erreq':return 'Max. Acceptable Load Flow Error: Model Equations'
+            if obj.cls=='ElmLod' and key=='mode_inp':return 'Input Mode'
+            return old_desc(obj,key)
+        def unit(obj,key):
+            if obj.cls=='ComLdf' and key=='erreq':return '%'
+            if key=='plini':return 'MW'
+            if key=='qlini':return 'Mvar'
+            return old_unit(obj,key)
+        def preflight(app,r):
+            state=batch.core.support.state_reader.snapshot(app);r['existing_before']=state;return state
+        def execute(obj):
+            self.assertEqual(obj.cls,'ComLdf');self.assertIsNot(w.case,w.original_case)
+            self.assertEqual(len(w.grids),1);self.assertIsNot(w.grids[0],w.original_grid)
+            w.executions.append('ComLdf')
+            if w.fail_execute:return 1
+            grid=w.grids[0];tr=grid.GetContents('*.ElmTr2',1)[0];t=tr.values['typ_id'].values
+            sources=[s for s in grid.GetContents('*.ElmXnet',1) if s.values['outserv']==0];self.assertEqual(len(sources),1)
+            side='HV' if sources[0].values['bus1'].parent is tr.values['bushv'].parent else 'LV'
+            loads=[s for s in grid.GetContents('*.ElmLod',1) if s.values['outserv']==0];self.assertLessEqual(len(loads),1)
+            loading=0. if not loads else math.hypot(loads[0].values['plini'],loads[0].values['qlini'])/t['strn']
+            c=dict(sn=t['strn'],hv=t['utrn_h'],lv=t['utrn_l'],r1=t['r1pu'],x1=t['x1pu'],pfe=t['pfe'],curmg=t['curmg'])
+            actual=nodal_loaded(c,side,loading)
+            for port,busport in (('HV','bushv'),('LV','buslv')):
+                tr.values[busport].parent.values['m:u']=actual[port+'_u_pu']
+                for field,suffix in (('I','i_ka'),('P','p_mw'),('Q','q_mvar')):tr.values['m:'+field+':'+busport]=actual[port+'_'+suffix]
+            if w.no_load_bias:tr.values['m:P:bushv']+=.01
+            if w.lose_isolation:w.grids.append(w.original_grid)
+            return 0
+        pf=types.SimpleNamespace(OutputWindow=types.SimpleNamespace(MessageType=types.SimpleNamespace(Error=42)))
+        with patch.object(batch.core.support,'preflight',side_effect=preflight),patch.object(Node,'__init__',init),patch.object(Node,'GetAttributeDescription',description),patch.object(Node,'GetAttributeUnit',unit),patch.object(Node,'Execute',execute),patch.dict(sys.modules,{'powerfactory':pf}):return batch.run(w,save or (lambda r:None))
+
+    def test_full_loaded_workflow_192_solves_unchanged_originals(self):
+        w=World();r=self.run_world(w)
+        self.assertTrue(r['success'] and r['validation_passed'],r.get('error'))
+        self.assertEqual(r['actual_counts'],r['plan']['planned_counts']);self.assertEqual(w.executions,['ComLdf']*192)
+        self.assertTrue(r['full_recorded_state_unchanged'] and r['cleanup_ok']);self.assertEqual(r['remaining_objects'],[])
+        self.assertFalse(any(row['attribute']=='erreq' for row in r['writes']))
+        self.assertEqual(set(r['native_pq_mode_verification']),{'HV','LV'})
+        self.assertTrue(all(v['before']['value']=='DEF' and v['passed'] for v in r['native_pq_mode_verification'].values()))
+        modes=[v for v in r['writes'] if v['attribute']=='mode_inp']
+        self.assertEqual(len(modes),2);self.assertTrue(all(v['requested']=='PQ' and v['retained']=='PQ' for v in modes))
+        self.assertFalse(any(o.cls in ('ComInc','ComSim') or (o.cls=='ComShc' and o not in w.originals) for o in w.objects))
+        for case in r['cases']:
+            self.assertEqual(len(case['rows']),6);self.assertTrue(all(v['passed'] for v in case['regulation']))
+        self.assertEqual(r['plan'],json.loads((batch.HERE/'plan.json').read_text()))
+
+    def test_all_references_match_separate_nodal_solver(self):
+        p=batch.core.ref.make_plan()
+        for c in p['controls']:
+            for spec in p['load_cases']:
+                actual=nodal_loaded(c,spec['supply_side'],spec['loading_pu'])
+                expected,details=batch.core.ref.reference(c,spec['supply_side'],spec['loading_pu'])
+                for k,v in expected.items():self.assertTrue(math.isclose(actual[k],v,rel_tol=1e-9,abs_tol=1e-10),(c['id'],spec,k))
+                self.assertAlmostEqual(expected['p_loss_mw'],details['copper_loss_mw']+details['iron_loss_mw'])
+
+    def test_mismatch_stops_without_fitting(self):
+        w=World();w.no_load_bias=True;r=self.run_world(w)
+        self.assertFalse(r['success'] or r['validation_passed']);self.assertEqual(len(w.executions),1);self.assertTrue(r['cleanup_ok'])
+
+    def test_solver_metadata_missing_stops_before_calculation(self):
+        w=World();w.missing_mv=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_clamped_control_stops_before_calculation(self):
+        old=Node.SetAttribute
+        def clamp(obj,key,value):return old(obj,key,.001 if obj.cls=='ComLdf' and key=='errlf' and value==.0001 else value)
+        w=World()
+        with patch.object(Node,'SetAttribute',clamp):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_unknown_pq_input_mode_is_not_changed_to_bypass(self):
+        old=Node.GetAttribute
+        def get(obj,key):return 'PC' if obj.cls=='ElmLod' and key=='mode_inp' else old(obj,key)
+        w=World()
+        with patch.object(Node,'GetAttribute',get):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_isolation_loss_stops_further_solves(self):
+        w=World();w.lose_isolation=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(len(w.executions),1);self.assertTrue(r['cleanup_ok'])
+
+    def test_native_failure_cleanup(self):
+        w=World();w.fail_execute=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(len(w.executions),1);self.assertTrue(r['cleanup_ok'])
+
+    def test_truncation_and_delete_failure_are_not_hidden(self):
+        for kind in ('truncation','delete'):
+            w=World()
+            if kind=='truncation':w.truncate_to=10
+            else:w.fail_grid_delete=True
+            r=self.run_world(w);self.assertFalse(r['success'] or r['cleanup_ok']);self.assertTrue(r['remaining_objects'])
+
+    def test_prior_hash_gate_blocks_creation(self):
+        w=World()
+        with patch.object(batch,'PREVIOUS_SHA','wrong'):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.creates,0)
+
+    def test_model_drift_stops_without_model_writes(self):
+        old=Node.GetAttribute;calls=[]
+        def get(obj,key):
+            if obj.cls=='ComLdf' and key=='erreq':
+                calls.append(1)
+                if len(calls)>2:return .01
+            return old(obj,key)
+        w=World()
+        with patch.object(Node,'GetAttribute',get):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertTrue(r['cleanup_ok']);self.assertFalse(any(w['attribute']=='erreq' for w in r['writes']))
+
+    def test_acceptance_and_corner_controls_unchanged(self):
+        p=batch.core.ref.make_plan();prior=batch.core.ref.corners.make_plan()
+        self.assertEqual(p['controls'],prior['controls']);self.assertEqual(p['acceptance'],prior['acceptance']['no_load'])
+        self.assertEqual(p['acceptance']['current']['absolute'],1e-7)
+        self.assertEqual(p['planned_counts']['total_calculation_commands'],192)
+
+    def test_incomplete_or_biased_regulation_cannot_pass(self):
+        p=batch.core.ref.make_plan();c=p['controls'][0];rows=[]
+        for spec in p['load_cases']:
+            v,_=batch.core.ref.reference(c,spec['supply_side'],spec['loading_pu']);rows.append(dict(spec,reference=v,actual=copy.deepcopy(v)))
+        rows[1]['actual']['LV_u_pu']+=.001
+        self.assertFalse(all(v['passed'] for v in batch.core.ref.regulation_checks(rows)))
+
+    def test_manifest_and_all_dependencies(self):
+        m=json.loads((batch.HERE/'manifest.json').read_text())
+        self.assertEqual(set(m),{p.name for p in batch.HERE.iterdir() if p.is_file()}-{'manifest.json'})
+        self.assertTrue(batch.inputs());self.assertEqual(batch.qualification()['actual_counts']['total_calculation_commands'],960)
+
+    def test_json_and_exact_scripts_zip_without_native_run(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);here=root/'bundle';here.mkdir();source=root/'fixture.py';source.write_text('# fixture\n')
+            hashes={'fixture.py':batch.sha(source)};app=types.SimpleNamespace(PrintPlain=lambda text:None)
+            with patch.object(batch,'HERE',here),patch.object(batch,'inputs',return_value=hashes),patch.object(batch,'run',return_value=dict(success=True,validation_passed=True)),patch.dict(sys.modules,{'powerfactory':types.SimpleNamespace(GetApplication=lambda:app)}):batch.main()
+            d=json.loads(next((here/'results').glob('*.json')).read_text());self.assertTrue(d['success'] and d['scripts_unchanged'] and d['previous_batch_unchanged'])
+            with zipfile.ZipFile(d['scripts_zip']) as z:self.assertEqual(z.read('fixture.py'),source.read_bytes())
+
+    def test_silently_clamped_pq_mode_blocks_all_solves(self):
+        old=Node.SetAttribute
+        def clamp(obj,key,value):return old(obj,key,'DEF' if obj.cls=='ElmLod' and key=='mode_inp' else value)
+        w=World()
+        with patch.object(Node,'SetAttribute',clamp):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_native_pq_write_rejection_blocks_all_solves(self):
+        old=Node.SetAttribute
+        def reject(obj,key,value):
+            if obj.cls=='ElmLod' and key=='mode_inp':return 1
+            return old(obj,key,value)
+        w=World()
+        with patch.object(Node,'SetAttribute',reject):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_native_error_on_pq_write_is_not_ignored(self):
+        old=Node.SetAttribute
+        def error(obj,key,value):
+            result=old(obj,key,value)
+            if obj.cls=='ElmLod' and key=='mode_inp':obj.w.errors.append('native PQ mode conversion error')
+            return result
+        w=World()
+        with patch.object(Node,'SetAttribute',error):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+        self.assertEqual(r['native_errors_new'],['native PQ mode conversion error'])
+
+    def test_unknown_mode_metadata_blocks_before_mode_write(self):
+        old=batch.core.support.metadata
+        def metadata(obj,fields):
+            rows=old(obj,fields)
+            if obj.GetClassName()=='ElmLod' and fields==('mode_inp',):rows[0]['description']='unverified'
+            return rows
+        w=World()
+        with patch.object(batch.core.support,'metadata',side_effect=metadata):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[])
+        self.assertFalse(any(v['attribute']=='mode_inp' for v in r['writes']));self.assertTrue(r['cleanup_ok'])
+
+    def test_failed_attempt_hash_blocks_any_creation(self):
+        w=World()
+        with patch.object(batch,'FAILED_SHA','wrong'):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.creates,0)
+
+    def test_original_failed_attempt_and_plan_are_preserved(self):
+        failed=batch.failed_attempt()
+        self.assertEqual(failed['verdict']['executed_command_counts'],{})
+        self.assertFalse(failed['verdict']['success'])
+        self.assertEqual(json.loads((batch.HERE/'plan.json').read_text()),json.loads((batch.FAILED_FOLDER/'plan.json').read_text()))
+
+    def test_checkpoint_artifacts_hash_gate_blocks_creation(self):
+        w=World()
+        with patch.object(batch,'PRESERVED_ARTIFACTS',{'missing.json':'wrong'}):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.creates,0)
+
+    def test_transient_checkpoint_does_not_repeat_native_calculation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target=Path(folder)/'result.json';target.write_text('{}')
+            audit=[];calls=[];real=Path.replace
+            def replace(path,dest):
+                calls.append(1)
+                if len(calls)<=2:
+                    e=PermissionError('temporary sharing conflict');e.winerror=32;raise e
+                return real(path,dest)
+            def save(r):writer.checkpoint(target,r,audit)
+            w=World()
+            with patch.object(Path,'replace',replace),patch.object(writer.time,'sleep'):r=self.run_world(w,save)
+            self.assertTrue(r['success'] and r['validation_passed']);self.assertEqual(w.executions,['ComLdf']*192)
+            self.assertEqual(len(audit),2);self.assertEqual(json.loads(target.read_text())['executed_command_counts'],{'ComLdf':192})
+
+    def test_persistent_checkpoint_stops_native_work_and_cleans(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target=Path(folder)/'result.json';target.write_text('{"previous":"complete"}')
+            audit=[];last=[]
+            def replace(path,dest):
+                e=PermissionError('persistent lock');e.winerror=5;raise e
+            def save(r):last.append(copy.deepcopy(r));writer.checkpoint(target,r,audit)
+            w=World()
+            with patch.object(Path,'replace',replace),patch.object(writer.time,'sleep'):
+                with self.assertRaises(writer.CheckpointWriteError):self.run_world(w,save)
+            self.assertEqual(w.executions,[]);self.assertTrue(last[-1]['restored'] and last[-1]['cleanup_ok'])
+            self.assertFalse(last[-1]['success']);self.assertEqual(target.read_text(),'{"previous":"complete"}')
+            self.assertTrue(list(Path(folder).glob('*.tmp')))
+
+    def test_original_checkpoint_failure_verdict_preserved(self):
+        d=batch.checkpoint_attempt()
+        self.assertEqual(d['original_failed_verdict']['executed_command_counts'],{'ComLdf':79})
+        self.assertFalse(d['original_failed_verdict']['full_recorded_state_unchanged'])
+        self.assertTrue(d['original_failed_verdict']['strict_non_gui_recorded_state_unchanged'])
+
+    def test_persistent_failure_after_native_work_stops_at_same_count_and_cleans(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target=Path(folder)/'result.json';audit=[];last=[];blocked=[];real=Path.replace
+            def replace(path,dest):
+                if blocked:
+                    e=PermissionError('persistent lock');e.winerror=5;raise e
+                return real(path,dest)
+            def save(r):
+                last.append(copy.deepcopy(r))
+                if len(r.get('execution_log',[]))>=3:blocked.append(True)
+                writer.checkpoint(target,r,audit)
+            w=World()
+            with patch.object(Path,'replace',replace),patch.object(writer.time,'sleep'):
+                with self.assertRaises(writer.CheckpointWriteError):self.run_world(w,save)
+            self.assertEqual(len(w.executions),3);self.assertTrue(last[-1]['restored'] and last[-1]['cleanup_ok'])
+            self.assertEqual(last[-1]['remaining_objects'],[]);self.assertFalse(last[-1]['success'])
+
+    def test_main_final_persistent_lock_publishes_only_failed_forensic_report(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);here=root/'bundle';here.mkdir();source=root/'fixture.py';source.write_text('# fixture\n')
+            hashes={'fixture.py':batch.sha(source)};app=types.SimpleNamespace(PrintPlain=lambda text:None)
+            def replace(path,dest):
+                e=PermissionError('final persistent lock');e.winerror=5;raise e
+            with patch.object(batch,'HERE',here),patch.object(batch,'inputs',return_value=hashes),patch.object(batch,'run',return_value=dict(success=True,validation_passed=True,restored=True,cleanup_ok=True)),patch.object(Path,'replace',replace),patch.object(writer.time,'sleep'),patch.dict(sys.modules,{'powerfactory':types.SimpleNamespace(GetApplication=lambda:app)}):batch.main()
+            final=next((here/'results').glob('*.FINAL_WRITE_FAILURE_*.json'));d=json.loads(final.read_text())
+            self.assertFalse(d['success'] or d['validation_passed']);self.assertTrue(d['restored'] and d['cleanup_ok'])
+            self.assertTrue(d['final_checkpoint_failed']);self.assertTrue(d['checkpoint_failed_artifacts_preserved'])
+            self.assertEqual(len(d['checkpoint_io']['retry_events']),6)
+            self.assertEqual(json.loads(Path(d['canonical_checkpoint']).read_text())['status'],'Started, incomplete')
+
+
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,245 @@
+"""Private local imported-project baseline. Native calls are getters only."""
+import ctypes
+import hashlib
+import json
+import math
+import os
+import platform
+import sys
+import uuid
+from collections import Counter
+from datetime import datetime,timezone
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+PROJECT=r'\<user>.IntUser\test.IntPrj'
+CASE=PROJECT+r'\Study Cases.IntPrjfolder\Case 1.IntCase'
+SOURCE=PROJECT+r'\Library.IntPrjfolder\Equipment Type Library.IntPrjfolder\Transformer Types.IntPrjfolder\EvEMTBench Test Type 110-20.TypTr2'
+METHOD=CASE+r'\MCP Complete Method Template.ComShc'
+TRANSFER_SHA256='cceadfba8103b2ed92ed4cc2235f017d94f7a3f26625b6a9137298401634eb86'
+FIELDS={
+ 'TypTr2':('nt2ph','strn','frnom','utrn_h','utrn_l','tr2cn_h','tr2cn_l','nt2ag','uktr','pcutr','pfe','curmg',
+    'r1pu','x1pu','r0pu','x0pu','itrmt','itrldf','iLimb','iIntDelta','iHyster','it0mt','itrdr','itrdl','itrdr0','itrdl0',
+    'itrdr0_lv','itrdl0_lv','zx0hl_n','rtox0_n','xmlin','gm1','psi0','ksat','xmair','satcur','satflux','iInterPol','smoothfac',
+    'r0pu_hls','x0pu_hls','r0pu_hlo','x0pu_hlo','r0pu_lho','x0pu_lho','zx0hl_h','zx0hl_l','itapch','nntap0'),
+ 'ElmTr2':('typ_id','bushv','buslv','outserv','neutConfig','cgnd_h','cgnd_l','re0tr_h','xe0tr_h','re0tr_l','xe0tr_l','nntap'),
+ 'ElmTr3':('typ_id','bushv','busmv','buslv','outserv'),
+ 'ElmNet':('frnom','outserv'), 'ElmTerm':('uknom','outserv','phtech'),
+ 'StaCubic':('obj_id','cterm'), 'StaSwitch':('on_off','aUsage','obj_id'),
+ 'ElmCoup':('bus1','bus2','on_off','outserv'), 'ElmLne':('typ_id','bus1','bus2','outserv','dline','nlnum'),
+ 'ElmLod':('bus1','typ_id','outserv','plini','qlini','scale0','i_sym'),
+ 'ElmXnet':('bus1','outserv','bustp','usetp','phiini','snss','snssmin','rntxn','rntxnmin','x0tx1','r0tx0','z2tz1'),
+ 'ElmSym':('bus1','typ_id','outserv','pgini','qgini','usetp','ip_ctrl','ngnum','scale0'),
+ 'ElmGenstat':('bus1','typ_id','outserv','pgini','qgini','sgn','cosn','usetp','ngnum'),
+ 'ComLdf':('iopt_net','iopt_at','iopt_pq','errlf','allowedBusErrMv','allowedBusErrLv','erreq'),
+ 'ComShc':('iopt_mde','iopt_allbus','iopt_shc','Rf','Xf','shcobj'),
+ 'ComInc':('iopt_sim','iopt_net','iopt_adapt','tstart','dtgrd','dtemt','p_event','p_resvar','p_ldf'),
+ 'ComSim':('tstop',),
+ 'ComPython':('interfaceVersion','filename'),
+}
+
+
+def name(obj):return None if obj is None else obj.GetFullName()
+
+
+def identity(obj):
+    if obj is None:return None
+    return dict(path=obj.GetFullName(),class_name=obj.GetClassName(),parent=name(obj.GetParent()))
+
+
+def encode(value):
+    if value is None or isinstance(value,(str,bool,int)):return value
+    if isinstance(value,float):
+        if not math.isfinite(value):raise ValueError('Nonfinite input value; not silently converted')
+        return value
+    if hasattr(value,'GetFullName'):return dict(object_reference=identity(value))
+    if isinstance(value,(list,tuple)):return [encode(v) for v in value]
+    if isinstance(value,dict):return {str(k):encode(v) for k,v in value.items()}
+    raise TypeError('Unsupported native value type: '+type(value).__name__)
+
+
+def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+
+
+def binary_version(path):
+    """Read Windows version resources. No executable launch or file modification."""
+    from ctypes import wintypes as w
+    result=dict(path=str(path),verified=False)
+    if os.name!='nt':return dict(result,error='Windows version resources unavailable on this OS')
+    class Fixed(ctypes.Structure):
+        _fields_=[(n,w.DWORD) for n in ('signature','structure_version','file_ms','file_ls','product_ms','product_ls',
+            'flags_mask','flags','os','file_type','subtype','date_ms','date_ls')]
+    try:
+        dll=ctypes.WinDLL('version',use_last_error=True)
+        size_fn=dll.GetFileVersionInfoSizeW;size_fn.argtypes=(w.LPCWSTR,ctypes.POINTER(w.DWORD));size_fn.restype=w.DWORD
+        read_fn=dll.GetFileVersionInfoW;read_fn.argtypes=(w.LPCWSTR,w.DWORD,w.DWORD,w.LPVOID);read_fn.restype=w.BOOL
+        query=dll.VerQueryValueW;query.argtypes=(w.LPCVOID,w.LPCWSTR,ctypes.POINTER(w.LPVOID),ctypes.POINTER(w.UINT));query.restype=w.BOOL
+        ignored=w.DWORD();size=size_fn(str(path),ctypes.byref(ignored))
+        if not 0<size<=16*1024*1024:raise OSError('Missing/invalid version resource size')
+        buffer=ctypes.create_string_buffer(size)
+        if not read_fn(str(path),0,size,buffer):raise OSError('GetFileVersionInfoW failed')
+        pointer=w.LPVOID();length=w.UINT()
+        if not query(buffer,'\\',ctypes.byref(pointer),ctypes.byref(length)) or length.value<ctypes.sizeof(Fixed):
+            raise OSError('Missing fixed version resource')
+        fixed=ctypes.cast(pointer,ctypes.POINTER(Fixed)).contents
+        if fixed.signature!=0xFEEF04BD:raise OSError('Invalid fixed version signature')
+        split=lambda hi,lo:[hi>>16,hi&65535,lo>>16,lo&65535]
+        result['file_version_numbers']=split(fixed.file_ms,fixed.file_ls)
+        result['product_version_numbers']=split(fixed.product_ms,fixed.product_ls)
+        translations=[]
+        if query(buffer,r'\VarFileInfo\Translation',ctypes.byref(pointer),ctypes.byref(length)):
+            words=ctypes.cast(pointer,ctypes.POINTER(w.WORD*(length.value//2))).contents
+            translations=[(words[i],words[i+1]) for i in range(0,len(words)-1,2)]
+        strings=[]
+        for language,codepage in translations:
+            row=dict(language=language,codepage=codepage)
+            for key in ('ProductName','ProductVersion','FileVersion','FileDescription','CompanyName'):
+                sub='\\StringFileInfo\\%04x%04x\\%s'%(language,codepage,key)
+                if query(buffer,sub,ctypes.byref(pointer),ctypes.byref(length)) and pointer.value:
+                    row[key]=ctypes.wstring_at(pointer,length.value).rstrip('\0')
+            strings.append(row)
+        result.update(verified=True,strings=strings)
+    except Exception as exc:result['error']=str(exc)
+    return result
+
+
+def host_image():
+    if os.name!='nt':return sys.executable
+    from ctypes import wintypes as w
+    dll=ctypes.WinDLL('kernel32',use_last_error=True)
+    fn=dll.GetModuleFileNameW;fn.argtypes=(w.HMODULE,w.LPWSTR,w.DWORD);fn.restype=w.DWORD
+    buffer=ctypes.create_unicode_buffer(32768);count=fn(None,buffer,len(buffer))
+    if count==0 or count>=len(buffer):raise OSError('Host process filename unavailable')
+    return buffer.value
+
+
+def environment(app,pf):
+    result=dict(python=sys.version,python_executable=sys.executable,platform=platform.platform(),
+        powerfactory_module_file=getattr(pf,'__file__',None),version_verified=False,
+        source='Windows PE version resources, not directory-name or service-pack assumptions',candidates=[])
+    paths=[]
+    try:result['host_process_image']=host_image();paths.append(Path(result['host_process_image']))
+    except Exception as exc:result['host_image_error']=str(exc)
+    try:
+        result['installation_directory']=str(app.GetInstallationDirectory())
+        paths.append(Path(result['installation_directory'])/'PowerFactory.exe')
+    except Exception as exc:result['installation_directory_error']=str(exc)
+    if result['powerfactory_module_file']:
+        module=Path(result['powerfactory_module_file'])
+        if len(module.parents)>2:paths.append(module.parents[2]/'PowerFactory.exe')
+    seen=set()
+    for path in paths:
+        key=str(path).casefold()
+        if key in seen:continue
+        seen.add(key)
+        item=binary_version(path);result['candidates'].append(item)
+        if path.name.casefold()=='powerfactory.exe' and item['verified'] and not result['version_verified']:
+            result.update(version_verified=True,powerfactory_binary=item)
+    return result
+
+
+def snapshot(app):
+    project=app.GetActiveProject();case=app.GetActiveStudyCase()
+    if name(project)!=PROJECT or name(case)!=CASE:raise RuntimeError('Expected active <user>/test -> Case 1; no activation is performed')
+    objects=list(project.GetContents('*',1) or [])
+    netdat=app.GetProjectFolder('netdat',0)  # Explicit create=0; never create missing folders.
+    if netdat is None:raise RuntimeError('Existing Network Data folder missing; not created')
+    prefix=name(netdat)+'\\'
+    records=[];errors=[];unavailable=0
+    for obj in objects:
+        item=identity(obj);item['attributes']={}
+        cls=item['class_name']
+        fields=tuple(dict.fromkeys(('loc_name',)+(('outserv','typ_id') if cls.startswith('Elm') else ())+FIELDS.get(cls,())))
+        for field in fields:
+            entry={};item['attributes'][field]=entry
+            try:
+                if not obj.HasAttribute(field):entry['available']=False;unavailable+=1;continue
+                entry.update(available=True,value=encode(obj.GetAttribute(field)))
+                try:entry.update(unit=str(obj.GetAttributeUnit(field)),description=str(obj.GetAttributeDescription(field)))
+                except Exception as exc:entry['metadata_error']=str(exc)
+            except Exception as exc:
+                entry['read_error']=str(exc);errors.append(dict(path=item['path'],attribute=field,error=str(exc)))
+        records.append(item)
+    records.sort(key=lambda r:r['path'])
+    paths=[r['path'] for r in records]
+    if len(paths)!=len(set(paths)):raise RuntimeError('Duplicate native inventory paths; not silently deduplicated')
+    physical={r['path'] for r in records if r['class_name']=='ElmNet' and r['path'].startswith(prefix)}
+    relevant=sorted(name(o) for o in app.GetCalcRelevantObjects('*.ElmNet') or [])
+    return dict(project=identity(project),case=identity(case),scenario=identity(app.GetActiveScenario()),
+        network_data_folder=name(netdat),objects=records,object_count=len(records),
+        class_counts=dict(sorted(Counter(r['class_name'] for r in records).items())),
+        all_physical_grids=sorted(physical),active_physical_grids=[p for p in relevant if p in physical],
+        other_calculation_relevant_grid_paths=[p for p in relevant if p not in physical],
+        attribute_read_errors=errors,unavailable_attribute_count=unavailable)
+
+
+def prerequisite_summary(state):
+    rows={r['path']:r for r in state['objects']}
+    sources=[r['path'] for r in state['objects'] if r['class_name']=='TypTr2' and r['path']==SOURCE]
+    shc=[dict(path=r['path'],iopt_mde=r['attributes'].get('iopt_mde')) for r in state['objects'] if r['class_name']=='ComShc']
+    method=rows.get(METHOD,{}).get('attributes',{}).get('iopt_mde',{})
+    return dict(exact_source_type_paths=sources,source_type_unique=len(sources)==1,
+        short_circuit_commands=shc,complete_template_path=METHOD,complete_template_verified=method.get('value')==3,
+        active_physical_grid_count=len(state['active_physical_grids']),
+        matches_previously_reported_11_active_grids=len(state['active_physical_grids'])==11)
+
+
+def run(app,environment_reader):
+    report=dict(success=False,read_only=True,calculations_run=False,model_writes_performed=False,
+        activation_performed=False,defaults_changed=False,creator_support_changed=False,
+        inventory_query_complete=False,state_unchanged=None,
+        scope='Complete uncapped native project.GetContents(*,recursive=1) identities plus declared input-state fields; not every native/hidden database attribute or a project backup.',
+        external_reference_scope='Reference identities are retained; external/global libraries are not recursively crawled.',
+        transfer_reference_sha256=TRANSFER_SHA256,
+        transfer_reference_limit='Previously supplied file hash only, not proof linking active native project to an import transaction.')
+    try:
+        if name(app.GetActiveProject())!=PROJECT or name(app.GetActiveStudyCase())!=CASE:
+            raise RuntimeError('Wrong active project/case; no activation, write or calculation attempted')
+        try:report['environment']=environment_reader(app)
+        except Exception as exc:report['environment']=dict(version_verified=False,error=str(exc))
+        before=snapshot(app);report['before']=before
+        after=snapshot(app);report['after']=after
+        report['inventory_query_complete']=True
+        report['before_sha256']=digest(before);report['after_sha256']=digest(after)
+        report['state_unchanged']=before==after
+        a={r['path']:r for r in before['objects']};b={r['path']:r for r in after['objects']}
+        report['changes']=dict(added=sorted(set(b)-set(a)),removed=sorted(set(a)-set(b)),
+            changed=sorted(p for p in set(a)&set(b) if a[p]!=b[p]))
+        report['prerequisites']=prerequisite_summary(after)
+        report['state_reads_complete']=not before['attribute_read_errors'] and not after['attribute_read_errors']
+        report['success']=bool(report['state_unchanged'] and report['state_reads_complete'] and
+            report['environment'].get('version_verified') and report['prerequisites']['source_type_unique'] and
+            report['prerequisites']['complete_template_verified'])
+        report['failure_reasons']=[label for label,ok in (
+            ('Recorded state changed during read-only capture',report['state_unchanged']),
+            ('One or more declared native field reads failed',report['state_reads_complete']),
+            ('PowerFactory executable version resources not verified',report['environment'].get('version_verified')),
+            ('Exact source type missing or ambiguous',report['prerequisites']['source_type_unique']),
+            ('Existing Complete-method template missing or not method 3',report['prerequisites']['complete_template_verified'])) if not ok]
+    except Exception as exc:report['error']=str(exc)
+    return report
+
+
+def save_json(path,report):
+    raw=(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+'\n').encode('utf-8')
+    with path.open('xb') as stream:stream.write(raw)
+
+
+def main():
+    import powerfactory
+    app=powerfactory.GetApplication()
+    if app is None:raise RuntimeError('Run inside the existing interactive PowerFactory session')
+    folder=HERE/'results';folder.mkdir(exist_ok=True)
+    output=folder/('LOCAL_READ_ONLY_BASELINE_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]+'.json')
+    script_hash=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    report=run(app,lambda a:environment(a,powerfactory))
+    final_hash=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    report.update(created_at_utc=datetime.now(timezone.utc).isoformat(),script_sha256=script_hash,
+        script_sha256_after=final_hash,script_file_unchanged=script_hash==final_hash)
+    if script_hash!=final_hash:report.update(success=False,error='Script file changed during capture; preserve JSON and review')
+    save_json(output,report)
+    app.PrintPlain('LOCAL_BASELINE_RESULT_FILE: '+str(output))
+    app.PrintPlain(json.dumps({k:report.get(k) for k in ('success','error','inventory_query_complete','state_reads_complete','state_unchanged','calculations_run','model_writes_performed')}))
+
+
+if __name__=='__main__':main()

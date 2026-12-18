@@ -1,0 +1,53 @@
+FT-42 — RESTRICTED NATIVE SATURATION CREATOR CREATION/READBACK
+Classification: compiled contributor-supplied pasted responses, 2 December 2026.
+Not a saved raw JSON client capture or uninterrupted verbatim engine transcript.
+
+Destination: new MCP Sat Integration 60Hz grid, 60 Hz, with MCP 60Hz HV 110
+(110 kV) and MCP 60Hz LV 20 (20 kV), both out of service. The original Grid
+was 50 Hz and was not changed. Dedicated grid/bus bootstrap success was reported
+separately in chat; its full raw capture is not part of this archive.
+
+One fresh unified preview and one confirmed creation were reported for:
+MCP Sat Type Integration 01.TypTr2 and MCP Sat Integration 01.ElmTr2.
+20 MVA, 110/20 kV, 60 Hz YNd11, seed 42, saturation_model=native_polynomial,
+zero_sequence_model=unchanged, transformer out_of_service=true.
+Creation response reports success/applied/type_created/transformer_created=true.
+No exact full creation-argument object was supplied; the plan and returned token
+are archived, not reconstructed into a purported raw request.
+
+Independent pasted type readback confirms:
+The independent summary omits nt2ph, it0mt, itrdr and itrdl; those four
+initialization fields are not claimed as independently read back here.
+itrmt=2, itrldf=0, iLimb=3, iIntDelta=0, iHyster=0;
+psi0 about 1.225, ksat=15, xmair about 0.15;
+pfe about 14.550059 kW, curmg about 0.422321 percent;
+xmlin about 240.38017 pu, gm1 about 0.000727503 pu;
+r0pu=0, x0pu about 0.03, zero-sequence HV/LV leakage fractions 0.9/0.1.
+Positive-sequence impedance and sampled losses/no-load current match the preview
+within native floating-point precision. Independent pasted element readback
+reports the exact assigned type, correct bus endpoints, outserv=1, neutConfig=0,
+cgnd_h=0, re0tr_h=xe0tr_h=0. Bus endpoints are rendered as ElmTerm paths in the
+supplied summary; full cubicle-object metadata/raw responses were not supplied.
+
+Final narrative reports both buses still out of service, grid still 60 Hz,
+test / Case 1 active, no calculations and no changes to existing equipment.
+No independent whole-project before/after snapshot was supplied for this run.
+Created grid, buses, type and transformer were deliberately retained.
+No cleanup or failure-path rollback validation is claimed by this success case.
+
+Historical preview defect preserved: its final message incorrectly said that
+saturation was unsupported, despite the structured selected-mode plan.
+The follow-up patch makes the preview message mode-aware and updates current
+FT-42 status descriptions. Historical preview/creation responses and their
+then-pending status text remain unchanged except account/path sanitization.
+One trailing space after a transcript "Read" heading was removed for Git's
+whitespace check; no JSON value, token or response sentence was changed.
+Because item.saturation status text is confirmation-bound, future requests
+after the update must obtain a fresh preview/token. Do not retry these names.
+
+FT-42 is creation/readback only. Response evidence remains the separate FT-40
+and FT-41 experiments. No integrated-transformer response, full paper-model
+equivalence, wider seeds/configurations, inrush, remanence or hysteresis claim.
+Default saturation_model=unchanged and all numerical restrictions stay unchanged.
+Archive hashes use CRLF-to-LF canonical UTF-8 bytes only. Original supplied
+attachment byte hashes are historical provenance, not sanitized-file hashes.

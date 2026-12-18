@@ -1,0 +1,81 @@
+FT-57 CANDIDATE: isolated unloaded lossy fault-response diagnostic
+No creator/default changes. No existing equipment may be enabled or edited.
+
+1. Copy 0215-lossy-fault-response-lab.zip and 0217-extract-lossy-fault-lab.ps1
+   to Z:\Studenten\<user>\PowerMCP\PowerFactory.
+   Run the extraction script in ordinary PowerShell, not inside PowerFactory:
+   & 'Z:\Studenten\<user>\PowerMCP\PowerFactory\0217-extract-lossy-fault-lab.ps1'
+   It rejects a pre-existing destination and verifies all 25 payload hashes.
+
+2. In ordinary PowerShell run ONLY this offline test (never select tests in ComPython):
+   $python = 'C:\Users\<user>\AppData\Local\PowerMCP\Venv\Scripts\python.exe'
+   Set-Location -LiteralPath 'C:\Users\<user>\AppData\Local\PowerMCP\LabRuns\LossyFault_FT57_20261206'
+   & $python -B -m unittest test_lab_lossy_fault_response_check -v
+   if ($LASTEXITCODE -ne 0) { throw 'Offline tests failed. Do not run PowerFactory diagnostic.' }
+
+3. Save your work. Stop ONLY powerFactoryUnified; leave other services unchanged.
+   Close/reopen interactive PowerFactory to clear cached helper modules.
+   Manually activate existing test / Case 1. Do not import/recreate the project/case.
+   The existing Case 1 command MCP Complete Method Template.ComShc must already
+   exist with Complete method iopt_mde=3. Do not change an existing command or
+   create a replacement to bypass a failed precondition.
+
+4. Create/select ComPython 'MCP Lossy Fault Response Check', External Script,
+   Interface Version 2. External script full path:
+   C:\Users\<user>\AppData\Local\PowerMCP\LabRuns\LossyFault_FT57_20261206\lab_lossy_fault_response_check.py
+   Keep the supplied runtime/configuration files unchanged. No <user> substitution.
+   Run ONCE. Do not select any test_*.py file. No concurrent MCP/PSCAD operations,
+   other calculations, equipment edits, or project/case switching during the run.
+
+5. This is 26 midpoint profiles, 168 source controls and 168 fault pairs:
+   504 explicit load-flow + 504 explicit short-circuit command executions.
+   Internal solver initialization can produce additional console messages.
+   It may take substantially longer than 30 minutes on the Lab PC; no fixed
+   completion time is promised. Progress/checkpoints are written during the run.
+   Do not start a second run while calculation messages/checkpoint counts advance.
+   Preserve the latest JSON if a preflight/calculation/reference gate stops.
+
+6. Results are saved locally under the same folder\lab_results:
+   LOSSY_FAULT_RESPONSE_<UTC timestamp>_<id>.json
+   LOSSY_FAULT_RESPONSE_<UTC timestamp>_<id>_scripts.zip
+   JSON includes complete rows, independent references, retained native parameters,
+   command metadata, accuracy checks, before/after recorded state and script hashes.
+   The ZIP contains exact runtime bytes and manifests. Keep both together.
+   Save the complete PowerFactory output window to a UTF-8 text file without
+   rerunning; include warnings, final printed paths and summary. If any portion
+   is missing, disclose the gap. Send JSON, scripts ZIP and complete console log.
+
+INTERPRETATION AND LIMITS
+success/diagnostic_completed mean all declared measurements completed safely;
+validation_passed separately requires every frozen reference/differential check.
+Lossy mismatches are retained and measurements continue; they remain UNVALIDATED.
+Lossless/source voltage controls, accuracy metadata, units, isolation, calculation
+or no-load preflight failures STOP the run. Never fit parameters or widen limits.
+Fault limits: relative 0.005 / absolute 1e-5 kA. Incremental-loss limits:
+relative 0.02 / absolute 1e-7 kA with predeclared conditioning gate.
+HV/MV/LV solver bus errors must all verify <=0.001 kVA on owned temporary commands;
+existing commands remain unchanged. No-load acceptance remains the FT-56 limits.
+
+The independent passive T-circuit retains iron loss and magnetising admittance
+in positive/negative sequences under the documented Complete method, and explicitly
+models zero sequence, opposite-side source and fault-side neutral resistance.
+Functional 1.00/0.97-p.u. source controls verify actual initialization behavior;
+unknown initialization enums are not guessed. References never use measured
+transformer voltages/currents as fitted inputs. Offline nodal tests are independent
+of the production closed-form reference, but are NOT licensed Lab validation.
+
+Only bounded midpoint YNyn author equivalents, bounded native physical-delta
+equivalent circuits and the five existing Block rating/voltage profiles at 50/60 Hz
+are measured. No physical tertiary rating or author physical-winding construction
+is certified by the native equivalent. Yzn, broader ratings/ratio ranges/seeds,
+loss endpoints/arbitrary sampling, loaded faults, physical core/limb behavior,
+clock-angle/phasor validation, unrestricted Block sizing and saturation/RMS/EMT,
+inrush/remanence/hysteresis/grounding combinations remain unsupported.
+
+Owned temporary case/grid/types are removed only after restoring the original
+case/scenario/grid state. Original recorded fields/inventory and selected existing
+ComLdf/ComShc settings are compared before/after. This is a scoped preservation
+check, not a byte-for-byte project backup; switching/calculation may invalidate
+cached results. Preserve both scenario warnings if emitted. If cleanup/restoration
+is false, do not delete objects or repeat the run: send artifacts for review.
+No support/default changes, commits or pushes are performed by this bundle.

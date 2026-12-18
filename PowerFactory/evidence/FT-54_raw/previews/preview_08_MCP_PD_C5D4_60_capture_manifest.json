@@ -1,0 +1,28 @@
+{
+  "capture_kind": "FT-54 read-only creator preview",
+  "identity": "MCP PD C5D4 60",
+  "component_type": "transformer",
+  "native_target": {
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet",
+    "transformer_name": "MCP PD C5D4 60",
+    "type_name": "MCP PD Type C5D4 60",
+    "high_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn HV 380 60.ElmTerm",
+    "low_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP YNyn LV 110 60.ElmTerm",
+    "out_of_service": true
+  },
+  "input_file": "preview_08_MCP_PD_C5D4_60_input.json",
+  "input_sha256": "5111E55D48FDDF2D1CB93A61B8C134220A70E40A67BF3ACB95A4C9FC77A4C569",
+  "original_tool_output_offload": "preview_08_MCP_PD_C5D4_60_tool_output_offload.txt",
+  "original_tool_output_offload_bytes": 17111,
+  "original_tool_output_offload_sha256": "535B04891EF0621539356491B1C0D40CCC0585BB9F9C1349BDBBF3AEC176B34C",
+  "extracted_native_response": "preview_08_MCP_PD_C5D4_60_native_response_from_offload.json",
+  "native_response_sha256": "AA000463E7A4E2429BADAA4ABF1971DFF93919D9ABF9AECE636EEAF6D21F1F51",
+  "extracted_client_envelope": "preview_08_MCP_PD_C5D4_60_client_envelope_from_offload.json",
+  "client_envelope_sha256": "D822051CCE6FCCA5EAB1C274CD4C3CB5D6507538D796A39E78AE6F460E485C46",
+  "extraction_note": "Original tool output offload preserved byte-for-byte. Native response and client envelope are extracted client-output sections, not an immutable native audit export.",
+  "success": true,
+  "applied": false,
+  "type_created": false,
+  "transformer_created": false,
+  "confirmation_required": "CREATE MCP PD C5D4 60 WITH MCP PD Type C5D4 60 380/110 100MVA YNyn0 60Hz seed=42 grid=MCP YNyn Creator 60Hz buses=MCP YNyn HV 380 60->MCP YNyn LV 110 60 out_of_service=1 plan=8e9f6e6e6c8def4c80772f7671ec3c8308e923cd4d5fdfd6e5f773f71116a327"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "type": "MCP PD Type C3D1 50",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C3D1 50.TypTr2",
+    "offload": "individual_1796559362535-copilot-tool-output-5dac7d6669a24c6c923bf51d5abd09e5.txt",
+    "sha256": "0877F465835D47DA74E4648A91D5131266932F57442B9057B77627D566D1F24D"
+  },
+  {
+    "type": "MCP PD Type C3D4 50",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C3D4 50.TypTr2",
+    "offload": "individual_1796559366413-copilot-tool-output-d0651c510e94485f8602ea1edaae92e2.txt",
+    "sha256": "0CD96F110DD050B4789C2BDA558ADF4552471993F130424F4BA0803BB015336A"
+  },
+  {
+    "type": "MCP PD Type C5D1 50",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C5D1 50.TypTr2",
+    "offload": "individual_1796559370139-copilot-tool-output-583fb4b5f77341b1827058deb10f64cb.txt",
+    "sha256": "2D4D55C0D8E30D7EFCC9ADDAD91A1ACEC9013AFC21A568D29332F32A4782C21A"
+  },
+  {
+    "type": "MCP PD Type C5D4 50",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C5D4 50.TypTr2",
+    "offload": "individual_1796559373922-copilot-tool-output-97e294f0a6d3406c8f1090a8332ffc8d.txt",
+    "sha256": "339C4FA8FDF52E2756939FA4B58B02969D03CC7E8BFD254279D3436E2042F2CB"
+  },
+  {
+    "type": "MCP PD Type C3D1 60",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C3D1 60.TypTr2",
+    "offload": "individual_1796559377834-copilot-tool-output-8a90ab93ca6c48dfa0a4bec6d0314a7c.txt",
+    "sha256": "853FFA2D93E28469F5183D4965E4C758E77598BA646F39B786B54156A48900DC"
+  },
+  {
+    "type": "MCP PD Type C3D4 60",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C3D4 60.TypTr2",
+    "offload": "individual_1796559381262-copilot-tool-output-7f4d8cf422244232a6c43bb80495eaf7.txt",
+    "sha256": "1624E0912F66CFD4EFA74D27C08E8BE3A243DDACCCC91939C8B05EB30267E0B6"
+  },
+  {
+    "type": "MCP PD Type C5D1 60",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C5D1 60.TypTr2",
+    "offload": "individual_1796559384991-copilot-tool-output-b59065aed48046e2ac5b60182cee18df.txt",
+    "sha256": "8C5D58C868FF3F4DF0A412CD08C02A41570736655287235824A2C628F4EC9842"
+  },
+  {
+    "type": "MCP PD Type C5D4 60",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C5D4 60.TypTr2",
+    "offload": "individual_1796559388973-copilot-tool-output-3c1021d94d0c4141876885aebf42705d.txt",
+    "sha256": "0CDD65E5B99529222929397D13835A3F3AC7E4B1C45EDE0BC396C8251056550C"
+  }
+]

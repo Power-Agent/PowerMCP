@@ -1,0 +1,123 @@
+"""ComPython: 32 predeclared Yzn corners, 960 isolated commands, unchanged acceptance."""
+import hashlib
+import json
+import sys
+import uuid
+import zipfile
+from datetime import datetime,timezone
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+BASE=HERE.parent/'yzn_lossy_short_20261207'
+PREVIOUS=HERE.parent/'yzn_lossy_accurate_20261207/results/YZN_LOSSY_ACCURATE_BATCH_20261207T213549Z_d74b0d08.json'
+PREVIOUS_SHA='fbe8db2cac77a4ef0899472464be37c2f6753942c49a870fef44bbf39094da9f'
+PREVIOUS_FOLDER=HERE.parent/'yzn_lossy_accurate_20261207'
+PREVIOUS_MANIFEST_SHA='7296639fff85f0313526b7a960f838fd0aaa538d828705ecb1900fa9068a2f06'
+BASE_MANIFEST_SHA='4b9b04dd4f901765fbcc3a8580fa0060788f634896a490ca1c097cca64f54a01'
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def base_inputs():
+    if sha(BASE/'manifest.json')!=BASE_MANIFEST_SHA:raise RuntimeError('Frozen base manifest changed')
+    manifest=json.loads((BASE/'manifest.json').read_text())
+    for filename,digest in manifest.items():
+        if sha(BASE/filename)!=digest:raise RuntimeError('Frozen base input changed: '+filename)
+    if sha(PREVIOUS_FOLDER/'manifest.json')!=PREVIOUS_MANIFEST_SHA:raise RuntimeError('Previous runtime manifest changed')
+    for filename,digest in json.loads((PREVIOUS_FOLDER/'manifest.json').read_text()).items():
+        if sha(PREVIOUS_FOLDER/filename)!=digest:raise RuntimeError('Previous runtime file changed: '+filename)
+    return manifest
+
+
+base_inputs()
+sys.path.insert(0,str(BASE))
+sys.path.insert(0,str(HERE))
+import yc_core as core
+if Path(core.__file__).resolve()!=HERE/'yc_core.py':raise RuntimeError('Cached batch from another folder; restart interactive PowerFactory')
+if Path(core.ref.__file__).resolve()!=HERE/'yc_reference.py':raise RuntimeError('Cached corner reference from another folder')
+for mod in (core.support,core.ref.linear,core.native,core.support.state_reader):
+    if Path(mod.__file__).resolve().parent!=BASE:raise RuntimeError('Cached base helper from another folder; restart interactive PowerFactory')
+
+
+def qualification():
+    if sha(PREVIOUS)!=PREVIOUS_SHA:raise RuntimeError('Pinned successful full-batch JSON changed')
+    d=json.loads(PREVIOUS.read_text(encoding='utf-8-sig'))
+    if not (all(d.get(k) is True for k in ('success','mapping_passed','diagnostic_completed','validation_passed','restored','cleanup_ok',
+        'full_recorded_state_unchanged','strict_non_gui_recorded_state_unchanged','scripts_unchanged','solver_evidence_unchanged'))
+        and d['remaining_objects']==[] and d['native_errors_new']==[] and d['cleanup_errors']==[]
+        and d['actual_counts']==d['plan']['planned_counts'] and d['actual_counts']['total_calculation_commands']==400
+        and len(d['cases'])==12 and all(row['reference_passed'] for row in d['cases'])
+        and not any(w['attribute']=='erreq' for w in d['writes'])):
+        raise RuntimeError('Previous full-batch validation/preservation gate failed; no creation')
+    expected=core.ref.linear.make_plan(BASE)
+    if d['plan']!=expected:raise RuntimeError('Previous frozen physical plan/acceptance changed')
+    for row in d['solver_accuracy']:
+        if row['target']!=.0001:raise RuntimeError('Previous bus-only setting differs')
+    if sha(Path(d['scripts_zip']))!=d['scripts_zip_sha256']:raise RuntimeError('Previous scripts ZIP changed')
+    return dict(json_path=str(PREVIOUS),json_sha256=PREVIOUS_SHA,actual_counts=d['actual_counts'],
+        prior_limitations=d['limitations'],prior_acceptance=d['plan']['acceptance'],
+        retained_model_setting=d['model_equation_setting_read_only'],
+        earlier_failure_and_solver_diagnostic_chain=d['solver_accuracy_qualification'],
+        scripts_zip=d['scripts_zip'],scripts_zip_sha256=d['scripts_zip_sha256'])
+
+
+def run(app,save):
+    try:evidence=qualification()
+    except Exception as exc:
+        r=dict(success=False,diagnostic_completed=False,validation_passed=False,phase='previous_batch_preflight',error=str(exc),
+            calculations_run=False,model_writes_performed=False,executed_command_counts={},remaining_objects=[],
+            cleanup_required=False,creator_support_changed=False,defaults_changed=False)
+        save(r);return r
+    def capture(r):save(dict(r,previous_batch_qualification=evidence,repository_archiving_deferred=True))
+    r=core.run(app,capture);r['previous_batch_qualification']=evidence
+    if 'limitations' in r:r['limitations']=list(r['limitations'])+['Previous 12-profile validation does not certify the 32 new corners; this run must independently pass. No broader support is enabled.']
+    save(r);return r
+
+
+def inputs():
+    local=json.loads((HERE/'manifest.json').read_text());base=base_inputs()
+    paths={str((HERE/n).relative_to(HERE.parent)):digest for n,digest in local.items()}
+    paths.update({str((BASE/n).relative_to(HERE.parent)):digest for n,digest in base.items()})
+    prior=json.loads((PREVIOUS_FOLDER/'manifest.json').read_text())
+    paths.update({str((PREVIOUS_FOLDER/n).relative_to(HERE.parent)):digest for n,digest in prior.items()})
+    paths[str((PREVIOUS_FOLDER/'manifest.json').relative_to(HERE.parent))]=PREVIOUS_MANIFEST_SHA
+    paths[str((BASE/'manifest.json').relative_to(HERE.parent))]=BASE_MANIFEST_SHA
+    paths[str((HERE/'manifest.json').relative_to(HERE.parent))]=sha(HERE/'manifest.json')
+    for filename,digest in paths.items():
+        if sha(HERE.parent/filename)!=digest:raise RuntimeError('Input hash mismatch: '+filename)
+    return paths
+
+
+def main():
+    hashes=inputs()
+    import powerfactory
+    app=powerfactory.GetApplication()
+    if app is None:raise RuntimeError('Use the existing interactive PowerFactory session')
+    folder=HERE/'results';folder.mkdir(exist_ok=True)
+    stem='YZN_CORNER_BATCH_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]
+    output=folder/(stem+'.json');archive=folder/(stem+'_scripts.zip')
+    with output.open('x',encoding='utf-8') as stream:stream.write('{"success":false,"status":"Started, incomplete"}\n')
+    started=datetime.now(timezone.utc).isoformat()
+    def save(r):core.support.checkpoint(output,dict(r,script_sha256_before=hashes,started_at_utc=started,
+        updated_at_utc=datetime.now(timezone.utc).isoformat(),private_raw_capture=True,repository_archiving_deferred=True))
+    r=run(app,save);r['script_sha256_after']={}
+    for filename in hashes:
+        try:r['script_sha256_after'][filename]=sha(HERE.parent/filename)
+        except Exception as exc:r['script_sha256_after'][filename]=dict(read_error=str(exc))
+    r['scripts_unchanged']=hashes==r['script_sha256_after']
+    try:r['previous_batch_unchanged']=sha(PREVIOUS)==PREVIOUS_SHA
+    except Exception:r['previous_batch_unchanged']=False
+    if not r['scripts_unchanged'] or not r['previous_batch_unchanged']:r.update(success=False,validation_passed=False,error='Inputs/evidence changed during batch')
+    try:
+        with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED) as z:
+            for filename in hashes:z.write(HERE.parent/filename,filename)
+        with zipfile.ZipFile(archive) as z:
+            if set(z.namelist())!={Path(n).as_posix() for n in hashes}:raise RuntimeError('Scripts ZIP inventory differs')
+            for filename,digest in hashes.items():
+                if hashlib.sha256(z.read(Path(filename).as_posix())).hexdigest()!=digest:raise RuntimeError('Scripts ZIP hash mismatch: '+filename)
+        r.update(scripts_zip=str(archive),scripts_zip_sha256=sha(archive))
+    except Exception as exc:r.update(success=False,validation_passed=False,scripts_zip_error=str(exc))
+    save(r);app.PrintPlain('YZN_CORNER_BATCH_RESULT_FILE: '+str(output));app.PrintPlain('YZN_CORNER_BATCH_SCRIPTS_ZIP: '+str(archive))
+    app.PrintPlain(json.dumps({k:r.get(k) for k in ('success','mapping_passed','diagnostic_completed','validation_passed','error','phase',
+        'executed_command_counts','restored','cleanup_ok','remaining_objects','full_recorded_state_unchanged','strict_non_gui_recorded_state_unchanged','scripts_unchanged')}))
+
+
+if __name__=='__main__':main()

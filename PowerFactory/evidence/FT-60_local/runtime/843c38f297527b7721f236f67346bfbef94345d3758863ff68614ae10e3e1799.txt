@@ -1,0 +1,409 @@
+"""Offline phase-domain Ohm-network reference and isolated fake-native safety tests."""
+import copy
+import fnmatch
+import json
+import math
+import sys
+import types
+import unittest
+from unittest.mock import patch
+import local_yzn_lossy_check as probe
+import yz2_reference as ref
+
+
+def solve(matrix,rhs):
+    a=[list(row)+[value] for row,value in zip(matrix,rhs)]
+    for k in range(len(a)):
+        pivot=max(range(k,len(a)),key=lambda i:abs(a[i][k]));a[k],a[pivot]=a[pivot],a[k]
+        scale=a[k][k]
+        if abs(scale)<1e-16:raise ValueError('Singular nodal network')
+        a[k]=[v/scale for v in a[k]]
+        for i in range(len(a)):
+            if i!=k:
+                factor=a[i][k];a[i]=[x-factor*y for x,y in zip(a[i],a[k])]
+    return [row[-1] for row in a]
+
+
+def phase_domain(c,s,wrong_zero=False,lossless=False):
+    # In Ohms/kV, independent of the runtime's p.u. scalar sequence reduction.
+    zb=c['lv']**2/c['sn'];zs=c['lv']**2/(10*c['sn'])*complex(.1,1)/math.sqrt(1.01)
+    half=complex(c['r1'],c['x1'])*zb/2
+    g=0. if lossless else c['pfe']/(1000*c['sn']);i=0. if lossless else c['curmg']/100
+    y=complex(g,-math.sqrt(i*i-g*g))/zb;a1=1/half;b1=1/zs
+    # Inject unit current at LV; centre has a physical shunt to ground,
+    # and source terminal is grounded through its source impedance.
+    network=[[a1,-a1,0],[-a1,2*a1+y,-a1],[0,-a1,a1+b1]]
+    z1=solve(network,[1,0,0])[0]
+    voltage=c['lv']/math.sqrt(3)
+    prefault=solve([[a1,-a1],[-a1,2*a1+y]],[0,voltage*a1])[0]
+    z0=complex(c['r0']*s['rscale'],c['x0']*s['xscale'])*zb
+    if wrong_zero:z0+=zs*s['source_zero_ratio']
+    zn=complex(s['rn_pu'],s['xn_pu'])*zb
+    a=complex(-.5,math.sqrt(3)/2)
+    A=[[1,1,1],[1,a*a,a],[1,a,a*a]]
+    inv=[[1/3,1/3,1/3],[1/3,a/3,a*a/3],[1/3,a*a/3,a/3]]
+    matrix=[[sum(A[i][k]*z*inv[k][j] for k,z in enumerate((z0,z1,z1)))+zn for j in range(3)] for i in range(3)]
+    vs=[prefault,prefault*a*a,prefault*a]
+    three=solve(matrix,vs)
+    # SLG: phase-B/C fault currents are zero; phase-A voltage is clamped to ground.
+    earth=vs[0]/matrix[0][0]
+    return dict(three_phase_ka=abs(three[0]),earth_fault_ka=abs(earth),hv_I0_ka=0.,lv_I0_ka=abs(earth/3))
+
+
+def no_load_nodal(c):
+    z=complex(c['r1'],c['x1'])/2;g=c['pfe']/(1000*c['sn']);y=complex(g,-math.sqrt((c['curmg']/100)**2-g*g))
+    vr,vm=solve([[1/z,-1/z],[-1/z,2/z+y]],[0,1/z])
+    feed=(1-vm)/z;power=feed.conjugate()*c['sn']
+    return dict(HV_u_pu=1.,LV_u_pu=abs(vr),HV_i_ka=abs(feed)*c['sn']/(math.sqrt(3)*c['hv']),LV_i_ka=0.,
+        HV_p_mw=power.real,LV_p_mw=0.,HV_q_mvar=power.imag,LV_q_mvar=0.,p_loss_mw=power.real,q_loss_mvar=power.imag)
+
+
+class Node:
+    def __init__(self,w,parent,cls,label):
+        object.__setattr__(self,'w',w);object.__setattr__(self,'parent',parent);object.__setattr__(self,'cls',cls);object.__setattr__(self,'label',label)
+        object.__setattr__(self,'values',{});object.__setattr__(self,'deleted',False);w.objects.append(self)
+        if cls in ('ComInc','ComSim'):raise AssertionError('No RMS/EMT simulation objects permitted')
+        if cls=='TypTr2':self.values.update(nt2ph=3,strn=20.,frnom=60.,utrn_h=110.,utrn_l=20.,tr2cn_h='YN',tr2cn_l='D',nt2ag=11,it0mt=0,itrmt=0,itrldf=0,iHyster=0,iIntDelta=0,iLimb=3,itapch=0,
+            pfe=14.55,curmg=.422,r1pu=.00405,x1pu=.11,r0pu=.00405,x0pu=.11,itrdr=.5,itrdl=.5,itrdr0=.9,itrdl0=.9,zx0hl_n=100.,rtox0_n=0.,nntap0=0)
+        if cls=='ComLdf':self.values.update(errlf=1.,allowedBusErrMv=1.,allowedBusErrLv=.01,erreq=.1)
+        if cls=='ComShc':self.values.update(iopt_mde=0,iopt_shc='3psc',iopt_allbus=0,Rf=0.,Xf=0.,shcobj=None)
+        if cls=='ElmXnet':self.values.update(c=1.)
+    def __setattr__(self,key,value):
+        if key in ('w','parent','cls','label','values','deleted'):object.__setattr__(self,key,value)
+        else:self.SetAttribute(key,value)
+    def GetFullName(self):return probe.support.state_reader.PROJECT if self.cls=='IntPrj' else self.parent.GetFullName()+'\\'+self.label+'.'+self.cls
+    def GetClassName(self):return self.cls
+    def GetParent(self):return self.parent
+    def GetContents(self,pattern,recursive=0):
+        return [o for o in self.w.objects if not o.deleted and o is not self and fnmatch.fnmatch(o.label+'.'+o.cls,pattern)
+            and (o.GetFullName().startswith(self.GetFullName()+'\\') if recursive else o.parent is self)]
+    def CreateObject(self,cls,label):
+        self.w.creates+=1;self.w.requested_labels.append(label)
+        if self.w.return_existing:return self.w.source
+        obj=Node(self.w,self,cls,label[:self.w.truncate_to])
+        return None if self.w.return_none else obj
+    def HasAttribute(self,key):return key=='loc_name' or key in self.values or (self.cls=='TypTr2' and key in ('uktr','pcutr','ur0tr','uk0tr','xmlin','gm1'))
+    def GetAttribute(self,key):
+        if key=='loc_name':return self.label
+        if key=='uktr':return 100*math.hypot(self.values['r1pu'],self.values['x1pu'])
+        if key=='pcutr':return self.values['r1pu']*self.values['strn']*1000
+        if key=='ur0tr':return 100*self.values['r0pu']
+        if key=='uk0tr':return 100*math.hypot(self.values['r0pu'],self.values['x0pu'])
+        if key=='gm1':return self.values['pfe']/(1000*self.values['strn'])
+        if key=='xmlin':
+            value=(self.values['curmg']/100)**2-self.GetAttribute('gm1')**2
+            return 1/math.sqrt(value) if value>0 else 0.
+        return self.values[key]
+    def SetAttribute(self,key,value):
+        if self in self.w.originals:raise AssertionError('Original input write')
+        if self.cls=='TypTr2' and key in ('pfe','curmg','strn'):
+            proposed=dict(self.values);proposed[key]=value
+            if proposed['pfe']/(1000*proposed['strn'])>proposed['curmg']/100:
+                raise AssertionError('Unsafe transient no-load input pair')
+        if self.w.clamp_mapping and self.cls=='TypTr2' and key=='r0pu':value*=.5
+        if self.w.native_error and self.cls=='TypTr2' and key=='tr2cn_l':self.w.errors.append('new native conversion error')
+        self.values[key]=value
+        return 0
+    def WriteChangesToDb(self):return 0
+    def GetAttributeDescription(self,key):
+        if not self.HasAttribute(key):raise AttributeError(key)
+        if key=='c':return 'unverified' if self.w.missing_c_factor else 'c-factor'
+        if key in ('errlf','allowedBusErrMv','allowedBusErrLv'):
+            if self.w.missing_mv and key=='allowedBusErrMv':return 'unverified'
+            return 'Max acceptable load flow error: Bus Equations ('+{'errlf':'HV','allowedBusErrMv':'MV','allowedBusErrLv':'LV'}[key]+')'
+        return 'Name' if key=='loc_name' else key
+    def GetAttributeUnit(self,key):
+        if not self.HasAttribute(key) and key not in ('snss','Rf','Xf'):raise AttributeError(key)
+        if key in ('strn','snss','snssmin'):return 'MVA'
+        if key in ('utrn_h','utrn_l','uknom'):return 'kV'
+        if key=='frnom':return 'Hz'
+        if key in ('errlf','allowedBusErrMv','allowedBusErrLv'):return 'kVA'
+        if key.startswith(('re0tr','xe0tr')) or key in ('Rf','Xf'):return 'Ohm'
+        if key.startswith('m:I'):return 'A' if self.w.bad_channel else 'kA'
+        if key.startswith('m:P:'):return 'MW'
+        if key.startswith('m:Q:'):return 'Mvar'
+        if key in ('r1pu','x1pu','r0pu','x0pu','xmlin','m:u'):return 'p.u.'
+        if key=='pfe':return 'kW'
+        if key=='curmg':return '%'
+        return ' '
+    def Activate(self):
+        if self.cls=='IntCase':
+            self.w.case=self;self.w.grids=[self.w.original_grid] if self is self.w.original_case else []
+            self.w.scenario=self.w.original_scenario if self is self.w.original_case else None
+        elif self.cls=='ElmNet':self.w.grids.append(self)
+        return 0
+    def Deactivate(self):
+        assert self.w.case is not self.w.original_case
+        self.w.grids.remove(self);return 0
+    def Delete(self):
+        if self in self.w.originals:raise AssertionError('Original deletion')
+        if self.w.fail_grid_delete and self.cls=='ElmNet':return 1
+        for o in [self]+self.GetContents('*',1):object.__setattr__(o,'deleted',True)
+        return 0
+    def Execute(self):
+        assert self.w.case is not self.w.original_case and self.w.grids!=[self.w.original_grid] and self.w.scenario is None
+        self.w.executions.append(self.cls)
+        if self.w.fail_execute:return 1
+        grid=self.w.grids[0];tr=grid.GetContents('*.ElmTr2',1)[0];supply=grid.GetContents('*.ElmXnet',1)[0]
+        if self.cls=='ComLdf':
+            for bus in grid.GetContents('*.ElmTerm',1):bus.values['m:u']=supply.values['usetp']
+            if not tr.values['outserv']:
+                t=tr.values['typ_id'].values
+                c=dict(sn=t['strn'],hv=t['utrn_h'],lv=t['utrn_l'],r1=t['r1pu'],x1=t['x1pu'],pfe=t['pfe'],curmg=t['curmg'])
+                actual=no_load_nodal(c)
+                for side,port in (('HV','bushv'),('LV','buslv')):
+                    tr.values[port].parent.values['m:u']=actual[side+'_u_pu']
+                    for field,suffix in (('I','i_ka'),('P','p_mw'),('Q','q_mvar')):tr.values['m:'+field+':'+port]=actual[side+'_'+suffix]
+                if self.w.no_load_bias and t['pfe']>0:tr.values['m:P:bushv']+=.001
+            if self.w.lose_isolation:self.w.grids.append(self.w.original_grid)
+            return 0
+        bus=self.values['shcobj'];kind=self.values['iopt_shc']
+        if tr.values['outserv']:
+            kv=bus.values['uknom'];z=kv**2/supply.values['snss']*complex(.1,1)/math.sqrt(1.01)
+            factor=1. if self.w.ignore_source_voltage else supply.values['usetp']
+            bus.values['m:Ikss']=kv/math.sqrt(3)*factor/abs(z)*(1 if kind=='3psc' else 3/(2+supply.values['x0tx1']))
+            return 0
+        typ=tr.values['typ_id'].values
+        c=dict(sn=typ['strn'],hv=typ['utrn_h'],lv=typ['utrn_l'],r1=typ['r1pu'],x1=typ['x1pu'],r0=typ['r0pu'],x0=typ['x0pu'],pfe=typ['pfe'],curmg=typ['curmg'])
+        zb=c['lv']**2/c['sn'];s=dict(rscale=1.,xscale=1.,rn_pu=tr.values['re0tr_l']/zb,xn_pu=tr.values['xe0tr_l']/zb,source_zero_ratio=supply.values['x0tx1'])
+        actual=phase_domain(c,s,self.w.wrong_zero_topology and typ['pfe']>0)
+        bus.values['m:Ikss']=actual['three_phase_ka' if kind=='3psc' else 'earth_fault_ka']
+        tr.values['m:I0:bushv']=actual['hv_I0_ka'];tr.values['m:I0:buslv']=actual['lv_I0_ka']
+        return 0
+
+
+class World:
+    def __init__(self):
+        self.objects=[];self.originals=[];self.creates=0;self.executions=[];self.errors=['previous EMT licence error retained']
+        self.truncate_to=40;self.return_existing=False;self.return_none=False;self.requested_labels=[]
+        self.clamp_mapping=self.native_error=self.missing_mv=self.bad_channel=self.fail_execute=self.fail_grid_delete=self.ignore_source_voltage=self.lose_isolation=self.wrong_zero_topology=self.missing_c_factor=self.no_load_bias=False
+        self.project=Node(self,None,'IntPrj','test');model=Node(self,self.project,'IntPrjfolder','Network Model')
+        self.netdat=Node(self,model,'IntPrjfolder','Network Data');self.study=Node(self,self.project,'IntPrjfolder','Study Cases')
+        self.original_case=Node(self,self.study,'IntCase','Case 1');self.original_grid=Node(self,self.netdat,'ElmNet','Original');self.original_grid.values['frnom']=50.
+        self.original_scenario=Node(self,self.project,'IntScenario','N');parent=self.project
+        for label in ('Library','Equipment Type Library','Transformer Types'):parent=Node(self,parent,'IntPrjfolder',label)
+        self.source=Node(self,parent,'TypTr2','EvEMTBench Test Type 110-20');self.template=Node(self,self.original_case,'ComShc','MCP Complete Method Template');self.template.values['iopt_mde']=3
+        self.case=self.original_case;self.grids=[self.original_grid];self.scenario=self.original_scenario;self.originals=list(self.objects)
+    def GetActiveProject(self):return self.project
+    def GetActiveStudyCase(self):return self.case
+    def GetActiveScenario(self):return self.scenario
+    def GetProjectFolder(self,kind,create=0):
+        assert create==0
+        return {'study':self.study,'netdat':self.netdat}[kind]
+    def GetCalcRelevantObjects(self,pattern):return list(self.grids)
+    def GetOutputWindow(self):return types.SimpleNamespace(Flush=lambda:None,GetContent=lambda category:list(self.errors))
+    def PrintPlain(self,text):pass
+
+
+class YznTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):cls.plan=ref.make_plan(probe.HERE)
+    def run_world(self,w):
+        def preflight(app,report):
+            before=probe.support.state_reader.snapshot(app);report['existing_before']=before;return before
+        pf=types.SimpleNamespace(OutputWindow=types.SimpleNamespace(MessageType=types.SimpleNamespace(Error=42)))
+        with patch.object(probe.support,'preflight',side_effect=preflight),patch.dict(sys.modules,{'powerfactory':pf}):return probe.run(w,lambda report:None)
+
+    def test_plan_and_source_are_frozen(self):
+        self.assertEqual(self.plan,json.loads((probe.HERE/'plan.json').read_text()))
+        self.assertEqual(len(self.plan['controls']),12)
+        self.assertEqual(self.plan['planned_counts']['total_calculation_commands'],400)
+
+    def test_native_40_character_limit_full_workflow(self):
+        w=World();r=self.run_world(w)
+        self.assertTrue(r['success'],r.get('error'));self.assertEqual(len(w.executions),400)
+        self.assertTrue(all(len(s)<=32 and s.isascii() for s in w.requested_labels))
+
+    def test_long_label_rejected_before_native_creation(self):
+        w=World();report=dict(creation_attempts=[],owned_root_paths=[])
+        with self.assertRaisesRegex(ValueError,'at most 32'):
+            probe.create_owned(w.source.parent,'TypTr2','X'*40,True,report,lambda:None)
+        self.assertEqual(w.creates,0)
+
+    def test_unexpected_truncation_retained_and_accounted(self):
+        w=World();w.truncate_to=10;r=self.run_world(w)
+        self.assertFalse(r['success'] or r['cleanup_ok']);self.assertEqual(w.executions,[])
+        actual=r['creation_attempts'][0]['returned_path']
+        self.assertIn(actual,r['remaining_objects']);self.assertEqual(r['owned_root_paths'],[])
+        obj=next(o for o in w.objects if o.GetFullName()==actual)
+        self.assertFalse(obj.deleted);self.assertEqual(obj.values['tr2cn_l'],'D')
+
+    def test_native_returns_existing_object_never_adopted(self):
+        w=World();w.return_existing=True;before=copy.deepcopy(w.source.values);r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertTrue(r['creation_attempts'][0]['returned_was_preexisting'])
+        self.assertEqual(w.source.values,before);self.assertFalse(w.source.deleted);self.assertEqual(w.executions,[])
+
+    def test_none_return_with_new_object_not_hidden_by_cleanup(self):
+        w=World();w.return_none=True;r=self.run_world(w)
+        self.assertFalse(r['success'] or r['cleanup_ok']);self.assertEqual(len(r['remaining_objects']),1)
+        self.assertEqual(r['owned_root_paths'],[]);self.assertEqual(w.executions,[])
+
+    def test_exact_collision_not_created_or_modified(self):
+        w=World();report=dict(creation_attempts=[],owned_root_paths=[])
+        with self.assertRaisesRegex(RuntimeError,'collision'):
+            probe.create_owned(w.source.parent,'TypTr2',w.source.label,True,report,lambda:None)
+        self.assertEqual(w.creates,0)
+        self.assertEqual(self.plan['source']['blob'],'b3893c4d3161a1725464f0b6eddd63be3c468647')
+
+    def test_sequence_reference_matches_independent_phase_domain_ohm_network(self):
+        for c in self.plan['controls']:
+            for s in self.plan['scenarios']:
+                for lossless in (True,False):
+                    a=ref.reference(c,s,lossless);b=phase_domain(c,s,lossless=lossless)
+                    for key in a:self.assertTrue(math.isclose(a[key],b[key],rel_tol=1e-12,abs_tol=1e-12),key)
+
+    def test_zero_sequence_decoupling_does_not_depend_on_source_or_hv_core(self):
+        for c in self.plan['controls']:
+            baseline=ref.reference(c,self.plan['scenarios'][0])
+            for s in self.plan['scenarios'][1:4]:self.assertEqual(ref.reference(c,s),baseline)
+            wrong=phase_domain(c,self.plan['scenarios'][1],wrong_zero=True)
+            self.assertFalse(math.isclose(wrong['earth_fault_ka'],baseline['earth_fault_ka'],rel_tol=ref.REL,abs_tol=ref.ABS_KA))
+
+    def test_neutral_impedance_is_tripled_in_sequence_network(self):
+        c=self.plan['controls'][0];s=self.plan['scenarios'][-2];z0=ref.network(c,s)['z0']
+        self.assertAlmostEqual(z0.real-c['r0'],.3)
+        self.assertAlmostEqual(z0.imag,c['x0'])
+
+    def test_source_controls_use_voltage_and_zero_ratio_independently(self):
+        c=self.plan['controls'][0]
+        full=ref.source_reference(c,'3psc',1.,1.)
+        self.assertAlmostEqual(ref.source_reference(c,'spgf',1.,4.),full/2)
+        self.assertAlmostEqual(ref.source_reference(c,'3psc',.97,4.),.97*full)
+
+    def test_all_reference_increments_are_conditioned_before_native_run(self):
+        for c in self.plan['controls']:
+            baseline=ref.reference(c,self.plan['scenarios'][0])['earth_fault_ka']
+            for s in self.plan['scenarios'][4:]:self.assertGreater(abs(ref.reference(c,s)['earth_fault_ka']-baseline),1e-6)
+            a=ref.reference(c,self.plan['scenarios'][0],True);b=ref.reference(c,self.plan['scenarios'][0],False)
+            for key in ('three_phase_ka','earth_fault_ka'):self.assertGreater(abs(b[key]-a[key]),1e-6)
+
+    def test_full_workflow_preserves_originals_and_runs_no_emt(self):
+        w=World();r=self.run_world(w)
+        self.assertTrue(r['success'],r.get('error'));self.assertTrue(r['validation_passed'] and r['mapping_passed'])
+        self.assertEqual(r['actual_counts'],self.plan['planned_counts'])
+        self.assertEqual(len(w.executions),400);self.assertEqual(set(w.executions),{'ComLdf','ComShc'})
+        self.assertTrue(r['restored'] and r['cleanup_ok'] and r['full_recorded_state_unchanged'] and r['strict_non_gui_recorded_state_unchanged'])
+        self.assertEqual(r['existing_before'],r['existing_after']);self.assertEqual(r['remaining_objects'],[])
+        self.assertFalse(r['defaults_changed'] or r['creator_support_changed'])
+        self.assertEqual(r['native_errors_before'],['previous EMT licence error retained']);self.assertEqual(r['native_errors_new'],[])
+        json.dumps(r,allow_nan=False)
+
+    def test_mapping_clamp_or_native_error_blocks_all_calculations(self):
+        for flag in ('clamp_mapping','native_error'):
+            w=World();setattr(w,flag,True);r=self.run_world(w)
+            self.assertFalse(r['success'] or r['mapping_passed']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_missing_accuracy_metadata_blocks_all_calculations(self):
+        w=World();w.missing_mv=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_missing_c_factor_metadata_blocks_all_calculations(self):
+        w=World();w.missing_c_factor=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_increment_tests_do_not_trust_absolute_pass_flags(self):
+        c=self.plan['controls'][0];baseline=ref.reference(c,self.plan['scenarios'][0],True)
+        rows=[dict(scenario=self.plan['scenarios'][0],lossless_control=True,reference=baseline,actual=dict(baseline))]
+        rows += [dict(scenario=s,lossless_control=False,reference=ref.reference(c,s),actual=dict(baseline),reference_passed=True) for s in self.plan['scenarios']]
+        increments,decoupling=probe.differential_checks(rows,c)
+        self.assertTrue(all(not r['passed'] for r in increments));self.assertTrue(all(r['passed'] for r in decoupling))
+
+    def test_corrupted_prerequisite_gate_is_not_bypassed(self):
+        prerequisites=copy.deepcopy(probe.support.PREREQUISITES)
+        prerequisites['SP4_run']=(prerequisites['SP4_run'][0],'0'*64)
+        with patch.dict(sys.modules,{'powerfactory':types.SimpleNamespace()}),patch.object(probe.support,'PREREQUISITES',prerequisites):
+            with self.assertRaisesRegex(RuntimeError,'hash mismatch'):probe.support.preflight(object(),{})
+
+    def test_native_failure_stops_and_cleans(self):
+        w=World();w.fail_execute=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(len(w.executions),1);self.assertTrue(r['cleanup_ok'])
+
+    def test_ignored_source_voltage_cannot_pass_functional_gate(self):
+        w=World();w.ignore_source_voltage=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertIn('functional gate',r['error']);self.assertTrue(r['cleanup_ok'])
+
+    def test_wrong_units_cannot_pass(self):
+        w=World();w.bad_channel=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertIn('result channel failed',r['error']);self.assertTrue(r['cleanup_ok'])
+
+    def test_reference_mismatch_is_retained_and_unvalidated(self):
+        w=World();w.wrong_zero_topology=True;r=self.run_world(w)
+        self.assertTrue(r['success'] and r['diagnostic_completed'],r.get('error'));self.assertFalse(r['validation_passed'])
+        self.assertTrue(any(not row['reference_passed'] for c in r['cases'] for row in c['rows']));self.assertTrue(r['cleanup_ok'])
+
+    def test_failed_grid_delete_retains_referenced_type(self):
+        w=World();w.fail_execute=True;w.fail_grid_delete=True;r=self.run_world(w)
+        self.assertFalse(r['success'] or r['cleanup_ok']);self.assertTrue(any(p.endswith('.TypTr2') for p in r['remaining_objects']))
+
+    def test_lost_isolation_stops_before_next_command(self):
+        w=World();w.lose_isolation=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(len(w.executions),1);self.assertTrue(r['restored'] and r['cleanup_ok'])
+
+    def test_unverified_method_does_not_get_created_or_modified(self):
+        w=World();w.template.values['iopt_mde']=0;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.creates,0);self.assertEqual(w.template.values['iopt_mde'],0)
+
+    def test_real_preflight_retains_prior_emt_licence_failure(self):
+        prior=json.loads(probe.support.PREREQUISITES['SP4_run'][0].read_text());before=prior['existing_after']['scoped_snapshot'];report={}
+        with patch.dict(sys.modules,{'powerfactory':types.SimpleNamespace()}),patch.object(probe.support.state_reader,'environment',return_value=prior['local_preflight']['environment']),patch.object(probe.support.state_reader,'snapshot',return_value=before):
+            self.assertEqual(probe.support.preflight(object(),report),before)
+        self.assertTrue(report['prior_Table12_licence_block']['original_failed_verdict_preserved'])
+
+    def test_original_equipment_change_is_not_a_gui_exception(self):
+        w=World();a=probe.support.state_reader.snapshot(w);b=copy.deepcopy(a)
+        next(r for r in b['objects'] if r['class_name']=='TypTr2')['attributes']['pfe']['value']+=1
+        self.assertNotEqual(probe.support.projected(a),probe.support.projected(b))
+
+    def test_manifest_covers_all_fixed_inputs(self):
+        manifest=json.loads((probe.HERE/'manifest.json').read_text())
+        files={p.name for p in probe.HERE.iterdir() if p.is_file()}-{'manifest.json'}
+        self.assertEqual(set(manifest),files)
+        for filename,digest in manifest.items():self.assertEqual(probe.support.sha(probe.HERE/filename),digest)
+
+    def test_no_load_reference_matches_independent_nodal_network(self):
+        for c in self.plan['controls']:
+            for lossless in (True,False):
+                expected,_=ref.no_load(c,lossless)
+                actual=no_load_nodal(dict(c,pfe=0.,curmg=0.) if lossless else c)
+                for key in expected:self.assertTrue(math.isclose(actual[key],expected[key],rel_tol=1e-10,abs_tol=1e-10),key)
+
+    def test_no_load_mismatch_stops_before_lossy_faults(self):
+        w=World();w.no_load_bias=True;r=self.run_world(w)
+        self.assertFalse(r['success'] or r['validation_passed']);self.assertTrue(r['cleanup_ok'])
+        self.assertIn('no-load T-circuit gate failed',r['error'])
+        self.assertFalse(r['failed_no_load_gate']['passed'])
+        self.assertTrue(r['cases'][0]['rows'][0]['lossless_control'])
+        self.assertNotIn('actual',r['cases'][0]['rows'][-1])
+
+    def test_omitted_losses_cannot_pass_reference(self):
+        c=self.plan['controls'][0]
+        expected,_=ref.no_load(c,False);zero,_=ref.no_load(c,True)
+        self.assertFalse(all(v['passed'] for v in ref.compare_no_load(zero,expected).values()))
+        s=self.plan['scenarios'][0]
+        # Small loss effects can pass the unchanged absolute fault threshold;
+        # the conditioned incremental test must still distinguish zero losses.
+        zero_fault=ref.reference(c,s,True)
+        self.assertTrue(all(v['passed'] for v in ref.compare(zero_fault,ref.reference(c,s,False)).values()))
+        rows=[dict(scenario=s,lossless_control=True,reference=zero_fault,actual=zero_fault)]
+        rows += [dict(scenario=v,lossless_control=False,reference=ref.reference(c,v),actual=zero_fault) for v in self.plan['scenarios']]
+        increments,_=probe.differential_checks(rows,c)
+        self.assertTrue(all(not v['passed'] for v in increments if v['scenario']=='lossless_to_lossy'))
+
+    def test_transient_invalid_loss_setting_is_rejected_by_native_fixture(self):
+        w=World();typ=w.source.GetParent().CreateObject('TypTr2','Owned order test')
+        typ.SetAttribute('pfe',0.);typ.SetAttribute('curmg',0.)
+        with self.assertRaisesRegex(AssertionError,'Unsafe transient'):typ.SetAttribute('pfe',.5)
+        typ.SetAttribute('curmg',1.);typ.SetAttribute('pfe',.5)
+
+    def test_nonphysical_loss_current_inputs_rejected(self):
+        c=dict(self.plan['controls'][0],curmg=.000001)
+        with self.assertRaises(ValueError):ref.xmlin(c)
+        with self.assertRaises(ValueError):ref.network(c,self.plan['scenarios'][0])
+
+    def test_acceptance_tolerances_are_unchanged(self):
+        self.assertEqual(self.plan['acceptance']['relative'],.005);self.assertEqual(self.plan['acceptance']['absolute_ka'],1e-5)
+        self.assertEqual(self.plan['acceptance']['no_load'],dict(voltage=dict(relative=1e-5,absolute=1e-5),current=dict(relative=.005,absolute=1e-7),power=dict(relative=.005,absolute=2e-6)))
+        self.assertEqual(self.plan['acceptance']['increment_relative'],.02);self.assertEqual(self.plan['acceptance']['increment_absolute_ka'],1e-7)
+
+
+if __name__=='__main__':unittest.main()

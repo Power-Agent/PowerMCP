@@ -1,0 +1,287 @@
+{
+  "success": true,
+  "applied": false,
+  "type_created": false,
+  "transformer_created": false,
+  "voltage_class": "380/110",
+  "zero_sequence_model": "ynyn_physical_delta_equivalent",
+  "seed": 42,
+  "catalog_id": "evemtbench-transformers-tables-10-12-v1",
+  "source": {
+    "title": "A simulation based dataset of faults and events for machine learning in power systems",
+    "authors": [
+      "Georg Kordowich",
+      "Jonathan Loebel",
+      "Julian Oelhaf",
+      "Andreas Maier",
+      "Siming Bayer",
+      "Christian Bergler",
+      "Johann Jaeger"
+    ],
+    "arxiv": "2608.19777",
+    "year": 2026,
+    "tables": [
+      10,
+      11,
+      12
+    ]
+  },
+  "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universit\u00e4t Erlangen-N\u00fcrnberg (FAU)",
+  "target": {
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet",
+    "transformer_name": "MCP PD C3D4 50",
+    "type_name": "MCP PD Type C3D4 50",
+    "high_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm",
+    "low_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm",
+    "out_of_service": true
+  },
+  "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder",
+  "item": {
+    "name": "MCP PD Type C3D4 50",
+    "catalog_id": "evemtbench-transformers-tables-10-12-v1",
+    "source_tables": [
+      10,
+      11,
+      12
+    ],
+    "published_vector_groups": [
+      "YNyn"
+    ],
+    "selected_vector_group": "YNyn",
+    "clock_number": 0,
+    "clock_numbers_referenced_in_text": [],
+    "parameters": {
+      "rated_power_mva": 100.0,
+      "nominal_frequency_hz": 50.0,
+      "high_voltage_kv": 380.0,
+      "low_voltage_kv": 110.0,
+      "short_circuit_voltage_pct": 15.0,
+      "winding_losses_kw": 405.0,
+      "no_load_losses_kw": 0.0,
+      "no_load_current_pct": 0.0
+    },
+    "powerfactory_attributes": {
+      "nt2ph": 3,
+      "frnom": 50.0,
+      "itrmt": 0,
+      "itrdr": 0.5,
+      "itrdl": 0.5,
+      "it0mt": 0,
+      "tr2cn_h": "YN",
+      "tr2cn_l": "YN",
+      "nt2ag": 0,
+      "strn": 100.0,
+      "utrn_h": 380.0,
+      "utrn_l": 110.0,
+      "uktr": 15.0,
+      "pcutr": 405.0,
+      "pfe": 0.0,
+      "curmg": 0.0
+    },
+    "unmapped_source_tables": [
+      10,
+      12
+    ],
+    "zero_sequence": {
+      "model": "ynyn_physical_delta_equivalent",
+      "physical_delta_control": "C3D4",
+      "physical_internal_delta": true,
+      "limb_selector": 3,
+      "delta_impedance_scale": 4.0,
+      "source_table": null,
+      "basis": "FT-53 declared passive-T native controls, NOT author Table 10 assignments",
+      "branches_pu": {
+        "hv": {
+          "real": 0.0015,
+          "imag": 0.05248086026114663
+        },
+        "lv": {
+          "real": 0.00255,
+          "imag": 0.0974644547707009
+        },
+        "tertiary": {
+          "real": 0.0036,
+          "imag": 0.72
+        }
+      },
+      "required_native_defaults": {
+        "iIntDelta": 0
+      },
+      "required_units": {
+        "r0pu_hls": "p.u.",
+        "x0pu_hls": "p.u.",
+        "r0pu_hlo": "p.u.",
+        "x0pu_hlo": "p.u.",
+        "r0pu_lho": "p.u.",
+        "x0pu_lho": "p.u."
+      },
+      "type_attribute_stages": [
+        {
+          "nt2ph": 3
+        },
+        {
+          "frnom": 50.0
+        },
+        {
+          "strn": 100.0
+        },
+        {
+          "utrn_h": 380.0
+        },
+        {
+          "utrn_l": 110.0
+        },
+        {
+          "tr2cn_h": "YN"
+        },
+        {
+          "tr2cn_l": "YN"
+        },
+        {
+          "nt2ag": 0
+        },
+        {
+          "it0mt": 0
+        },
+        {
+          "itrmt": 0
+        },
+        {
+          "itrldf": 0
+        },
+        {
+          "iHyster": 0
+        },
+        {
+          "iIntDelta": 0
+        },
+        {
+          "iLimb": 3
+        },
+        {
+          "itapch": 0
+        },
+        {
+          "r1pu": 0.00405
+        },
+        {
+          "x1pu": 0.14994531503184752
+        },
+        {
+          "pfe": 0.0
+        },
+        {
+          "curmg": 0.0
+        },
+        {
+          "itrdr": 0.5
+        },
+        {
+          "itrdl": 0.5
+        },
+        {
+          "r0pu": 0.00405
+        },
+        {
+          "x0pu": 0.14994531503184752
+        },
+        {
+          "itrdr0": 0.3703703703703704
+        },
+        {
+          "itrdl0": 0.35
+        },
+        {
+          "zx0hl_n": 4.800059999625005
+        },
+        {
+          "rtox0_n": 0.005
+        },
+        {
+          "iIntDelta": 1
+        },
+        {
+          "r0pu_hls": 0.0035293318959584005
+        },
+        {
+          "x0pu_hls": 0.1383288838865282
+        },
+        {
+          "r0pu_hlo": 0.0051
+        },
+        {
+          "x0pu_hlo": 0.7724808602611466
+        },
+        {
+          "r0pu_lho": 0.00615
+        },
+        {
+          "x0pu_lho": 0.8174644547707008
+        }
+      ],
+      "type_attributes": {
+        "nt2ph": 3,
+        "frnom": 50.0,
+        "strn": 100.0,
+        "utrn_h": 380.0,
+        "utrn_l": 110.0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "YN",
+        "nt2ag": 0,
+        "it0mt": 0,
+        "itrmt": 0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 1,
+        "iLimb": 3,
+        "itapch": 0,
+        "r1pu": 0.00405,
+        "x1pu": 0.14994531503184752,
+        "pfe": 0.0,
+        "curmg": 0.0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "r0pu": 0.00405,
+        "x0pu": 0.14994531503184752,
+        "zx0hl_n": 4.800059999625005,
+        "rtox0_n": 0.005,
+        "r0pu_hls": 0.0035293318959584005,
+        "x0pu_hls": 0.1383288838865282,
+        "r0pu_hlo": 0.0051,
+        "x0pu_hlo": 0.7724808602611466,
+        "r0pu_lho": 0.00615,
+        "x0pu_lho": 0.8174644547707008
+      },
+      "derived_type_attributes": {
+        "ur0tr": 0.40499999999999997,
+        "uk0tr": 15.0
+      },
+      "element_attributes": {
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "validation": "FT-53 copied-type mapping and isolated faults passed with warnings; fresh integrated creator readback pending",
+      "limitations": [
+        "Four FT-53 controls only, 100 MVA 380/110 YNyn0, 50/60 Hz, seed=42, out-of-service creation.",
+        "Native iIntDelta=1 equivalent, not author delta-sampling label, general Table 10 or physical core/limb validation.",
+        "Fixed diagnostic nameplate uk=15%, Pcu=405 kW, pfe=curmg=0; winding resistance retained; not full sampled losses.",
+        "Fresh-type creator path is a candidate pending Lab creation/readback; no integrated calculation certification.",
+        "FT-53 combined console retains nine scenario warnings and earlier launcher failure; exact configured scripts not supplied, launcher hash unreconciled.",
+        "No other branches/ratings/seeds, tertiary thermal/current rating, Yzn, saturation combinations or RMS/EMT response."
+      ],
+      "type_destination": {
+        "equipment_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder",
+        "type_folder": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder",
+        "create_folder": false
+      }
+    }
+  },
+  "confirmation_required": "CREATE MCP PD C3D4 50 WITH MCP PD Type C3D4 50 380/110 100MVA YNyn0 50Hz seed=42 grid=MCP YNyn Creator 50Hz buses=MCP YNyn HV 380 50->MCP YNyn LV 110 50 out_of_service=1 plan=3134c17a6c280d2e4c4345f8aa9e9648fa13d024974e6a3f972a2e5158fdd630",
+  "message": "Preview only; no transformer type, grid element, cubicle, or switch was created. Saturation settings remain unchanged. Complete paper saturation and full Table 10 core/limb mapping remain unsupported.",
+  "component_type": "transformer"
+}

@@ -1,0 +1,525 @@
+{
+  "success": true,
+  "query": "MCP PD*.ElmTr2",
+  "variables": [
+    "outserv",
+    "typ_id",
+    "neutConfig",
+    "cgnd_h",
+    "cgnd_l",
+    "re0tr_h",
+    "xe0tr_h",
+    "re0tr_l",
+    "xe0tr_l"
+  ],
+  "total_count": 8,
+  "returned_count": 8,
+  "results": [
+    {
+      "name": "MCP PD C3D1 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP PD C3D1 50.ElmTr2",
+      "values": {
+        "outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C3D1 50.TypTr2</l3>",
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "metadata": {
+        "outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        },
+        "neutConfig": {
+          "type": 0,
+          "unit": " ",
+          "description": "Neutral Conductor: N-Connection"
+        },
+        "cgnd_h": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected"
+        },
+        "cgnd_l": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected"
+        },
+        "re0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Resistance, Re"
+        },
+        "xe0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Reactance, Xe"
+        },
+        "re0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Resistance, Re"
+        },
+        "xe0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Reactance, Xe"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D4 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP PD C3D4 50.ElmTr2",
+      "values": {
+        "outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C3D4 50.TypTr2</l3>",
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "metadata": {
+        "outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        },
+        "neutConfig": {
+          "type": 0,
+          "unit": " ",
+          "description": "Neutral Conductor: N-Connection"
+        },
+        "cgnd_h": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected"
+        },
+        "cgnd_l": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected"
+        },
+        "re0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Resistance, Re"
+        },
+        "xe0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Reactance, Xe"
+        },
+        "re0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Resistance, Re"
+        },
+        "xe0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Reactance, Xe"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D1 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP PD C5D1 50.ElmTr2",
+      "values": {
+        "outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C5D1 50.TypTr2</l3>",
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "metadata": {
+        "outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        },
+        "neutConfig": {
+          "type": 0,
+          "unit": " ",
+          "description": "Neutral Conductor: N-Connection"
+        },
+        "cgnd_h": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected"
+        },
+        "cgnd_l": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected"
+        },
+        "re0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Resistance, Re"
+        },
+        "xe0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Reactance, Xe"
+        },
+        "re0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Resistance, Re"
+        },
+        "xe0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Reactance, Xe"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D4 50",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP PD C5D4 50.ElmTr2",
+      "values": {
+        "outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C5D4 50.TypTr2</l3>",
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "metadata": {
+        "outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        },
+        "neutConfig": {
+          "type": 0,
+          "unit": " ",
+          "description": "Neutral Conductor: N-Connection"
+        },
+        "cgnd_h": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected"
+        },
+        "cgnd_l": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected"
+        },
+        "re0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Resistance, Re"
+        },
+        "xe0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Reactance, Xe"
+        },
+        "re0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Resistance, Re"
+        },
+        "xe0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Reactance, Xe"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D1 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP PD C3D1 60.ElmTr2",
+      "values": {
+        "outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C3D1 60.TypTr2</l3>",
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "metadata": {
+        "outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        },
+        "neutConfig": {
+          "type": 0,
+          "unit": " ",
+          "description": "Neutral Conductor: N-Connection"
+        },
+        "cgnd_h": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected"
+        },
+        "cgnd_l": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected"
+        },
+        "re0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Resistance, Re"
+        },
+        "xe0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Reactance, Xe"
+        },
+        "re0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Resistance, Re"
+        },
+        "xe0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Reactance, Xe"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D4 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP PD C3D4 60.ElmTr2",
+      "values": {
+        "outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C3D4 60.TypTr2</l3>",
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "metadata": {
+        "outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        },
+        "neutConfig": {
+          "type": 0,
+          "unit": " ",
+          "description": "Neutral Conductor: N-Connection"
+        },
+        "cgnd_h": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected"
+        },
+        "cgnd_l": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected"
+        },
+        "re0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Resistance, Re"
+        },
+        "xe0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Reactance, Xe"
+        },
+        "re0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Resistance, Re"
+        },
+        "xe0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Reactance, Xe"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D1 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP PD C5D1 60.ElmTr2",
+      "values": {
+        "outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C5D1 60.TypTr2</l3>",
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "metadata": {
+        "outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        },
+        "neutConfig": {
+          "type": 0,
+          "unit": " ",
+          "description": "Neutral Conductor: N-Connection"
+        },
+        "cgnd_h": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected"
+        },
+        "cgnd_l": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected"
+        },
+        "re0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Resistance, Re"
+        },
+        "xe0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Reactance, Xe"
+        },
+        "re0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Resistance, Re"
+        },
+        "xe0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Reactance, Xe"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C5D4 60",
+      "class_name": "ElmTr2",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 60Hz.ElmNet\\MCP PD C5D4 60.ElmTr2",
+      "values": {
+        "outserv": 1,
+        "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C5D4 60.TypTr2</l3>",
+        "neutConfig": 0,
+        "cgnd_h": 0,
+        "cgnd_l": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "re0tr_l": 0.0,
+        "xe0tr_l": 0.0
+      },
+      "metadata": {
+        "outserv": {
+          "type": 0,
+          "unit": " ",
+          "description": "Out of Service"
+        },
+        "typ_id": {
+          "type": 5,
+          "unit": "TypTr2",
+          "description": "Type"
+        },
+        "neutConfig": {
+          "type": 0,
+          "unit": " ",
+          "description": "Neutral Conductor: N-Connection"
+        },
+        "cgnd_h": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected"
+        },
+        "cgnd_l": {
+          "type": 0,
+          "unit": " ",
+          "description": "Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected"
+        },
+        "re0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Resistance, Re"
+        },
+        "xe0tr_h": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, HV Side: Reactance, Xe"
+        },
+        "re0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Resistance, Re"
+        },
+        "xe0tr_l": {
+          "type": 2,
+          "unit": "Ohm",
+          "description": "Internal Grounding Impedance, LV Side: Reactance, Xe"
+        }
+      }
+    }
+  ]
+}
+
+{"result":"{\n  \"success\": true,\n  \"query\": \"MCP PD*.ElmTr2\",\n  \"variables\": [\n    \"outserv\",\n    \"typ_id\",\n    \"neutConfig\",\n    \"cgnd_h\",\n    \"cgnd_l\",\n    \"re0tr_h\",\n    \"xe0tr_h\",\n    \"re0tr_l\",\n    \"xe0tr_l\"\n  ],\n  \"total_count\": 8,\n  \"returned_count\": 8,\n  \"results\": [\n    {\n      \"name\": \"MCP PD C3D1 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 50Hz.ElmNet\\\\MCP PD C3D1 50.ElmTr2\",\n      \"values\": {\n        \"outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP PD Type C3D1 50.TypTr2</l3>\",\n        \"neutConfig\": 0,\n        \"cgnd_h\": 0,\n        \"cgnd_l\": 0,\n        \"re0tr_h\": 0.0,\n        \"xe0tr_h\": 0.0,\n        \"re0tr_l\": 0.0,\n        \"xe0tr_l\": 0.0\n      },\n      \"metadata\": {\n        \"outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        },\n        \"neutConfig\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Neutral Conductor: N-Connection\"\n        },\n        \"cgnd_h\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected\"\n        },\n        \"cgnd_l\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected\"\n        },\n        \"re0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Resistance, Re\"\n        },\n        \"xe0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Reactance, Xe\"\n        },\n        \"re0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Resistance, Re\"\n        },\n        \"xe0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Reactance, Xe\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP PD C3D4 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 50Hz.ElmNet\\\\MCP PD C3D4 50.ElmTr2\",\n      \"values\": {\n        \"outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP PD Type C3D4 50.TypTr2</l3>\",\n        \"neutConfig\": 0,\n        \"cgnd_h\": 0,\n        \"cgnd_l\": 0,\n        \"re0tr_h\": 0.0,\n        \"xe0tr_h\": 0.0,\n        \"re0tr_l\": 0.0,\n        \"xe0tr_l\": 0.0\n      },\n      \"metadata\": {\n        \"outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        },\n        \"neutConfig\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Neutral Conductor: N-Connection\"\n        },\n        \"cgnd_h\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected\"\n        },\n        \"cgnd_l\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected\"\n        },\n        \"re0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Resistance, Re\"\n        },\n        \"xe0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Reactance, Xe\"\n        },\n        \"re0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Resistance, Re\"\n        },\n        \"xe0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Reactance, Xe\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP PD C5D1 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 50Hz.ElmNet\\\\MCP PD C5D1 50.ElmTr2\",\n      \"values\": {\n        \"outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP PD Type C5D1 50.TypTr2</l3>\",\n        \"neutConfig\": 0,\n        \"cgnd_h\": 0,\n        \"cgnd_l\": 0,\n        \"re0tr_h\": 0.0,\n        \"xe0tr_h\": 0.0,\n        \"re0tr_l\": 0.0,\n        \"xe0tr_l\": 0.0\n      },\n      \"metadata\": {\n        \"outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        },\n        \"neutConfig\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Neutral Conductor: N-Connection\"\n        },\n        \"cgnd_h\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected\"\n        },\n        \"cgnd_l\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected\"\n        },\n        \"re0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Resistance, Re\"\n        },\n        \"xe0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Reactance, Xe\"\n        },\n        \"re0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Resistance, Re\"\n        },\n        \"xe0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Reactance, Xe\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP PD C5D4 50\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 50Hz.ElmNet\\\\MCP PD C5D4 50.ElmTr2\",\n      \"values\": {\n        \"outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP PD Type C5D4 50.TypTr2</l3>\",\n        \"neutConfig\": 0,\n        \"cgnd_h\": 0,\n        \"cgnd_l\": 0,\n        \"re0tr_h\": 0.0,\n        \"xe0tr_h\": 0.0,\n        \"re0tr_l\": 0.0,\n        \"xe0tr_l\": 0.0\n      },\n      \"metadata\": {\n        \"outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        },\n        \"neutConfig\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Neutral Conductor: N-Connection\"\n        },\n        \"cgnd_h\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected\"\n        },\n        \"cgnd_l\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected\"\n        },\n        \"re0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Resistance, Re\"\n        },\n        \"xe0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Reactance, Xe\"\n        },\n        \"re0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Resistance, Re\"\n        },\n        \"xe0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Reactance, Xe\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP PD C3D1 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 60Hz.ElmNet\\\\MCP PD C3D1 60.ElmTr2\",\n      \"values\": {\n        \"outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP PD Type C3D1 60.TypTr2</l3>\",\n        \"neutConfig\": 0,\n        \"cgnd_h\": 0,\n        \"cgnd_l\": 0,\n        \"re0tr_h\": 0.0,\n        \"xe0tr_h\": 0.0,\n        \"re0tr_l\": 0.0,\n        \"xe0tr_l\": 0.0\n      },\n      \"metadata\": {\n        \"outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        },\n        \"neutConfig\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Neutral Conductor: N-Connection\"\n        },\n        \"cgnd_h\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected\"\n        },\n        \"cgnd_l\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected\"\n        },\n        \"re0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Resistance, Re\"\n        },\n        \"xe0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Reactance, Xe\"\n        },\n        \"re0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Resistance, Re\"\n        },\n        \"xe0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Reactance, Xe\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP PD C3D4 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 60Hz.ElmNet\\\\MCP PD C3D4 60.ElmTr2\",\n      \"values\": {\n        \"outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP PD Type C3D4 60.TypTr2</l3>\",\n        \"neutConfig\": 0,\n        \"cgnd_h\": 0,\n        \"cgnd_l\": 0,\n        \"re0tr_h\": 0.0,\n        \"xe0tr_h\": 0.0,\n        \"re0tr_l\": 0.0,\n        \"xe0tr_l\": 0.0\n      },\n      \"metadata\": {\n        \"outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        },\n        \"neutConfig\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Neutral Conductor: N-Connection\"\n        },\n        \"cgnd_h\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected\"\n        },\n        \"cgnd_l\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected\"\n        },\n        \"re0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Resistance, Re\"\n        },\n        \"xe0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Reactance, Xe\"\n        },\n        \"re0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Resistance, Re\"\n        },\n        \"xe0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Reactance, Xe\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP PD C5D1 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 60Hz.ElmNet\\\\MCP PD C5D1 60.ElmTr2\",\n      \"values\": {\n        \"outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP PD Type C5D1 60.TypTr2</l3>\",\n        \"neutConfig\": 0,\n        \"cgnd_h\": 0,\n        \"cgnd_l\": 0,\n        \"re0tr_h\": 0.0,\n        \"xe0tr_h\": 0.0,\n        \"re0tr_l\": 0.0,\n        \"xe0tr_l\": 0.0\n      },\n      \"metadata\": {\n        \"outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        },\n        \"neutConfig\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Neutral Conductor: N-Connection\"\n        },\n        \"cgnd_h\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected\"\n        },\n        \"cgnd_l\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected\"\n        },\n        \"re0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Resistance, Re\"\n        },\n        \"xe0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Reactance, Xe\"\n        },\n        \"re0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Resistance, Re\"\n        },\n        \"xe0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Reactance, Xe\"\n        }\n      }\n    },\n    {\n      \"name\": \"MCP PD C5D4 60\",\n      \"class_name\": \"ElmTr2\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP YNyn Creator 60Hz.ElmNet\\\\MCP PD C5D4 60.ElmTr2\",\n      \"values\": {\n        \"outserv\": 1,\n        \"typ_id\": \"<l3>\\\\<user>.IntUser\\\\test.IntPrj\\\\Library.IntPrjfolder\\\\Equipment Type Library.IntPrjfolder\\\\Transformer Types.IntPrjfolder\\\\MCP PD Type C5D4 60.TypTr2</l3>\",\n        \"neutConfig\": 0,\n        \"cgnd_h\": 0,\n        \"cgnd_l\": 0,\n        \"re0tr_h\": 0.0,\n        \"xe0tr_h\": 0.0,\n        \"re0tr_l\": 0.0,\n        \"xe0tr_l\": 0.0\n      },\n      \"metadata\": {\n        \"outserv\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Out of Service\"\n        },\n        \"typ_id\": {\n          \"type\": 5,\n          \"unit\": \"TypTr2\",\n          \"description\": \"Type\"\n        },\n        \"neutConfig\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Neutral Conductor: N-Connection\"\n        },\n        \"cgnd_h\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected\"\n        },\n        \"cgnd_l\": {\n          \"type\": 0,\n          \"unit\": \" \",\n          \"description\": \"Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected\"\n        },\n        \"re0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Resistance, Re\"\n        },\n        \"xe0tr_h\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, HV Side: Reactance, Xe\"\n        },\n        \"re0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Resistance, Re\"\n        },\n        \"xe0tr_l\": {\n          \"type\": 2,\n          \"unit\": \"Ohm\",\n          \"description\": \"Internal Grounding Impedance, LV Side: Reactance, Xe\"\n        }\n      }\n    }\n  ]\n}"}

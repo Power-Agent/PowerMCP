@@ -1,0 +1,125 @@
+LOADED LINEAR YZN - BOUNDED CHECKPOINT RETRIES - FRESH FULL RUN
+
+New folder: yzn_loaded_retry_20261207. Archiving remains deferred.
+Only checkpoint I/O and its launcher are changed. The electrical runner and
+T-circuit reference are imported from the EXACT hash-pinned yzn_loaded_pq_20261207
+runtime without modification. The full scientific plan is unchanged.
+
+PRESERVE THESE ORIGINAL FILES (DO NOT MOVE, EDIT OR DELETE):
+yzn_loaded_pq_20261207/results/
+  YZN_LOADED_PQ_BATCH_20261207T220645Z_51bddf10.json
+    SHA256 d78364dbb7af77bcb196e0151c5213d5658ea46ad554f12873bc00869d3b1727
+  YZN_LOADED_PQ_BATCH_20261207T220645Z_51bddf10_scripts.zip
+    SHA256 b9d966cb17dae5cb9a7dfbf0bc1277391632b33e415c26601d2c999e474d5492
+  YZN_LOADED_PQ_BATCH_20261207T220645Z_51bddf10.json.fbffbfcc.tmp
+    SHA256 73b618cd5345134f3125c93b77a25208b89a7c300011b3c403dc74412510e4d1
+Keep the original console capture, BOTH scenario warnings and its missing-final-
+summary capture limit. The earlier DEF-mode failed attempt/ZIP are also preserved.
+Original 79-command failure is NOT converted to a pass or resumed/spliced.
+Its full_recorded_state_unchanged=false is retained: only the previously qualified
+GUI tab identities differ; strict_non_gui_recorded_state_unchanged=true remains
+separate. No equipment/input difference is waived.
+
+WHAT THE RETRY FIX DOES
+Each checkpoint writes to a new exclusive temporary file, closes it, then
+atomically replaces ONLY this fresh run's JSON. Windows errors 5, 32 and 33 may
+be retried at most six total attempts, with sleeps 0/.1/.25/.5/1/2 seconds:
+3.85 seconds maximum total backoff PER checkpoint, plus filesystem write time.
+The audit records failures, attempt numbers, native error codes and retry choices.
+The successful retry includes those events. No calculation or equipment action
+is retried by this code. Unapproved errors (including disk-full), invalid JSON
+and temporary-name collisions fail immediately. Persistent failure stops native
+work; the unchanged runner still performs restoration/owned-object cleanup.
+
+The writer never deletes/unlocks the destination, changes ACLs, disables security
+software, drops measurements or overwrites old artifacts. A persistent final
+checkpoint failure may create a NEW exclusive *.FINAL_WRITE_FAILURE_*.json
+containing the final available cleanup/state report. That report ALWAYS has
+success=false and validation_passed=false. It is forensic output, not a bypass.
+The canonical last checkpoint and new .tmp files remain for review. If even the
+exclusive forensic file cannot be written, the console reports that explicitly;
+preserve all files/console and stop. No storage system can guarantee a final file
+while all writes are denied. Post-stop cleanup/final saves can each make their
+own bounded retry sequence; there is no unbounded retry loop.
+
+1. OFFLINE TESTS - ORDINARY POWERSHELL OR VS CODE POWERSHELL, NOT COMPYTHON
+
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_loaded_retry_20261207'
+    $python = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\work\ci-fix-venv\Scripts\python.exe'
+    & $python -B -m unittest test_yzn_loaded_retry_batch test_yr_checkpoint -v
+    if ($LASTEXITCODE -ne 0) { throw 'Checkpoint/batch tests failed. Do not run PowerFactory.' }
+}
+
+Expected: 35 tests, OK. Fake-native tests do not replace SP4 validation.
+
+2. EXISTING INTERACTIVE POWERFACTORY SESSION
+
+Stop only powerFactoryUnified if running. Save unrelated work.
+Keep existing \<user>.IntUser\test.IntPrj -> Study Cases -> Case 1 active.
+Do not alter grids/scenario N, existing loads/types/equipment or command settings.
+Do not clear native error history or delete old .tmp/equipment manually.
+The prior failure already restored/cleaned successfully: NO cleanup script is
+needed. Keep all earlier bundle folders/results/ZIPs unchanged; hashes are pinned.
+
+Reuse Local Read-Only Check, Interface Version 2. Change External Script to:
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_loaded_retry_20261207\local_yzn_loaded_retry_batch.py
+Execute ONCE. Never run test_*.py or yr_checkpoint.py in ComPython.
+The old electrical helpers are reused only if their full paths/hashes match;
+no restart is normally required. Never bypass an origin/hash/state failure.
+Do not run other calculations or edit equipment. Do not open the NEW live result
+JSON in an editor/preview while the test runs; use console progress instead.
+No antivirus/security or permission changes are requested.
+
+3. THIS IS A FRESH COMPLETE 192-LOAD-FLOW RUN
+
+All 32 declared Yzn5 corners, 160/250 kVA, 20/.4 kV, 50/60 Hz, supplied from HV
+or LV at loading 0/.25/.75 pu and .95 lagging PF. 192 result rows and 128 voltage-
+regulation checks. Do NOT start at the old 80th row or combine separate runs.
+Both owned temporary loads use natively verified explicit PQ mode. All existing
+equipment inputs remain read-only; only verified short-named temporary equipment
+is written/deleted. Original context/grids/scenario and recorded state/inventory
+are checked after restoration. Old native result caches may be invalidated;
+these caches are not claimed preserved. No faults/RMS/EMT or phasor certification.
+
+HV/MV/LV solver bus controls stay .0001 kVA or stricter native defaults.
+Model equations erreq remain .1% READ-ONLY, never written.
+Acceptance unchanged: voltage/regulation 1e-5 relative/absolute pu; current
+.005 relative/1e-7 kA absolute; P/Q/loss .005 relative/2e-6 MW/Mvar absolute.
+The independent T-circuit and separate offline nodal reference tests are unchanged.
+No parameter fitting, tolerance relaxation or native calculation retry.
+
+Watch YZN_LOADED_MAPPING_PROGRESS 1/32..32/32 and YZN_LOADED_PROGRESS 1/32..32/32,
+ending at 192/192 load flows. A short pause can be bounded checkpoint backoff.
+Do not force-close PowerFactory while progress continues. Permanent I/O or native/
+reference/safety failure stops and must be reviewed, not blindly rerun.
+
+4. OUTPUTS AND HANDOFF
+
+The script prints YZN_LOADED_RETRY_BATCH_RESULT_FILE and
+YZN_LOADED_RETRY_BATCH_SCRIPTS_ZIP. New unique outputs are in this folder/results.
+If final replacement fails, RESULT_FILE instead points to the explicitly failed
+forensic JSON. Keep the canonical JSON and every new .tmp file too.
+Complete available JSON includes native environment, both prior failed verdicts,
+pinned prior corner proof, full inputs/measurements/references/checks, native PQ
+readbacks, unchanged solver/model metadata, command returns/timing, before/after
+recorded state/inventory, write/creation audit, native errors and cleanup. Runtime
+inputs are SHA-256 captured before/after; exact ZIP contents and ZIP hash verified.
+checkpoint_io captures retry policy and failed-attempt events. Old JSON/ZIP/.tmp
+preservation is rechecked after the run.
+
+For acceptance require ALL true: success, mapping_passed, diagnostic_completed,
+validation_passed, restored, cleanup_ok, strict_non_gui_recorded_state_unchanged,
+scripts_unchanged, previous_batch_unchanged, failed_loaded_attempt_preserved,
+checkpoint_failed_artifacts_preserved. Both PQ verification entries must pass.
+Require remaining_objects=[], native_errors_new=[], and exact planned counts.
+A *.FINAL_WRITE_FAILURE_*.json is NEVER an accepted run. Transient retries that
+recover do not invalidate otherwise complete passing reference/state checks.
+
+Return the final JSON, matching scripts ZIP and complete PowerFactory console,
+including both scenario warnings and any capture gaps. Preserve all failed/new
+temporary files; no archiving, sanitization, Git action or support/default change.
+Continuous ranges, loaded faults/unbalance, phasors, thermal/physical core effects,
+saturation and RMS/EMT remain unsupported. Any failed safety/reference/I/O gate
+requires review before another run, with existing equipment unchanged.

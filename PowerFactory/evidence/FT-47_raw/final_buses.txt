@@ -1,0 +1,135 @@
+{
+  "success": true,
+  "query": "MCP Block *.ElmTerm",
+  "variables": [
+    "loc_name",
+    "uknom",
+    "outserv"
+  ],
+  "total_count": 12,
+  "returned_count": 12,
+  "results": [
+    {
+      "name": "MCP Block HV110 50",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV110 50.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block HV110 50",
+        "uknom": 110.0,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block HV345 50",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block HV345 50.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block HV345 50",
+        "uknom": 345.0,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block LV6.3 50",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV6.3 50.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block LV6.3 50",
+        "uknom": 6.300000190734863,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block LV10.5 50",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV10.5 50.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block LV10.5 50",
+        "uknom": 10.5,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block LV21 50",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV21 50.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block LV21 50",
+        "uknom": 21.0,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block LV27 50",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 50Hz.ElmNet\\MCP Block LV27 50.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block LV27 50",
+        "uknom": 27.0,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block HV110 60",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV110 60.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block HV110 60",
+        "uknom": 110.0,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block HV345 60",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block HV345 60.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block HV345 60",
+        "uknom": 345.0,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block LV6.3 60",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV6.3 60.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block LV6.3 60",
+        "uknom": 6.300000190734863,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block LV10.5 60",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV10.5 60.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block LV10.5 60",
+        "uknom": 10.5,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block LV21 60",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV21 60.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block LV21 60",
+        "uknom": 21.0,
+        "outserv": 1
+      }
+    },
+    {
+      "name": "MCP Block LV27 60",
+      "class_name": "ElmTerm",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP Block Check 60Hz.ElmNet\\MCP Block LV27 60.ElmTerm",
+      "values": {
+        "loc_name": "MCP Block LV27 60",
+        "uknom": 27.0,
+        "outserv": 1
+      }
+    }
+  ]
+}
+
+{"result":"{\n  \"success\": true,\n  \"query\": \"MCP Block *.ElmTerm\",\n  \"variables\": [\n    \"loc_name\",\n    \"uknom\",\n    \"outserv\"\n  ],\n  \"total_count\": 12,\n  \"returned_count\": 12,\n  \"results\": [\n    {\n      \"name\": \"MCP Block HV110 50\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV110 50.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block HV110 50\",\n        \"uknom\": 110.0,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block HV345 50\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block HV345 50.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block HV345 50\",\n        \"uknom\": 345.0,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block LV6.3 50\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV6.3 50.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block LV6.3 50\",\n        \"uknom\": 6.300000190734863,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block LV10.5 50\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV10.5 50.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block LV10.5 50\",\n        \"uknom\": 10.5,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block LV21 50\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV21 50.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block LV21 50\",\n        \"uknom\": 21.0,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block LV27 50\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 50Hz.ElmNet\\\\MCP Block LV27 50.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block LV27 50\",\n        \"uknom\": 27.0,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block HV110 60\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV110 60.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block HV110 60\",\n        \"uknom\": 110.0,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block HV345 60\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block HV345 60.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block HV345 60\",\n        \"uknom\": 345.0,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block LV6.3 60\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV6.3 60.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block LV6.3 60\",\n        \"uknom\": 6.300000190734863,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block LV10.5 60\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV10.5 60.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block LV10.5 60\",\n        \"uknom\": 10.5,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block LV21 60\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV21 60.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block LV21 60\",\n        \"uknom\": 21.0,\n        \"outserv\": 1\n      }\n    },\n    {\n      \"name\": \"MCP Block LV27 60\",\n      \"class_name\": \"ElmTerm\",\n      \"full_name\": \"\\\\<user>.IntUser\\\\test.IntPrj\\\\Network Model.IntPrjfolder\\\\Network Data.IntPrjfolder\\\\MCP Block Check 60Hz.ElmNet\\\\MCP Block LV27 60.ElmTerm\",\n      \"values\": {\n        \"loc_name\": \"MCP Block LV27 60\",\n        \"uknom\": 27.0,\n        \"outserv\": 1\n      }\n    }\n  ]\n}"}

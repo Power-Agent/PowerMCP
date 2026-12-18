@@ -1,0 +1,39 @@
+{
+  "identity": "MCP PD C5D4 50",
+  "target_type": "MCP PD Type C5D4 50",
+  "creation_input": "creation_04_MCP_PD_C5D4_50_input.json",
+  "creation_input_sha256": "0B25D6A8342FE079878224DB473BA558489B67A9BF9EB79721FD5DC59CFDC2ED",
+  "creation_tool_output_offload": "creation_04_MCP_PD_C5D4_50_tool_output_offload.txt",
+  "creation_offload_bytes": 20682,
+  "creation_offload_sha256": "E45C5F0A4EEBAFC33B3230AC1DCC934CF29F29CF044607776445A563607DA08C",
+  "creation_native_response": "creation_04_MCP_PD_C5D4_50_native_response_from_offload.json",
+  "creation_native_sha256": "AC6DB11557405DAC5DC1B9A8FAAF2A3CE434E0C61A0139934443D4E8B279B7D1",
+  "creation_client_envelope": "creation_04_MCP_PD_C5D4_50_client_envelope_from_offload.json",
+  "creation_client_envelope_sha256": "81A4EDA56D3F2AB71AB5D94FB1DF5C8369A1260756F3B3A6E0CA8B060D9FE39B",
+  "native_target": {
+    "grid": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet",
+    "transformer_name": "MCP PD C5D4 50",
+    "type_name": "MCP PD Type C5D4 50",
+    "high_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm",
+    "low_voltage_bus": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm",
+    "out_of_service": true
+  },
+  "creation_flags": {
+    "success": true,
+    "applied": true,
+    "type_created": true,
+    "transformer_created": true
+  },
+  "readback_file": "creation_04_MCP_PD_C5D4_50_readback.json",
+  "readback_sha256": "3B0484DD534E3DC35435E1385B388528CFF66FFA0DE59D1D00ABD4047AC6B865",
+  "type_full_path": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C5D4 50.TypTr2",
+  "element_full_path": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP PD C5D4 50.ElmTr2",
+  "type_assignment": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C5D4 50.TypTr2</l3>",
+  "out_of_service": 1,
+  "cubicle_terminals": [
+    "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm",
+    "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm"
+  ],
+  "all_type_fields_validated": true,
+  "all_element_grounding_fields_zero": true
+}

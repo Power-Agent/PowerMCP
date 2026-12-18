@@ -1,0 +1,300 @@
+{
+  "transformer_name": "MCP PD C3D1 50",
+  "type_name": "MCP PD Type C3D1 50",
+  "type_readback": {
+    "name": "MCP PD Type C3D1 50",
+    "class_name": "TypTr2",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C3D1 50.TypTr2",
+    "values": {
+      "nt2ph": 3,
+      "frnom": 50.0,
+      "strn": 100.0,
+      "utrn_h": 380.0,
+      "utrn_l": 110.0,
+      "tr2cn_h": "YN",
+      "tr2cn_l": "YN",
+      "uktr": 15.000000953674316,
+      "pcutr": 405.0000305175781,
+      "pfe": 0.0,
+      "curmg": 0.0,
+      "it0mt": 0,
+      "itrmt": 0,
+      "itrldf": 0,
+      "iHyster": 0,
+      "iIntDelta": 1,
+      "iLimb": 3,
+      "itapch": 0,
+      "r1pu": 0.004050000105053186,
+      "x1pu": 0.14994531869888306,
+      "itrdr": 0.5,
+      "itrdl": 0.5,
+      "r0pu": 0.004050000105053186,
+      "x0pu": 0.14994533360004425,
+      "zx0hl_n": 1.2000147104263306,
+      "rtox0_n": 0.005000000353902578,
+      "r0pu_hls": 0.00268414500169456,
+      "x0pu_hls": 0.11571560055017471,
+      "r0pu_hlo": 0.002400000113993883,
+      "x0pu_hlo": 0.23248083889484406,
+      "r0pu_lho": 0.003449999960139394,
+      "x0pu_lho": 0.27746444940567017
+    },
+    "metadata": {
+      "nt2ph": {
+        "type": 0,
+        "unit": " ",
+        "description": "Technology"
+      },
+      "frnom": {
+        "type": 2,
+        "unit": "Hz",
+        "description": "Nominal Frequency"
+      },
+      "strn": {
+        "type": 2,
+        "unit": "MVA",
+        "description": "Rated Power"
+      },
+      "utrn_h": {
+        "type": 2,
+        "unit": "kV",
+        "description": "Rated Voltage: HV-Side"
+      },
+      "utrn_l": {
+        "type": 2,
+        "unit": "kV",
+        "description": "Rated Voltage: LV-Side"
+      },
+      "tr2cn_h": {
+        "type": 7,
+        "unit": " ",
+        "description": "Vector Group: HV-Side:Y :YN:Z :ZN:D"
+      },
+      "tr2cn_l": {
+        "type": 7,
+        "unit": " ",
+        "description": "Vector Group: LV-Side:Y :YN:Z :ZN:D"
+      },
+      "uktr": {
+        "type": 2,
+        "unit": "%",
+        "description": "Positive Sequence Impedance: Short-Circuit Voltage uk"
+      },
+      "pcutr": {
+        "type": 2,
+        "unit": "kW",
+        "description": "Positive Sequence Impedance: Copper Losses"
+      },
+      "pfe": {
+        "type": 2,
+        "unit": "kW",
+        "description": "Magnetising Impedance: No Load Losses"
+      },
+      "curmg": {
+        "type": 2,
+        "unit": "%",
+        "description": "Magnetising Impedance: No Load Current"
+      },
+      "it0mt": {
+        "type": 0,
+        "unit": " ",
+        "description": "Type"
+      },
+      "itrmt": {
+        "type": 0,
+        "unit": " ",
+        "description": "Magnetising Reactance: Type"
+      },
+      "itrldf": {
+        "type": 0,
+        "unit": " ",
+        "description": "Magnetising Reactance: Type"
+      },
+      "iHyster": {
+        "type": 0,
+        "unit": " ",
+        "description": "Magnetising Reactance Hysteresis: Model:None:History Independent"
+      },
+      "iIntDelta": {
+        "type": 0,
+        "unit": " ",
+        "description": "Vector Group: Internal Delta Winding"
+      },
+      "iLimb": {
+        "type": 0,
+        "unit": " ",
+        "description": "Magnetising Reactance: Core:&3&3 Limb:&5&5 Limb"
+      },
+      "itapch": {
+        "type": 0,
+        "unit": " ",
+        "description": "Tap Changer 1"
+      },
+      "r1pu": {
+        "type": 2,
+        "unit": "p.u.",
+        "description": "Positive Sequence Impedance: Resistance r1"
+      },
+      "x1pu": {
+        "type": 2,
+        "unit": "p.u.",
+        "description": "Positive Sequence Impedance: Reactance x1"
+      },
+      "itrdr": {
+        "type": 2,
+        "unit": " ",
+        "description": "Distribution of Leakage Resistances (p.u.): r,Pos.Seq. HV-Side"
+      },
+      "itrdl": {
+        "type": 2,
+        "unit": " ",
+        "description": "Distribution of Leakage Reactances (p.u.): x,Pos.Seq. HV-Side"
+      },
+      "r0pu": {
+        "type": 2,
+        "unit": "p.u.",
+        "description": "Zero Sequence Impedance: Resistance r0"
+      },
+      "x0pu": {
+        "type": 2,
+        "unit": "p.u.",
+        "description": "Zero Sequence Impedance: Reactance x0"
+      },
+      "zx0hl_n": {
+        "type": 2,
+        "unit": " ",
+        "description": "Zero Sequence Magnetising Impedance: Mag. Impedance/uk0"
+      },
+      "rtox0_n": {
+        "type": 2,
+        "unit": " ",
+        "description": "Zero Sequence Magnetising Impedance: Mag. R/X"
+      },
+      "r0pu_hls": {
+        "type": 2,
+        "unit": "p.u.",
+        "description": "Zero Sequence Impedance: HV-Resistance r0 (LV short-circuit)"
+      },
+      "x0pu_hls": {
+        "type": 2,
+        "unit": "p.u.",
+        "description": "Zero Sequence Impedance: HV-Reactance x0 (LV short-circuit)"
+      },
+      "r0pu_hlo": {
+        "type": 2,
+        "unit": "p.u.",
+        "description": "Zero Sequence Impedance: HV-Resistance r0 (LV open)"
+      },
+      "x0pu_hlo": {
+        "type": 2,
+        "unit": "p.u.",
+        "description": "Zero Sequence Impedance: HV-Reactance x0 (LV open)"
+      },
+      "r0pu_lho": {
+        "type": 2,
+        "unit": "p.u.",
+        "description": "Zero Sequence Impedance: LV-Resistance r0 (HV open)"
+      },
+      "x0pu_lho": {
+        "type": 2,
+        "unit": "p.u.",
+        "description": "Zero Sequence Impedance: LV-Reactance x0 (HV open)"
+      }
+    }
+  },
+  "element_readback": {
+    "name": "MCP PD C3D1 50",
+    "class_name": "ElmTr2",
+    "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP PD C3D1 50.ElmTr2",
+    "values": {
+      "outserv": 1,
+      "typ_id": "<l3>\\<user>.IntUser\\test.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Transformer Types.IntPrjfolder\\MCP PD Type C3D1 50.TypTr2</l3>",
+      "neutConfig": 0,
+      "cgnd_h": 0,
+      "cgnd_l": 0,
+      "re0tr_h": 0.0,
+      "xe0tr_h": 0.0,
+      "re0tr_l": 0.0,
+      "xe0tr_l": 0.0
+    },
+    "metadata": {
+      "outserv": {
+        "type": 0,
+        "unit": " ",
+        "description": "Out of Service"
+      },
+      "typ_id": {
+        "type": 5,
+        "unit": "TypTr2",
+        "description": "Type"
+      },
+      "neutConfig": {
+        "type": 0,
+        "unit": " ",
+        "description": "Neutral Conductor: N-Connection"
+      },
+      "cgnd_h": {
+        "type": 0,
+        "unit": " ",
+        "description": "Internal Grounding Impedance, HV Side: Star Point:Connected:Not connected"
+      },
+      "cgnd_l": {
+        "type": 0,
+        "unit": " ",
+        "description": "Internal Grounding Impedance, LV Side: Star Point:Connected:Not connected"
+      },
+      "re0tr_h": {
+        "type": 2,
+        "unit": "Ohm",
+        "description": "Internal Grounding Impedance, HV Side: Resistance, Re"
+      },
+      "xe0tr_h": {
+        "type": 2,
+        "unit": "Ohm",
+        "description": "Internal Grounding Impedance, HV Side: Reactance, Xe"
+      },
+      "re0tr_l": {
+        "type": 2,
+        "unit": "Ohm",
+        "description": "Internal Grounding Impedance, LV Side: Resistance, Re"
+      },
+      "xe0tr_l": {
+        "type": 2,
+        "unit": "Ohm",
+        "description": "Internal Grounding Impedance, LV Side: Reactance, Xe"
+      }
+    }
+  },
+  "cubicle_readbacks": [
+    {
+      "name": "MCP PD C3D1 50 Cubicle 1",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm\\MCP PD C3D1 50 Cubicle 1.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn HV 380 50.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    },
+    {
+      "name": "MCP PD C3D1 50 Cubicle 2",
+      "class_name": "StaCubic",
+      "full_name": "\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm\\MCP PD C3D1 50 Cubicle 2.StaCubic",
+      "values": {
+        "cterm": "<l3>\\<user>.IntUser\\test.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\MCP YNyn Creator 50Hz.ElmNet\\MCP YNyn LV 110 50.ElmTerm</l3>"
+      },
+      "metadata": {
+        "cterm": {
+          "type": 5,
+          "unit": "ElmTerm",
+          "description": "Terminal"
+        }
+      }
+    }
+  ]
+}

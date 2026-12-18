@@ -1,0 +1,191 @@
+"""Offline batch regression, ownership/solver safety, and exact capture tests."""
+import json
+import sys
+import tempfile
+import types
+import unittest
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+import local_yzn_corner_batch as batch
+from test_yzn_lossy import Node,World,phase_domain,no_load_nodal
+import itertools
+import math
+
+
+class BatchTest(unittest.TestCase):
+    def run_world(self,w):
+        def preflight(app,r):
+            state=batch.core.support.state_reader.snapshot(app);r['existing_before']=state;return state
+        old_description=Node.GetAttributeDescription;old_unit=Node.GetAttributeUnit
+        def description(obj,key):
+            if obj.cls=='ComLdf' and key=='erreq':return 'Max. Acceptable Load Flow Error: Model Equations'
+            return old_description(obj,key)
+        def unit(obj,key):return '%' if obj.cls=='ComLdf' and key=='erreq' else old_unit(obj,key)
+        pf=types.SimpleNamespace(OutputWindow=types.SimpleNamespace(MessageType=types.SimpleNamespace(Error=42)))
+        with patch.object(batch.core.support,'preflight',side_effect=preflight),patch.object(Node,'GetAttributeDescription',description),patch.object(Node,'GetAttributeUnit',unit),patch.dict(sys.modules,{'powerfactory':pf}):
+            return batch.run(w,lambda r:None)
+
+    def test_entire_960_command_workflow_preserves_originals(self):
+        w=World();r=self.run_world(w)
+        self.assertTrue(r['success'] and r['validation_passed'],r.get('error'))
+        self.assertEqual(r['actual_counts'],r['plan']['planned_counts']);self.assertEqual(len(w.executions),960)
+        self.assertEqual(r['executed_command_counts'],dict(ComLdf=480,ComShc=480))
+        self.assertTrue(r['cleanup_ok'] and r['full_recorded_state_unchanged']);self.assertEqual(r['remaining_objects'],[])
+        self.assertFalse(any(row['attribute']=='erreq' for row in r['writes']))
+        for row in r['solver_accuracy']:self.assertEqual(row['target'],.0001)
+        for e in r['execution_log']:
+            if e['class_name']=='ComLdf':
+                values={m['attribute']:m['value'] for m in e['inputs']}
+                self.assertEqual(values['erreq'],.1)
+                for key in ('errlf','allowedBusErrMv','allowedBusErrLv'):self.assertEqual(values[key],.0001)
+        self.assertEqual(r['plan'],json.loads((batch.HERE/'plan.json').read_text()))
+        self.assertFalse(r['defaults_changed'] or r['creator_support_changed'])
+
+    def test_old_residual_does_not_pass_without_tight_controls(self):
+        old=Node.Execute
+        def execute(obj):
+            result=old(obj)
+            if obj.cls=='ComLdf' and obj.values['errlf']>=.001:
+                w.grids[0].GetContents('*.ElmTr2',1)[0].values['m:I:buslv']=2.7290911114639596e-7
+            return result
+        w=World()
+        with patch.object(Node,'Execute',execute):r=self.run_world(w)
+        self.assertTrue(r['success'] and r['validation_passed'],r.get('error'))
+
+    def test_persistent_no_load_mismatch_still_stops(self):
+        w=World();w.no_load_bias=True;r=self.run_world(w)
+        self.assertFalse(r['success'] or r['validation_passed']);self.assertIn('no-load T-circuit gate failed',r['error']);self.assertTrue(r['cleanup_ok'])
+
+    def test_clamped_control_stops_before_first_calculation(self):
+        old=Node.SetAttribute
+        def clamp(obj,key,value):return old(obj,key,.001 if obj.cls=='ComLdf' and key=='allowedBusErrLv' and value==.0001 else value)
+        w=World()
+        with patch.object(Node,'SetAttribute',clamp):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_model_setting_never_changed_to_bypass_gate(self):
+        old=Node.__init__
+        def init(obj,*args):
+            old(obj,*args)
+            if obj.cls=='ComLdf':obj.values['erreq']=.01
+        w=World()
+        with patch.object(Node,'__init__',init):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+        self.assertFalse(any(row['attribute']=='erreq' for row in r['writes']))
+
+    def test_model_drift_blocks_next_command(self):
+        old=Node.Execute
+        def execute(obj):
+            code=old(obj)
+            if obj.cls=='ComLdf':obj.values['erreq']=.01
+            return code
+        w=World()
+        with patch.object(Node,'Execute',execute):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,['ComLdf']);self.assertTrue(r['cleanup_ok'])
+
+    def test_missing_mv_metadata_stops_before_calculations(self):
+        w=World();w.missing_mv=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.executions,[]);self.assertTrue(r['cleanup_ok'])
+
+    def test_native_error_and_truncation_are_not_hidden(self):
+        for kind in ('native_error','truncation'):
+            with self.subTest(kind=kind):
+                w=World()
+                if kind=='native_error':w.native_error=True
+                else:w.truncate_to=10
+                r=self.run_world(w);self.assertFalse(r['success']);self.assertEqual(w.executions,[])
+                if kind=='truncation':self.assertFalse(r['cleanup_ok']);self.assertTrue(r['remaining_objects'])
+
+    def test_qualification_hash_failure_blocks_all_creation(self):
+        w=World()
+        with patch.object(batch,'PREVIOUS_SHA','wrong'):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.creates,0);self.assertEqual(r['phase'],'previous_batch_preflight')
+
+    def test_bad_qualification_flags_block_all_creation(self):
+        evidence=json.loads(batch.PREVIOUS.read_text())
+        evidence['cases'][0]['reference_passed']=False
+        w=World();original=batch.json.loads
+        def loads(raw,*args,**kwargs):
+            data=original(raw,*args,**kwargs)
+            return evidence if isinstance(data,dict) and 'solver_accuracy_qualification' in data else data
+        with patch.object(batch.json,'loads',side_effect=loads):r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertEqual(w.creates,0)
+
+    def test_acceptance_references_and_plan_unchanged(self):
+        plan=batch.core.ref.make_plan(batch.BASE)
+        self.assertEqual(plan,json.loads((batch.HERE/'plan.json').read_text()))
+        self.assertEqual(plan['acceptance']['no_load']['current']['absolute'],1e-7)
+        q=batch.qualification();self.assertAlmostEqual(q['retained_model_setting']['value'],.1)
+        self.assertEqual(q['actual_counts']['total_calculation_commands'],400)
+
+    def test_complete_native_failure_cleanup(self):
+        w=World();w.fail_execute=True;r=self.run_world(w)
+        self.assertFalse(r['success']);self.assertTrue(r['restored'] and r['cleanup_ok']);self.assertEqual(r['remaining_objects'],[])
+
+    def test_manifest_covers_local_and_frozen_dependencies(self):
+        manifest=json.loads((batch.HERE/'manifest.json').read_text())
+        self.assertEqual(set(manifest),{p.name for p in batch.HERE.iterdir() if p.is_file()}-{'manifest.json'})
+        self.assertTrue(batch.inputs())
+
+    def test_complete_json_and_exact_scripts_zip_no_native_run(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);here=root/'bundle';here.mkdir();source=root/'fixture.py';source.write_text('# fixture\n')
+            hashes={'fixture.py':batch.sha(source)};app=types.SimpleNamespace(PrintPlain=lambda text:None)
+            with patch.object(batch,'HERE',here),patch.object(batch,'inputs',return_value=hashes),patch.object(batch,'run',return_value=dict(success=True,validation_passed=True)),patch.dict(sys.modules,{'powerfactory':types.SimpleNamespace(GetApplication=lambda:app)}):batch.main()
+            data=json.loads(next((here/'results').glob('*.json')).read_text())
+            self.assertTrue(data['success'] and data['scripts_unchanged'] and data['previous_batch_unchanged'])
+            self.assertEqual(data['script_sha256_before'],data['script_sha256_after'])
+            with zipfile.ZipFile(data['scripts_zip']) as z:self.assertEqual(z.read('fixture.py'),source.read_bytes())
+
+    def test_pairwise_corner_coverage_and_full_copper_ratio_cube(self):
+        plan=batch.core.ref.make_plan()
+        factors=plan['design']['factors']
+        for sn,hz in itertools.product((.16,.25),(50.,60.)):
+            rows=[r for r in plan['controls'] if r['sn']==sn and r['frequency_hz']==hz]
+            self.assertEqual(len(rows),8)
+            self.assertEqual({tuple(r['corner_bits'][k] for k in ('copper_loss','r0_ratio','x0_ratio')) for r in rows},set(itertools.product((0,1),repeat=3)))
+            for a,b in itertools.combinations(factors,2):
+                self.assertEqual({(r['corner_bits'][a],r['corner_bits'][b]) for r in rows},set(itertools.product((0,1),repeat=2)))
+
+    def test_endpoints_are_source_defined_and_physical(self):
+        for c in batch.core.ref.make_plan()['controls']:
+            row=c['source_nameplate']
+            for field,key,scale in (('pcu','P_k',1),('pfe','P_l',1),('curmg','I_l',100),('uk','u_k',100)):
+                self.assertIn(c[field],{scale*row[key]['min'],scale*row[key]['max']})
+            self.assertIn(c['r0_r1'],c['rr']);self.assertIn(c['x0_x1'],c['xr'])
+            self.assertAlmostEqual(c['r1'],c['pcu']/(1000*c['sn']))
+            self.assertAlmostEqual(math.hypot(c['r1'],c['x1']),c['uk']/100)
+            self.assertGreater(batch.core.ref.xmlin(c),0)
+
+    def test_unchanged_references_match_independent_nodal_circuit(self):
+        plan=batch.core.ref.make_plan()
+        for c in plan['controls']:
+            for lossless in (True,False):
+                expected,_=batch.core.ref.no_load(c,lossless)
+                nodal=no_load_nodal(dict(c,pfe=0.,curmg=0.) if lossless else c)
+                for k,v in expected.items():self.assertTrue(math.isclose(v,nodal[k],rel_tol=1e-10,abs_tol=1e-10))
+                for scenario in plan['scenarios']:
+                    expected=batch.core.ref.reference(c,scenario,lossless)
+                    nodal=phase_domain(c,scenario,lossless=lossless)
+                    for k,v in expected.items():self.assertTrue(math.isclose(v,nodal[k],rel_tol=1e-11,abs_tol=1e-11))
+
+    def test_increment_conditioning_is_frozen_before_native_results(self):
+        plan=batch.core.ref.make_plan()
+        for c in plan['controls']:
+            base=batch.core.ref.reference(c,plan['scenarios'][0],False)
+            zero=batch.core.ref.reference(c,plan['scenarios'][0],True)
+            for k in ('earth_fault_ka','three_phase_ka'):self.assertGreaterEqual(abs(base[k]-zero[k]),1e-6)
+            for scenario in plan['scenarios'][-2:]:
+                v=batch.core.ref.reference(c,scenario,False)['earth_fault_ka']
+                self.assertGreaterEqual(abs(v-base['earth_fault_ka']),1e-6)
+
+    def test_exact_frozen_counts_and_limited_scope(self):
+        p=batch.core.ref.make_plan()
+        self.assertEqual(p['planned_counts'],dict(mapping_types=32,source_control_rows=32,fault_pairs=224,ComLdf=480,ComShc=480,
+            total_calculation_commands=960,conditioned_increment_checks=128,decoupling_checks=192))
+        self.assertEqual(p['acceptance'],batch.core.ref.linear.make_plan(batch.BASE)['acceptance'])
+        self.assertIn('Not the full',p['design']['exclusions'])
+
+
+if __name__=='__main__':unittest.main()

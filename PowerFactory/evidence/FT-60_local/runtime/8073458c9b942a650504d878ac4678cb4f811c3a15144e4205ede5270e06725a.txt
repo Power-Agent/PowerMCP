@@ -1,0 +1,182 @@
+"""Ordinary Python offline tests. Fake native API raises on every mutating call."""
+import ast
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+import local_read_only_baseline as probe
+
+
+FORBIDDEN={'SetAttribute','SetAttributes','CreateObject','AddCopy','Delete','Move','Activate','Deactivate','Execute',
+    'WriteChangesToDb','CommitTransaction','ResetCalculation','GetFromStudyCase','GetSummaryGrid','SetWriteCacheEnabled',
+    'SwitchOn','SwitchOff','ClearOutputWindow','GetApplicationExt'}
+
+
+class Node:
+    def __init__(self,world,path,cls,parent=None,**values):
+        self.world=world;self.path=path;self.cls=cls;self.parent=parent
+        self.values=dict(values,loc_name=path.rsplit('\\',1)[-1].split('.')[0])
+        world.nodes.append(self)
+    def GetFullName(self):return self.path
+    def GetClassName(self):return self.cls
+    def GetParent(self):return self.parent
+    def HasAttribute(self,key):return key in self.values
+    def GetAttribute(self,key):
+        if self.world.bad_attribute==(self.path,key):raise RuntimeError('Injected read failure')
+        return self.values[key]
+    def GetAttributeUnit(self,key):return ' '
+    def GetAttributeDescription(self,key):return key
+    def GetContents(self,pattern,recursive):
+        if pattern!='*' or recursive!=1:raise AssertionError('Expected full uncapped recursive query')
+        self.world.inventory_calls+=1
+        if self.world.inventory_calls==2 and self.world.change_on_second:self.world.switch.values['on_off']=0
+        result=[n for n in self.world.nodes if n.path.startswith(self.path+'\\')]
+        if self.world.duplicate:return result+result[:1]
+        return result
+    def __getattr__(self,key):
+        if key in FORBIDDEN:raise AssertionError('Forbidden native operation: '+key)
+        raise AttributeError(key)
+
+
+class World:
+    def __init__(self):
+        self.nodes=[];self.inventory_calls=0;self.change_on_second=False;self.duplicate=False;self.bad_attribute=None
+        self.project=Node(self,probe.PROJECT,'IntPrj')
+        self.case=Node(self,probe.CASE,'IntCase',self.project)
+        self.netdat=Node(self,probe.PROJECT+r'\Network Model.IntPrjfolder\Network Data.IntPrjfolder','IntPrjfolder',self.project)
+        self.grids=[Node(self,self.netdat.path+'\\Grid'+str(i)+'.ElmNet','ElmNet',self.netdat,frnom=50.) for i in range(11)]
+        self.summary=Node(self,self.case.path+r'\Summary Grid.ElmNet','ElmNet',self.case,frnom=50.)
+        self.scenario=Node(self,probe.PROJECT+r'\Operation Scenarios.IntPrjfolder\N.IntScenario','IntScenario',self.project)
+        self.source=Node(self,probe.SOURCE,'TypTr2',self.project,strn=20.,frnom=60.,utrn_h=110.,utrn_l=20.)
+        self.method=Node(self,probe.METHOD,'ComShc',self.case,iopt_mde=3)
+        self.default=Node(self,probe.CASE+r'\Short-Circuit Calculation.ComShc','ComShc',self.case,iopt_mde=0)
+        self.bus=Node(self,self.grids[0].path+r'\Bus.ElmTerm','ElmTerm',self.grids[0],uknom=110.,outserv=1)
+        self.cub=Node(self,self.bus.path+r'\Cub.StaCubic','StaCubic',self.bus,obj_id=None)
+        self.tr=Node(self,self.grids[0].path+r'\Transformer.ElmTr2','ElmTr2',self.grids[0],outserv=1,typ_id=self.source,bushv=self.cub,buslv=None)
+        self.cub.values['obj_id']=self.tr
+        self.switch=Node(self,self.cub.path+r'\Switch.StaSwitch','StaSwitch',self.cub,on_off=1,aUsage='cbk')
+    def GetActiveProject(self):return self.project
+    def GetActiveStudyCase(self):return self.case
+    def GetActiveScenario(self):return self.scenario
+    def GetProjectFolder(self,kind,create):
+        if kind!='netdat' or create!=0:raise AssertionError('Never auto-create project folders')
+        return self.netdat
+    def GetCalcRelevantObjects(self,pattern):
+        if pattern!='*.ElmNet':raise AssertionError('Unexpected calculation-relevance query')
+        return self.grids+[self.summary]
+    def __getattr__(self,key):
+        if key in FORBIDDEN:raise AssertionError('Forbidden app operation: '+key)
+        raise AttributeError(key)
+
+
+def fake_environment(_):return dict(version_verified=True,powerfactory_binary=dict(product_version_numbers=[26,0,4,0],strings=[dict(ProductVersion='test version only')]))
+
+
+class BaselineTest(unittest.TestCase):
+    def test_complete_inventory_and_independent_active_physical_grid_set(self):
+        w=World();r=probe.run(w,fake_environment)
+        self.assertTrue(r['success'],r.get('error'))
+        self.assertTrue(r['inventory_query_complete'] and r['state_unchanged'] and r['state_reads_complete'])
+        self.assertEqual(r['before']['object_count'],len(w.nodes)-1)
+        self.assertEqual(len(r['before']['active_physical_grids']),11)
+        self.assertEqual(r['before']['other_calculation_relevant_grid_paths'],[w.summary.path])
+        self.assertEqual(r['before_sha256'],r['after_sha256']);self.assertEqual(w.inventory_calls,2)
+        self.assertFalse(r['calculations_run'] or r['model_writes_performed'] or r['activation_performed'])
+        self.assertEqual(w.default.values['iopt_mde'],0);self.assertEqual(w.method.values['iopt_mde'],3)
+        json.dumps(r,allow_nan=False)
+
+    def test_object_reference_links_and_out_of_service_objects_retained(self):
+        w=World();r=probe.run(w,fake_environment)
+        rows={o['path']:o for o in r['before']['objects']}
+        self.assertEqual(rows[w.tr.path]['attributes']['typ_id']['value']['object_reference']['path'],w.source.path)
+        self.assertEqual(rows[w.cub.path]['parent'],w.bus.path)
+        self.assertEqual(rows[w.cub.path]['attributes']['obj_id']['value']['object_reference']['path'],w.tr.path)
+        self.assertEqual(rows[w.bus.path]['attributes']['outserv']['value'],1)
+
+    def test_wrong_project_stops_without_inventory_or_activation(self):
+        w=World();w.project.path=r'\<user>.IntUser\other.IntPrj'
+        r=probe.run(w,fake_environment)
+        self.assertFalse(r['success']);self.assertEqual(w.inventory_calls,0)
+        self.assertFalse(r['activation_performed'])
+
+    def test_wrong_case_stops_without_inventory_or_activation(self):
+        w=World();w.case.path=probe.CASE+'wrong'
+        r=probe.run(w,fake_environment)
+        self.assertFalse(r['success']);self.assertEqual(w.inventory_calls,0)
+
+    def test_unavailable_fields_are_explicit_not_silently_removed(self):
+        w=World();r=probe.run(w,fake_environment)
+        source=next(o for o in r['before']['objects'] if o['path']==w.source.path)
+        self.assertEqual(source['attributes']['x1pu'],dict(available=False))
+        self.assertGreater(r['before']['unavailable_attribute_count'],0)
+
+    def test_native_field_read_failure_is_recorded_and_blocks_success(self):
+        w=World();w.bad_attribute=(w.source.path,'strn')
+        r=probe.run(w,fake_environment)
+        self.assertFalse(r['success'] or r['state_reads_complete']);self.assertTrue(r['inventory_query_complete'])
+        self.assertEqual(r['before']['attribute_read_errors'][0]['attribute'],'strn')
+
+    def test_detects_concurrent_state_change_without_restoring_or_writing(self):
+        w=World();w.change_on_second=True;r=probe.run(w,fake_environment)
+        self.assertFalse(r['success'] or r['state_unchanged'])
+        self.assertIn(w.switch.path,r['changes']['changed'])
+        self.assertEqual(w.switch.values['on_off'],0)
+
+    def test_missing_verified_version_preserves_inventory_but_blocks_success(self):
+        r=probe.run(World(),lambda _:dict(version_verified=False,error='Version resources unavailable'))
+        self.assertFalse(r['success']);self.assertTrue(r['inventory_query_complete'])
+
+    def test_missing_method_template_is_not_created_or_corrected(self):
+        w=World();w.method.values['iopt_mde']=0;r=probe.run(w,fake_environment)
+        self.assertFalse(r['success']);self.assertTrue(r['inventory_query_complete'])
+        self.assertFalse(r['prerequisites']['complete_template_verified'])
+        self.assertEqual(w.method.values['iopt_mde'],0)
+
+    def test_missing_exact_source_type_does_not_substitute_another(self):
+        w=World();w.source.path=probe.SOURCE+'renamed';r=probe.run(w,fake_environment)
+        self.assertFalse(r['success']);self.assertTrue(r['inventory_query_complete'])
+        self.assertFalse(r['prerequisites']['source_type_unique'])
+
+    def test_environment_reader_failure_does_not_drop_the_inventory(self):
+        def fail(_):raise OSError('Injected version reader failure')
+        r=probe.run(World(),fail)
+        self.assertFalse(r['success']);self.assertTrue(r['inventory_query_complete'])
+        self.assertIn('Injected version reader failure',r['environment']['error'])
+
+    def test_snapshot_json_contains_both_full_states_without_truncation(self):
+        w=World();r=probe.run(w,fake_environment)
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/'baseline.json';probe.save_json(p,r);again=json.loads(p.read_bytes())
+            self.assertEqual(len(again['before']['objects']),len(w.nodes)-1)
+            self.assertEqual(len(again['after']['objects']),len(w.nodes)-1)
+            self.assertEqual(again['before'],again['after'])
+
+    def test_duplicate_identity_is_not_silently_deduplicated(self):
+        w=World();w.duplicate=True;r=probe.run(w,fake_environment)
+        self.assertFalse(r['success']);self.assertIn('Duplicate',r['error'])
+
+    def test_nonfinite_data_not_silently_coerced_and_json_never_overwritten(self):
+        with self.assertRaises(ValueError):probe.encode(math.nan)
+        with tempfile.TemporaryDirectory() as t:
+            path=Path(t)/'result.json';probe.save_json(path,dict(value=1))
+            with self.assertRaises(FileExistsError):probe.save_json(path,dict(value=2))
+            self.assertEqual(json.loads(path.read_bytes()),dict(value=1))
+
+    def test_no_forbidden_native_calls_in_script(self):
+        tree=ast.parse(Path(probe.__file__).read_text(encoding='utf-8'))
+        calls={n.func.attr for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+        self.assertEqual(calls&FORBIDDEN,set())
+        self.assertNotIn('GetVersion',calls)
+
+    @unittest.skipUnless(os.name=='nt','Windows file-version resources only')
+    def test_real_windows_version_resource_reader_on_python_not_powerfactory(self):
+        version=probe.binary_version(Path(sys.executable))
+        self.assertTrue(version['verified'],version.get('error'))
+        self.assertEqual(len(version['file_version_numbers']),4)
+        self.assertTrue(Path(probe.host_image()).is_file())
+
+
+if __name__=='__main__':unittest.main()

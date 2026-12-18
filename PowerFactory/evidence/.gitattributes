@@ -1,0 +1,4 @@
+# Evidence is archived byte for byte. Recorded SHA-256 values must not depend on checkout line endings.
+* -text
+*.py whitespace=cr-at-eol,-blank-at-eof
+*.json whitespace=cr-at-eol

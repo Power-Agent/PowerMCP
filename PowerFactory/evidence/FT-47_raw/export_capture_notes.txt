@@ -1,0 +1,7 @@
+0154 evidence export
+
+The copied `179623*-copilot-tool-output-*.txt` files are byte-preserving copies of the existing offloaded tool-output files. The session context is preserved as the original JSON file `1796234169641-copilot-tool-output-a718f21cd9174ca69b47a5bff8373063.txt`. Current source-type queries were made read-only after creation and their full responses are included as `1796234308179-...txt` and `1796234309322-...txt`; they are subsequent readbacks, not the pre-creation baselines. The current active project and Case 1 responses are included as exact JSON payloads in the two `subsequent_active_..._response.json` files.
+
+Coverage limitations: the session-context export records tool names but not their complete per-call arguments or inline return payloads. Therefore it is not a verbatim archive of the 16 preview input/response envelopes or the 32 individual post-creation readback envelopes. Those historical inline records are not available as native capture files in the local evidence set and have not been reconstructed. Complete final aggregate responses for the 16 transformer types, 16 transformer elements, and 12 buses are included from their existing offloaded outputs. The pre-creation source baselines are not present as complete raw payloads in the available offloaded files; do not treat the subsequent reads as before-state evidence.
+
+The available PowerFactory read-only interface did not expose a separate selected-active-physical-grid flag. No active physical grid is inferred here.

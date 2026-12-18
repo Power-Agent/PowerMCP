@@ -1,0 +1,5 @@
+Contributor-pasted console excerpt; not an original console export.
+Python Script 'MCP YNyn Author Mapping Check' started
+YNYN_CREATOR_RESULT_FILE: \\<lab-host>\EES\Studenten\<user>\PowerMCP\PowerFactory\lab_results\YNYN_CREATOR_VERIFY_20261205T143012Z_cbab8e7e.json
+{"success": true, "mode": "verify", "error": null}
+info - Python Script 'MCP YNyn Author Mapping Check' successfully executed

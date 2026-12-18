@@ -1,0 +1,303 @@
+# Local SP4 transformer validation: FT-60
+
+This status supplements the historical FT-40–FT-59 records; it does not rewrite
+their verdicts or promote creator support. Native runs occurred on 7 December
+2026, using the imported test project on PowerFactory 2026 SP4. The PE resources
+identify file version `26.0.6.0`, product version `26.0.6.26035`, and embedded
+Python 3.14.10. Qualification is scoped to the recorded inputs and inventory,
+not every hidden native attribute or calculation-result cache.
+
+## Accepted bounded observations
+
+| Stage | Native coverage | Boundary |
+|---|---|---|
+| Imported baseline | Complete recorded inventory/state, getters only | No calculation or model write |
+| SP4 assessment | Six fixed profiles, 240 commands | Original native verdict remains failed; separate offline scoped assessment passes |
+| Linear Yzn | 12 mappings, 448 commands | Unloaded lossless Yzn5, declared ratios/sensitivities |
+| Lossy Yzn | 12 profiles, 400 commands | Correlated low/mid/high loss samples with midpoint leakage/ratios |
+| Yzn corners | 32 profiles, 960 commands | Eight selected endpoint rows per rating/frequency, not the full Cartesian space |
+| Loaded Yzn | 32 profiles, 192 load flows, 128 regulation checks | Balanced constant PQ, both supply directions, 0/0.25/0.75 pu at 0.95 lagging PF |
+
+Yzn coverage is restricted to 160/250 kVA, 20/0.4 kV, Yzn5, 50/60 Hz and the
+declared source-bound controls. The corner design covers every varying factor
+pair and the copper-loss/R0-ratio/X0-ratio cube. The 160 kVA short-circuit voltage
+is fixed at 4%; the 250 kVA corner test includes 4% and 6%. This does not certify
+all higher-order interactions or continuous parameter/operating ranges.
+
+Independent nodal/phase-domain arithmetic reproduces fault magnitudes, no-load
+and loaded T-circuit results, terminal power signs, losses and voltage regulation.
+It uses declared source voltage and impedances, not fitted measured values.
+Temporary HV/MV/LV bus-error controls in the final lossy/corner/loaded runs are
+0.0001 kVA; model-equation tolerance remains 0.1%, read-only. Acceptance remains
+unchanged: voltage 1e-5 relative/absolute pu, current 0.005 relative/1e-7 kA
+absolute, power 0.005 relative/2e-6 MW/Mvar absolute; fault/increment criteria
+remain those of their frozen plans.
+
+## Failures and corrections remain separate
+
+- The SP4 native run retains `success=false` and `validation_passed=false`.
+  A corrected offline assessor accepts only three exact GUI tab-group identity
+  differences. The initial failed assessor report is retained too.
+- Table 12 passed six mapping checks, but the EMT licence rejected `ComInc`.
+  Zero EMT runs completed. No table-response or RMS substitute is claimed.
+- Native type-name truncation left one unused default type. The original
+  misleading `cleanup_ok=true`/empty remaining list stays unchanged; inventory
+  proves the leftover. Separate exact-target cleanup and stricter later
+  accounting are documented, not backdated into the failure.
+- A no-load LV-current residual failed the original tolerance. A five-solve
+  diagnostic reproduced failure at original solver settings and passed with
+  tighter bus-only settings; no acceptance widening or physical fitting occurred.
+- The first loaded attempt stopped without calculations on native `DEF` load
+  input mode. The explicit `PQ` correction was verified only on owned temporary
+  loads, while out of service, with write/commit/readback and native-error checks.
+- The next attempt passed 79 measured rows but stopped on checkpoint `WinError 5`.
+  Its failed JSON, matching ZIP and non-final `.tmp` checkpoint remain distinct.
+  The fresh 192-solve run did not resume or splice those measurements.
+- Four transient checkpoint denials recovered in the fresh run. The writer has
+  six attempts and 3.85 seconds maximum backoff per checkpoint; persistent locks
+  stop calculations and invoke restoration/cleanup. An exclusive forensic final
+  JSON on permanent output failure is always a failure, never a successful bypass.
+
+Only the three exact Case 1 Graphics Board `SetTabgroup` identities are scoped
+exceptions. Surviving recorded objects, non-GUI state, commands, active context
+and physical-grid set remain strict. False full-state flags remain false.
+
+## Provenance and capture limits
+
+See [FT-60 provenance](../evidence/FT-60_local/provenance.json). Complete sanitized
+JSON values are retained in compact UTF-8/LF form. Repeated runtime inspection
+text is deduplicated by original SHA-256, with per-run manifests mapping every
+supplied entry and recorded runtime hash to its archive. Original raw hashes and
+sanitized archive hashes are separate. Inspection scripts are not executable or
+byte-identical configured scripts. Original private artifacts were not edited.
+
+Both incomplete-operation-scenario warnings remain in the supplied captures where
+present. These are contributor-pasted/exported captures, not immutable unfiltered
+native logs. Some attempts have no separate console file; the 79-command failure
+capture omits its final paths/summary. Missing lines are not reconstructed.
+Report strings mentioning recycled terminals are retained, not used as independent
+evidence of live bus ownership. Historical FT-40–FT-59 gaps remain in force.
+
+## Scope of the original FT-60 diagnostic record
+
+The original FT-60 diagnostic record predates the Yzn creator opt-in and its
+integrated electrical-response checks. Existing
+restricted YNyn/internal-delta and other creator defaults remain unchanged.
+Unsupported coverage includes loaded faults, unbalanced operation, winding
+phasors/clock angles, all parameter combinations/continuous sampling, extra
+ratings/voltages/vector groups, full Table 12/RMS/EMT saturation, inrush,
+remanence, hysteresis, physical core/limb behavior, tertiary/thermal sizing,
+unrestricted Block sizing/sampling and other nonlinear combinations.
+
+## Follow-up creator candidate
+
+The FT-60 status and provenance above record the diagnostic runs. The follow-up
+creator opt-in is `zero_sequence_model="yzn_ft60"`, with an exact `yzn_profile`
+ID from `restricted_yzn_creation.profiles` in transformer discovery. The
+allowlist contains the 12 lossless rows, 12 correlated lossy rows, and 32
+selected corner rows. The loaded run covers the same 32 corner configurations.
+
+Supply the profile's rating and grid frequency, class `20/0.4`, `Yzn`, clock 5,
+`seed=0`, and `out_of_service=true`. The ID fixes the electrical parameters.
+Preview returns a confirmation token bound to the profile, grid, terminals and
+destination. Applying the token creates a fresh type and an out-of-service
+transformer with solid LV neutral grounding.
+
+On SP4, the approved native check created all 56 transformers out of service on
+two new isolated test grids, one at each frequency. Independent native getters
+verified the selected type fields and derived values, type and cubicle links,
+neutral settings, tap position, and service state for every row. The original
+overall verdict is false because the in-run inventory comparison failed. That
+run did not retain the inventory snapshots behind its aggregate comparison.
+
+A separate getter-only comparison with the archived FT-60 baseline matched
+4,926 surviving entries, with zero changes in their recorded fields and zero
+getter errors. It recorded one added and two removed Case 1 tab groups, two new
+Summary Grid references, and the isolated creator equipment. This comparison
+does not reconstruct the original inventory snapshots or change the original
+verdict. The two test grids and their new transformers remain in the test
+project. No previous simulation batch was rerun.
+
+The creator report records zero native errors and three operation-scenario
+warning entries after the check, including one present before creation. Capture
+is limited to the warning and error categories in PowerFactory's Output Window.
+See [creator evidence and capture scope](../evidence/FT-60_yzn_creator/provenance.json).
+The out-of-service creator check measured no electrical response. Table 12 remains mapping-only
+on this installation because EMT initialization is blocked by the licence.
+
+## Local Yzn5 creator electrical-response batch
+
+One PowerFactory 2026 SP4 launch evaluated the frozen matrix for the 56 existing
+yzn_ft60 profiles at 160/250 kVA, 20/0.4 kV, and 50/60 Hz. Each new profile
+fixture used the creator's preview and confirmation path. The matrix assigned
+one HV-fed single-phase LV load-flow case and one HV-fed loaded LV ground-fault
+case per profile. Four archived cases were skipped, leaving 55 new profile
+fixtures, 108 new cases, and 161 commands, including 53 pre-fault load flows.
+
+| New check | Passed | Largest recorded error against the frozen reference |
+| --- | ---: | --- |
+| Unbalanced LV phase-A load flow | 55 | 3.881e-6 pu complex voltage |
+| Loaded LV single-line-to-ground fault | 53 | 5.041e-8 kA fault-current magnitude |
+
+The phase-A load is constant PQ at 0.075 + j0.025 pu on the three-phase
+nameplate base. The fault case uses a balanced delta constant-impedance load
+at 0.375 + j0.1875 pu at nominal voltage, HV source strength of 10 times
+nameplate MVA, and LV fault resistance of 0.02 pu. The predeclared references
+use full type R0/X0 at the grounded zigzag port and a linear midpoint
+magnetizing branch for lossy profiles. The retained delta-admittance reference
+passed every new Complete-method fault case. The unbalanced check compares
+terminal voltage and winding current phasors and derives neutral current from
+the LV phase-current sum.
+
+The original FT-60 aggregate creator inventory verdict and the original 160 kVA
+unbalanced and loaded-fault verdicts remain false. Separate offline comparisons
+reuse the 160 kVA measurements with full type R0/X0. The archived 250 kVA,
+60 Hz lossless and lossy loaded-fault passes are the other two skipped cases.
+The leakage-split diagnostic and the earlier failed setup attempts are
+retained as separate records.
+
+The 5,271 recorded inventory entries and original active study context matched
+after every fixture was removed. The batch reported zero native errors and
+preserved all 67 captured warning entries, including 12 present at launch.
+Capture covers the PowerFactory Output Window warning and error categories.
+Full private inventories and the workstation-specific launcher are represented
+by hashes. The archive retains the executed portable runner and dependencies,
+the reference source, frozen predictions, native result, and sanitized anchors.
+See [batch provenance](../evidence/FT-60_yzn_local_batch/provenance.json).
+
+These observations cover the fixed forward-feed, load and fault conditions
+above. Other unbalance and fault conditions, reverse-feed integrated cases,
+continuous parameter coverage, and time-domain behavior remain outside the
+batch. The creator allowlist and defaults stay fixed. Table 12 remains
+mapping-only because the local EMT licence blocked initialization.
+
+## Local non-Yzn creator electrical-response batch
+
+One PowerFactory 2026 SP4 launch evaluated a frozen matrix of 38 fresh
+creator-built fixtures across the existing restricted non-Yzn creator paths at
+50 and 60 Hz. Each fixture used the creator's preview and confirmation path,
+ran one loaded AC load flow and, for the 22 restricted zero-sequence fixtures,
+one grounded-side Complete-method single-line-to-ground fault. The batch ran
+60 commands.
+
+| Creator path | Fixtures | Faults | Passed |
+| --- | ---: | ---: | ---: |
+| Dyn5 0.4 MVA, 20/0.4 kV | 2 | 2 | 2 |
+| YNd11 20 MVA, 110/20 kV | 2 | 2 | 2 |
+| YNd11 25 MVA, 110/20 kV | 2 | 2 | 2 |
+| YNyn author-equivalent, X0/X1 7.5, 2.4, 55, 3.5 | 8 | 8 | 8 |
+| YNyn physical delta, C3D1, C3D4, C5D1, C5D4 | 8 | 8 | 8 |
+| Block, 40/200/800/1200 MVA, 110 or 345 kV HV | 16 | 0 | 16 |
+
+The largest recorded errors against the frozen references were 1.5e-9 pu for
+voltage, 7.3e-8 relative for terminal P/Q, 1.3e-7 kA for fault current and
+4.4e-8 kA for terminal zero-sequence current. Loading is a balanced delta
+constant-impedance load at 0.375 + j0.1875 pu on the receiving side, with a
+source of 10 times nameplate MVA and a fault resistance of 0.02 pu. YNd11 is
+LV-fed with the fault on the HV side, and all other paths are HV-fed. The
+independent references are linear T-networks built from the creator's frozen
+inputs. In 20 of 22 faults only the reference that retains the delta load
+admittance matched. In N06-50 and N06-60 (YNyn, X0/X1 = 55) both load
+treatments fell within tolerance, so those two cases do not separate them.
+
+The physical-delta references use the creator's declared FT-53 passive-T
+controls. A pass shows that PowerFactory's loaded response matches that
+equivalent circuit, not that it matches a physical transformer. Only
+winding-terminal zero-sequence current is checked because internal delta current
+has no qualified native channel. Block fixtures ran load flow only, and Block
+ground faults remain unvalidated.
+
+The full 5,272-entry recorded inventory and the original active study context
+were identical before and after the batch, with zero native errors. The console
+gained 38 entries of the existing incomplete-operation-scenario warning and no
+new warning text. The pass/fail gate excludes only `SetTabgroup` objects
+directly under the original study case's Graphics Board and records every
+excluded entry. The excluded entries were the same before and after.
+
+Two earlier attempts remain failed records. The first stopped before any
+fixture on a leftover serializer call. The second passed N01-50 electrically,
+then stopped when the strict inventory gate saw PowerFactory rebuild a Case 1
+docked tab group. Its verdict stays false, and the later launch did not resume
+or splice it. See [batch provenance](../evidence/FT-60_non_yzn_local_batch/provenance.json).
+
+## Local unbalanced, LL, LLG and reverse-feed batch
+
+A frozen matrix of 84 fresh creator-built fixtures covered the 38 non-Yzn
+profiles above and four Yzn5 profiles (`Yzn5_0.16_50_mid`, `Yzn5_0.16_60_mid`,
+`Yzn5_0.25_50_mid`, `Yzn5_0.25_60_mid`). Each profile was built once
+forward-fed and once reverse-fed. Independent sequence-network references were
+frozen before any native run. Before freezing, they reproduced the archived
+forward SLG predictions and all 55 archived Yzn5 unbalanced phasor sets within
+tolerance.
+
+| Case | Forward | Reverse | Passed |
+| --- | ---: | ---: | ---: |
+| Loaded load flow | 42 | 42 | 84 |
+| Single-phase constant-impedance unbalanced load flow | 22 | | 22 |
+| Bolted LL fault | 42 | 42 | 84 |
+| Bolted LLG fault | 26 | 16 | 42 |
+| SLG fault, Rf 0.02 pu | | 16 | 16 |
+
+The forward load flows repeat validated cases and serve only as the
+Complete-method prefault. The unbalanced cases compare voltage and current
+phasors on both terminals, which checks the Dyn5 and YNd11 phase shifts. Block
+is limited to load flow and LL faults because its zero-sequence grounding has
+no independent reference. The largest recorded errors were 1.6e-5 of tolerance
+for faults and 1.1e-3 of tolerance for unbalanced phasors.
+
+All 22 unbalanced cases matched a feed slack represented by its short-circuit
+impedance in negative and zero sequence, and none matched an ideal slack. All
+Complete-method faults matched only the reference that retains the prefault
+delta load admittance. The exceptions are N06-50-R and N06-60-R (YNyn,
+X0/X1 = 55, reverse SLG), where both load treatments fall within tolerance. For
+`2psc` and `2pgf`, the fault-bus `m:Ikss` and `m:Ikss:A` read 0.0, and the
+fault currents are in `m:Ikss:B` and `m:Ikss:C`. How `Rf` applies to
+two-phase-to-earth faults remains unqualified, so LL and LLG faults are bolted.
+
+The first launch stopped after 19 fixtures on the native error "The selected
+licence appears to be temporarily unavailable." Its LL and LLG verdicts are
+false because it scored the fault-bus `m:Ikss`. The second launch scored
+`m:Ikss:B/C` and terminal I0 against the unchanged frozen predictions. That
+channel was chosen after the first launch, and it skipped the 12 cases that
+the first launch passed. The first launch is retained as a failed record and
+was not spliced into the second.
+
+In the second launch, the gated 5,272-entry inventory and the original study
+context matched after every fixture, with zero native errors. The full
+inventory differs only by the excluded Case 1 docked tab group. The console
+gained 84 entries of the existing incomplete-operation-scenario warning and no
+new warning text. See [batch provenance](../evidence/FT-60_combined_local_batch/provenance.json).
+
+## Local Block zero-sequence and fault-impedance batch
+
+One launch ran 20 fresh creator-built fixtures, 40 cases and 60 commands, and
+every case passed with zero native errors.
+
+| Part | Fixtures | Cases | Passed |
+| --- | ---: | --- | ---: |
+| Block, LV-fed, faults on the earthed HV side | 16 | SLG at Rf 0.02 pu and bolted LLG | 32 |
+| Fault-impedance convention at Rf 0.1 pu | 4 | LL and LLG | 8 |
+
+The creator writes no Block zero-sequence data, so each Block type keeps the
+PowerFactory fresh-type defaults. Every fixture read them back before any
+calculation and matched the frozen basis: R0 = 0, X0 = 0.03 pu, a 0.9 HV
+leakage share, `zx0hl_n = 100`, a connected HV star and zero neutral
+impedance. All 32 Block faults matched only the reference that retains the
+prefault delta load admittance, at worst 9.4e-6 of tolerance. X0 is about a
+quarter of X1, which is atypical for a YNd unit transformer with a delta
+winding. A pass therefore shows that PowerFactory responds correctly to these
+defaults. It does not validate Block zero-sequence physics.
+
+The fault-impedance cases used the Dyn5, YNd11, YNyn author-equivalent and
+physical-delta profiles at 50 Hz. For `2psc`, PowerFactory applies the fault
+impedance once between the faulted phases. For `2pgf`, it applies it in each
+faulted phase with the junction bolted to earth. Each convention matched
+uniquely in all four fixtures, and the rejected candidates missed by 13 to 256
+times the tolerance. The convention is identified at one fault impedance on
+four profiles.
+
+The gated 5,272-entry inventory and the original study context matched after
+every fixture. The full inventory differs only by the excluded Case 1 docked
+tab group. The console gained 20 entries of the existing
+incomplete-operation-scenario warning and no new warning text. See
+[batch provenance](../evidence/FT-60_block_rf_local_batch/provenance.json).

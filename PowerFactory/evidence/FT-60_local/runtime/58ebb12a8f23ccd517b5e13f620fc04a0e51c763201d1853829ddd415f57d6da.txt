@@ -1,0 +1,106 @@
+LOADED LINEAR YZN - EXPLICIT OWNED-LOAD PQ MODE FIX - ARCHIVING DEFERRED
+
+New folder: yzn_loaded_pq_20261207. Do not edit or rerun yzn_loaded_20261207.
+Its failed JSON, scripts ZIP, runtime files, verdict and both scenario warnings
+remain unchanged. The failed run passed 32 mappings and ran ZERO calculations;
+its restoration, cleanup and recorded-state checks passed. No manual cleanup is
+needed and the earlier leftover-type cleanup script must NOT be run again.
+
+Mode verification:
+The failed SP4 native metadata recorded mode_inp='DEF', description 'Input Mode'.
+The PowerFactory-tools ModeInpLoad enum separately defines DEF and explicit PQ:
+https://github.com/ieeh-tu-dresden/powerfactory-tools/blob/main/src/powerfactory_tools/versions/pf2025/types.py#L366
+This is a third-party PF2025 API declaration, not a claim that SP4 native
+acceptance has already been tested. The new bundle performs that live check:
+  - On each exact verified NEW ElmLod while out of service, capture metadata.
+  - Require a recognized DEF/PQ default and native 'Input Mode' metadata.
+  - Set mode_inp='PQ', commit, retain native return/error history and read back.
+  - Both HV/LV loads must retain exact 'PQ' before any calculation is allowed.
+  - Unknown metadata/default, rejection, clamp or native error stops and cleans.
+Only new temporary loads receive this write; existing loads/types/model settings
+are never changed. 'DEF' is not silently treated as equivalent to explicit PQ.
+Mode setup remains checked during the load-case loop; no unverified fallback.
+
+1. OFFLINE TESTS - ORDINARY POWERSHELL OR VS CODE POWERSHELL, NOT COMPYTHON
+
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_loaded_pq_20261207'
+    $python = 'C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\work\ci-fix-venv\Scripts\python.exe'
+    & $python -B -m unittest test_yzn_loaded_pq_batch -v
+    if ($LASTEXITCODE -ne 0) { throw 'PQ bundle tests failed. Do not run PowerFactory.' }
+}
+
+Expected: 21 tests, OK. Fake-native tests cannot prove actual SP4 mode acceptance.
+
+2. EXISTING INTERACTIVE POWERFACTORY SESSION
+
+Stop only powerFactoryUnified if running. Save unrelated work.
+Keep existing \<user>.IntUser\test.IntPrj -> Study Cases -> Case 1 active.
+Do not change existing grids, scenario N, buses, types, elements or commands.
+Do not clear native error history or delete anything manually. The previous
+failed run already restored/cleaned successfully. No additional import/cleanup.
+Do not run other calculations or edit equipment during this script.
+
+Reuse Local Read-Only Check, Interface Version 2. Change External Script to:
+C:\Users\<user>\Documents\Codex\2026-07-15\powerfactory\yzn_loaded_pq_20261207\local_yzn_loaded_pq_batch.py
+Execute ONCE. Never run yp_core.py, yp_reference.py or test_*.py in ComPython.
+The yp_ module names isolate this version from earlier cached loaded modules;
+no restart is normally required. If a cache/hash/state check fails, stop and
+send output; never bypass it or overwrite a hash to force acceptance.
+Keep the sibling yzn_loaded_20261207, yzn_corners_20261207, yzn_lossy_short_20261207
+folders/results/ZIPs and earlier prerequisites unchanged. They are hash-pinned.
+
+3. SCIENTIFIC PLAN IS UNCHANGED
+
+The same 32 Yzn5 source-bound corners (160/250 kVA, 20/.4 kV, 50/60 Hz), supplied
+from HV or LV, loading 0/.25/.75 pu of rated apparent power at .95 lagging PF.
+192 balanced load flows, 192 result rows and 128 voltage-regulation checks.
+No faults, RMS, EMT, saturation or phasor certification. No reference fitting.
+The frozen T-circuit references and separate offline nodal cross-check remain
+unchanged. Terminal powers are signed positive into the transformer, receiving
+terminal powers negative demand. Source terminal=1 pu, fixed tap/half splits.
+
+Solver HV/MV/LV bus-error controls remain .0001 kVA or stricter native defaults.
+Model equations erreq remain .1% READ-ONLY, never written. Every command checks
+solver/model metadata and retained settings. Existing model/default settings
+are untouched; only input representation of the new loads is now explicit PQ.
+Acceptance unchanged:
+  Voltage/regulation: relative 1e-5, absolute 1e-5 pu.
+  Current: relative .005, absolute 1e-7 kA (.100 mA for zero reference).
+  Power/loss: relative .005, absolute 2e-6 MW/Mvar.
+No tolerance relaxation, parameter/base fitting or automatic retries.
+
+Watch YZN_LOADED_MAPPING_PROGRESS 1/32..32/32, then YZN_LOADED_PROGRESS 1/32..32/32,
+ending at 192/192 load flows. A failure before progress can still be a successful
+safety stop, not proof of an electrical mismatch; preserve the complete report.
+
+4. OUTPUTS / REVIEW GATES
+
+The script prints YZN_LOADED_PQ_BATCH_RESULT_FILE and
+YZN_LOADED_PQ_BATCH_SCRIPTS_ZIP, uniquely named in this new folder/results.
+JSON retains native environment, pinned failed attempt and successful corner
+prerequisite, input-mode metadata before/after, write/commit/readback audit,
+full plan/references/measurements/checks, command settings/returns/timing, native
+errors and recorded before/after state/inventory with restoration/cleanup.
+SHA-256 of every new/frozen input is captured before/after; ZIP contents and
+inventory are verified and the ZIP's own SHA-256 is recorded. Failed JSON and
+ZIP preservation is explicitly rechecked after the run.
+
+Require ALL true: success, mapping_passed, diagnostic_completed, validation_passed,
+restored, cleanup_ok, strict_non_gui_recorded_state_unchanged, scripts_unchanged,
+previous_batch_unchanged, failed_loaded_attempt_preserved. Both entries of
+native_pq_mode_verification must have passed=true and retain mode_inp='PQ'.
+Require remaining_objects=[], native_errors_new=[], and actual_counts equal
+planned_counts. Preserve full_recorded_state_unchanged separately: only the
+previously qualified exact GUI tab identities are scoped out, never equipment.
+
+Return the final JSON, matching scripts ZIP and complete PowerFactory console,
+including both scenario warnings and any capture limits. Do not edit raw files.
+If any gate fails, stop and return outputs; do not delete objects or rerun blindly.
+Only new owned temporary equipment is written/deleted; the original context is
+restored and equipment/inventory verified. Old calculation-result caches can be
+invalidated; they are not claimed preserved. All earlier raw artifacts remain.
+No archiving, sanitization, Git action, creator/default promotion or broader
+support is included. Loaded faults, unbalance, additional operating points,
+phasors, thermal sizing, physical core/limbs, saturation and RMS/EMT stay unsupported.

@@ -1,0 +1,134 @@
+"""Independent input-defined laws; no PF calls, fitted scales or time shifts."""
+import math
+from bisect import bisect_right
+import table12_author_tables as author
+import table12_characteristics as curve
+
+STEPS=(50e-6,25e-6)
+STOP=.1
+WINDOW=.04
+TOTAL_REL=.01
+TOTAL_ABS=1e-5
+LOSS_REL=.02
+LOSS_ABS=1e-7
+
+
+def make_plan(folder):
+    mappings,_,source=author.profiles(folder)
+    bases=[c for c in mappings if c['position']=='mid' and c['rule_id']=='11020:YNd3' and c['sn']==25]
+    if len(bases)!=2:raise ValueError('Pinned author 25 MVA 110/20 YNd11 controls not unique at both frequencies')
+    controls=[]
+    for c in bases:
+        for label,psi,air in (('low',1.2,1.),('mid',1.225,1.5),('high',1.25,2.)):
+            xm=curve.excitation_reactance(c)
+            amps,flux=curve.author_table(xm,air*c['uk']/100,psi)
+            controls.append(dict(c,id='T12_'+str(int(c['frequency_hz']))+'_'+label,
+                parameter_position=label,psi0=psi,xmair=air*c['uk']/100,ksat=15,
+                xmlin_reference=xm,satcur=amps,satflux=flux,iInterPol=1,smoothfac=10.))
+    return dict(controls=controls,source=source,frequency_hz=[50.,60.],steps_s=list(STEPS),stop_s=STOP,window_start_s=WINDOW,
+        linear_voltages_pu=[.8,1.6],nonlinear_voltage_pu=1.6,
+        planned_counts=dict(mapping_types=6,linear_emt_runs=8,polynomial_emt_runs=12,table_emt_runs=12,total_emt_runs=32,
+            explicit_ComLdf=33,explicit_ComInc=33,explicit_ComSim=32,explicit_calculation_commands=98),
+        tolerance=dict(total_relative=TOTAL_REL,total_absolute_pu=TOTAL_ABS,loss_relative=LOSS_REL,loss_absolute_pu=LOSS_ABS),
+        source_recipe='15 scalar points: 0,1.11,1.2..1.5; not an RMS integral or exact author RNG stream',
+        table_reference='Odd piecewise-linear current/flux peak curve; final-segment continuation, no fitted spline',
+        base_conversion='Peak table axes use sqrt(2) times the RMS-valued rated bases. Internal phase flux/current comparison is on the documented RMS-valued base; i_raw=sqrt(2)*table(psi_projected/sqrt(2)).',
+        loss_reference='i_total=i_nonlinear+gm*d(raw_phase_flux)/dt/(2*pi*f); gm=pfe/(1000*Sn)',
+        reference_pdf=dict(sha256='bde57c883013d2fab8803f3d0b822ed0ee99d5668c2e9e849c38e0555ca9a3c7',
+            title='PowerFactory 2026 ElmTr2/TypTr2, 2026-02-13 Revision 2',
+            sections='6.2.1.1 equations 134-146; 6.2.1.2 peak axes/reference bases, printed pages 43-46',redistributed=False),
+        defaults_changed=False,creator_support_changed=False,
+        limitations=['Six diagonal low/mid/high parameter controls at one author rating, not all nine parameter cross-combinations or all Table 12 ratings.',
+            'Linear and polynomial controls precede table interpretation. Mode-3 current bases and flux projection are hypotheses tested by the frozen independent reference, never fitted after the result.',
+            'Constitutive branch response conditioned on measured flux, not an independent prediction of every network transient from source voltage alone.',
+            'Author smoothing factor 10 is retained; no undocumented smoothing algorithm is fitted. A mismatch remains a failure.',
+            'No claim that the finite scalar table equals a continuous polynomial, true RMS integral, spline, full paper dataset or RNG stream.',
+            'Yzn, other ratings/vector groups, arbitrary sampling, physical core/limb/tertiary behavior, RMS saturation, loaded faults, inrush, remanence and hysteresis remain unsupported.'])
+
+
+def validate_table(amps,flux):
+    if (len(amps)!=len(flux) or len(amps)!=15 or amps[0]!=0 or flux[0]!=0
+        or not all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) for v in amps+flux)
+        or not all(b>a for values in (amps,flux) for a,b in zip(values,values[1:]))):
+        raise ValueError('Invalid/nonmonotone complete 15-point table')
+
+
+def table_current(psi,amps,flux):
+    validate_table(amps,flux)
+    if not math.isfinite(psi):raise ValueError('Nonfinite flux')
+    x=abs(psi);i=min(max(bisect_right(flux,x)-1,0),len(flux)-2)
+    value=amps[i]+(x-flux[i])*(amps[i+1]-amps[i])/(flux[i+1]-flux[i])
+    return math.copysign(value,psi)
+
+
+def nonlinear(psi,c,mode):
+    if mode==0:return psi/c['xmlin_reference']
+    if mode==2:return curve.current(psi,c['xmlin_reference'],c['xmair'],c['psi0'],c['ksat'])
+    if mode==3:return math.sqrt(2)*table_current(psi/math.sqrt(2),c['satcur'],c['satflux'])
+    raise ValueError('Undeclared native mode')
+
+
+def derivative(a,b,c,column):
+    h0,h1=b[0]-a[0],c[0]-b[0]
+    if min(h0,h1)<=0:raise ValueError('Non-increasing time')
+    return (-h1*a[column]/(h0*(h0+h1))+(h1-h0)*b[column]/(h0*h1)+h0*c[column]/(h1*(h0+h1)))
+
+
+def analyze(trace,c,mode,dt):
+    if dt not in STEPS:raise ValueError('Undeclared step')
+    if (len(trace)<100 or any(len(r)!=7 or not all(math.isfinite(v) for v in r) for r in trace)
+        or abs(trace[0][0])>1e-8 or abs(trace[-1][0]-STOP)>1e-6
+        or any(not 0<b[0]-a[0]<=dt*1.02 for a,b in zip(trace,trace[1:]))):
+        raise ValueError('Incomplete, nonfinite, unordered or undersampled EMT trace; no truncation')
+    indices=[i for i in range(1,len(trace)-1) if WINDOW<=trace[i][0]<=STOP]
+    if len(indices)<100:raise ValueError('Insufficient comparison samples')
+    gm=c['pfe']/(1000*c['sn']);omega=2*math.pi*c['frequency_hz']
+    if gm<=0:raise ValueError('This fixed bundle retains positive author iron loss')
+    reference_trace=[];phase_rows=[]
+    for phase in range(3):
+        errors=[];loss_errors=[];losses=[];expected_values=[];actual_values=[];fluxes=[];enhancement=[]
+        for n,i in enumerate(indices):
+            row=trace[i];raw=row[1+2*phase];projected=raw-(row[1]+row[3]+row[5])/3
+            voltage=derivative(trace[i-1],row,trace[i+1],1+2*phase)/omega
+            reactive=nonlinear(projected,c,mode);loss=gm*voltage;expected=reactive+loss;actual=row[2+2*phase]
+            errors.append(actual-expected);loss_errors.append((actual-reactive)-loss);losses.append(loss)
+            expected_values.append(expected);actual_values.append(actual);fluxes.append(projected)
+            enhancement.append(abs(reactive-projected/c['xmlin_reference']))
+            if phase==0:reference_trace.append([row[0]])
+            reference_trace[n].extend([projected,voltage,reactive,loss,expected,actual-expected])
+        knee=(16/15)*c['psi0']*(math.sqrt(2) if mode==3 else 1.)
+        loss_peak=max(map(abs,losses));peak=max(map(abs,expected_values))
+        omitted=max(abs(e+l) for e,l in zip(errors,losses));loss_error=max(map(abs,loss_errors))
+        p=dict(phase='ABC'[phase],samples=len(indices),max_absolute_error_pu=max(map(abs,errors)),
+            allowed_total_error_pu=TOTAL_ABS+TOTAL_REL*peak,reference_peak_pu=peak,
+            loss_branch_max_absolute_error_pu=loss_error,allowed_loss_error_pu=LOSS_ABS+LOSS_REL*loss_peak,
+            loss_rms_pu=math.sqrt(math.fsum(v*v for v in losses)/len(losses)),omitted_loss_error_pu=omitted,
+            actual_current_rms_pu=math.sqrt(math.fsum(v*v for v in actual_values)/len(actual_values)),
+            reference_current_rms_pu=math.sqrt(math.fsum(v*v for v in expected_values)/len(expected_values)),
+            flux_peak_pu=max(map(abs,fluxes)),samples_below_knee=sum(abs(v)<.8*knee for v in fluxes),
+            samples_above_knee=sum(abs(v)>1.02*knee for v in fluxes),max_nonlinear_enhancement_pu=max(enhancement),
+            table_extrapolated_samples=sum(abs(v)/math.sqrt(2)>c['satflux'][-1] for v in fluxes) if mode==3 else 0)
+        p['total_passed']=p['max_absolute_error_pu']<=p['allowed_total_error_pu']
+        p['loss_passed']=p['loss_rms_pu']>1e-5 and loss_error<=p['allowed_loss_error_pu'] and loss_error<.1*omitted
+        phase_rows.append(p)
+    exercised=mode in (2,3) and all(p['samples_below_knee']>=10 and p['samples_above_knee']>=10 and p['max_nonlinear_enhancement_pu']>100*TOTAL_ABS for p in phase_rows)
+    return dict(reference_passed=all(p['total_passed'] and p['loss_passed'] for p in phase_rows),
+        saturation_exercised=exercised,phases=phase_rows,
+        reference_columns=['time_s']+[p+'_'+k for p in 'ABC' for k in ('projected_flux_pu','inferred_raw_voltage_pu','reactive_current_pu','loss_current_pu','total_current_pu','error_pu')],
+        reference_trace=reference_trace,
+        interpretation='Fixed three-limb YNd11 constitutive hypothesis; zero-sequence mean flux projected out of nonlinear branch only; derivative loss branch uses raw phase flux. No fitted scale, shift or smoothing.')
+
+
+def refinement(rows):
+    pairs={}
+    for row in rows:pairs.setdefault((row['control']['id'],row['mode'],row['voltage_pu']),[]).append(row)
+    checks=[]
+    for key,group in pairs.items():
+        if len(group)!=2 or {r['dt_s'] for r in group}!=set(STEPS):raise ValueError('Missing/duplicated step refinement')
+        a,b=sorted(group,key=lambda r:r['dt_s'],reverse=True)
+        for pa,pb in zip(a['analysis']['phases'],b['analysis']['phases']):
+            delta=abs(pa['actual_current_rms_pu']-pb['actual_current_rms_pu'])
+            allowed=TOTAL_ABS+TOTAL_REL*max(pa['reference_current_rms_pu'],pb['reference_current_rms_pu'])
+            checks.append(dict(control=key[0],mode=key[1],voltage_pu=key[2],phase=pa['phase'],
+                rms_difference_pu=delta,allowed_pu=allowed,passed=delta<=allowed))
+    return checks

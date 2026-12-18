@@ -1,0 +1,61 @@
+"""Predeclared two-level Yzn corners; frozen independent references are reused."""
+import copy
+import itertools
+import math
+from pathlib import Path
+import yz2_reference as linear
+
+BASE=Path(__file__).resolve().parent.parent/'yzn_lossy_short_20261207'
+REL=linear.REL
+ABS_KA=linear.ABS_KA
+xmlin=linear.xmlin
+network=linear.network
+reference=linear.reference
+no_load=linear.no_load
+compare_no_load=linear.compare_no_load
+source_reference=linear.source_reference
+compare=linear.compare
+
+
+def make_plan(folder=None):
+    plan=copy.deepcopy(linear.make_plan(BASE))
+    bases=[c for c in plan['controls'] if c['loss_sample']=='mid']
+    controls=[]
+    for base in bases:
+        row=base['source_nameplate']
+        for a,b,c in itertools.product((0,1),repeat=3):
+            endpoints=dict(copper_loss=a,r0_ratio=b,x0_ratio=c,iron_loss=a^b,excitation=a^c,short_circuit_voltage=b^c)
+            take=lambda key,bit:row[key]['min']+bit*(row[key]['max']-row[key]['min'])
+            control=copy.deepcopy(base)
+            control.update(position='declared_corner',corner_bits=endpoints,
+                id=f"Yzn5_corner_{base['sn']:g}_{base['frequency_hz']:g}_{a}{b}{c}",
+                loss_sample='independent_selected_endpoints',pcu=take('P_k',a),
+                pfe=take('P_l',a^b),curmg=100*take('I_l',a^c),
+                r0_r1=base['rr'][b],x0_x1=base['xr'][c])
+            # The 160 kVA source row is fixed at 4%; 250 kVA spans 4..6%.
+            control['uk']=100*take('u_k',b^c)
+            control['r1']=control['pcu']/(1000*control['sn'])
+            radicand=(control['uk']/100)**2-control['r1']**2
+            if radicand<=0:raise ValueError('Invalid physical copper-loss/leakage pair')
+            control['x1']=math.sqrt(radicand)
+            control['r0']=control['r1']*control['r0_r1'];control['x0']=control['x1']*control['x0_x1']
+            xmlin(control);controls.append(control)
+    if len(controls)!=32 or len({c['id'] for c in controls})!=32:raise ValueError('Frozen corner inventory changed')
+    plan['controls']=controls
+    plan['design']=dict(factors=['copper_loss','r0_ratio','x0_ratio','iron_loss','excitation','short_circuit_voltage'],
+        coded_endpoints='0=min, 1=max; A=copper, B=R0/R1, C=X0/X1, D=A xor B, E=A xor C, F=B xor C',
+        purpose='Eight-run strength-two design per rating/frequency; all copper/R0/X0 triples and every pair of factor endpoints.',
+        exclusions='Not the full five/six-variable Cartesian set, not interaction identification, not exact author RNG or continuous sampling; 160 kVA u_k is constant.',
+        fixed=dict(hv_kv=20.,lv_kv=.4,clock=5,high='Y',low='ZN',limbs_selector=3,mag_ratio=6.5))
+    n=len(controls);sources=32
+    plan['planned_counts']=dict(mapping_types=n,source_control_rows=sources,fault_pairs=n*7,
+        ComLdf=sources+n*14,ComShc=sources+n*14,total_calculation_commands=2*sources+n*28,
+        conditioned_increment_checks=n*4,decoupling_checks=n*6)
+    plan['limitations']=[
+        'Only the 32 declared no-load linear lossy Yzn5 160/250 kVA 20/.4 kV 50/60 Hz endpoint profiles.',
+        'The eight-run design covers all varying factor pairs and the copper/R0/X0 cube, not the full Cartesian set or all higher-order interactions.',
+        'Author u_k is fixed at 4% for 160 kVA, sampled at 4/6% for 250 kVA; P_k also changes the R1/X1 split. HV magnetizing ratio stays at 6.5 except declared decoupling scenarios.',
+        'Lossless controls, unchanged no-load gates, source controls, neutral sensitivities and independent references remain mandatory.',
+        'No continuous-range, phasor/clock-angle, loaded/unbalanced, physical core/limb, RMS/EMT or saturation certification.',
+        'No creator/catalog/default changes or automatic support promotion; all other configurations remain unsupported.']
+    return plan
