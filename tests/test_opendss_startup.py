@@ -173,6 +173,8 @@ def _load_configuration(monkeypatch, tmp_path, *, num_buses, num_elements):
     configuration.state.circuit_loaded = False
     configuration.state.solution_available = False
     configuration.state.last_compiled_dss_file = None
+    configuration.state.input_digests = None
+    configuration.state.watched_inputs = None
     dss_file = tmp_path / "master.dss"
     dss_file.write_text("clear")
     return configuration, dss, compile_calls, dss_file
@@ -215,6 +217,106 @@ def test_compile_rejects_empty_or_partial_circuit(
     assert configuration.state.circuit_loaded is False
     assert configuration.state.solution_available is False
     assert configuration.state.last_compiled_dss_file is None
+
+
+def test_path_only_reuse_reports_that_inputs_were_not_checked(monkeypatch, tmp_path):
+    config, _, calls, master = _load_configuration(
+        monkeypatch, tmp_path, num_buses=3, num_elements=4
+    )
+    config.compile_opendss_file(str(master))
+    config.state.solution_available = True
+    cached = config.compile_opendss_file(str(master))["payload"]
+    assert cached["skipped"] and cached["solution_available"]
+    assert cached["reuse_policy"] == "path_only"
+    assert "force_recompile=true" in cached["reuse_note"]
+    assert len(calls) == 1
+
+
+def test_watched_redirect_edit_recompiles_and_discards_solution(monkeypatch, tmp_path):
+    config, _, calls, master = _load_configuration(
+        monkeypatch, tmp_path, num_buses=3, num_elements=4
+    )
+    master.write_text("Redirect line.dss")
+    line = tmp_path / "line.dss"
+    line.write_text("New Line.feeder R1=15")
+    first = config.compile_opendss_file(str(master), watch_files=["line.dss"])
+    assert first["payload"]["reuse_policy"] == "watched_files"
+    config.state.solution_available = True
+    cached = config.compile_opendss_file(str(master))["payload"]
+    assert cached["skipped"] and cached["solution_available"]
+    assert len(calls) == 1
+
+    line.write_text("New Line.feeder R1=46")
+    changed = config.compile_opendss_file(str(master))["payload"]
+    assert not changed["skipped"]
+    assert not changed["solution_available"]
+    assert len(calls) == 2
+
+    master.write_text("Clear\nRedirect line.dss")
+    assert not config.compile_opendss_file(str(master))["payload"]["skipped"]
+    assert len(calls) == 3
+    forced = config.compile_opendss_file(str(master), force_recompile=True)["payload"]
+    assert not forced["skipped"]
+    assert forced["reuse_policy"] == "watched_files"
+    assert len(calls) == 4
+    config.clear_all_opendss_memory()
+    assert config.state.input_digests is None
+    assert config.state.watched_inputs is None
+
+
+def test_unreadable_watched_input_cannot_reuse_solution(monkeypatch, tmp_path):
+    config, _, calls, master = _load_configuration(
+        monkeypatch, tmp_path, num_buses=3, num_elements=4
+    )
+    line = tmp_path / "line.dss"
+    line.write_text("New Line.feeder R1=15")
+    config.compile_opendss_file(str(master), watch_files=[str(line)])
+    config.state.solution_available = True
+    line.unlink()
+    result = config.compile_opendss_file(str(master))
+    assert not result["success"]
+    assert not config.state.solution_available
+    assert not config.state.circuit_loaded
+    simulation = importlib.import_module("opendss_tools.simulation")
+    assert "No circuit loaded" in simulation.solve_snapshot()["error"]
+    assert not config.compile_opendss_file(str(master))["success"]
+    assert len(calls) == 1
+
+    line.write_text("New Line.feeder R1=45")
+    payload = config.compile_opendss_file(str(master))["payload"]
+    assert not payload["skipped"]
+    assert payload["reuse_policy"] == "watched_files"
+    assert len(calls) == 2
+
+
+def test_watched_files_use_the_same_path_policy_as_the_master(monkeypatch, tmp_path):
+    config, _, calls, master = _load_configuration(
+        monkeypatch, tmp_path, num_buses=3, num_elements=4
+    )
+
+    def check(path, **kwargs):
+        if path != str(master):
+            raise config.PathNotAllowed("outside configured roots")
+        return path
+
+    monkeypatch.setattr(config, "checked_path", check)
+    result = config.compile_opendss_file(str(master), watch_files=["../other.dss"])
+    assert not result["success"]
+    assert "outside configured roots" in result["error"]
+    assert not calls
+
+
+def test_changed_input_during_compile_rejects_the_circuit(monkeypatch, tmp_path):
+    config, dss, _, master = _load_configuration(
+        monkeypatch, tmp_path, num_buses=3, num_elements=4
+    )
+    config.dss_tools.configuration.compile_dss = lambda path: master.write_text("changed")
+    result = config.compile_opendss_file(str(master), watch_files=[])
+    assert not result["success"]
+    assert "changed during compilation" in result["error"]
+    assert config.state.input_digests is None
+    assert not config.state.circuit_loaded
+    assert dss.commands == ["ClearAll"]
 
 
 def test_cached_compile_revalidates_circuit_before_reporting_loaded(monkeypatch, tmp_path):
