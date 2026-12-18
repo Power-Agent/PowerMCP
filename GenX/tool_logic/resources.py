@@ -33,7 +33,7 @@ def classify_resource(resource):
     if (
         "solar" in name
         or "photovoltaic" in name
-        or any(t.endswith("pv") for t in tokens)
+        or any(t.endswith("pv") or re.fullmatch(r"utilitypv[0-9]+", t) for t in tokens)
     ):
         return "solar"
     for group in ("wind", "biomass", "nuclear", "coal"):
@@ -41,7 +41,7 @@ def classify_resource(resource):
             return group
 
     # A combustion turbine can burn oil. Prefer the named fuel to the machine type.
-    if "petroleum" in name or "oil" in tokens:
+    if "petroleum" in name or tokens.intersection({"oil", "fueloil"}):
         return "petroleum"
     if (
         "natural_gas" in name

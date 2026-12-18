@@ -20,6 +20,9 @@ from GenX.tool_logic.plot_capacity import (
         ("CT_combustion_turbine", "natural_gas", "Natural Gas"),
         ("CT_petroleum_combustion_turbine", "petroleum", "Petroleum"),
         ("NY_fuel_oil", "petroleum", "Petroleum"),
+        ("MA_FuelOil_combustion_turbine", "petroleum", "Petroleum"),
+        ("MA_UtilityPV1", "solar", "Solar"),
+        ("MA_cc_new.1", "unclassified", "Other"),
         (
             "MA_distributed_generation",
             "distributed_generation",
@@ -76,3 +79,20 @@ def test_resource_totals_survive_both_aggregations(tmp_path):
     for resource in resources:
         capacity_mw = groups.at[classify_resource(resource), "EndCap"]
         assert (hourly[classify(resource)] == capacity_mw).all()
+
+
+def test_repeated_resource_names_keep_their_zone_and_group(tmp_path):
+    results = tmp_path / "results" / "results_p1"
+    results.mkdir(parents=True)
+    rows = [
+        "Resource,MA_cc_new,MA_cc_new,Total",
+        "Zone,1,2,",
+        "AnnualSum,0,0,0",
+    ]
+    rows.extend(f"t{hour},10,20,30" for hour in range(24))
+    (results / "power.csv").write_text("\n".join(rows))
+    (results / "time_weights.csv").write_text("Weight\n" + "1\n" * 24)
+    for zones, mw in [("all", 30), ("1", 10), ("2", 20)]:
+        hourly = diurnal_by_tech(str(tmp_path), period=1, zones=zones)
+        assert (hourly["Natural Gas"] == mw).all()
+        assert (hourly.sum(axis=1) == mw).all()

@@ -6,6 +6,7 @@ model hour by its TDR time weight (results_pN/time_weights.csv).
 Performs computation for each aggregated resource type.
 """
 import argparse
+import csv
 import logging
 import os
 
@@ -50,7 +51,12 @@ def zone_set(spec):
 def diurnal_by_tech(case_dir, period, zones="all", verbose=False):
     # Returns a 24 x tech-group DataFrame of weight-averaged MW by hour of day
     res_dir = os.path.join(case_dir, "results", f"results_p{period}")
-    power = pd.read_csv(os.path.join(res_dir, "power.csv"), index_col=0)
+    # Pandas makes repeated resource names unique (e.g. CT_cc_new.1).
+    # Group by the original name, but keep each zone's column distinct.
+    with open(os.path.join(res_dir, "power.csv"), encoding="utf-8-sig", newline="") as src:
+        names = next(csv.reader(src))[1:]
+        src.seek(0)
+        power = pd.read_csv(src, index_col=0)
     weights = pd.read_csv(os.path.join(res_dir, "time_weights.csv"))["Weight"].to_numpy()
     if not np.isfinite(weights).all():
         raise ValueError(f"{case_dir}: time weights must all be finite")
@@ -58,7 +64,7 @@ def diurnal_by_tech(case_dir, period, zones="all", verbose=False):
         raise ValueError(f"{case_dir}: time weights must be non-negative")
 
     # Total has no zone number and must be removed before parsing the zone row.
-    labels = {col: classify(col) for col in power}
+    labels = {col: classify(name) for col, name in zip(power, names, strict=True)}
     power = power.drop(columns=[col for col, label in labels.items() if label is None])
     res_zone = power.loc["Zone"].astype(float).astype(int)
     data = power.drop(index=["Zone", "AnnualSum"]).astype(float)
