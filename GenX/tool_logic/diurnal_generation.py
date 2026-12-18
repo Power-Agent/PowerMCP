@@ -6,6 +6,7 @@ model hour by its TDR time weight (results_pN/time_weights.csv).
 Performs computation for each aggregated resource type.
 """
 import argparse
+import csv
 import logging
 import os
 
@@ -17,13 +18,16 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 from GenX.tool_logic.palette import RESOURCE_COLORS
+from GenX.tool_logic.resources import RESOURCE_LABELS, classify_resource
 
 logger = logging.getLogger(__name__)
 
 # Stack order, bottom -> top.
 # DR is shed load (not generation) so it sits on top as a hatched band.
-STACK_ORDER = ["Nuclear", "Coal", "Natural Gas", "Hydro", "Wind",
-               "Solar", "Battery", "Other", "DR"]
+STACK_ORDER = [
+    "Nuclear", "Coal", "Natural Gas", "Petroleum", "Biomass", "Hydro", "Wind",
+    "Solar", "DG", "Battery", "Other", "DR",
+]
 
 COLORS = RESOURCE_COLORS # Referencing palette.py
 INK = "#0b0b0b"
@@ -32,29 +36,10 @@ GRID = "#e1e0d9"
 
 
 def classify(name):
-    """Map a GenX resource name to a technology group."""
-    n = name.lower()
-    if n.endswith("_dr") or "_dr_" in n:
-        return "DR"
-    if "nuclear" in n:
-        return "Nuclear"
-    if "coal" in n:
-        return "Coal"
-    if ("combined_cycle" in n or n.endswith("_cc_new")
-            or "combustion_turbine" in n or n.endswith("_ct_new")):
-        return "Natural Gas"
-    if "hydroelectric" in n:
-        return "Hydro"
-    if "wind" in n:
-        return "Wind"
-    if "pv" in n or "solar" in n or "distributed_generation" in n:
-        return "Solar"
-    if "batter" in n:
-        return "Battery"
-    return "Other"
+    """Return the display label for a resource column, excluding totals."""
+    return RESOURCE_LABELS.get(classify_resource(name))
 
 
-# What is this function doing ??
 def zone_set(spec):
     # Converts a user's zone request into a set for the MCP tool to use
     # i.e. what comes in as "[1, 3, 5]" gets transformed to {1, 3, 5}
@@ -66,14 +51,21 @@ def zone_set(spec):
 def diurnal_by_tech(case_dir, period, zones="all", verbose=False):
     # Returns a 24 x tech-group DataFrame of weight-averaged MW by hour of day
     res_dir = os.path.join(case_dir, "results", f"results_p{period}")
-    power = pd.read_csv(os.path.join(res_dir, "power.csv"), index_col=0)
+    # Pandas makes repeated resource names unique (e.g. CT_cc_new.1).
+    # Group by the original name, but keep each zone's column distinct.
+    with open(os.path.join(res_dir, "power.csv"), encoding="utf-8-sig", newline="") as src:
+        names = next(csv.reader(src))[1:]
+        src.seek(0)
+        power = pd.read_csv(src, index_col=0)
     weights = pd.read_csv(os.path.join(res_dir, "time_weights.csv"))["Weight"].to_numpy()
     if not np.isfinite(weights).all():
         raise ValueError(f"{case_dir}: time weights must all be finite")
     if (weights < 0).any():
         raise ValueError(f"{case_dir}: time weights must be non-negative")
 
-    power = power.drop(columns=["Total"], errors="ignore")
+    # Total has no zone number and must be removed before parsing the zone row.
+    labels = {col: classify(name) for col, name in zip(power, names, strict=True)}
+    power = power.drop(columns=[col for col, label in labels.items() if label is None])
     res_zone = power.loc["Zone"].astype(float).astype(int)
     data = power.drop(index=["Zone", "AnnualSum"]).astype(float)
     T = len(data)
@@ -96,7 +88,7 @@ def diurnal_by_tech(case_dir, period, zones="all", verbose=False):
 
     groups = {}
     for col in data.columns:
-        groups.setdefault(classify(col), []).append(col)
+        groups.setdefault(labels[col], []).append(col)
     if verbose:
         for g in STACK_ORDER:
             if g in groups:
