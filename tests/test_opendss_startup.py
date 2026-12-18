@@ -174,6 +174,7 @@ def _load_configuration(monkeypatch, tmp_path, *, num_buses, num_elements):
     configuration.state.solution_available = False
     configuration.state.last_compiled_dss_file = None
     configuration.state.input_digests = None
+    configuration.state.watched_inputs = None
     dss_file = tmp_path / "master.dss"
     dss_file.write_text("clear")
     return configuration, dss, compile_calls, dss_file
@@ -260,6 +261,7 @@ def test_watched_redirect_edit_recompiles_and_discards_solution(monkeypatch, tmp
     assert len(calls) == 4
     config.clear_all_opendss_memory()
     assert config.state.input_digests is None
+    assert config.state.watched_inputs is None
 
 
 def test_unreadable_watched_input_cannot_reuse_solution(monkeypatch, tmp_path):
@@ -274,7 +276,17 @@ def test_unreadable_watched_input_cannot_reuse_solution(monkeypatch, tmp_path):
     result = config.compile_opendss_file(str(master))
     assert not result["success"]
     assert not config.state.solution_available
+    assert not config.state.circuit_loaded
+    simulation = importlib.import_module("opendss_tools.simulation")
+    assert "No circuit loaded" in simulation.solve_snapshot()["error"]
+    assert not config.compile_opendss_file(str(master))["success"]
     assert len(calls) == 1
+
+    line.write_text("New Line.feeder R1=45")
+    payload = config.compile_opendss_file(str(master))["payload"]
+    assert not payload["skipped"]
+    assert payload["reuse_policy"] == "watched_files"
+    assert len(calls) == 2
 
 
 def test_watched_files_use_the_same_path_policy_as_the_master(monkeypatch, tmp_path):

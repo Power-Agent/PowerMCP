@@ -91,21 +91,25 @@ def compile_opendss_file(
         if allowed_roots():
             checked_read_tree(str(Path(dss_file).parent), purpose="DSS input tree")
     except PathNotAllowed as exc:
+        if state.watched_inputs is not None and str(Path(dss_file).absolute()) == state.watched_inputs[0]:
+            _reset_failed_compile()
         return _err(str(exc))
 
     resolved = str(Path(dss_file).resolve())
     same_master = state.circuit_loaded and resolved == state.last_compiled_dss_file
-    if same_master and watch_files is None and state.input_digests is not None:
-        # Keep checking the original inputs on subsequent same-path calls.
-        watch_files = [path for path in state.input_digests if path != resolved]
+    if watch_files is None and state.watched_inputs is not None:
+        master, inputs = state.watched_inputs
+        if master == resolved:
+            watch_files = list(inputs)
 
     digests = None
     if watch_files is not None:
         try:
             digests = _input_digests(Path(resolved), watch_files)
         except (PathNotAllowed, OSError, ValueError) as exc:
-            if same_master:
-                state.solution_available = False
+            if same_master or (state.watched_inputs and state.watched_inputs[0] == resolved):
+                state.watched_inputs = (resolved, tuple(watch_files))
+                _reset_failed_compile()
             return _err(str(exc))
 
     policy = "watched_files" if digests is not None else "path_only"
@@ -134,6 +138,7 @@ def compile_opendss_file(
             }
         )
 
+    state.watched_inputs = (resolved, tuple(watch_files)) if watch_files is not None else None
     try:
         dss_tools.configuration.compile_dss(dss_file)
         details = _compiled_circuit_details()
@@ -167,6 +172,7 @@ def clear_all_opendss_memory() -> Dict[str, Any]:
         state.solution_available = False
         state.last_compiled_dss_file = None
         state.input_digests = None
+        state.watched_inputs = None
         return _ok(
             {"cleared": True, "circuit_loaded": False, "solution_available": False}
         )

@@ -62,7 +62,9 @@ circuit or loading a different master resets it.
 
 Changing the list or a watched file triggers a fresh compile, which discards
 in-memory edits and requires a new snapshot solve. Missing files and inputs
-that change during compilation return an error. Watching does not monitor
+that change during compilation return an error. A failed check of the
+active model unloads it. A snapshot solve requires a successful compile,
+and a retry on the same master retains the watch list. Watching does not monitor
 files between requests. Call `compile_opendss_file` again before solving
 after a disk edit.
 
