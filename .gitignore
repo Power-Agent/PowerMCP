@@ -120,3 +120,7 @@ PSCAD/docs/
 # GenX run artifacts, when a case or log dir is kept inside the checkout
 GenX/run_logs/
 GenX/plots/
+
+# TARA test fixtures: the *.raw and *.log rules above would drop them.
+!tests/data/tara/*.raw
+!tests/data/tara/job/tara.log

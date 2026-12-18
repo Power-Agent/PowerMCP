@@ -34,6 +34,7 @@ SERVER_DIRS = (
     "PowerFactory",
     "PowerWorld",
     "PyPSA",
+    "TARA",
     "pandapower",
     "surge",
 )

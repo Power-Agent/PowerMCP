@@ -1,0 +1,20 @@
+ Case Summary Report for Client-example
+   Created - 12/03/2026 10:00:00. TARA Ver 2503.2.0.0 64-bit. LFCase-.\Cases\case33.raw. . Rev-PTI33
+ ConvStatus, Solved,
+ Iterations,      5
+ busPmismMax,     0.0162
+ Buses,      5
+ LoadBuses,      2
+ GenBuses,      2
+ SwingBuses,      1
+ ShutDown,      1
+ Loads,      2
+ Machines,      2
+ NonTranBrn,      2
+ Transformers,      2
+ Total Areas,      3
+ Total Zones,      3
+
+ Swing bus dispatch summary
+   Bus#,Bus Name    ,Volt,Area,AreaName    , Zon,ZoneName    ,  curPGen,  MinPGen,  MaxPGen,  curQGen,  MinQGen,  MaxQGen, VltSched,
+      1,NORTH       ,345.0,   1,AREA1       ,   1,ZONE1       ,   100.5,     0.0,   300.0,    20.1,  -200.0,   200.0,   1.0200,

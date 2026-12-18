@@ -1,0 +1,7 @@
+ AC Contingency Thermal Report for Client-example
+   Created - 12/03/2026 10:00:00. TARA Ver 2503.2.0.0 64-bit. LFCase-.\Cases\case33.raw. Rev-PTI33
+ Monitored Facility                   ,Fr Bus,Fr Name,To Bus,To Name,CKT,Section,kVs,Areas,Zones,Rate Base (MVA),Rate Cont (MVA),Rate A (MVA),Rate C (MVA), Cont Name                      ,Cont ID,Base Flow (MVA),Cont Flow (MVA),Final DC %Loading,Final AC %Loading,Add 1 AC % Loading,Add 2 AC % Loading,Severity Rank,Radial Index,Base MW Flow,Cont MW Flow,Base MVAR Flow,Cont MVAR Flow,Fr Base Volt,Fr Cont Volt,To Base Volt,To Cont Volt,
+ NORTH 345 - SOUTH 345 CKT 2          ,1,NORTH,2,SOUTH,2,,345-345,1-1,1-1,300.0,330.0,300.0,360.0, LINE 1-2 CKT 1                 ,1,180.00,372.90,110.00,113.00,113.00,103.58,1,0,175.0,365.0,40.0,75.0,1.0200,1.0100,1.0000,0.9600,
+ SOUTH 345 - EAST 138 CKT 1           ,2,SOUTH,3,EAST,1,,345-138,1-2,1-2,200.0,220.0,200.0,240.0, O_BRIEN TIE                    ,2,150.00,229.90,98.00,104.50,104.50,95.79,2,0,148.0,225.0,25.0,47.0,1.0000,0.9800,1.0100,0.9500,
+ NORTH 345 - SOUTH 345 CKT 1          ,1,NORTH,2,SOUTH,1,,345-345,1-1,1-1,300.0,330.0,300.0,360.0, GEN_3                          ,3,180.00,321.00,95.00,97.27,97.27,89.17,3,0,175.0,318.0,40.0,44.0,1.0200,1.0150,1.0000,0.9900,
+ EAST 138 - WEST 69 CKT 1             ,3,EAST,4,WEST,1,,138-69,2-2,2-2,100.0,110.0,100.0,120.0, Base Case                      ,0,105.00,105.00,104.00,105.00,105.00,96.25,4,0,104.0,104.0,15.0,15.0,1.0100,1.0100,0.9900,0.9900,

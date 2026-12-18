@@ -116,6 +116,11 @@ def _dep_status(t: Tool) -> tuple[str, str]:
         return "yellow", f"needs Python 3.12 to 3.14 (have {sys.version_info.major}.{sys.version_info.minor})"
     if t.name in _PATH_LOADED:
         return "cyan", "vendor engine, loaded from a configured path"
+    if t.name == "tara":
+        # pyPowerGEM is PowerGEM's wheel, not a pip extra, so the generic hint would be wrong.
+        if probe_installed("pyPowerGEM"):
+            return "green", "ok"
+        return "yellow", "pyPowerGEM not installed; install PowerGEM's pypowergem wheel (see TARA/README.md)"
     if t.probe:
         if not probe_installed(t.probe):
             return "red", f"missing; {install_hint(t.extra)}"
