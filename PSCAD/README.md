@@ -110,9 +110,11 @@ The server is built using a modular package structure to ensure maintainability 
 - `set_project_settings`: Update project runtime settings (Duration, TimeStep, etc.).
 
 ### Simulation Sets (Batch)
-- `list_simulation_sets`: Discover defined batch runs in a project.
-- `run_simulation_set`: Execute a collection of project tasks.
-- `add_task_to_set`: Programmatically add project tasks to a simulation set.
+Simulation sets belong to the workspace, not to a project.
+- `list_simulation_sets`: List the workspace's simulation sets and their tasks.
+- `create_simulation_set`: Create an empty simulation set.
+- `add_task_to_set`: Add a loaded case project as a task of a simulation set.
+- `run_simulation_set`: Build and run every task of a set; blocks until the set finishes.
 
 ### Data & Results
 - `get_project_output`: Capture simulation runtime messages.
