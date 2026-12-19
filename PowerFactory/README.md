@@ -226,6 +226,9 @@ creation. FT-46 covers copied type retention; FT-47 adds sixteen complete
 creation offloads and final aggregate readbacks, with historical preview,
 individual-envelope and pre-creation-baseline capture gaps. No sizing or
 electrical-response validation. The unrestricted block family remains catalog-only.
+The optional `block_ynd11_equivalent` mode uses explicit Table 10 midpoint
+ratios. FT-62 passed 16 readbacks and 32 loaded HV faults for this linear
+impedance equivalent. Readback confirms the leakage split.
 See [block limits](references/evemtbench.md#restricted-block-voltage-selection).
 
 YNyn has a restricted diagnostic opt-in, `zero_sequence_model="ynyn_author_equivalent"`:
