@@ -324,3 +324,32 @@ powermcp/
   clients/        # claude_desktop / claude_code / codex config writers
   _servers/       # (wheel only) the tool dirs, shipped verbatim at build time
 ```
+
+
+---
+
+## 6. Engine-independent active-power balance
+
+The `powermcp.power_balance.active_power_balance` function reconciles active-power supply
+and demand from values extracted by the caller from a solved study. It is
+solver-independent and does not run a power flow or infer the system boundary.
+
+```python
+from powermcp.power_balance import active_power_balance
+
+report = active_power_balance(
+    generation_mw={"G1": 120.0, "G2": 80.0},
+    load_mw={"L1": 150.0, "L2": 40.0},
+    imports_mw={"tie-1": 5.0},
+    losses_mw=15.0,
+    tolerance_mw=0.01,
+)
+assert report["balanced"]
+```
+
+Supply comprises generation, imports and storage discharge. Demand comprises
+load, exports, storage charge and network losses. All inputs are non-negative
+MW magnitudes; the returned signed residual is supply minus demand. The
+absolute tolerance is caller-defined. The report is an accounting check, not
+a substitute for solver convergence, AC reactive-power analysis, or validation
+of the measurements and system boundary supplied by the caller.
