@@ -79,3 +79,11 @@ def test_component_mapping_and_identifiers_are_validated():
 def test_aggregation_overflow_is_rejected():
     with pytest.raises(ValueError, match="finite numeric range"):
         active_power_balance(generation_mw={"G1": 1e308, "G2": 1e308})
+
+
+def test_cross_category_aggregation_overflow_is_rejected():
+    with pytest.raises(ValueError, match="aggregated power balance"):
+        active_power_balance(
+            generation_mw={"G1": 1e308},
+            imports_mw={"tie-1": 1e308},
+        )
