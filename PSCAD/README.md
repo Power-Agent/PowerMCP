@@ -4,7 +4,7 @@ A professional, robust Model Context Protocol (MCP) server for **Power System Co
 
 ## 🚀 Key Features
 
-- **Local-First Approach**: Optimized for local Windows automation using `mhi.pscad.application()`.
+- **Local-First Approach**: Launches a dedicated local PSCAD instance through `mhi.pscad.launch()` (or attaches to a running one if configured).
 - **Source-Enriched Documentation**: Uses AST (Abstract Syntax Tree) analysis to extract decorators (like `@rmi` and `@requires`) and type hints directly from the `mhi-pscad` library, providing the AI with deep API awareness.
 - **Execution Watchdog**: A 30-second timeout layer prevents AI tools from hanging if PSCAD is frozen or showing a modal dialog.
 - **Process Monitoring**: OS-level detection of `PSCAD.exe` crashes or closures.
@@ -69,6 +69,20 @@ For the **Claude Desktop** app, add the following to your `claude_desktop_config
 ```
 *Note: The `mcp_installer.py` will print the absolute path for you.*
 
+### PSCAD instance settings
+Optional environment variables for the server process:
+
+| Variable | Default | Effect |
+|---|---|---|
+| `PSCAD_VERSION` | unset | PSCAD version to launch, e.g. `5.0.2`. Unset, `mhi.pscad` picks one, which can change between sessions when several versions are installed. |
+| `PSCAD_X64` | `1` | Launch the 64-bit build. |
+| `PSCAD_MCP_ATTACH_EXISTING` | `0` | `1` attaches to a PSCAD that is already running (for example the user's own session) instead of launching a dedicated instance. |
+| `PSCAD_MCP_CLEAN_WORKSPACE` | `1` | In a launched instance, replace the workspace PSCAD reopens from the user profile with an empty, unsaved one, so the agent does not see the user's other projects. If PSCAD refuses, `get_local_pscad` returns a warning and the profile workspace stays loaded. |
+
+A dedicated instance needs its own PSCAD license seat. If the only seat is held
+by a PSCAD that is already open, the new instance starts unlicensed: close the
+other one, or set `PSCAD_MCP_ATTACH_EXISTING=1` to work in it.
+
 ---
 
 ## 🏗 Implementation Details
@@ -89,13 +103,13 @@ The server is built using a modular package structure to ensure maintainability 
 ## 📖 Available Tools
 
 ### System & Lifecycle
-- `get_local_pscad`: Attach to/Launch a local PSCAD instance.
+- `get_local_pscad`: Launch a dedicated local PSCAD instance, or attach to a running one with `PSCAD_MCP_ATTACH_EXISTING=1`.
 - `get_pscad_status`: Health check and version info.
 - `sync_documentation`: Extract and update AI's internal reference files (20 modules covered).
 - `list_documentation`: List available PSCAD API documentation modules.
 - `read_documentation`: Read clean, LLM-optimized Markdown documentation for a specific module.
-- `repair_connection`: Force-reset the RMI connection.
-- `quit_pscad`: Terminate the PSCAD application.
+- `repair_connection`: Force-reset the RMI connection (reconnects to the instance the server launched).
+- `quit_pscad`: Close the PSCAD instance the server launched; an attached instance is only closed with `force=True`.
 
 ### Project & Components
 - `load_projects`: Load `.pscx`, `.pslx`, or `.pswx` files.
