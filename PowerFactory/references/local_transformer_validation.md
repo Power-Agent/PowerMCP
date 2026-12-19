@@ -278,7 +278,7 @@ every case passed with zero native errors.
 | Block, LV-fed, faults on the earthed HV side | 16 | SLG at Rf 0.02 pu and bolted LLG | 32 |
 | Fault-impedance convention at Rf 0.1 pu | 4 | LL and LLG | 8 |
 
-The creator writes no Block zero-sequence data, so each Block type keeps the
+This batch used the default `zero_sequence_model="unchanged"`. Each Block type kept the
 PowerFactory fresh-type defaults. Every fixture read them back before any
 calculation and matched the frozen basis: R0 = 0, X0 = 0.03 pu, a 0.9 HV
 leakage share, `zx0hl_n = 100`, a connected HV star and zero neutral

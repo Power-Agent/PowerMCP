@@ -1216,7 +1216,10 @@ def create_evemtbench_component(
     Put those inputs in ``parameters``. Use an empty ``confirmation`` for the
     read-only preview, then repeat the same request with the exact returned
     ``confirmation_required`` value. Validation, creation, verification, and
-    rollback are delegated unchanged to the existing specialized creator.
+    rollback are delegated to the specialized creator.
+    For Block transformers, the optional block_ynd11_equivalent zero-sequence
+    model requires explicit Table 10 midpoint ratios and out-of-service creation.
+    The transformer catalogue lists the ratios by transformer rating and HV.
     """
     return _agent_result(
         "create_evemtbench_component",

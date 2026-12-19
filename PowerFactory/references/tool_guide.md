@@ -1000,9 +1000,12 @@ Unified `component_type="transformer"`, `voltage_class="Block"` requires explici
 `generator_rated_power_mva` and `high_voltage_kv`. Only transformer-rating/LV
 pairs 40/6.3, 200/10.5, 800/21 and 1200/27 MVA/kV are enabled; generator MVA
 selects the inclusive LV band, while HV is explicitly 110 or 345 kV.
-YNd11, seed 42, 50/60 Hz and `out_of_service=True` are mandatory. Keep saturation
-and zero-sequence modes unchanged. Fixed Table 11 midpoint nameplates are used,
-not random samples. Existing classes/defaults do not change.
+YNd11, seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are
+mandatory. The default leaves native zero-sequence settings in place. To request
+`block_ynd11_equivalent`, pass both explicit
+[Block midpoint ratios](evemtbench.md#restricted-block-voltage-selection).
+The mode uses fixed Table 11 midpoint nameplates and awaits FT-62 native
+validation.
 FT-46 validates native copied type retention. FT-47 adds sixteen complete
 creation offloads and final aggregate readbacks; historical preview/individual
 envelopes, exact creation arguments and complete pre-creation baselines are

@@ -341,7 +341,15 @@
   },
   "restricted_block_creation": {
     "voltage_class": "Block",
-    "source_tables": [11],
+    "source_tables": [10, 11],
+    "zero_sequence_model": "block_ynd11_equivalent",
+    "zero_sequence_ratio_policy": "Explicit Table 10 midpoints only, within the listed creation configurations",
+    "zero_sequence_rules": [
+      {"when": {"rated_power_mva": {"lt": 40}, "limb_count": 3}, "x0_x1_ratio": {"min": 0.85, "max": 1.0}, "r0_r1_ratio": {"min": 1.0, "max": 3.0}},
+      {"when": {"rated_power_mva": {"min": 40, "max": 200}, "high_voltage_kv": 110, "limb_count": 3}, "x0_x1_ratio": {"min": 0.85, "max": 1.0}, "r0_r1_ratio": {"min": 1.5, "max": 2.8}},
+      {"when": {"rated_power_mva": {"min": 40, "max": 200}, "high_voltage_kv": 345, "limb_count": 3}, "x0_x1_ratio": {"min": 0.85, "max": 0.95}, "r0_r1_ratio": {"min": 1.8, "max": 2.0}},
+      {"when": {"rated_power_mva": {"gt": 200}, "limb_count": 5}, "x0_x1_ratio": {"min": 0.95, "max": 1.05}, "r0_r1_ratio": {"min": 1.0, "max": 1.1}}
+    ],
     "generator_voltage_bands": [
       {"generator_rating_upper_mva": 40, "low_voltage_kv": 6.3},
       {"generator_rating_upper_mva": 200, "low_voltage_kv": 10.5},
@@ -357,7 +365,7 @@
     "out_of_service_required": true,
     "sampling": "Fixed Table 11 midpoint nameplate controls; no additional random draws",
     "validation": "FT-46 copied native type/nameplate round trips passed; FT-47 sixteen complete creation offloads and final aggregate type/element/bus readbacks. Historical preview/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation.",
-    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Only listed transformer-rating/LV pairs. No Table 10, saturation, internal delta, grounding/fault or RMS/EMT validation.",
+    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Only listed transformer-rating/LV pairs. The unchanged mode leaves native zero-sequence defaults. FT-62 native validation of the Table 10 opt-in is pending. No saturation, internal delta or RMS/EMT validation for this creator.",
     "ratings": [
       {"rated_power_mva": 40, "short_circuit_voltage_pct": {"value": 12.5}, "winding_losses_kw": {"value": 157.5}, "no_load_losses_kw": {"value": 25}, "no_load_current_pct": {"value": 0.375}, "vector_groups": ["YNd"]},
       {"rated_power_mva": 200, "short_circuit_voltage_pct": {"value": 15}, "winding_losses_kw": {"value": 630}, "no_load_losses_kw": {"value": 100}, "no_load_current_pct": {"value": 0.315}, "vector_groups": ["YNd"]},

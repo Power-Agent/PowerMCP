@@ -269,7 +269,11 @@ rating/HV selection, HV 110/345 kV, YNd11, seed 42, 50/60 Hz and out-of-service
 creation. FT-46 is copied type retention; FT-47 adds sixteen complete creation
 offloads and final aggregate readbacks with historical preview/individual and
 pre-creation-baseline capture gaps, not sizing/electrical-response validation.
-Other block data remain catalog-only. See
+The Block `block_ynd11_equivalent` opt-in uses explicit Table 10 midpoint ratios
+for those same configurations. It selects the row by transformer rating and HV,
+while generator MVA still selects the LV band. The below-40 MVA row and other
+ratio values remain catalog-only. FT-62 native readback and fault response are
+pending. See
 [block mapping limits](evemtbench.md#restricted-block-voltage-selection).
 
 For block transformers the low-side generator voltage depends on generator

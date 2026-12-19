@@ -396,14 +396,15 @@ non-finite, boolean or >1200 inputs are rejected. HV must explicitly be 110 or
 Only transformer-rating/LV pairs 40 MVA/6.3 kV, 200/10.5, 800/21 and 1200/27
 are enabled. The generator rating must fall in the corresponding LV band;
 this restriction is not a general generator/transformer sizing rule. YNd11,
-seed 42, 50/60 Hz, `out_of_service=True`, unchanged saturation and unchanged
-zero-sequence modes are required. Block-only inputs are rejected for other
-classes. Both bus voltages and grid frequency must match the resolved plan.
+seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are required.
+Block-only inputs are rejected for other classes. Both bus voltages and grid
+frequency must match the resolved plan.
 
 Table 11 midpoint nameplates are fixed, not sampled; no new random draws or
 existing-class/default changes. Linear RMS/EMT magnetization, no hysteresis
-and no internal delta are explicit; no new grounding/zero-sequence settings
-are assigned. FT-46 covers sixteen copied native type/nameplate round trips.
+and no internal delta are explicit. The default `zero_sequence_model="unchanged"`
+leaves native grounding and zero-sequence settings in place. FT-46 covers
+sixteen copied native type/nameplate round trips.
 FT-47 adds sixteen complete creation response offloads and final aggregate
 type/element/bus readbacks; all planned type fields, assignments/endpoints and
 out-of-service states were checked. Historical preview envelopes, exact
@@ -413,9 +414,26 @@ before-state evidence; exporter-materialized project/case payloads are
 distinguished from original offloads. Selected-active-grid flag was unavailable
 and no physical-grid selection is inferred. No calculation, sizing, response,
 cleanup or rollback validation is claimed. Full block sampling, other
-ratings/voltages, Table 10, core behavior, saturation and fault/RMS/EMT response
-remain unsupported. Obtain a fresh preview and approval before confirmation;
-generator rating is confirmation-bound even within the same voltage band.
+ratings and voltages, physical core behaviour, saturation and RMS/EMT response
+remain unsupported. Obtain a fresh preview and approval before confirmation.
+The generator rating is confirmation-bound even within the same voltage band.
+
+`zero_sequence_model="block_ynd11_equivalent"` accepts the following explicit
+midpoint ratios for the same 16 configurations.
+
+| Transformer MVA | HV kV | Limb selector | `r0_r1_ratio` | `x0_x1_ratio` |
+|---|---|---:|---:|---:|
+| 40, 200 | 110 | 3 | 2.15 | 0.925 |
+| 40, 200 | 345 | 3 | 1.90 | 0.90 |
+| 800, 1200 | 110, 345 | 5 | 1.05 | 1.00 |
+
+The mode applies the ratios to the fixed Table 11 winding resistance and
+leakage reactance in per unit on the transformer rating. Use
+`R1 = Pcu[kW] / (1000 × Sn[MVA])` and `X1 = sqrt((uk[%]/100)^2 - R1^2)`.
+Solid HV star grounding, zero neutral impedance, equal leakage splits,
+`zx0hl_n=100` and `rtox0_n=0` are PowerFactory engineering settings for this
+linear impedance equivalent. FT-62 native readback and fault response are
+pending.
 
 The legacy five-class list is unchanged. Discovery exposes the additional
 bounded option separately as `restricted_block_creation`, including fixed
