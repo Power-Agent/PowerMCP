@@ -3,6 +3,7 @@ import glob
 import math
 import os
 import time
+import warnings
 from typing import List, Dict, Any, Optional
 from mcp.server.mcpserver import Context, MCPServer as FastMCP
 from pscad_mcp.core.connection_manager import pscad_manager
@@ -372,16 +373,57 @@ def _split_messages(messages: Any) -> tuple:
             warnings.append(entry)
     return errors, warnings
 
+_BUILTIN_DEFINITIONS = ("Bus", "TLine", "Cable", "GraphFrame", "Sticky")
+
+
+def _describe_component(component: Any) -> Dict[str, Any]:
+    """Summarize a component as id / Name parameter / definition."""
+    # mhi-pscad 3.x components expose ``iid`` and ``defn_name``; ``id`` and
+    # ``definition`` are kept as fallbacks for other versions.
+    cid = getattr(component, "iid", None)
+    if cid is None:
+        cid = getattr(component, "id", None)
+    name = None
+    try:
+        params = component.parameters() or {}
+        name = next((params[k] for k in ("Name", "name", "NAME") if params.get(k)), None)
+    except Exception:
+        pass
+    definition = getattr(component, "defn_name", None) or getattr(component, "definition", None)
+    return {"id": cid, "name": name, "definition": definition}
+
+
 async def find_components(
-    project_name: str, 
-    definition: Optional[str] = None, 
+    project_name: str,
+    definition: Optional[str] = None,
     name: Optional[str] = None
 ) -> List[Dict[str, Any]]:
-    """Find components matching criteria in a project."""
+    """Find components in a project by definition and/or Name parameter.
+
+    ``definition`` is a definition name such as ``"master:source3"`` or
+    ``"<project>:<definition>"``; a bare name without a colon is qualified
+    with ``project_name``. ``name`` matches the component's Name parameter.
+    Give at least one of the two. Returns ``id`` (use it with
+    get/set/validate_component_parameters), ``name`` and ``definition``.
+    """
+    if not definition and not name:
+        return [{"error": "Give a definition (e.g. 'master:source3' or "
+                          "'<project>:<definition>') or a component name."}]
+    if definition and ":" not in definition and definition not in _BUILTIN_DEFINITIONS:
+        definition = f"{project_name}:{definition}"
+    # Project.find_all() takes the definition and name *positionally*
+    # (find_all([[definition,] name,] layer=..., **params)); keyword arguments
+    # are treated as parameter filters, which made every call fail.
+    if definition:
+        args = (definition, name) if name else (definition,)
+    else:
+        args = (None, name)
     pscad = pscad_manager.pscad
     project = await robust_executor.run_safe(pscad.project, project_name)
-    components = await robust_executor.run_safe(project.find_all, definition=definition, name=name)
-    return [{"id": c.id, "name": c.name, "definition": c.definition} for c in components]
+    components = await robust_executor.run_safe(project.find_all, *args)
+    return await robust_executor.run_safe(
+        lambda: [_describe_component(c) for c in components or []]
+    )
 
 async def get_component_parameters(project_name: str, component_id: int) -> Dict[str, Any]:
     """Get all parameter values for a specific component by its ID."""
@@ -391,29 +433,194 @@ async def get_component_parameters(project_name: str, component_id: int) -> Dict
     params = await robust_executor.run_safe(component.parameters)
     return params if params else {}
 
-async def set_component_parameters(project_name: str, component_id: int, parameters: Dict[str, Any]) -> str:
-    """Set parameter values for a specific component."""
+def _range_repr(rng: Any) -> Any:
+    if isinstance(rng, range):
+        text = f"integers {rng.start}..{rng.stop - rng.step}"
+        return text + (f" step {rng.step}" if rng.step != 1 else "")
+    if isinstance(rng, (set, frozenset)):
+        return sorted(rng, key=str)
+    if rng is None:
+        return None
+    return str(rng)
+
+
+def _codec_kind(codec: Any) -> str:
+    # Identify mhi.pscad.form codecs by class name so this module does not
+    # need mhi-pscad at import time (the test suite runs without it).
+    names = {cls.__name__ for cls in type(codec).__mro__}
+    for kind in ("RealCodec", "ComplexCodec", "IntSetCodec", "IntCodec", "DefaultCodec"):
+        if kind in names:
+            return kind
+    return type(codec).__name__
+
+
+def _as_integer(value: Any) -> Any:
+    """Return an int for integral numbers, or raise ValueError."""
+    number = float(value)
+    if not math.isfinite(number) or not number.is_integer():
+        raise ValueError(f"{value!r} is not an integer")
+    return int(number)
+
+
+def _check_value(codec: Any, value: Any) -> Dict[str, Any]:
+    """Check one value against the PSCAD form codec of its parameter.
+
+    Integer, integer-set, boolean, choice and text codecs raise ValueError
+    from ``encode()`` for illegal values, so ``encode()`` is the check.
+    ``RealCodec.encode()``/``ComplexCodec.encode()`` swallow their own
+    out-of-range error, so real and complex values are compared with the
+    codec's ``range()`` explicitly, after ``decode()`` has applied the
+    parameter's units.
+    """
+    kind = _codec_kind(codec)
+    try:
+        rng = codec.range()
+    except Exception:
+        rng = None
+    info: Dict[str, Any] = {"codec": kind, "range": _range_repr(rng)}
+    if (isinstance(value, str) and getattr(codec, "_variable", False)
+            and value.strip().isidentifier()):
+        return {**info, "valid": True,
+                "note": "variable/signal reference; numeric range not checked"}
+
+    if kind in ("RealCodec", "ComplexCodec"):
+        try:
+            lo, hi = rng
+            parsed = codec.decode(value.strip()) if isinstance(value, str) else value
+            if isinstance(parsed, str):
+                raise ValueError(f"cannot read {value!r} as a number")
+            if kind == "ComplexCodec":
+                number = complex(parsed)
+                ok = lo <= number.real <= hi and lo <= number.imag <= hi
+            else:
+                number = float(parsed)
+                ok = math.isfinite(number) and lo <= number <= hi
+        except Exception as exc:
+            return {**info, "valid": False, "reason": f"not a valid number: {exc}"}
+        result = {**info, "valid": bool(ok)}
+        units = getattr(codec, "_units", None)
+        if units:
+            result["units"] = units
+        if not ok:
+            result["reason"] = f"{value!r} is outside [{lo}, {hi}]"
+        return result
+
+    if kind in ("IntCodec", "IntSetCodec") and not isinstance(value, (str, bool)):
+        # ``float in range(...)`` iterates the whole range, so convert first.
+        try:
+            value = _as_integer(value)
+        except (TypeError, ValueError) as exc:
+            return {**info, "valid": False, "reason": str(exc)}
+
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            encoded = codec.encode(value)
+    except Exception as exc:
+        return {**info, "valid": False, "reason": str(exc) or type(exc).__name__}
+    result = {**info, "valid": True, "encoded": encoded}
+    if kind == "DefaultCodec":
+        result["note"] = "no form definition for this parameter; any value is accepted"
+    return result
+
+
+def _check_against_range(component: Any, name: str, value: Any) -> Dict[str, Any]:
+    """Fallback when the form codec is unavailable: use Component.range()."""
+    try:
+        rng = component.range(name)
+    except Exception as exc:
+        message = str(exc)
+        if "no such parameter" in message.lower():
+            return {"valid": False, "reason": message}
+        return {"valid": True, "range": None, "note": f"not checked: {message}"}
+    info: Dict[str, Any] = {"range": _range_repr(rng), "note": "checked with Component.range() only"}
+    try:
+        if isinstance(rng, range):
+            ok = _as_integer(value) in rng
+        elif isinstance(rng, (set, frozenset)):
+            ok = value in rng or str(value) in {str(v) for v in rng}
+        elif (isinstance(rng, tuple) and len(rng) == 2
+              and all(isinstance(v, bool) for v in rng)):
+            ok = value in (True, False, 0, 1) or str(value).lower() in ("true", "false", "0", "1")
+        elif (isinstance(rng, tuple) and len(rng) == 2
+              and all(isinstance(v, (int, float)) for v in rng)):
+            number = float(value)
+            ok = math.isfinite(number) and rng[0] <= number <= rng[1]
+        elif isinstance(rng, tuple):
+            ok = value in rng
+        else:
+            return {**info, "valid": True, "note": "no range constraint"}
+    except (TypeError, ValueError) as exc:
+        return {**info, "valid": False, "reason": str(exc)}
+    result = {**info, "valid": bool(ok)}
+    if not ok:
+        result["reason"] = f"{value!r} is not within {info['range']}"
+    return result
+
+
+def _validate_on_component(component: Any, parameters: Dict[str, Any]) -> Dict[str, Any]:
+    # The per-parameter codecs live in mhi.pscad's form codec
+    # (Component._param_codec()._coding); there is no public accessor.
+    # Fall back to the public Component.range() if that changes.
+    try:
+        coding = component._param_codec()._coding
+    except Exception:
+        coding = None
+    results: Dict[str, Any] = {}
+    for name, value in parameters.items():
+        if not isinstance(coding, dict):
+            results[name] = _check_against_range(component, name, value)
+        elif name not in coding:
+            results[name] = {"valid": False, "reason": "no such parameter on this component"}
+        else:
+            results[name] = _check_value(coding[name], value)
+    return results
+
+
+async def set_component_parameters(
+    project_name: str,
+    component_id: int,
+    parameters: Dict[str, Any],
+    force: bool = False,
+) -> Dict[str, Any]:
+    """Set parameter values for a specific component.
+
+    Every value is first checked as in validate_component_parameters; if any
+    is invalid, nothing is changed and the report is returned. ``force=True``
+    skips the check. Changes apply to the loaded project; the file on disk is
+    not saved.
+    """
     pscad = pscad_manager.pscad
     project = await robust_executor.run_safe(pscad.project, project_name)
     component = await robust_executor.run_safe(project.component, component_id)
+    if not force:
+        report = await robust_executor.run_safe(_validate_on_component, component, parameters)
+        invalid = {k: v for k, v in report.items() if not v.get("valid")}
+        if invalid:
+            return {
+                "updated": False,
+                "component_id": component_id,
+                "invalid": invalid,
+                "message": "No parameter was changed. Fix the invalid values or pass force=True.",
+            }
     await robust_executor.run_safe(component.parameters, parameters=parameters)
-    return f"Parameters updated for component {component_id}."
+    return {
+        "updated": True,
+        "component_id": component_id,
+        "parameters": list(parameters),
+        "message": "Parameters updated in the loaded project (not saved to disk).",
+    }
 
 async def validate_component_parameters(project_name: str, component_id: int, parameters: Dict[str, Any]) -> Dict[str, Any]:
-    """Validate if the given parameters are within the legal range for a component."""
+    """Check proposed values against each parameter's legal range or choices.
+
+    Returns, per parameter, ``valid``, the codec type, the legal ``range``
+    (or choices) and a ``reason`` when invalid. Nothing is changed.
+    """
     pscad = pscad_manager.pscad
     project = await robust_executor.run_safe(pscad.project, project_name)
     component = await robust_executor.run_safe(project.component, component_id)
-    
-    validation_results = {}
-    for param_name, value in parameters.items():
-        try:
-            legal_range = await robust_executor.run_safe(component.range, param_name)
-            validation_results[param_name] = {"valid": True, "range": str(legal_range)}
-        except Exception as e:
-            validation_results[param_name] = {"valid": False, "error": str(e)}
-            
-    return validation_results
+    return await robust_executor.run_safe(_validate_on_component, component, parameters)
 
 async def get_project_settings(project_name: str) -> Dict[str, Any]:
     """Get all settings (run parameters) for a project.
