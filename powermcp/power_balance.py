@@ -79,17 +79,20 @@ def active_power_balance(
     }
     tolerance = _nonnegative_scalar(tolerance_mw, "tolerance_mw")
 
-    supply = math.fsum((
-        totals["generation_mw"],
-        totals["imports_mw"],
-        totals["storage_discharge_mw"],
-    ))
-    demand = math.fsum((
-        totals["load_mw"],
-        totals["exports_mw"],
-        totals["storage_charge_mw"],
-        totals["losses_mw"],
-    ))
+    try:
+        supply = math.fsum((
+            totals["generation_mw"],
+            totals["imports_mw"],
+            totals["storage_discharge_mw"],
+        ))
+        demand = math.fsum((
+            totals["load_mw"],
+            totals["exports_mw"],
+            totals["storage_charge_mw"],
+            totals["losses_mw"],
+        ))
+    except OverflowError as exc:
+        raise ValueError("aggregated power balance is outside the finite numeric range") from exc
     residual = supply - demand
     if not all(math.isfinite(value) for value in (supply, demand, residual)):
         raise ValueError("aggregated power balance is outside the finite numeric range")
