@@ -432,8 +432,12 @@ leakage reactance in per unit on the transformer rating. Use
 `R1 = Pcu[kW] / (1000 × Sn[MVA])` and `X1 = sqrt((uk[%]/100)^2 - R1^2)`.
 Solid HV star grounding, zero neutral impedance, equal leakage splits,
 `zx0hl_n=100` and `rtox0_n=0` are PowerFactory engineering settings for this
-linear impedance equivalent. FT-62 native readback and fault response are
-pending.
+linear impedance equivalent. FT-62 passed 16 native readbacks, 16 loaded
+prefault solves and 32 HV faults. The same readings rejected the old-default
+control in all 32 faults. Readback confirms the leakage split. The evidence
+covers the terminal impedance equivalent and the tested fault conditions.
+Physical core and limb response are outside this scope. See the
+[FT-62 validation and post-run analysis](local_transformer_validation.md#ft-62-block-zero-sequence-creator).
 
 The legacy five-class list is unchanged. Discovery exposes the additional
 bounded option separately as `restricted_block_creation`, including fixed

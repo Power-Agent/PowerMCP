@@ -1004,8 +1004,8 @@ YNd11, seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are
 mandatory. The default leaves native zero-sequence settings in place. To request
 `block_ynd11_equivalent`, pass both explicit
 [Block midpoint ratios](evemtbench.md#restricted-block-voltage-selection).
-The mode uses fixed Table 11 midpoint nameplates and awaits FT-62 native
-validation.
+The mode uses fixed Table 11 midpoint nameplates. FT-62 passed all 16 native
+readbacks and 32 loaded HV faults. Readback confirms the leakage split.
 FT-46 validates native copied type retention. FT-47 adds sixteen complete
 creation offloads and final aggregate readbacks; historical preview/individual
 envelopes, exact creation arguments and complete pre-creation baselines are

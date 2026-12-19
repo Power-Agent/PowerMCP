@@ -365,7 +365,7 @@
     "out_of_service_required": true,
     "sampling": "Fixed Table 11 midpoint nameplate controls; no additional random draws",
     "validation": "FT-46 copied native type/nameplate round trips passed; FT-47 sixteen complete creation offloads and final aggregate type/element/bus readbacks. Historical preview/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation.",
-    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Only listed transformer-rating/LV pairs. The unchanged mode leaves native zero-sequence defaults. FT-62 native validation of the Table 10 opt-in is pending. No saturation, internal delta or RMS/EMT validation for this creator.",
+    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Only listed transformer-rating/LV pairs. The unchanged mode leaves native zero-sequence defaults. FT-62 passed 16 readbacks and 32 loaded HV faults for the opt-in linear impedance equivalent. Readback confirms the leakage split. Physical core and limb response are outside scope. No saturation, internal delta or RMS/EMT validation for this creator.",
     "ratings": [
       {"rated_power_mva": 40, "short_circuit_voltage_pct": {"value": 12.5}, "winding_losses_kw": {"value": 157.5}, "no_load_losses_kw": {"value": 25}, "no_load_current_pct": {"value": 0.375}, "vector_groups": ["YNd"]},
       {"rated_power_mva": 200, "short_circuit_voltage_pct": {"value": 15}, "winding_losses_kw": {"value": 630}, "no_load_losses_kw": {"value": 100}, "no_load_current_pct": {"value": 0.315}, "vector_groups": ["YNd"]},

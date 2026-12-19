@@ -1747,7 +1747,8 @@ class EvEMTBenchMixin:
                     "Table 10 midpoint impedance equivalent with fixed Table 11 nameplates.",
                     "Solid HV star grounding, equal leakage split and zero-sequence magnetising settings "
                     "are engineering choices. The limb selector does not establish physical core response.",
-                    "Out-of-service creation only. Native readback and fault response pending FT-62.",
+                    "Out-of-service creation only. FT-62 passed all 16 readbacks and 32 loaded HV faults.",
+                    "Current response supports the terminal impedance equivalent. Readback confirms the leakage split.",
                 ]
             if ynyn:
                 zero = item["zero_sequence"]

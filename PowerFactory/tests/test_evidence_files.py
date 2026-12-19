@@ -40,7 +40,7 @@ class EvidenceFilesTest(unittest.TestCase):
 
     def test_links_point_from_archived_paths_to_stored_files(self):
         d_links = stored_at_links()
-        self.assertEqual(sum(s_stored != s_archived + ".gz" for s_archived, s_stored in d_links.items()), 190)
+        self.assertEqual(sum(s_stored != s_archived + ".gz" for s_archived, s_stored in d_links.items()), 193)
         for s_archived, s_stored in d_links.items():
             with self.subTest(path=s_archived):
                 self.assertFalse((EVIDENCE / s_archived).exists())

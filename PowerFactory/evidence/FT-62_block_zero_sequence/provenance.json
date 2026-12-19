@@ -1,0 +1,130 @@
+{
+  "tested_creator_commit": "9ef9e5050e531f1976fd473181145cea5ac14ebf",
+  "classification": "Bounded linear Block YNd11 zero-sequence impedance equivalent on PowerFactory 2026 SP4",
+  "launches": 1,
+  "frozen_verdict": true,
+  "matrix_sha256": "9e9ec4b91884be2e7fc28be999c47bcdbd9bf220d6ce30d6826d6425aa4fb66a",
+  "archived_files": [
+    {
+      "path": "FT-62_block_zero_sequence/native_result.json",
+      "sha256": "a58ee6c32e91569e32b7478bc411dea9adb5ad68d707f8659434d5f33f9beb5d"
+    },
+    {
+      "path": "FT-62_block_zero_sequence/ft62_frozen.json",
+      "sha256": "9e9ec4b91884be2e7fc28be999c47bcdbd9bf220d6ce30d6826d6425aa4fb66a"
+    },
+    {
+      "path": "FT-62_block_zero_sequence/rf_block_freeze.py",
+      "sha256": "51207253b2d06dbad89b5976aaf175c5cf78c4df84c7cf0b27c6793dd9659d36"
+    },
+    {
+      "path": "FT-62_block_zero_sequence/rf_block_reference.py",
+      "sha256": "e00c7e7a8013915cae591c1d540097bff4656cc1b84513290c8bede4fc56b668"
+    },
+    {
+      "path": "FT-62_block_zero_sequence/rf_block_validation.py",
+      "sha256": "cee3f175549d7cc74cb4eb110a47f7275a3580b0dddb97e5009782855e49bf72"
+    },
+    {
+      "path": "FT-62_block_zero_sequence/combined_reference.py",
+      "sha256": "4f14a19431ab3cef077de49bb464a1d7f50ada159fd55b63120d6cf479bbbffb",
+      "stored_at": "FT-60_combined_local_batch/combined_reference.py"
+    },
+    {
+      "path": "FT-62_block_zero_sequence/yzn_loaded_fault_250_lossy_validation.py",
+      "sha256": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+      "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_validation.py"
+    },
+    {
+      "path": "FT-62_block_zero_sequence/yzn_loaded_fault_250_lossy_reference.py",
+      "sha256": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726",
+      "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_reference.py"
+    },
+    {
+      "path": "FT-62_block_zero_sequence/ft62_post_run_analysis.py",
+      "sha256": "73affef5968fa4dc2834c6c913c65b81917a52bf2438652132df4ea4ad921411"
+    }
+  ],
+  "related_evidence_sha256": {
+    "FT-60_block_rf_local_batch/native_result.json": "17c30b2e0eb8fe34fd7b2b9f90cf4cf67d2a33e207cc672cd59a5637c52ce214",
+    "FT-60_block_rf_local_batch/rf_block_frozen.json": "f1522478f06f6b9c0e02d85e6785cdb345f3ce6efbf0ce056917e18f7c83f95e"
+  },
+  "sanitisation": {
+    "raw_result_sha256": "ffe0434e33e35c361c3db315bf516bef599d0b48e46bd5807aec01fa0bb90543",
+    "archived_result_sha256": "a58ee6c32e91569e32b7478bc411dea9adb5ad68d707f8659434d5f33f9beb5d",
+    "rule": "PowerFactory user segment replaced with <user>",
+    "replacements": 18
+  },
+  "private_artifact_sha256": {
+    "before_inventory": "bd0df87d5bb6fb2a89b15e677b74719137a37880a02b0b481066369f959f2dae",
+    "after_inventory": "bd0df87d5bb6fb2a89b15e677b74719137a37880a02b0b481066369f959f2dae",
+    "journal": "12446a4afc79ba1edb042d1b99595a52ef3effb18a3d1dc424f9b5cee5d9883b",
+    "launcher": "6da5e13e74372c53c33663d549d918986d2820937e7d7fc4d53ba93aa8fec0cd",
+    "launch_guard": "512d7ec7a2087e442d6ac8b35f2c9d1c2f8fccd290ef19b7a9fd01fffee865b6",
+    "raw_console": "3ecc27ce43553bcbd0b9a7b937a21b4b5ffa1a4d898c7784978a1cd36c570702",
+    "launcher_console_capture": "90f332a1cad295af571f94c69a5d9f340506df23ef62c136c483052069a600d4"
+  },
+  "inventory": {
+    "objects": 5269,
+    "full_inventory_unchanged": true,
+    "cleanup_passed": 16,
+    "context_restored": true
+  },
+  "console": {
+    "runner_capture": "Warning and error categories",
+    "native_errors": 0,
+    "additional_incomplete_scenario_warnings": 16,
+    "duplicate_application_setup_warning": 1,
+    "full_output": "Exported privately after the launcher lost its console handle"
+  },
+  "offline_suite": {
+    "source": "Git Bash result for the tested creator commit",
+    "passed": 1043,
+    "skipped": 27,
+    "failed": 0
+  },
+  "post_run_analysis": {
+    "FT62": {
+      "case_counts": {
+        "SLG": 16,
+        "LLG": 16
+      },
+      "max_relative_error": {
+        "frozen": 0.0014381284059150074,
+        "readback_shunt": 0.0014382354599829876,
+        "direct": 4.989408574920721e-08,
+        "direct_nominal": 9.035898010509057e-08,
+        "zero_r0": 0.018872539312571424
+      },
+      "zero_r0_rejected": [
+        "FT62-40-110-50 LLG",
+        "FT62-40-110-60 LLG",
+        "FT62-40-345-50 LLG",
+        "FT62-40-345-60 LLG",
+        "FT62-200-110-50 LLG",
+        "FT62-200-110-60 LLG",
+        "FT62-200-345-50 LLG",
+        "FT62-200-345-60 LLG"
+      ],
+      "zero_r0_max_error_over_tolerance": 3.7745078625142847,
+      "zero_r0_min_error_over_tolerance": 0.09911252570398327
+    },
+    "FT60": {
+      "case_counts": {
+        "SLG": 16,
+        "LLG": 16
+      },
+      "max_relative_error": {
+        "frozen": 4.7161710463051454e-08,
+        "readback_shunt": 2.1743266283481337e-05,
+        "direct": 4.7161710463051454e-08,
+        "direct_nominal": 4.7161710463051454e-08,
+        "zero_r0": 4.7161710463051454e-08
+      },
+      "zero_r0_rejected": [],
+      "zero_r0_max_error_over_tolerance": null,
+      "zero_r0_min_error_over_tolerance": null
+    }
+  },
+  "post_run_scope": "Direct terminal Z0 explains the tested currents without a leakage-split term. Only readback confirms the split. At fixed readback X0, eight 40 and 200 MVA LLG cases distinguish R0 from zero. Readback confirms R0 across all fixtures. The 0.5% current tolerance and absolute floor still govern the frozen verdict. No core or limb response validation."
+}

@@ -272,8 +272,8 @@ pre-creation-baseline capture gaps, not sizing/electrical-response validation.
 The Block `block_ynd11_equivalent` opt-in uses explicit Table 10 midpoint ratios
 for those same configurations. It selects the row by transformer rating and HV,
 while generator MVA still selects the LV band. The below-40 MVA row and other
-ratio values remain catalog-only. FT-62 native readback and fault response are
-pending. See
+ratio values remain catalog-only. FT-62 passed 16 native readbacks and 32 loaded
+HV faults for the linear impedance equivalent. See
 [block mapping limits](evemtbench.md#restricted-block-voltage-selection).
 
 For block transformers the low-side generator voltage depends on generator
