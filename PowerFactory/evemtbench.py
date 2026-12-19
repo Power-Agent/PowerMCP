@@ -1471,6 +1471,8 @@ class EvEMTBenchMixin:
         high_voltage_kv: Optional[float] = None,
         physical_delta_control: Optional[str] = None,
         yzn_profile: Optional[str] = None,
+        saturation_psi0_pu: Optional[float] = None,
+        saturation_xmair_factor_of_uk: Optional[float] = None,
     ):
         yzn = zero_sequence_model == "yzn_ft60"
         if yzn:
@@ -1504,9 +1506,29 @@ class EvEMTBenchMixin:
                 validation="FT-46 copied type round trips; FT-47 sixteen complete creation offloads and final aggregate readbacks. Historical previews/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation")
         if saturation_model not in ("unchanged", "native_polynomial"):
             raise RuntimeError("saturation_model must be unchanged or native_polynomial")
+        b_saturation_corner = saturation_psi0_pu is not None or saturation_xmair_factor_of_uk is not None
+        if b_saturation_corner and saturation_model != "native_polynomial":
+            raise RuntimeError("Saturation corner inputs require saturation_model=native_polynomial")
         if saturation_model == "native_polynomial":
-            if (voltage_class, rated_power_mva, nominal_frequency_hz, vector_group, clock_number, seed) != (
-                    "110/20", 20.0, 60.0, "YNd", 11, 42):
+            if b_saturation_corner:
+                if saturation_psi0_pu is None or saturation_xmair_factor_of_uk is None:
+                    raise RuntimeError("Both saturation corner inputs are required")
+                if (
+                    isinstance(saturation_psi0_pu, bool)
+                    or not isinstance(saturation_psi0_pu, (int, float))
+                    or saturation_psi0_pu not in (1.20, 1.25)
+                    or isinstance(saturation_xmair_factor_of_uk, bool)
+                    or not isinstance(saturation_xmair_factor_of_uk, (int, float))
+                    or saturation_xmair_factor_of_uk not in (1, 2)
+                ):
+                    raise RuntimeError("Saturation corners require explicit psi0 of 1.20 or 1.25 and xmair factor of 1 or 2")
+            t_saturation_frequencies_hz = (50.0, 60.0) if b_saturation_corner else (60.0,)
+            if (
+                (voltage_class, rated_power_mva, vector_group, clock_number, seed) != ("110/20", 20.0, "YNd", 11, 42)
+                or nominal_frequency_hz not in t_saturation_frequencies_hz
+            ):
+                if b_saturation_corner:
+                    raise RuntimeError("Saturation corners require 20 MVA 110/20 kV 50/60 Hz YNd11 seed=42")
                 raise RuntimeError("native_polynomial supports only the FT-41 point: 20 MVA 110/20 kV 60 Hz YNd11 seed=42")
             if zero_sequence_model != "unchanged":
                 raise RuntimeError("native_polynomial cannot be combined with a separate zero_sequence_model")
@@ -1822,6 +1844,20 @@ class EvEMTBenchMixin:
                     "Other seeds, frequencies, ratings, vector groups, core models, mode combinations and inrush/hysteresis are unsupported.",
                 ],
             }
+            if b_saturation_corner:
+                d_saturation = item["saturation"]
+                d_saturation["sampling"] = "Explicit FT-61 lossy Table 12 corner; no additional random draws"
+                d_saturation["type_attributes"].update(
+                    psi0=float(saturation_psi0_pu),
+                    xmair=saturation_xmair_factor_of_uk * attributes["uktr"] / 100.0,
+                )
+                d_saturation["limitations"] = [
+                    "Native polynomial equivalent for the eight lossy FT-61 corners.",
+                    "FT-61 tested copied types. FT-63 creator readback and original lab-type comparison are pending.",
+                    "Sampled iron losses and no-load current are retained. RMS saturation stays disabled.",
+                    "Out-of-service creation only. Lossless corners, mode combinations, loaded operation, "
+                    "inrush, remanence, hysteresis and full Table 12 sampling are outside this scope.",
+                ]
         return item
 
     @classmethod
@@ -1905,6 +1941,8 @@ class EvEMTBenchMixin:
         high_voltage_kv: Optional[float] = None,
         physical_delta_control: Optional[str] = None,
         yzn_profile: Optional[str] = None,
+        saturation_psi0_pu: Optional[float] = None,
+        saturation_xmair_factor_of_uk: Optional[float] = None,
     ) -> dict[str, Any]:
         """Preview or create a new database-backed TypTr2 and ElmTr2."""
         voltage_class = str(voltage_class or "").strip()
@@ -2010,6 +2048,8 @@ class EvEMTBenchMixin:
                 high_voltage_kv,
                 physical_delta_control,
                 yzn_profile,
+                saturation_psi0_pu=saturation_psi0_pu,
+                saturation_xmair_factor_of_uk=saturation_xmair_factor_of_uk,
             )
         except Exception as exc:
             return failure(str(exc))

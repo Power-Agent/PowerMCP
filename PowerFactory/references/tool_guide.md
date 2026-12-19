@@ -7,10 +7,13 @@ Detailed tool inventories, equipment examples, configuration, and validation not
 ## Restricted transformer saturation preview
 
 For `component_type="transformer"`, optional `parameters.saturation_model`
-defaults to `"unchanged"`. The experimental `"native_polynomial"` value accepts
-only 20 MVA, 110/20 kV, 60 Hz, YNd11, seed 42, `out_of_service=true`, with the
-separate zero-sequence mode left `"unchanged"`. It keeps sampled no-load losses
-and current, and uses the fixed FT-41 native saturation/grounding configuration.
+defaults to `"unchanged"`. The `"native_polynomial"` value requires 20 MVA,
+110/20 kV, YNd11, seed 42, `out_of_service=true` and
+`zero_sequence_model="unchanged"`. It retains sampled no-load losses and
+current. Omit both corner inputs for the original 60 Hz FT-41 point, or give
+both `saturation_psi0_pu` (1.20 or 1.25) and
+`saturation_xmair_factor_of_uk` (1 or 2) for the eight lossy FT-61 corners
+at 50 or 60 Hz. FT-63 corner creator readback is pending.
 The preview's `item.saturation` lists every explicit write and limitation.
 Obtain a fresh preview and supply its exact token in `parameters.confirmation`.
 Do not reuse a default-mode token: the resolved saturation plan is token-bound.
@@ -388,7 +391,7 @@ Full Table 10 core/limb and Table 12 saturation mappings remain unsupported.
 The restricted opt-ins are exceptions. They are the zero-sequence equivalents
 (`ynd11_equivalent`, `dyn5_equivalent`, `ynd11_25_equivalent`,
 `ynyn_author_equivalent`, `ynyn_physical_delta_equivalent` and `yzn_ft60`),
-the `native_polynomial` saturation point and the bounded `voltage_class="Block"`
+the bounded `native_polynomial` saturation mode and the bounded `voltage_class="Block"`
 option. Unrestricted Block sampling remains catalog-only. Every restricted opt-in
 except the older `ynd11_equivalent` requires out-of-service creation into a grid
 at the planned frequency. See

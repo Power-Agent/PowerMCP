@@ -1220,6 +1220,9 @@ def create_evemtbench_component(
     For Block transformers, the optional block_ynd11_equivalent zero-sequence
     model requires explicit Table 10 midpoint ratios and out-of-service creation.
     The transformer catalogue lists the ratios by transformer rating and HV.
+    Native polynomial saturation accepts paired saturation_psi0_pu (1.20 or
+    1.25) and saturation_xmair_factor_of_uk (1 or 2) at 50 or 60 Hz. Omit both
+    for the existing 60 Hz point. FT-63 corner creator readback is pending.
     """
     return _agent_result(
         "create_evemtbench_component",

@@ -64,11 +64,16 @@ not a claim that every sampled type is suitable for a specific study.
 
 `saturation_model="native_polynomial"` is opt-in. The default `"unchanged"`
 preserves the previous linear EMT initialization and all existing sampling.
-The initial supported point is only 20 MVA, 110/20 kV, 60 Hz YNd11, seed 42,
-with `out_of_service=true` and `zero_sequence_model="unchanged"`.
-Other seeds and combinations are rejected before connecting to PowerFactory.
+The mode requires 20 MVA, 110/20 kV YNd11, seed 42, `out_of_service=true`
+and `zero_sequence_model="unchanged"`. Omitting both corner inputs preserves
+the original 60 Hz point. With both inputs supplied, it accepts only the eight
+combinations of 50/60 Hz, `saturation_psi0_pu` of 1.20 or 1.25 and
+`saturation_xmair_factor_of_uk` of 1 or 2. A single input, an intermediate
+value or either input with a different saturation mode is rejected before
+connecting to PowerFactory. The corner plan sets `xmair = factor × uktr / 100`
+from the resolved nameplate, in per unit, with `ksat=15`.
 
-The mode sets `itrmt=2`, `itrldf=0`, `iLimb=3`, `iIntDelta=0`, `iHyster=0`,
+At the original 60 Hz point the mode sets `itrmt=2`, `itrldf=0`, `iLimb=3`, `iIntDelta=0`, `iHyster=0`,
 `psi0=1.225`, `ksat=15`, `xmair=0.15`; sampled `pfe` and `curmg` are retained.
 The native engine derives `xmlin` from the reactive no-load current, accounting
 for iron losses. Do not pre-multiply `psi0` by `(ksat+1)/ksat`: the native model
@@ -83,19 +88,19 @@ an independently measured voltage or full time-trajectory reference. Integrated
 creator creation/readback passed in FT-42 without a calculation on the created
 transformer; its record contains compiled pasted responses, not a saved raw
 client capture. No RMS saturation, inrush, remanence,
-hysteresis, other frequencies/core models or full sampled-domain validation
-is claimed. This is not the paper's complete piecewise characteristic or a
+hysteresis, other core models or full sampled-domain validation is claimed. This is not the paper's complete piecewise characteristic or a
 Table 12 sampler. `unmapped_source_tables` continues to include 10 and 12;
 `partial_table_12_mapping` discloses the bounded native option separately.
 
 [FT-61](../evidence/FT-61_table12_emt_corners/provenance.json) extends the
-native characteristic check, not the creator, to the Table 12 interval
+native characteristic check on copied types to the Table 12 interval
 endpoints on the same transformer. It covers `psi0` of 1.20 and 1.25 pu,
 `xmair` of 1 and 2 times uk, `ksat=15`, 50 and 60 Hz, and lossless and lossy
 no-load branches. All 32 lab EMT runs passed the unchanged FT-41 reference
-and tolerances, with saturation exercised in every 1.6 pu run. The creator
-option keeps its single fixed point, and other ratings, vector groups and core
-models remain unvalidated.
+and tolerances, with saturation exercised in every 1.6 pu run. Only the eight
+lossy corners are exposed by the creator. FT-63 laptop creator readback and
+the original lab-type comparison are pending. The FT-61 result remains
+limited to the native no-load characteristic on this transformer.
 
 #### Restricted Table 10 YNd11 equivalent
 
