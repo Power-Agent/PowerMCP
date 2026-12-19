@@ -26,15 +26,77 @@ async def list_projects() -> List[Dict[str, str]]:
     pscad = pscad_manager.pscad
     return await robust_executor.run_safe(pscad.projects)
 
+def _monotonic() -> float:
+    # Indirection so tests can drive the run loop with a fake clock without
+    # patching time.monotonic for the event loop itself.
+    return time.monotonic()
+
+
+_START_ATTEMPTS = 5
+_START_CONFIRM_SECONDS = 3.0
+_START_POLL_SECONDS = 0.1
+
+
+def _read_output(project: Any) -> Any:
+    try:
+        return project.output()
+    except Exception:
+        return None
+
+
+def _output_was_reset(before: Any, after: Any) -> bool:
+    """Whether the output pane was cleared, as PSCAD does when a run starts.
+
+    Text merely appended to the pane is the previous run still reporting,
+    not evidence that the new start request was accepted.
+    """
+    if after is None or after == before:
+        return False
+    if isinstance(before, str) and isinstance(after, str):
+        return not after.startswith(before)
+    return True
+
+
+async def _start_and_confirm(project: Any) -> tuple:
+    """Call Project.start() and confirm PSCAD acted on it; retry if not.
+
+    PSCAD 5.0.2 silently ignores a start request that arrives within about
+    3 s of the previous run finishing: run_status and the output pane do not
+    change. An accepted start shows up in well under a second, as a 'Build'
+    (or 'Run') status or as the project output pane being cleared. Returns
+    ``(attempt, evidence)``: the 1-based attempt PSCAD accepted and what showed
+    it ('Build', 'Run' or 'output'), or ``(0, None)`` if every attempt was
+    ignored.
+    """
+    for attempt in range(1, _START_ATTEMPTS + 1):
+        before = await robust_executor.run_safe(_read_output, project)
+        await robust_executor.run_safe(project.start)
+        deadline = _monotonic() + _START_CONFIRM_SECONDS
+        while _monotonic() < deadline:
+            raw = await robust_executor.run_safe(project.run_status)
+            status = raw[0] if isinstance(raw, (tuple, list)) and raw else None
+            if status in ("Build", "Run"):
+                return attempt, status
+            if before is not None:
+                after = await robust_executor.run_safe(_read_output, project)
+                if _output_was_reset(before, after):
+                    return attempt, "output"
+            await asyncio.sleep(_START_POLL_SECONDS)
+    return 0, None
+
+
 async def run_project(project_name: str) -> Dict[str, Any]:
     """Start a (build &) simulation for a given project, without blocking.
 
     Uses the non-blocking ``Project.start()`` (focuses the project, then fires
-    the run) so this call returns immediately rather than holding the single
-    PSCAD worker for the entire multi-minute build+run. Poll ``get_run_status``
+    the run) so this call returns as soon as PSCAD has acknowledged the start
+    (normally under a second; a start PSCAD ignores is retried, up to about
+    15 s in total) rather than holding the single PSCAD worker for the entire
+    build+run. Poll ``get_run_status``
     to follow progress: it transitions ``building`` -> ``running`` ->
-    ``idle_or_finished``. An initial ``idle_or_finished`` can precede startup,
-    so keep polling until ``building`` or ``running`` appears. A short run can
+    ``idle_or_finished``. Between ``building`` and ``running`` PSCAD normally
+    reports ``idle_or_finished`` for a few seconds while it prepares the
+    compiler environment, so keep polling until ``running`` appears. A short run can
     also finish between polls, so idle without a ``running`` sample does not
     prove the build failed: compare ``get_build_messages`` with a snapshot taken
     before this call (messages carry no run id) and check for a fresh output
@@ -46,16 +108,26 @@ async def run_project(project_name: str) -> Dict[str, Any]:
         return {"started": False, "error": "PSCAD is not licensed."}
 
     project = await robust_executor.run_safe(pscad.project, project_name)
-    await robust_executor.run_safe(project.start)
+    attempt, _ = await _start_and_confirm(project)
+    if not attempt:
+        return {
+            "started": False,
+            "project": project_name,
+            "error": (
+                f"PSCAD did not act on the start request ({_START_ATTEMPTS} attempts). "
+                "Check get_run_status and get_project_output."
+            ),
+        }
     return {
         "started": True,
         "project": project_name,
+        "start_attempts": attempt,
         "note": (
-            "Build+run started. Poll get_run_status. An early 'idle_or_finished' "
-            "can mean PSCAD has not started yet or that a short run already "
-            "finished: compare get_build_messages with a pre-run snapshot and "
-            "check for a fresh output file before concluding. "
-            "run_project_to_completion does these checks for you."
+            "Build+run started. Poll get_run_status. 'idle_or_finished' right "
+            "after 'building' is normal for a few seconds before 'running'. A "
+            "short run can also finish between polls: compare get_build_messages "
+            "with a pre-run snapshot and check for a fresh output file before "
+            "concluding. run_project_to_completion does these checks for you."
         ),
     }
 
@@ -66,6 +138,14 @@ async def _snapshot_project_outputs(project: Any) -> Optional[Dict[str, tuple]]:
         folder = await robust_executor.run_safe(lambda: project.temp_folder)
         if not isinstance(folder, (str, os.PathLike)) or not folder:
             return None
+        # Before the first build the output folder (<project>.ifNN) does not
+        # exist yet: that is "no previous output", not "unavailable". Treating
+        # it as unavailable disabled fresh-output detection for exactly the
+        # first run of a freshly loaded project. checked_read_tree() rejects a
+        # missing path, so check containment with checked_path() first.
+        candidate = checked_path(os.fspath(folder), purpose="PSCAD output tree")
+        if not os.path.lexists(candidate):
+            return {}
         folder = checked_read_tree(os.fspath(folder), purpose="PSCAD output tree")
         if not os.path.isdir(folder):
             return None
@@ -113,13 +193,18 @@ async def run_project_to_completion(
     project_name: str,
     ctx: Context,
     timeout_seconds: float = 1800.0,
+    post_build_grace_seconds: float = 120.0,
 ) -> Dict[str, Any]:
     """Run a PSCAD project to a terminal state and stream bounded progress.
 
-    Idle immediately after start is treated as a startup race, not as a
-    terminal result. A transition from building to idle can also mean that a
-    short run completed between polls, so build diagnostics are compared with
-    a pre-run snapshot before choosing the result. A timeout never cancels PSCAD.
+    The start request is confirmed (and repeated if PSCAD ignored it) before
+    waiting. Idle after Build is not a terminal result by itself: PSCAD
+    prepares the compiler environment for a few seconds before EMTDC starts,
+    so without new build errors or fresh output the run is awaited for up to
+    ``post_build_grace_seconds``. A short run can also complete between polls,
+    so build diagnostics are compared with a pre-run snapshot and the output
+    folder is checked for a fresh file before choosing the result. A timeout
+    never cancels PSCAD.
     """
     if (
         isinstance(timeout_seconds, bool)
@@ -128,6 +213,13 @@ async def run_project_to_completion(
         or timeout_seconds <= 0
     ):
         raise ValueError("timeout_seconds must be a finite number greater than zero.")
+    if (
+        isinstance(post_build_grace_seconds, bool)
+        or not isinstance(post_build_grace_seconds, (int, float))
+        or not math.isfinite(post_build_grace_seconds)
+        or post_build_grace_seconds < 0
+    ):
+        raise ValueError("post_build_grace_seconds must be a finite number >= 0.")
 
     pscad = pscad_manager.pscad
     if not await robust_executor.run_safe(pscad.licensed):
@@ -161,29 +253,47 @@ async def run_project_to_completion(
     project = await robust_executor.run_safe(pscad.project, project_name)
     baseline_outputs = await _snapshot_project_outputs(project)
     run_started_ns = time.time_ns()
-    await robust_executor.run_safe(project.start)
-    started_at = time.monotonic()
-    startup_grace_seconds = min(5.0, timeout_seconds / 2.0)
+    start_attempt, start_evidence = await _start_and_confirm(project)
+    # The timeout covers the wait after PSCAD accepted the start, as before
+    # start confirmation existed (confirmation itself is bounded, ~15 s).
+    started_at = _monotonic()
 
     async def report(progress: float, message: str) -> None:
         bounded_progress = max(0.0, min(100.0, float(progress)))
         await ctx.report_progress(bounded_progress, total=100, message=message)
 
-    await report(0, f"Started build-and-run for '{project_name}'; waiting for PSCAD status.")
+    if not start_attempt:
+        return {
+            "status": "not_started",
+            "project": project_name,
+            "message": (
+                f"PSCAD did not act on the start request ({_START_ATTEMPTS} attempts, "
+                f"{_START_CONFIRM_SECONDS:g} s apart). Check get_run_status and get_project_output."
+            ),
+        }
+    await report(
+        0,
+        f"Started build-and-run for '{project_name}' (accepted on attempt {start_attempt}); "
+        "waiting for PSCAD status.",
+    )
 
     # Poll quickly after every state transition. Long backoff intervals can
     # otherwise miss an entire short Run phase between two status samples.
     poll_delays = (1, 2, 3, 5, 8, 10)
     poll_index = 0
-    saw_building = False
-    saw_running = False
-    idle_polls = 0
+    # An accepted start always begins with a build (PSCAD rebuilds even when
+    # nothing changed), so evidence of acceptance counts as having seen it.
+    saw_building = start_evidence in ("Build", "output")
+    saw_running = start_evidence == "Run"
     last_state = "unknown"
     previous_state = None
     last_progress = 0.0
+    idle_since = None
+    last_wait_report = None
+    previous_output_snapshot = None
 
     while True:
-        elapsed = time.monotonic() - started_at
+        elapsed = _monotonic() - started_at
         if elapsed >= timeout_seconds:
             await report(
                 last_progress,
@@ -206,13 +316,14 @@ async def run_project_to_completion(
             poll_index = 0
         previous_state = last_state
 
+        if last_state in ("building", "running"):
+            idle_since = None
+            previous_output_snapshot = None
         if last_state == "building":
             saw_building = True
-            idle_polls = 0
             await report(last_progress, f"PSCAD is building '{project_name}'.")
         elif last_state == "running":
             saw_running = True
-            idle_polls = 0
             run_progress = status.get("progress")
             if (
                 isinstance(run_progress, (int, float))
@@ -227,80 +338,107 @@ async def run_project_to_completion(
                 return {
                     "status": "completed",
                     "project": project_name,
-                    "elapsed_seconds": round(time.monotonic() - started_at, 2),
+                    "elapsed_seconds": round(_monotonic() - started_at, 2),
                     "message": "PSCAD was observed running and has now returned to idle.",
                 }
 
-            idle_polls += 1
-            elapsed = time.monotonic() - started_at
-            if not saw_building and elapsed < startup_grace_seconds and idle_polls < 4:
+            try:
+                messages = await get_build_messages(project_name)
+            except Exception as exc:
                 await report(
                     last_progress,
-                    f"PSCAD is still idle during startup for '{project_name}'; waiting for the run to begin.",
+                    f"PSCAD returned to idle before a run was observed; diagnostics unavailable: {exc}",
                 )
-            else:
-                try:
-                    messages = await get_build_messages(project_name)
-                except Exception as exc:
-                    await report(
-                        last_progress,
-                        f"PSCAD returned to idle before a run was observed; diagnostics unavailable: {exc}",
-                    )
-                    return {
-                        "status": "failed",
-                        "project": project_name,
-                        "saw_building": saw_building,
-                        "message": f"Could not read build diagnostics after idle: {exc}",
-                    }
-
-                errors = list(messages.get("errors", []))
-                # Remove matching pre-run errors one-for-one; retain only errors
-                # that appeared during this attempt.
-                if baseline_available:
-                    remaining_baseline = list(baseline_errors)
-                    new_errors = []
-                    for error in errors:
-                        try:
-                            remaining_baseline.remove(error)
-                        except ValueError:
-                            new_errors.append(error)
-                    errors = new_errors
-
-                warnings = messages.get("warnings", [])
-                if errors:
-                    final_status = "build_failed"
-                    message = "PSCAD returned to idle before a run was observed; new build errors were found."
-                elif (
-                    saw_building
-                    and baseline_available
-                    and await _project_output_changed(project, baseline_outputs, run_started_ns)
-                ):
-                    # A short Run phase may occur entirely between polls. A new
-                    # or modified output file is independent evidence that the
-                    # build-and-run produced results, rather than idle alone.
-                    final_status = "completed"
-                    message = (
-                        "PSCAD entered Build and returned to idle without new build errors; "
-                        "a project output file was created or updated during this run."
-                    )
-                else:
-                    final_status = "not_completed"
-                    message = (
-                        "PSCAD returned to idle before a simulation was observed. "
-                        "Completion cannot be confirmed from status, build diagnostics, "
-                        "and a fresh output file."
-                    )
-                await report(100 if final_status == "completed" else last_progress, message)
                 return {
-                    "status": final_status,
+                    "status": "failed",
                     "project": project_name,
                     "saw_building": saw_building,
-                    "errors": errors,
-                    "warnings": warnings,
-                    "message": message,
+                    "message": f"Could not read build diagnostics after idle: {exc}",
                 }
 
-        remaining_seconds = timeout_seconds - (time.monotonic() - started_at)
+            errors = list(messages.get("errors", []))
+            # Remove matching pre-run errors one-for-one; retain only errors
+            # that appeared during this attempt.
+            if baseline_available:
+                remaining_baseline = list(baseline_errors)
+                new_errors = []
+                for error in errors:
+                    try:
+                        remaining_baseline.remove(error)
+                    except ValueError:
+                        new_errors.append(error)
+                errors = new_errors
+
+            warnings = messages.get("warnings", [])
+            output_changed = (
+                not errors
+                and saw_building
+                and baseline_available
+                and await _project_output_changed(project, baseline_outputs, run_started_ns)
+            )
+            if output_changed:
+                # Fresh output while PSCAD reports idle usually means a short
+                # run finished between polls, but EMTDC can also have just
+                # started writing before PSCAD reports 'Run'. Only accept it
+                # once the output files stop changing between two idle polls.
+                snapshot = await _snapshot_project_outputs(project)
+                stable = snapshot is not None and snapshot == previous_output_snapshot
+                previous_output_snapshot = snapshot
+                if not stable:
+                    remaining_seconds = timeout_seconds - (_monotonic() - started_at)
+                    if remaining_seconds > 0:
+                        await asyncio.sleep(min(0.5, remaining_seconds))
+                    continue
+            if not errors and not output_changed:
+                # Idle with no new errors and no fresh output: normally the
+                # gap between Build and Run (PSCAD 5.0.2 measured 2.5-3 s
+                # while the compiler environment is set up), not a result.
+                if idle_since is None:
+                    idle_since = _monotonic()
+                waited = _monotonic() - idle_since
+                if waited < post_build_grace_seconds:
+                    now = _monotonic()
+                    if last_wait_report is None or now - last_wait_report >= 5:
+                        await report(
+                            last_progress,
+                            f"PSCAD is idle after starting '{project_name}'; waiting for the "
+                            f"simulation to begin ({waited:.0f}s of {post_build_grace_seconds:g}s).",
+                        )
+                        last_wait_report = now
+                    remaining_seconds = timeout_seconds - (_monotonic() - started_at)
+                    if remaining_seconds > 0:
+                        await asyncio.sleep(min(0.5, remaining_seconds))
+                    continue
+            if errors:
+                final_status = "build_failed"
+                message = "PSCAD returned to idle before a run was observed; new build errors were found."
+            elif output_changed:
+                # A short Run phase may occur entirely between polls. A new
+                # or modified output file is independent evidence that the
+                # build-and-run produced results, rather than idle alone.
+                final_status = "completed"
+                message = (
+                    "PSCAD entered Build and returned to idle without new build errors; "
+                    "a project output file was created or updated during this run."
+                )
+            else:
+                final_status = "not_completed"
+                message = (
+                    "PSCAD returned to idle before a simulation was observed. "
+                    "Completion cannot be confirmed from status, build diagnostics, "
+                    "and a fresh output file."
+                )
+            await report(100 if final_status == "completed" else last_progress, message)
+            return {
+                "status": final_status,
+                "project": project_name,
+                "saw_building": saw_building,
+                "errors": errors,
+                "warnings": warnings,
+                "message": message,
+            }
+
+        remaining_seconds = timeout_seconds - (_monotonic() - started_at)
         if remaining_seconds <= 0:
             continue
         delay = 1 if state_changed else poll_delays[min(poll_index, len(poll_delays) - 1)]

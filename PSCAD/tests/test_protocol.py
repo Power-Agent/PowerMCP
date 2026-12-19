@@ -38,7 +38,9 @@ class TestProtocolIntegrity(unittest.IsolatedAsyncioTestCase):
         Verify that no internal code prints directly to stdout.
         This would corrupt the MCP JSON-RPC stream.
         """
-        self.mock_pscad.project.return_value = MagicMock()
+        project = MagicMock()
+        project.run_status.return_value = ("Build", None)
+        self.mock_pscad.project.return_value = project
         await run_project(project_name="test")
         
         # Check if stdout.write was called (excluding possible logging which should go to stderr)
