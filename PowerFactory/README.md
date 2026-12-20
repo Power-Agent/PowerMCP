@@ -6,8 +6,8 @@ calculations and fault simulations, build equipment, and export results.
 Transformer saturation has a restricted, opt-in `native_polynomial` mode with
 its original 60 Hz point and eight explicit lossy FT-61 corners.
 FT-63 passed all eight out-of-service creator readbacks with zero calculations.
-The original FT-61 lab type's zero-sequence split has not been read, so FT-61 EMT results are not yet claimed for the creator.
- Defaults and existing random sampling remain unchanged. FT-40/FT-41 cover
+A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT.
+Defaults and existing random sampling remain unchanged. FT-40/FT-41 cover
 isolated native-characteristic diagnostics, not the paper's complete model.
 FT-42 records integrated creator creation/readback without simulation; see [scope and restrictions](references/evemtbench.md#restricted-native-polynomial-saturation-equivalent).
 

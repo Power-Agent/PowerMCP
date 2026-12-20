@@ -20,7 +20,7 @@ not change them.
 
 Latest follow-up records:
 
-- [FT-63](FT-63_saturation_creator_corners/provenance.json) covers the eight lossy FT-61 corners at 50 and 60 Hz. FT-63 passed all eight out-of-service creator readbacks with zero calculations. All 320 frozen fields matched within tolerance, the full inventory matched and cleanup passed. The v1 package was rejected before launch due to a runner error. The original FT-61 lab type's zero-sequence split has not been read, so FT-61 EMT results are not yet claimed for the creator.
+- [FT-63](FT-63_saturation_creator_corners/provenance.json) covers the eight lossy FT-61 corners at 50 and 60 Hz. FT-63 passed all eight out-of-service creator readbacks with zero calculations. All 320 frozen fields matched within tolerance, the full inventory matched and cleanup passed. The v1 package was rejected before launch due to a runner error. A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT.
 
 - [FT-62](FT-62_block_zero_sequence/provenance.json) validates the Table 10 midpoint opt-in on 16 Block YNd11 configurations at 50 and 60 Hz. All 16 readbacks and 32 loaded HV faults passed, and all 32 rejected the old-default control. Post-run analysis favours direct terminal Z0. Only readback confirms the leakage split, and eight LLG cases distinguish nonzero R0 at fixed readback X0. The evidence covers a linear impedance equivalent and the tested fault conditions. Physical core and limb response, RMS and EMT are outside scope.
 

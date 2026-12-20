@@ -39,6 +39,14 @@
       "path": "FT-63_saturation_creator_corners/yzn_loaded_fault_250_lossy_reference.py",
       "sha256": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726",
       "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_reference.py"
+    },
+    {
+      "path": "FT-63_saturation_creator_corners/FT61_lab_source_type_readback.json",
+      "sha256": "b6050a8b1b755153f93f36f54ba813ed6f84dfd261d653ff7ea3ce1cd5bd6920"
+    },
+    {
+      "path": "FT-63_saturation_creator_corners/ft61_lab_source_type_readback.py",
+      "sha256": "6fcbab9e52ff07536aefa01c5eeb1dedf6859d8ee97cbd0f041a4e2d0be963cb"
     }
   ],
   "related_evidence_sha256": {
@@ -89,5 +97,18 @@
     "skipped": 27,
     "failed": 0
   },
-  "scope": "The original FT-61 lab type's zero-sequence split has not been read, so FT-61 EMT results are not yet claimed for the creator."
+  "scope": "A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT.",
+  "lab_source_type_readback": {
+    "timestamp_utc": "2026-12-20T11:29:59Z",
+    "status": "matched",
+    "fields_matched": 35,
+    "calculations": 0,
+    "largest_split_difference": 2.384185793236071e-08,
+    "split_absolute_tolerance": 1e-07,
+    "object_modified": "2026-10-10 14:55:45",
+    "object_modified_time_basis": "Lab PC local time",
+    "object_modified_source": "PowerFactory Data Manager, column Object modified, read by the contributor on 2026-12-20.",
+    "object_modified_meaning": "The date precedes the FT-61 run on 2026-12-08, so PowerFactory shows no later edit of the type.",
+    "limit": "The lab readback itself ran after FT-61."
+  }
 }

@@ -139,3 +139,34 @@ class FT63SaturationReadbackTest(unittest.TestCase):
                 element = dict(row["element_readback"])
                 self.assertEqual(element.pop("nntap"), 0)
                 self.assert_fields(dict(s["element_attributes"], outserv=1), element)
+
+    def test_lab_readback_matches_ft61_source_and_creator_splits(self):
+        lab = json.loads(evidence_bytes(f"{FOLDER}/FT61_lab_source_type_readback.json"))
+        ft61 = json.loads(evidence_bytes(FT61))
+        source = ft61["original_types"][ft61["source_type"]]
+        actual = {field: record["actual"] for field, record in lab["ft61_source"].items()}
+        self.assertEqual(len(actual), 29)
+        self.assertEqual(actual, source)
+
+        earlier = {field: record["actual"] for field, record in lab["earlier_readback"].items()}
+        self.assertEqual(earlier, {"nt2ph": 3, "it0mt": 0})
+        splits = {field: record["actual"] for field, record in lab["creator_split"].items()}
+        self.assertEqual(splits.keys(), {"itrdr0", "itrdl0", "itrdr0_lv", "itrdl0_lv"})
+        self.assertEqual(len(self.matrix["rows"]), 8)
+        tolerance = 1e-7
+        differences = []
+        for row in self.matrix["rows"]:
+            with self.subTest(fixture=row["id"]):
+                options = dict(row["options"])
+                options.pop("out_of_service")
+                plan = DIgSILENTAgent._evemtbench_transformer_plan(type_name="Offline FT-63", **options)
+                saturation = plan["saturation"]
+                fields = saturation["type_attributes"] | saturation["derived_type_attributes"]
+                for field, reading in splits.items():
+                    difference = abs(reading - fields[field])
+                    self.assertLessEqual(difference, tolerance, field)
+                    differences.append(difference)
+        summary = self.provenance["lab_source_type_readback"]
+        self.assertEqual(summary["fields_matched"], len(actual) + len(earlier) + len(splits))
+        self.assertEqual(summary["split_absolute_tolerance"], tolerance)
+        self.assertEqual(summary["largest_split_difference"], max(differences))

@@ -99,7 +99,7 @@ endpoints on the same transformer. It covers `psi0` of 1.20 and 1.25 pu,
 no-load branches. All 32 lab EMT runs passed the unchanged FT-41 reference
 and tolerances, with saturation exercised in every 1.6 pu run. Only the eight
 lossy corners are exposed by the creator. FT-63 passed all eight out-of-service creator readbacks with zero calculations.
-The original FT-61 lab type's zero-sequence split has not been read, so FT-61 EMT results are not yet claimed for the creator. The FT-61 result remains
+A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT. The FT-61 result remains
 limited to the native no-load characteristic on this transformer.
 
 #### Restricted Table 10 YNd11 equivalent

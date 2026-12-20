@@ -13,7 +13,7 @@ defaults to `"unchanged"`. The `"native_polynomial"` value requires 20 MVA,
 current. Omit both corner inputs for the original 60 Hz FT-41 point, or give
 both `saturation_psi0_pu` (1.20 or 1.25) and
 `saturation_xmair_factor_of_uk` (1 or 2) for the eight lossy FT-61 corners
-at 50 or 60 Hz. FT-63 passed all eight out-of-service creator readbacks with zero calculations. The original FT-61 lab type's zero-sequence split has not been read, so FT-61 EMT results are not yet claimed for the creator.
+at 50 or 60 Hz. FT-63 passed all eight out-of-service creator readbacks with zero calculations. A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT.
 The preview's `item.saturation` lists every explicit write and limitation.
 Obtain a fresh preview and supply its exact token in `parameters.confirmation`.
 Do not reuse a default-mode token: the resolved saturation plan is token-bound.

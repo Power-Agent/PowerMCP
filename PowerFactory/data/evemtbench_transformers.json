@@ -154,7 +154,7 @@
         "nominal_frequencies_hz": [50.0, 60.0],
         "ksat": 15,
         "xmair_basis": "Explicit factor times resolved uktr divided by 100",
-        "validation": "FT-63 passed all eight out-of-service creator readbacks with zero calculations. The original FT-61 lab type's zero-sequence split has not been read, so FT-61 EMT results are not yet claimed for the creator."
+        "validation": "FT-63 passed all eight out-of-service creator readbacks with zero calculations. A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT."
       },
       "scope": "Fixed 60 Hz point with both corner inputs omitted, or eight explicit lossy corners; sampled iron losses/no-load current retained; out-of-service creation only",
       "validation": "FT-40 lossless and FT-41 lossy isolated native-characteristic checks; FT-42 integrated creator creation/readback only, without simulation",
@@ -206,7 +206,7 @@
     "flux_linkage_pu": {"min": 1.2, "max": 1.25},
     "air_core_reactance_multiplier_of_uk": {"min": 1.0, "max": 2.0},
     "saturation_sharpness": {"value": 15.0},
-    "powerfactory_mapping_status": "Partial native_polynomial equivalent with a fixed point and eight explicit lossy corners. FT-63 passed all eight out-of-service creator readbacks with zero calculations. The original FT-61 lab type's zero-sequence split has not been read, so FT-61 EMT results are not yet claimed for the creator."
+    "powerfactory_mapping_status": "Partial native_polynomial equivalent with a fixed point and eight explicit lossy corners. FT-63 passed all eight out-of-service creator readbacks with zero calculations. A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT."
   },
   "classes": {
     "20/0.4": {
