@@ -224,11 +224,12 @@ Defaults and existing modes remain
 unchanged. See [scope and limits](references/evemtbench.md#additional-restricted-table-10-equivalents).
 
 `voltage_class="Block"` has a restricted midpoint-nameplate opt-in with explicit
-generator MVA and HV inputs, four rating/LV pairs, 50/60 Hz and out-of-service
+generator MVA and HV inputs, same-band rating pairs, 50/60 Hz and out-of-service
 creation. FT-46 covers copied type retention; FT-47 adds sixteen complete
 creation offloads and final aggregate readbacks, with historical preview,
 individual-envelope and pre-creation-baseline capture gaps. No sizing or
-electrical-response validation. The unrestricted block family remains catalog-only.
+electrical-response validation for those earlier checks. The 14 additional
+Table 11 ratings await PowerFactory validation.
 The optional `block_ynd11_equivalent` mode uses explicit Table 10 midpoint
 ratios. FT-62 passed 16 readbacks and 32 loaded HV faults for this linear
 impedance equivalent. Readback confirms the leakage split.

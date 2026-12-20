@@ -383,11 +383,40 @@ FT-53 covers copied-type/isolated faults. FT-54 verifies eight fresh integrated
 creations/readbacks only, without integrated electrical-response validation. See [limits](physical_delta_restricted_creation.md).
 FT-43/48/49 engineering probes are not reclassified as author mappings. Yzn and physical
 internal delta are available only through their restricted opt-ins, `yzn_ft60` and
-`ynyn_physical_delta_equivalent`. Other rating and core cases remain disabled. The
-separate block option below does not enable any zero-sequence or saturation mapping.
+`ynyn_physical_delta_equivalent`. Additional Table 10 rating coverage is documented below. Physical core
+behaviour and saturation on the new ratings remain outside scope.
 Every restricted opt-in except the older `ynd11_equivalent` requires out-of-service
 creation into a grid at the planned frequency.
 Updated plans require fresh preview/confirmation tokens; do not reuse old ones.
+
+## Table 10 midpoint coverage
+
+`zero_sequence_model="table10_midpoint"` is an out-of-service, seed-42
+opt-in at 50/60 Hz. It retains the sampled Table 11 nameplate, including
+iron losses and no-load current, and resolves both zero-sequence ratios
+from the chosen Table 10 row. Manual ratios and saturation combinations
+are rejected. Prefer the existing `dyn5_equivalent` for 0.4 MVA Dyn5 and
+`ynd11_equivalent` or `ynd11_25_equivalent` for three-limb 110/20 kV
+YNd11 at 20 or 25 MVA, respectively.
+
+Set `limb_count` to 3 or 5 for 110/20, 110/11 and 380/110 kV. The
+345/25 kV limb count is selected by transformer rating. Dyn5 requires
+no limb input. For 380/110 kV YNyn0 also supply a Boolean
+`delta_sampling_branch`. It selects the source ratio row and the native
+internal delta remains disabled. This includes a new lossy 100 MVA
+choice alongside the original lossless diagnostic.
+
+The creator explicitly writes the native HV resistance and reactance
+leakage shares and verifies both LV complements. The split is 0.5/0.5
+for Dyn5 and YNd11, and 0.9/0.1 for YNyn0. The four YNyn0 shunt
+multipliers 1.7, 6.5, 1.7 and 55 are midpoint controls from the author
+script's ranges, recorded in [FT-50](../evidence/FT-50_provenance.json)
+and used in [FT-51](../evidence/FT-51_provenance.json). Neither these
+multipliers nor the clock numbers come from Tables 10 or 11.
+The pinned author script assigns Dyn5 and YNyn0 and chooses YNd5 or
+YNd11. This creator uses the already supported YNd11 convention;
+YNd5 remains outside scope. PowerFactory validation of the new
+configurations is pending.
 
 ## Restricted block voltage selection
 
@@ -398,9 +427,11 @@ inclusive upper bounds 40/200/800/1200 -> 6.3/10.5/21/27 kV; non-positive,
 non-finite, boolean or >1200 inputs are rejected. HV must explicitly be 110 or
 345 kV; this is a bounded engineering choice, not automatic project inference.
 
-Only transformer-rating/LV pairs 40 MVA/6.3 kV, 200/10.5, 800/21 and 1200/27
-are enabled. The generator rating must fall in the corresponding LV band;
-this restriction is not a general generator/transformer sizing rule. YNd11,
+All 18 published Block ratings are available at either explicit HV level.
+The generator rating must be in the same LV band as the transformer rating.
+This is a creator restriction. The paper gives generator voltage bands and
+does not impose this pairing rule. A larger transformer in the next band is
+also rejected. YNd11,
 seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are required.
 Block-only inputs are rejected for other classes. Both bus voltages and grid
 frequency must match the resolved plan.

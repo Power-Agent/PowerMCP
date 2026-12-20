@@ -1217,6 +1217,9 @@ def create_evemtbench_component(
     read-only preview, then repeat the same request with the exact returned
     ``confirmation_required`` value. Validation, creation, verification, and
     rollback are delegated to the specialized creator.
+    The table10_midpoint opt-in resolves ratios for supported main-class
+    Dyn5, YNd11 and YNyn0 transformers. Discover the limb_count and
+    delta_sampling_branch requirements in the transformer catalogue.
     For Block transformers, the optional block_ynd11_equivalent zero-sequence
     model requires explicit Table 10 midpoint ratios and out-of-service creation.
     The transformer catalogue lists the ratios by transformer rating and HV.

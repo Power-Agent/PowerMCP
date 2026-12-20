@@ -1000,9 +1000,11 @@ plans: obtain fresh previews/confirmation tokens for any future creation.
 ### Restricted block creator test
 
 Unified `component_type="transformer"`, `voltage_class="Block"` requires explicit
-`generator_rated_power_mva` and `high_voltage_kv`. Only transformer-rating/LV
-pairs 40/6.3, 200/10.5, 800/21 and 1200/27 MVA/kV are enabled; generator MVA
-selects the inclusive LV band, while HV is explicitly 110 or 345 kV.
+`generator_rated_power_mva` and `high_voltage_kv`. All 18 Table 11 Block ratings are available with explicit HV at 110 or 345 kV.
+Generator MVA selects the inclusive LV band. The transformer rating must be
+in that same band, including when a larger transformer would cross into the
+next band. This pairing restriction is local to the creator. PowerFactory
+validation is pending for the additional Block ratings.
 YNd11, seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are
 mandatory. The default leaves native zero-sequence settings in place. To request
 `block_ynd11_equivalent`, pass both explicit

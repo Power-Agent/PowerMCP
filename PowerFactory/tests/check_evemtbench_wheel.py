@@ -127,8 +127,11 @@ for label in component_types:
         status = result["partial_table_10_mapping"].get("additional_mode_constraints", "")
         if "FT-45 compiled pasted evidence" not in status or "not supplied" not in status:
             raise SystemExit("installed-wheel transformer listing omitted bounded FT-45 status/capture gaps")
+        midpoint = result.get("table10_midpoint_creation", {})
+        if midpoint.get("model") != "table10_midpoint" or not inputs["delta_sampling_branch"].get("nullable"):
+            raise SystemExit("installed-wheel listing omitted the Table 10 midpoint opt-in")
         block = result.get("restricted_block_creation", {})
-        if block.get("high_voltage_choices_kv") != [110, 345] or len(block.get("ratings", [])) != 4:
+        if block.get("high_voltage_choices_kv") != [110, 345] or len(block.get("ratings", [])) != 18:
             raise SystemExit("installed-wheel listing omitted restricted block voltage/nameplate scope")
         if any(s not in block.get("validation", "") for s in ("FT-46", "FT-47", "unavailable")):
             raise SystemExit("installed-wheel block status omitted FT-46/FT-47 and capture gaps")
