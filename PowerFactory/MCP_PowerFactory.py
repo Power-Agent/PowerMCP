@@ -1216,7 +1216,14 @@ def create_evemtbench_component(
     Put those inputs in ``parameters``. Use an empty ``confirmation`` for the
     read-only preview, then repeat the same request with the exact returned
     ``confirmation_required`` value. Validation, creation, verification, and
-    rollback are delegated unchanged to the existing specialized creator.
+    rollback are delegated to the specialized creator.
+    For Block transformers, the optional block_ynd11_equivalent zero-sequence
+    model requires explicit Table 10 midpoint ratios and out-of-service creation.
+    The transformer catalogue lists the ratios by transformer rating and HV.
+    Native polynomial saturation accepts paired saturation_psi0_pu (1.20 or
+    1.25) and saturation_xmair_factor_of_uk (1 or 2) at 50 or 60 Hz. Omit both
+    for the existing 60 Hz point. FT-63 passed all eight out-of-service creator readbacks with zero calculations.
+    A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT.
     """
     return _agent_result(
         "create_evemtbench_component",

@@ -147,7 +147,16 @@
       "psi0": 1.225,
       "ksat": 15,
       "xmair": 0.15,
-      "scope": "Fixed native polynomial diagnostic equivalent; sampled iron losses/no-load current retained; out-of-service creation only",
+      "lossy_corners": {
+        "paired_inputs_required": true,
+        "saturation_psi0_pu": [1.20, 1.25],
+        "saturation_xmair_factor_of_uk": [1, 2],
+        "nominal_frequencies_hz": [50.0, 60.0],
+        "ksat": 15,
+        "xmair_basis": "Explicit factor times resolved uktr divided by 100",
+        "validation": "FT-63 passed all eight out-of-service creator readbacks with zero calculations. A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT."
+      },
+      "scope": "Fixed 60 Hz point with both corner inputs omitted, or eight explicit lossy corners; sampled iron losses/no-load current retained; out-of-service creation only",
       "validation": "FT-40 lossless and FT-41 lossy isolated native-characteristic checks; FT-42 integrated creator creation/readback only, without simulation",
       "limitations": "Not the paper's complete piecewise characteristic or full Table 12 sampler; no RMS saturation, inrush, remanence, hysteresis, other seeds/configurations or combination with the separate zero-sequence mode"
     },
@@ -197,7 +206,7 @@
     "flux_linkage_pu": {"min": 1.2, "max": 1.25},
     "air_core_reactance_multiplier_of_uk": {"min": 1.0, "max": 2.0},
     "saturation_sharpness": {"value": 15.0},
-    "powerfactory_mapping_status": "partial fixed native_polynomial equivalent; complete paper-model mapping remains pending"
+    "powerfactory_mapping_status": "Partial native_polynomial equivalent with a fixed point and eight explicit lossy corners. FT-63 passed all eight out-of-service creator readbacks with zero calculations. A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT."
   },
   "classes": {
     "20/0.4": {
@@ -341,7 +350,15 @@
   },
   "restricted_block_creation": {
     "voltage_class": "Block",
-    "source_tables": [11],
+    "source_tables": [10, 11],
+    "zero_sequence_model": "block_ynd11_equivalent",
+    "zero_sequence_ratio_policy": "Explicit Table 10 midpoints only, within the listed creation configurations",
+    "zero_sequence_rules": [
+      {"when": {"rated_power_mva": {"lt": 40}, "limb_count": 3}, "x0_x1_ratio": {"min": 0.85, "max": 1.0}, "r0_r1_ratio": {"min": 1.0, "max": 3.0}},
+      {"when": {"rated_power_mva": {"min": 40, "max": 200}, "high_voltage_kv": 110, "limb_count": 3}, "x0_x1_ratio": {"min": 0.85, "max": 1.0}, "r0_r1_ratio": {"min": 1.5, "max": 2.8}},
+      {"when": {"rated_power_mva": {"min": 40, "max": 200}, "high_voltage_kv": 345, "limb_count": 3}, "x0_x1_ratio": {"min": 0.85, "max": 0.95}, "r0_r1_ratio": {"min": 1.8, "max": 2.0}},
+      {"when": {"rated_power_mva": {"gt": 200}, "limb_count": 5}, "x0_x1_ratio": {"min": 0.95, "max": 1.05}, "r0_r1_ratio": {"min": 1.0, "max": 1.1}}
+    ],
     "generator_voltage_bands": [
       {"generator_rating_upper_mva": 40, "low_voltage_kv": 6.3},
       {"generator_rating_upper_mva": 200, "low_voltage_kv": 10.5},
@@ -357,7 +374,7 @@
     "out_of_service_required": true,
     "sampling": "Fixed Table 11 midpoint nameplate controls; no additional random draws",
     "validation": "FT-46 copied native type/nameplate round trips passed; FT-47 sixteen complete creation offloads and final aggregate type/element/bus readbacks. Historical preview/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation.",
-    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Only listed transformer-rating/LV pairs. No Table 10, saturation, internal delta, grounding/fault or RMS/EMT validation.",
+    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Only listed transformer-rating/LV pairs. The unchanged mode leaves native zero-sequence defaults. FT-62 passed 16 readbacks and 32 loaded HV faults for the opt-in linear impedance equivalent. Readback confirms the leakage split. Physical core and limb response are outside scope. No saturation, internal delta or RMS/EMT validation for this creator.",
     "ratings": [
       {"rated_power_mva": 40, "short_circuit_voltage_pct": {"value": 12.5}, "winding_losses_kw": {"value": 157.5}, "no_load_losses_kw": {"value": 25}, "no_load_current_pct": {"value": 0.375}, "vector_groups": ["YNd"]},
       {"rated_power_mva": 200, "short_circuit_voltage_pct": {"value": 15}, "winding_losses_kw": {"value": 630}, "no_load_losses_kw": {"value": 100}, "no_load_current_pct": {"value": 0.315}, "vector_groups": ["YNd"]},

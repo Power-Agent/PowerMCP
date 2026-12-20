@@ -64,11 +64,16 @@ not a claim that every sampled type is suitable for a specific study.
 
 `saturation_model="native_polynomial"` is opt-in. The default `"unchanged"`
 preserves the previous linear EMT initialization and all existing sampling.
-The initial supported point is only 20 MVA, 110/20 kV, 60 Hz YNd11, seed 42,
-with `out_of_service=true` and `zero_sequence_model="unchanged"`.
-Other seeds and combinations are rejected before connecting to PowerFactory.
+The mode requires 20 MVA, 110/20 kV YNd11, seed 42, `out_of_service=true`
+and `zero_sequence_model="unchanged"`. Omitting both corner inputs preserves
+the original 60 Hz point. With both inputs supplied, it accepts only the eight
+combinations of 50/60 Hz, `saturation_psi0_pu` of 1.20 or 1.25 and
+`saturation_xmair_factor_of_uk` of 1 or 2. A single input, an intermediate
+value or either input with a different saturation mode is rejected before
+connecting to PowerFactory. The corner plan sets `xmair = factor × uktr / 100`
+from the resolved nameplate, in per unit, with `ksat=15`.
 
-The mode sets `itrmt=2`, `itrldf=0`, `iLimb=3`, `iIntDelta=0`, `iHyster=0`,
+At the original 60 Hz point the mode sets `itrmt=2`, `itrldf=0`, `iLimb=3`, `iIntDelta=0`, `iHyster=0`,
 `psi0=1.225`, `ksat=15`, `xmair=0.15`; sampled `pfe` and `curmg` are retained.
 The native engine derives `xmlin` from the reactive no-load current, accounting
 for iron losses. Do not pre-multiply `psi0` by `(ksat+1)/ksat`: the native model
@@ -83,19 +88,19 @@ an independently measured voltage or full time-trajectory reference. Integrated
 creator creation/readback passed in FT-42 without a calculation on the created
 transformer; its record contains compiled pasted responses, not a saved raw
 client capture. No RMS saturation, inrush, remanence,
-hysteresis, other frequencies/core models or full sampled-domain validation
-is claimed. This is not the paper's complete piecewise characteristic or a
+hysteresis, other core models or full sampled-domain validation is claimed. This is not the paper's complete piecewise characteristic or a
 Table 12 sampler. `unmapped_source_tables` continues to include 10 and 12;
 `partial_table_12_mapping` discloses the bounded native option separately.
 
 [FT-61](../evidence/FT-61_table12_emt_corners/provenance.json) extends the
-native characteristic check, not the creator, to the Table 12 interval
+native characteristic check on copied types to the Table 12 interval
 endpoints on the same transformer. It covers `psi0` of 1.20 and 1.25 pu,
 `xmair` of 1 and 2 times uk, `ksat=15`, 50 and 60 Hz, and lossless and lossy
 no-load branches. All 32 lab EMT runs passed the unchanged FT-41 reference
-and tolerances, with saturation exercised in every 1.6 pu run. The creator
-option keeps its single fixed point, and other ratings, vector groups and core
-models remain unvalidated.
+and tolerances, with saturation exercised in every 1.6 pu run. Only the eight
+lossy corners are exposed by the creator. FT-63 passed all eight out-of-service creator readbacks with zero calculations.
+A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT. The FT-61 result remains
+limited to the native no-load characteristic on this transformer.
 
 #### Restricted Table 10 YNd11 equivalent
 
@@ -396,14 +401,15 @@ non-finite, boolean or >1200 inputs are rejected. HV must explicitly be 110 or
 Only transformer-rating/LV pairs 40 MVA/6.3 kV, 200/10.5, 800/21 and 1200/27
 are enabled. The generator rating must fall in the corresponding LV band;
 this restriction is not a general generator/transformer sizing rule. YNd11,
-seed 42, 50/60 Hz, `out_of_service=True`, unchanged saturation and unchanged
-zero-sequence modes are required. Block-only inputs are rejected for other
-classes. Both bus voltages and grid frequency must match the resolved plan.
+seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are required.
+Block-only inputs are rejected for other classes. Both bus voltages and grid
+frequency must match the resolved plan.
 
 Table 11 midpoint nameplates are fixed, not sampled; no new random draws or
 existing-class/default changes. Linear RMS/EMT magnetization, no hysteresis
-and no internal delta are explicit; no new grounding/zero-sequence settings
-are assigned. FT-46 covers sixteen copied native type/nameplate round trips.
+and no internal delta are explicit. The default `zero_sequence_model="unchanged"`
+leaves native grounding and zero-sequence settings in place. FT-46 covers
+sixteen copied native type/nameplate round trips.
 FT-47 adds sixteen complete creation response offloads and final aggregate
 type/element/bus readbacks; all planned type fields, assignments/endpoints and
 out-of-service states were checked. Historical preview envelopes, exact
@@ -413,9 +419,30 @@ before-state evidence; exporter-materialized project/case payloads are
 distinguished from original offloads. Selected-active-grid flag was unavailable
 and no physical-grid selection is inferred. No calculation, sizing, response,
 cleanup or rollback validation is claimed. Full block sampling, other
-ratings/voltages, Table 10, core behavior, saturation and fault/RMS/EMT response
-remain unsupported. Obtain a fresh preview and approval before confirmation;
-generator rating is confirmation-bound even within the same voltage band.
+ratings and voltages, physical core behaviour, saturation and RMS/EMT response
+remain unsupported. Obtain a fresh preview and approval before confirmation.
+The generator rating is confirmation-bound even within the same voltage band.
+
+`zero_sequence_model="block_ynd11_equivalent"` accepts the following explicit
+midpoint ratios for the same 16 configurations.
+
+| Transformer MVA | HV kV | Limb selector | `r0_r1_ratio` | `x0_x1_ratio` |
+|---|---|---:|---:|---:|
+| 40, 200 | 110 | 3 | 2.15 | 0.925 |
+| 40, 200 | 345 | 3 | 1.90 | 0.90 |
+| 800, 1200 | 110, 345 | 5 | 1.05 | 1.00 |
+
+The mode applies the ratios to the fixed Table 11 winding resistance and
+leakage reactance in per unit on the transformer rating. Use
+`R1 = Pcu[kW] / (1000 × Sn[MVA])` and `X1 = sqrt((uk[%]/100)^2 - R1^2)`.
+Solid HV star grounding, zero neutral impedance, equal leakage splits,
+`zx0hl_n=100` and `rtox0_n=0` are PowerFactory engineering settings for this
+linear impedance equivalent. FT-62 passed 16 native readbacks, 16 loaded
+prefault solves and 32 HV faults. The same readings rejected the old-default
+control in all 32 faults. Readback confirms the leakage split. The evidence
+covers the terminal impedance equivalent and the tested fault conditions.
+Physical core and limb response are outside this scope. See the
+[FT-62 validation and post-run analysis](local_transformer_validation.md#ft-62-block-zero-sequence-creator).
 
 The legacy five-class list is unchanged. Discovery exposes the additional
 bounded option separately as `restricted_block_creation`, including fixed

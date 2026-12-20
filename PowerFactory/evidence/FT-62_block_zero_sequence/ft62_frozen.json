@@ -1,0 +1,2064 @@
+{
+  "frozen_at_utc": "2026-12-19T06:36:01.996291+00:00",
+  "scope": "16 fresh isolated lossy Block YNd11 fixtures, LV-fed, with SLG and bolted LLG on the grounded HV side",
+  "counts": {
+    "fixtures": 16,
+    "slg": 16,
+    "llg": 16,
+    "load_flow_prerequisites": 16,
+    "native_commands": 48
+  },
+  "source": {
+    "load_p_pu": 0.375,
+    "load_q_pu": 0.1875,
+    "retained_delta_load": true,
+    "source_short_circuit_mva_per_transformer_mva": 10.0,
+    "source_r_over_x": 0.1
+  },
+  "control": {
+    "r0_pu": 0.0,
+    "x0_pu": 0.029999999329447746,
+    "hv_leakage_share": 0.9,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "criterion": "Every passing fault must reject the old-default reference on at least one metric",
+    "min_tolerance_band_separation": 15.9845551986765
+  },
+  "tolerances": {
+    "voltage_abs_pu": 1e-05,
+    "current_relative": 0.005,
+    "current_abs_ka": 1e-07,
+    "power_relative": 0.005,
+    "power_abs_mva": 2e-06,
+    "readback_relative": 1e-06,
+    "readback_absolute": 1e-06
+  },
+  "package_sha256": {
+    "rf_block_freeze.py": "51207253b2d06dbad89b5976aaf175c5cf78c4df84c7cf0b27c6793dd9659d36",
+    "rf_block_reference.py": "e00c7e7a8013915cae591c1d540097bff4656cc1b84513290c8bede4fc56b668",
+    "rf_block_validation.py": "cee3f175549d7cc74cb4eb110a47f7275a3580b0dddb97e5009782855e49bf72",
+    "combined_reference.py": "4f14a19431ab3cef077de49bb464a1d7f50ada159fd55b63120d6cf479bbbffb",
+    "yzn_loaded_fault_250_lossy_validation.py": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+    "yzn_loaded_fault_250_lossy_reference.py": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726"
+  },
+  "checkout_sha256": {
+    "PowerFactory/evemtbench.py": "f09b37424769c82174bcfe1df06ee08f8c8e78719d5b63ff5979fff9ad85fd5d",
+    "PowerFactory/Agent_DIgSILENT.py": "6f7ab10d8002044a7a5efba1c2b828b209b410fc0096959e09b32d1446576d19",
+    "PowerFactory/data/evemtbench_transformers.json": "fced20a7e8271b01f486aefeda1b8b422d02e4f378eb225dd0f7a882fbc1e790",
+    "PowerFactory/evidence/FT-60_block_rf_local_batch/native_result.json": "17c30b2e0eb8fe34fd7b2b9f90cf4cf67d2a33e207cc672cd59a5637c52ce214",
+    "PowerFactory/evidence/FT-60_block_rf_local_batch/provenance.json": "7f161f3984b6fa0c2f35f43038f77c7fbab59ed1d1af2a3bb6f5e117b86266ff",
+    "PowerFactory/evidence/FT-60_combined_local_batch/launch1_native_result.json.gz": "5f61421cf3402382d24ec73473322d57810332da4be0f1b795854add6a95a172",
+    "PowerFactory/evidence/FT-60_combined_local_batch/native_result.json.gz": "ffbebb22dbbd99d8ad6b47aa91c9dbe4d0d67ec2f2f4f74665e6943ecaeb0e53",
+    "PowerFactory/evidence/FT-60_combined_local_batch/provenance.json": "66489066d71ab9f50968332b6d728c6bf83a670fc1e8e20a8c563fb3a5847c1f",
+    "PowerFactory/evidence/FT-60_local/provenance.json": "3aa3d1cdc6d2b33067c47c7bf195e50b4e77d757fa133ac8d8461219a2a1658d",
+    "PowerFactory/evidence/FT-60_non_yzn_local_batch/native_result.json": "90217cab85427c2dcc5304dc0707bc3ce62cc6b85f9154380b5002918d9e55d5",
+    "PowerFactory/evidence/FT-60_non_yzn_local_batch/provenance.json": "2c7c920ea44c6c9c5f95c031f1536e28df16a9456588451db4f0a211ed3b97f7",
+    "PowerFactory/evidence/FT-60_non_yzn_local_batch/v1_native_result.json": "13477716a62bba5183585db5ead0b3046a5a370b79c2de17c5ac11a5ce057220",
+    "PowerFactory/evidence/FT-60_yzn_creator/provenance.json": "3f8d5c9f1f06cea7432f4b6994142d4e62748a9bff68f02d18d43ac2c6c13ef6",
+    "PowerFactory/evidence/FT-60_yzn_creator/yzn_creator_native_result.json": "d17d742da57cca9871a0104d44d0c005d06e08eb56899f2324f6f62fc6dd9d03",
+    "PowerFactory/evidence/FT-60_yzn_local_batch/native_result.json.gz": "25351d289d14b1ecf5ce479542960cc463967aa58b7a296d1d5b6e41e8771c6f",
+    "PowerFactory/evidence/FT-60_yzn_local_batch/provenance.json": "5eed40f8eaba0193c37f930ee7c87ec2e3f0683124d98a0cefffb8a92ff8cd46"
+  },
+  "rows": [
+    {
+      "id": "FT62-40-110-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 40.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 40.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 2.15,
+        "x0_x1_ratio": 0.925,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 40.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 6.3,
+        "short_circuit_voltage_pct": 12.5,
+        "winding_losses_kw": 157.5,
+        "no_load_losses_kw": 25.0,
+        "no_load_current_pct": 0.375
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 40.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 6.3,
+        "uktr": 12.5,
+        "pcutr": 157.5,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "r1pu": 0.0039375,
+        "x1pu": 0.12493796898361202,
+        "iLimb": 3,
+        "r0pu": 0.008465625,
+        "x0pu": 0.11556762130984112,
+        "ur0tr": 0.8465624999999999,
+        "uk0tr": 11.587727085954116,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9744925405109149,
+        "p_feed_mw": 14.295321189446216,
+        "q_feed_mvar": 8.105171965393566,
+        "p_receiving_mw": -14.244535672671258,
+        "q_receiving_mvar": -7.122267836335629,
+        "p_loss_mw": 0.05078551677495824
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.008423723111467586,
+        0.11528242734416047
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 6.05,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.36925948812349224,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 1.107778464370477
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 0.43597484447332435,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 1.307924533419973
+          },
+          "control_separation": 16.570420224055873
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.4598442571728386,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 1.0592057262321193,
+            "phase_c_ka": 1.0958542268031246
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 0.7479978053159211,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 1.3739819712364154,
+            "phase_c_ka": 1.4146323519431319
+          },
+          "control_separation": 47.713779324648094
+        }
+      }
+    },
+    {
+      "id": "FT62-40-110-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 40.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 40.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 2.15,
+        "x0_x1_ratio": 0.925,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 40.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 6.3,
+        "short_circuit_voltage_pct": 12.5,
+        "winding_losses_kw": 157.5,
+        "no_load_losses_kw": 25.0,
+        "no_load_current_pct": 0.375
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 40.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 6.3,
+        "uktr": 12.5,
+        "pcutr": 157.5,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "r1pu": 0.0039375,
+        "x1pu": 0.12493796898361202,
+        "iLimb": 3,
+        "r0pu": 0.008465625,
+        "x0pu": 0.11556762130984112,
+        "ur0tr": 0.8465624999999999,
+        "uk0tr": 11.587727085954116,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9744925405109149,
+        "p_feed_mw": 14.295321189446216,
+        "q_feed_mvar": 8.105171965393566,
+        "p_receiving_mw": -14.244535672671258,
+        "q_receiving_mvar": -7.122267836335629,
+        "p_loss_mw": 0.05078551677495824
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.008423723111467586,
+        0.11528242734416047
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 6.05,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.36925948812349224,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 1.107778464370477
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 0.43597484447332435,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 1.307924533419973
+          },
+          "control_separation": 16.570420224055873
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.4598442571728386,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 1.0592057262321193,
+            "phase_c_ka": 1.0958542268031246
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 0.7479978053159211,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 1.3739819712364154,
+            "phase_c_ka": 1.4146323519431319
+          },
+          "control_separation": 47.713779324648094
+        }
+      }
+    },
+    {
+      "id": "FT62-40-345-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 40.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 40.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.9,
+        "x0_x1_ratio": 0.9,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 40.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 6.3,
+        "short_circuit_voltage_pct": 12.5,
+        "winding_losses_kw": 157.5,
+        "no_load_losses_kw": 25.0,
+        "no_load_current_pct": 0.375
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 40.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 6.3,
+        "uktr": 12.5,
+        "pcutr": 157.5,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "r1pu": 0.0039375,
+        "x1pu": 0.12493796898361202,
+        "iLimb": 3,
+        "r0pu": 0.00748125,
+        "x0pu": 0.11244417208525082,
+        "ur0tr": 0.748125,
+        "uk0tr": 11.269277233922322,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9744925405109149,
+        "p_feed_mw": 14.295321189446216,
+        "q_feed_mvar": 8.105171965393566,
+        "p_receiving_mw": -14.244535672671258,
+        "q_receiving_mvar": -7.122267836335629,
+        "p_loss_mw": 0.05078551677495824
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.00744420332819715,
+        0.11216629742627196
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 59.5125,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.11843132847894558,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 0.35529398543683677
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 0.139006472150915,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 0.41701941645274493
+          },
+          "control_separation": 15.9845551986765
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.14875728725207996,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 0.33921861823820154,
+            "phase_c_ka": 0.3520101672576617
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 0.23849205386884437,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 0.4380812082203063,
+            "phase_c_ka": 0.4510421991702739
+          },
+          "control_separation": 46.34469685966149
+        }
+      }
+    },
+    {
+      "id": "FT62-40-345-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 40.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 40.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.9,
+        "x0_x1_ratio": 0.9,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 40.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 6.3,
+        "short_circuit_voltage_pct": 12.5,
+        "winding_losses_kw": 157.5,
+        "no_load_losses_kw": 25.0,
+        "no_load_current_pct": 0.375
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 40.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 6.3,
+        "uktr": 12.5,
+        "pcutr": 157.5,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "r1pu": 0.0039375,
+        "x1pu": 0.12493796898361202,
+        "iLimb": 3,
+        "r0pu": 0.00748125,
+        "x0pu": 0.11244417208525082,
+        "ur0tr": 0.748125,
+        "uk0tr": 11.269277233922322,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9744925405109149,
+        "p_feed_mw": 14.295321189446216,
+        "q_feed_mvar": 8.105171965393566,
+        "p_receiving_mw": -14.244535672671258,
+        "q_receiving_mvar": -7.122267836335629,
+        "p_loss_mw": 0.05078551677495824
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.00744420332819715,
+        0.11216629742627196
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 59.5125,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.11843132847894558,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 0.35529398543683677
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 0.139006472150915,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 0.41701941645274493
+          },
+          "control_separation": 15.9845551986765
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.14875728725207996,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 0.33921861823820154,
+            "phase_c_ka": 0.3520101672576617
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 0.23849205386884437,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 0.4380812082203063,
+            "phase_c_ka": 0.4510421991702739
+          },
+          "control_separation": 46.34469685966149
+        }
+      }
+    },
+    {
+      "id": "FT62-200-110-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 200.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 2.15,
+        "x0_x1_ratio": 0.925,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 200.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 10.5,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 630.0,
+        "no_load_losses_kw": 100.0,
+        "no_load_current_pct": 0.315
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 200.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 10.5,
+        "uktr": 15.0,
+        "pcutr": 630.0,
+        "pfe": 100.0,
+        "curmg": 0.315,
+        "r1pu": 0.00315,
+        "x1pu": 0.14996692135267697,
+        "iLimb": 3,
+        "r0pu": 0.0067725,
+        "x0pu": 0.1387194022512262,
+        "ur0tr": 0.67725,
+        "uk0tr": 13.8884625920897,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9698930894430685,
+        "p_feed_mw": 70.75352234783078,
+        "q_feed_mvar": 40.86145587235983,
+        "p_receiving_mw": -70.55194537120651,
+        "q_receiving_mvar": -35.27597268560326,
+        "p_loss_mw": 0.201576976624267
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.006738929275311274,
+        0.1383755509663183
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 1.21,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 1.6390005369850762,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 4.917001610955229
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 1.9803195813014227,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 5.940958743904269
+          },
+          "control_separation": 18.86094808756171
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 1.9841668653216906,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 4.655200824817612,
+            "phase_c_ka": 4.881521619772168
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 3.4384806585478263,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 6.2782000562794895,
+            "phase_c_ka": 6.447665624159594
+          },
+          "control_separation": 53.63851464896099
+        }
+      }
+    },
+    {
+      "id": "FT62-200-110-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 200.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 2.15,
+        "x0_x1_ratio": 0.925,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 200.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 10.5,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 630.0,
+        "no_load_losses_kw": 100.0,
+        "no_load_current_pct": 0.315
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 200.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 10.5,
+        "uktr": 15.0,
+        "pcutr": 630.0,
+        "pfe": 100.0,
+        "curmg": 0.315,
+        "r1pu": 0.00315,
+        "x1pu": 0.14996692135267697,
+        "iLimb": 3,
+        "r0pu": 0.0067725,
+        "x0pu": 0.1387194022512262,
+        "ur0tr": 0.67725,
+        "uk0tr": 13.8884625920897,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9698930894430685,
+        "p_feed_mw": 70.75352234783078,
+        "q_feed_mvar": 40.86145587235983,
+        "p_receiving_mw": -70.55194537120651,
+        "q_receiving_mvar": -35.27597268560326,
+        "p_loss_mw": 0.201576976624267
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.006738929275311274,
+        0.1383755509663183
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 1.21,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 1.6390005369850762,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 4.917001610955229
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 1.9803195813014227,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 5.940958743904269
+          },
+          "control_separation": 18.86094808756171
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 1.9841668653216906,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 4.655200824817612,
+            "phase_c_ka": 4.881521619772168
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 3.4384806585478263,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 6.2782000562794895,
+            "phase_c_ka": 6.447665624159594
+          },
+          "control_separation": 53.63851464896099
+        }
+      }
+    },
+    {
+      "id": "FT62-200-345-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 200.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.9,
+        "x0_x1_ratio": 0.9,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 200.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 10.5,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 630.0,
+        "no_load_losses_kw": 100.0,
+        "no_load_current_pct": 0.315
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 200.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 10.5,
+        "uktr": 15.0,
+        "pcutr": 630.0,
+        "pfe": 100.0,
+        "curmg": 0.315,
+        "r1pu": 0.00315,
+        "x1pu": 0.14996692135267697,
+        "iLimb": 3,
+        "r0pu": 0.005985,
+        "x0pu": 0.13497022921740928,
+        "ur0tr": 0.5985,
+        "uk0tr": 13.510286081352978,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9698930894430685,
+        "p_feed_mw": 70.75352234783078,
+        "q_feed_mvar": 40.86145587235983,
+        "p_receiving_mw": -70.55194537120651,
+        "q_receiving_mvar": -35.27597268560326,
+        "p_loss_mw": 0.201576976624267
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.005955326748164938,
+        0.13463546334390142
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 11.9025,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.5258143843702222,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 1.5774431531106663
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 0.631406243313497,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 1.8942187299404913
+          },
+          "control_separation": 18.24921824192273
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.6421313590596907,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 1.4915203279667137,
+            "phase_c_ka": 1.5669614740961677
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 1.0963271664935097,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 2.0017449454804166,
+            "phase_c_ka": 2.0557774453842184
+          },
+          "control_separation": 52.25270557309246
+        }
+      }
+    },
+    {
+      "id": "FT62-200-345-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 200.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.9,
+        "x0_x1_ratio": 0.9,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 200.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 10.5,
+        "short_circuit_voltage_pct": 15.0,
+        "winding_losses_kw": 630.0,
+        "no_load_losses_kw": 100.0,
+        "no_load_current_pct": 0.315
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 200.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 10.5,
+        "uktr": 15.0,
+        "pcutr": 630.0,
+        "pfe": 100.0,
+        "curmg": 0.315,
+        "r1pu": 0.00315,
+        "x1pu": 0.14996692135267697,
+        "iLimb": 3,
+        "r0pu": 0.005985,
+        "x0pu": 0.13497022921740928,
+        "ur0tr": 0.5985,
+        "uk0tr": 13.510286081352978,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9698930894430685,
+        "p_feed_mw": 70.75352234783078,
+        "q_feed_mvar": 40.86145587235983,
+        "p_receiving_mw": -70.55194537120651,
+        "q_receiving_mvar": -35.27597268560326,
+        "p_loss_mw": 0.201576976624267
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.005955326748164938,
+        0.13463546334390142
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 11.9025,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.5258143843702222,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 1.5774431531106663
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 0.631406243313497,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 1.8942187299404913
+          },
+          "control_separation": 18.24921824192273
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 0.6421313590596907,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 1.4915203279667137,
+            "phase_c_ka": 1.5669614740961677
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 1.0963271664935097,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 2.0017449454804166,
+            "phase_c_ka": 2.0557774453842184
+          },
+          "control_separation": 52.25270557309246
+        }
+      }
+    },
+    {
+      "id": "FT62-800-110-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 800.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 800.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.05,
+        "x0_x1_ratio": 1.0,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 800.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 21.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 1760.0,
+        "no_load_losses_kw": 400.0,
+        "no_load_current_pct": 0.22
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 800.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 21.0,
+        "uktr": 18.0,
+        "pcutr": 1760.0,
+        "pfe": 400.0,
+        "curmg": 0.22,
+        "r1pu": 0.0022,
+        "x1pu": 0.17998655505342614,
+        "iLimb": 5,
+        "r0pu": 0.0023100000000000004,
+        "x0pu": 0.17998655505342614,
+        "ur0tr": 0.23100000000000004,
+        "uk0tr": 18.00013780502805,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9643730500905702,
+        "p_feed_mw": 279.67875859353376,
+        "q_feed_mvar": 164.7767228757347,
+        "p_receiving_mw": -279.0046139222968,
+        "q_receiving_mvar": -139.5023069611484,
+        "p_loss_mw": 0.6741446712369452
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.0022985369834363474,
+        0.1795389370025767
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 0.3025,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 5.670018149594243,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 17.010054448782732
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 7.135100510313388,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 21.40530153094016
+          },
+          "control_separation": 22.88276117746984
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 6.518049558785989,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 15.93003846936764,
+            "phase_c_ka": 17.087987369484036
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 12.54102191148093,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 22.763159966251163,
+            "phase_c_ka": 23.327433607805748
+          },
+          "control_separation": 63.203208635751984
+        }
+      }
+    },
+    {
+      "id": "FT62-800-110-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 800.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 800.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.05,
+        "x0_x1_ratio": 1.0,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 800.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 21.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 1760.0,
+        "no_load_losses_kw": 400.0,
+        "no_load_current_pct": 0.22
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 800.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 21.0,
+        "uktr": 18.0,
+        "pcutr": 1760.0,
+        "pfe": 400.0,
+        "curmg": 0.22,
+        "r1pu": 0.0022,
+        "x1pu": 0.17998655505342614,
+        "iLimb": 5,
+        "r0pu": 0.0023100000000000004,
+        "x0pu": 0.17998655505342614,
+        "ur0tr": 0.23100000000000004,
+        "uk0tr": 18.00013780502805,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9643730500905702,
+        "p_feed_mw": 279.67875859353376,
+        "q_feed_mvar": 164.7767228757347,
+        "p_receiving_mw": -279.0046139222968,
+        "q_receiving_mvar": -139.5023069611484,
+        "p_loss_mw": 0.6741446712369452
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.0022985369834363474,
+        0.1795389370025767
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 0.3025,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 5.670018149594243,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 17.010054448782732
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 7.135100510313388,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 21.40530153094016
+          },
+          "control_separation": 22.88276117746984
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 6.518049558785989,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 15.93003846936764,
+            "phase_c_ka": 17.087987369484036
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 12.54102191148093,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 22.763159966251163,
+            "phase_c_ka": 23.327433607805748
+          },
+          "control_separation": 63.203208635751984
+        }
+      }
+    },
+    {
+      "id": "FT62-800-345-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 800.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 800.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.05,
+        "x0_x1_ratio": 1.0,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 800.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 21.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 1760.0,
+        "no_load_losses_kw": 400.0,
+        "no_load_current_pct": 0.22
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 800.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 21.0,
+        "uktr": 18.0,
+        "pcutr": 1760.0,
+        "pfe": 400.0,
+        "curmg": 0.22,
+        "r1pu": 0.0022,
+        "x1pu": 0.17998655505342614,
+        "iLimb": 5,
+        "r0pu": 0.0023100000000000004,
+        "x0pu": 0.17998655505342614,
+        "ur0tr": 0.23100000000000004,
+        "uk0tr": 18.00013780502805,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9643730500905702,
+        "p_feed_mw": 279.67875859353376,
+        "q_feed_mvar": 164.7767228757347,
+        "p_receiving_mw": -279.0046139222968,
+        "q_receiving_mvar": -139.5023069611484,
+        "p_loss_mw": 0.6741446712369452
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.0022985369834363474,
+        0.1795389370025767
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 2.975625,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 1.8078318737836716,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 5.423495621351015
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 2.2749595829984712,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 6.824878748995413
+          },
+          "control_separation": 22.882761177469835
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 2.078218699902779,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 5.079142700378088,
+            "phase_c_ka": 5.448343798965924
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 3.9985866964142094,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 7.257819119674283,
+            "phase_c_ka": 7.437732454662702
+          },
+          "control_separation": 63.20320863575198
+        }
+      }
+    },
+    {
+      "id": "FT62-800-345-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 800.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 800.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.05,
+        "x0_x1_ratio": 1.0,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 800.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 21.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 1760.0,
+        "no_load_losses_kw": 400.0,
+        "no_load_current_pct": 0.22
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 800.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 21.0,
+        "uktr": 18.0,
+        "pcutr": 1760.0,
+        "pfe": 400.0,
+        "curmg": 0.22,
+        "r1pu": 0.0022,
+        "x1pu": 0.17998655505342614,
+        "iLimb": 5,
+        "r0pu": 0.0023100000000000004,
+        "x0pu": 0.17998655505342614,
+        "ur0tr": 0.23100000000000004,
+        "uk0tr": 18.00013780502805,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9643730500905702,
+        "p_feed_mw": 279.67875859353376,
+        "q_feed_mvar": 164.7767228757347,
+        "p_receiving_mw": -279.0046139222968,
+        "q_receiving_mvar": -139.5023069611484,
+        "p_loss_mw": 0.6741446712369452
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.0022985369834363474,
+        0.1795389370025767
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 2.975625,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 1.8078318737836716,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 5.423495621351015
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 2.2749595829984712,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 6.824878748995413
+          },
+          "control_separation": 22.882761177469835
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 2.078218699902779,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 5.079142700378088,
+            "phase_c_ka": 5.448343798965924
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 3.9985866964142094,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 7.257819119674283,
+            "phase_c_ka": 7.437732454662702
+          },
+          "control_separation": 63.20320863575198
+        }
+      }
+    },
+    {
+      "id": "FT62-1200-110-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 1200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 1200.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.05,
+        "x0_x1_ratio": 1.0,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 27.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 2160.0,
+        "no_load_losses_kw": 600.0,
+        "no_load_current_pct": 0.18
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 1200.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 27.0,
+        "uktr": 18.0,
+        "pcutr": 2160.0,
+        "pfe": 600.0,
+        "curmg": 0.18,
+        "r1pu": 0.0018,
+        "x1pu": 0.17999099977498875,
+        "iLimb": 5,
+        "r0pu": 0.00189,
+        "x0pu": 0.17999099977498875,
+        "ur0tr": 0.189,
+        "uk0tr": 18.00009224976361,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9645421630165489,
+        "p_feed_mw": 419.58625379595276,
+        "q_feed_mvar": 246.75732794748077,
+        "p_receiving_mw": -418.65371290648926,
+        "q_receiving_mvar": -209.32685645324463,
+        "p_loss_mw": 0.9325408894634961
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.0018806209160861956,
+        0.17954333440430031
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 0.20166666666666666,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 8.506980477180306,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 25.520941431540916
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 10.704464124777335,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 32.11339237433201
+          },
+          "control_separation": 22.876818408263873
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 9.778540286113426,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 23.8899264852225,
+            "phase_c_ka": 25.640472199745613
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 18.812200445936014,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 34.150097949000035,
+            "phase_c_ka": 34.988410536607134
+          },
+          "control_separation": 63.192907413525674
+        }
+      }
+    },
+    {
+      "id": "FT62-1200-110-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 1200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "generator_rated_power_mva": 1200.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.05,
+        "x0_x1_ratio": 1.0,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 110.0,
+        "low_voltage_kv": 27.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 2160.0,
+        "no_load_losses_kw": 600.0,
+        "no_load_current_pct": 0.18
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 1200.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 27.0,
+        "uktr": 18.0,
+        "pcutr": 2160.0,
+        "pfe": 600.0,
+        "curmg": 0.18,
+        "r1pu": 0.0018,
+        "x1pu": 0.17999099977498875,
+        "iLimb": 5,
+        "r0pu": 0.00189,
+        "x0pu": 0.17999099977498875,
+        "ur0tr": 0.189,
+        "uk0tr": 18.00009224976361,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9645421630165489,
+        "p_feed_mw": 419.58625379595276,
+        "q_feed_mvar": 246.75732794748077,
+        "p_receiving_mw": -418.65371290648926,
+        "q_receiving_mvar": -209.32685645324463,
+        "p_loss_mw": 0.9325408894634961
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.0018806209160861956,
+        0.17954333440430031
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 0.20166666666666666,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 8.506980477180306,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 25.520941431540916
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 10.704464124777335,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 32.11339237433201
+          },
+          "control_separation": 22.876818408263873
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 9.778540286113426,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 23.8899264852225,
+            "phase_c_ka": 25.640472199745613
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 18.812200445936014,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 34.150097949000035,
+            "phase_c_ka": 34.988410536607134
+          },
+          "control_separation": 63.192907413525674
+        }
+      }
+    },
+    {
+      "id": "FT62-1200-345-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 1200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 1200.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.05,
+        "x0_x1_ratio": 1.0,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 50.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 27.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 2160.0,
+        "no_load_losses_kw": 600.0,
+        "no_load_current_pct": 0.18
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 1200.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 27.0,
+        "uktr": 18.0,
+        "pcutr": 2160.0,
+        "pfe": 600.0,
+        "curmg": 0.18,
+        "r1pu": 0.0018,
+        "x1pu": 0.17999099977498875,
+        "iLimb": 5,
+        "r0pu": 0.00189,
+        "x0pu": 0.17999099977498875,
+        "ur0tr": 0.189,
+        "uk0tr": 18.00009224976361,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9645421630165489,
+        "p_feed_mw": 419.58625379595276,
+        "q_feed_mvar": 246.75732794748077,
+        "p_receiving_mw": -418.65371290648926,
+        "q_receiving_mvar": -209.32685645324463,
+        "p_loss_mw": 0.9325408894634961
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.0018806209160861956,
+        0.17954333440430031
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 1.98375,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 2.7123705869270536,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 8.13711176078116
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 3.4130175470304542,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 10.239052641091362
+          },
+          "control_separation": 22.87681840826387
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 3.117795453543411,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 7.6170780097810855,
+            "phase_c_ka": 8.175223020208746
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 5.9980928958056845,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 10.8884370272174,
+            "phase_c_ka": 11.15572509862836
+          },
+          "control_separation": 63.19290741352567
+        }
+      }
+    },
+    {
+      "id": "FT62-1200-345-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "feed": "LV",
+      "receiving": "HV",
+      "options": {
+        "voltage_class": "Block",
+        "rated_power_mva": 1200.0,
+        "vector_group": "YNd",
+        "clock_number": 11,
+        "seed": 42,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "generator_rated_power_mva": 1200.0,
+        "zero_sequence_model": "block_ynd11_equivalent",
+        "r0_r1_ratio": 1.05,
+        "x0_x1_ratio": 1.0,
+        "saturation_model": "unchanged"
+      },
+      "parameters": {
+        "rated_power_mva": 1200.0,
+        "nominal_frequency_hz": 60.0,
+        "high_voltage_kv": 345.0,
+        "low_voltage_kv": 27.0,
+        "short_circuit_voltage_pct": 18.0,
+        "winding_losses_kw": 2160.0,
+        "no_load_losses_kw": 600.0,
+        "no_load_current_pct": 0.18
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 1200.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 27.0,
+        "uktr": 18.0,
+        "pcutr": 2160.0,
+        "pfe": 600.0,
+        "curmg": 0.18,
+        "r1pu": 0.0018,
+        "x1pu": 0.17999099977498875,
+        "iLimb": 5,
+        "r0pu": 0.00189,
+        "x0pu": 0.17999099977498875,
+        "ur0tr": 0.189,
+        "uk0tr": 18.00009224976361,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "load_flow": {
+        "voltage_pu": 0.9645421630165489,
+        "p_feed_mw": 419.58625379595276,
+        "q_feed_mvar": 246.75732794748077,
+        "p_receiving_mw": -418.65371290648926,
+        "q_receiving_mvar": -209.32685645324463,
+        "p_loss_mw": 0.9325408894634961
+      },
+      "load_flow_scope": "prerequisite; retained HV delta load",
+      "hv_driving_point_z0_pu": [
+        0.0018806209160861956,
+        0.17954333440430031
+      ],
+      "old_hv_driving_point_z0_pu": [
+        0.0,
+        0.02999700232651773
+      ],
+      "cases": {
+        "SLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.02,
+          "rf_ohm": 1.98375,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 2.7123705869270536,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 8.13711176078116
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 3.4130175470304542,
+            "transformer_lv_i0_ka": 0.0,
+            "fault_current_ka": 10.239052641091362
+          },
+          "control_separation": 22.87681840826387
+        },
+        "LLG": {
+          "fault_side": "HV",
+          "rf_pu": 0.0,
+          "rf_ohm": 0.0,
+          "retained_delta_load": {
+            "transformer_hv_i0_ka": 3.117795453543411,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 7.6170780097810855,
+            "phase_c_ka": 8.175223020208746
+          },
+          "old_defaults": {
+            "transformer_hv_i0_ka": 5.9980928958056845,
+            "transformer_lv_i0_ka": 0.0,
+            "phase_b_ka": 10.8884370272174,
+            "phase_c_ka": 11.15572509862836
+          },
+          "control_separation": 63.19290741352567
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "timestamp_utc": "2026-12-20T11:29:59.623476+00:00",
+  "ft61_native_result_sha256": "d7605b7d18f63cbf4e4d76e749d964a02b07ce9e04cc9a06664eeb7853a9aca3",
+  "type": "EvEMTBench Test Type 110-20",
+  "success": true,
+  "status": "matched",
+  "ft61_source": {
+    "loc_name": {
+      "expected": "EvEMTBench Test Type 110-20",
+      "actual": "EvEMTBench Test Type 110-20",
+      "matches": true
+    },
+    "strn": {
+      "expected": 20.0,
+      "actual": 20.0,
+      "matches": true
+    },
+    "frnom": {
+      "expected": 60.0,
+      "actual": 60.0,
+      "matches": true
+    },
+    "utrn_h": {
+      "expected": 110.0,
+      "actual": 110.0,
+      "matches": true
+    },
+    "utrn_l": {
+      "expected": 20.0,
+      "actual": 20.0,
+      "matches": true
+    },
+    "tr2cn_h": {
+      "expected": "YN",
+      "actual": "YN",
+      "matches": true
+    },
+    "tr2cn_l": {
+      "expected": "D",
+      "actual": "D",
+      "matches": true
+    },
+    "nt2ag": {
+      "expected": 11.0,
+      "actual": 11.0,
+      "matches": true
+    },
+    "uktr": {
+      "expected": 11.278854370117188,
+      "actual": 11.278854370117188,
+      "matches": true
+    },
+    "pcutr": {
+      "expected": 95.12505340576172,
+      "actual": 95.12505340576172,
+      "matches": true
+    },
+    "pfe": {
+      "expected": 14.55005931854248,
+      "actual": 14.55005931854248,
+      "matches": true
+    },
+    "curmg": {
+      "expected": 0.42232099175453186,
+      "actual": 0.42232099175453186,
+      "matches": true
+    },
+    "r1pu": {
+      "expected": 0.004756252747029066,
+      "actual": 0.004756252747029066,
+      "matches": true
+    },
+    "x1pu": {
+      "expected": 0.11268821358680725,
+      "actual": 0.11268821358680725,
+      "matches": true
+    },
+    "r0pu": {
+      "expected": 0.0,
+      "actual": 0.0,
+      "matches": true
+    },
+    "x0pu": {
+      "expected": 0.029999999329447746,
+      "actual": 0.029999999329447746,
+      "matches": true
+    },
+    "itrldf": {
+      "expected": 0,
+      "actual": 0,
+      "matches": true
+    },
+    "itrmt": {
+      "expected": 0,
+      "actual": 0,
+      "matches": true
+    },
+    "iLimb": {
+      "expected": 3,
+      "actual": 3,
+      "matches": true
+    },
+    "iIntDelta": {
+      "expected": 0,
+      "actual": 0,
+      "matches": true
+    },
+    "iHyster": {
+      "expected": 0,
+      "actual": 0,
+      "matches": true
+    },
+    "psi0": {
+      "expected": 1.100000023841858,
+      "actual": 1.100000023841858,
+      "matches": true
+    },
+    "ksat": {
+      "expected": 3,
+      "actual": 3,
+      "matches": true
+    },
+    "xmlin": {
+      "expected": 240.3801727294922,
+      "actual": 240.3801727294922,
+      "matches": true
+    },
+    "xmair": {
+      "expected": 0.0,
+      "actual": 0.0,
+      "matches": true
+    },
+    "itrdr": {
+      "expected": 0.5,
+      "actual": 0.5,
+      "matches": true
+    },
+    "itrdl": {
+      "expected": 0.5,
+      "actual": 0.5,
+      "matches": true
+    },
+    "nntap0": {
+      "expected": 0,
+      "actual": 0,
+      "matches": true
+    },
+    "gm1": {
+      "expected": 0.0007275029784068465,
+      "actual": 0.0007275029784068465,
+      "matches": true
+    }
+  },
+  "earlier_readback": {
+    "nt2ph": {
+      "expected": 3,
+      "actual": 3,
+      "matches": true
+    },
+    "it0mt": {
+      "expected": 0,
+      "actual": 0,
+      "matches": true
+    }
+  },
+  "creator_split": {
+    "itrdr0": {
+      "expected": 0.9,
+      "actual": 0.8999999761581421,
+      "matches": true
+    },
+    "itrdl0": {
+      "expected": 0.9,
+      "actual": 0.8999999761581421,
+      "matches": true
+    },
+    "itrdr0_lv": {
+      "expected": 0.1,
+      "actual": 0.10000002384185791,
+      "matches": true
+    },
+    "itrdl0_lv": {
+      "expected": 0.1,
+      "actual": 0.10000002384185791,
+      "matches": true
+    }
+  },
+  "split_absolute_tolerance": 1e-07,
+  "unreadable_fields": []
+}
