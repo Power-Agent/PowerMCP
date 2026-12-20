@@ -1222,7 +1222,8 @@ def create_evemtbench_component(
     The transformer catalogue lists the ratios by transformer rating and HV.
     Native polynomial saturation accepts paired saturation_psi0_pu (1.20 or
     1.25) and saturation_xmair_factor_of_uk (1 or 2) at 50 or 60 Hz. Omit both
-    for the existing 60 Hz point. FT-63 corner creator readback is pending.
+    for the existing 60 Hz point. FT-63 passed all eight out-of-service creator readbacks with zero calculations.
+    The original FT-61 lab type's zero-sequence split has not been read, so FT-61 EMT results are not yet claimed for the creator.
     """
     return _agent_result(
         "create_evemtbench_component",

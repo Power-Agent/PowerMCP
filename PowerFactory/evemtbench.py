@@ -1853,7 +1853,8 @@ class EvEMTBenchMixin:
                 )
                 d_saturation["limitations"] = [
                     "Native polynomial equivalent for the eight lossy FT-61 corners.",
-                    "FT-61 tested copied types. FT-63 creator readback and original lab-type comparison are pending.",
+                    "FT-63 passed all eight out-of-service creator readbacks with zero calculations.",
+                    "The original FT-61 lab type's zero-sequence split has not been read, so FT-61 EMT results are not yet claimed for the creator.",
                     "Sampled iron losses and no-load current are retained. RMS saturation stays disabled.",
                     "Out-of-service creation only. Lossless corners, mode combinations, loaded operation, "
                     "inrush, remanence, hysteresis and full Table 12 sampling are outside this scope.",

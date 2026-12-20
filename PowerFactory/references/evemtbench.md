@@ -98,8 +98,8 @@ endpoints on the same transformer. It covers `psi0` of 1.20 and 1.25 pu,
 `xmair` of 1 and 2 times uk, `ksat=15`, 50 and 60 Hz, and lossless and lossy
 no-load branches. All 32 lab EMT runs passed the unchanged FT-41 reference
 and tolerances, with saturation exercised in every 1.6 pu run. Only the eight
-lossy corners are exposed by the creator. FT-63 laptop creator readback and
-the original lab-type comparison are pending. The FT-61 result remains
+lossy corners are exposed by the creator. FT-63 passed all eight out-of-service creator readbacks with zero calculations.
+The original FT-61 lab type's zero-sequence split has not been read, so FT-61 EMT results are not yet claimed for the creator. The FT-61 result remains
 limited to the native no-load characteristic on this transformer.
 
 #### Restricted Table 10 YNd11 equivalent
