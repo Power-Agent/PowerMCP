@@ -349,9 +349,10 @@ The unchanged Block mode was checked by readback and load flow only. Every
 fault also rejected a wrong-impedance control, which doubles X0 for the main
 classes and uses the native default of 3 % for Block.
 
-The gated inventory of 5,271 objects and the study context matched after every
-fixture. In launch 1 the full inventory differs only by one excluded tab group
-of the Case 1 graphics board. The incomplete operation-scenario warning
+The full inventory held 5,271 objects before and after each launch. The gate
+excludes two tab groups of the Case 1 graphics board, and the remaining 5,269
+objects and the study context matched after every fixture. In launch 1 one
+excluded tab group was removed and another was added. The incomplete operation-scenario warning
 occurred once per fixture. No native errors occurred during the launches. After
 launch 3 had written its result, the start script failed on its closing message. [FT-64 evidence](../evidence/FT-64_table10_midpoint_coverage/provenance.json)
 
@@ -361,11 +362,14 @@ Separately written network equations use only the raw recorded values. The
 largest relative differences are `2.8e-7` for the load flows and `1.03e-7` for
 the fault currents.
 
-Two single changes of the model show what the currents identify at the 0.5%
-tolerance. An equal leakage split fails in all 112 YNyn0 faults, so the
-currents confirm the 0.9/0.1 split there. For Dyn5, YNd11 and Block the
-currents do not depend on the split and only readback confirms it. Setting R0
-to zero fails in 58 of 112 Dyn5 and YNd11 faults, in 36 of 112 Block faults and
-in no YNyn0 fault. Readback confirms R0 in every fixture. The result covers
+Two single changes of the model show what the currents reject at the 0.5%
+tolerance with the other inputs fixed. An equal leakage split fails in all 112
+YNyn0 faults, while 0.9/0.1 passes in all of them. This does not single out
+0.9/0.1, because every HV share from 0.8925 to 0.9075, tested in steps of
+0.0005, also passes all 112 faults. For Dyn5, YNd11 and Block the currents do
+not depend on the split. Native readback establishes the configured split in
+every fixture. Under the tested conditions, the zero-R0 alternative is rejected
+in 58 of 112 Dyn5 and YNd11 faults, in 36 of 112 Block faults and in no YNyn0
+fault. Readback confirms R0 in every fixture. The result covers
 linear impedance equivalents. Physical core and limb response are outside the
 tested scope.

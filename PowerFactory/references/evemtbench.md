@@ -418,8 +418,9 @@ YNd11. This creator uses the already supported YNd11 convention;
 YNd5 remains outside scope.
 
 FT-64 passed all 112 readbacks, 112 loaded load flows and 224 loaded faults
-of this mode at 50 and 60 Hz. The currents confirm the 0.9/0.1 split of the
-YNyn0 equivalent. For Dyn5 and YNd11 only readback confirms the split.
+of this mode at 50 and 60 Hz. The YNyn0 currents agree with the 0.9/0.1 split
+and reject an equal split, but they do not single out 0.9/0.1. Native readback
+establishes the configured split for all three groups.
 Native internal delta, physical core and limb response, saturation, RMS and
 EMT are outside this scope. See the
 [FT-64 validation](local_transformer_validation.md#ft-64-table-10-midpoint-coverage).
@@ -454,8 +455,9 @@ creation arguments, immediate individual readback envelopes and complete
 pre-creation baselines are unavailable. Subsequent source reads are not
 before-state evidence; exporter-materialized project/case payloads are
 distinguished from original offloads. Selected-active-grid flag was unavailable
-and no physical-grid selection is inferred. No calculation, sizing, response,
-cleanup or rollback validation is claimed. Full block sampling, other
+and no physical-grid selection is inferred. FT-46 and FT-47 claim no
+calculation, sizing, response, cleanup or rollback validation. FT-62 and FT-64
+cover the later calculations described below. Full block sampling, other
 ratings and voltages, physical core behaviour, saturation and RMS/EMT response
 remain unsupported. Obtain a fresh preview and approval before confirmation.
 The generator rating is confirmation-bound even within the same voltage band.
@@ -487,7 +489,7 @@ and the [FT-64 validation](local_transformer_validation.md#ft-64-table-10-midpoi
 
 The legacy five-class list is unchanged. Discovery exposes the additional
 bounded option separately as `restricted_block_creation`, including fixed
-nameplates and bounded FT-46/FT-47 validation status. Historical tokens/status
+nameplates and the bounded FT-46, FT-47, FT-62 and FT-64 validation status. Historical tokens/status
 remain in evidence; future creation requires fresh preview/approval tokens.
 
 ## Affiliation

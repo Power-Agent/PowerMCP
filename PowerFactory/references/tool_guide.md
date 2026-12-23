@@ -1019,13 +1019,13 @@ mandatory. The default leaves native zero-sequence settings in place. To request
 `block_ynd11_equivalent`, pass both explicit
 [Block midpoint ratios](evemtbench.md#restricted-block-voltage-selection).
 The mode uses fixed Table 11 midpoint nameplates. FT-62 passed all 16 native
-readbacks and 32 loaded HV faults for the first four ratings. FT-64 passed 56
+readbacks and 32 loaded HV faults for 40, 200, 800 and 1,200 MVA. FT-64 passed 56
 readbacks and 112 loaded HV faults for the others. Readback confirms the leakage split.
 FT-46 validates native copied type retention. FT-47 adds sixteen complete
 creation offloads and final aggregate readbacks; historical preview/individual
 envelopes, exact creation arguments and complete pre-creation baselines are
-unavailable. Subsequent source reads are not before-state evidence. No selected
-active-grid flag or sizing/electrical-response validation is claimed.
+unavailable. Subsequent source reads are not before-state evidence. FT-46 and
+FT-47 claim no selected active-grid flag or sizing/electrical-response validation.
 Preview without confirmation, obtain approval, then pass the exact
 fresh token inside `parameters.confirmation`. Do not enable equipment or run
 calculations for creation/readback. Updated descriptions change resolved plans;

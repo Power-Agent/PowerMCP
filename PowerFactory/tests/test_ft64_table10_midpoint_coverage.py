@@ -36,6 +36,38 @@ def matches(actual, expected):
     return actual == expected
 
 
+def find_record_problems(d_sealed, d_native):
+    """
+    Compare the recorded setup and result fields of one fixture with its sealed row. The independent rescore
+    scores the currents m:Ikss:A to C, so the summary channel m:Ikss is compared with the scored phase A here.
+
+    Inputs:
+        - d_sealed (dict): Fixture row of the sealed launch matrix.
+        - d_native (dict): Recorded native row of the same fixture.
+
+    Outputs:
+        - list: Names of the fields (str) that differ from the sealed row. Empty if all fields agree.
+    """
+    d_params = d_sealed["parameters"]
+    d_buses = d_native["bus_readback"]
+    d_checks = {
+        "grid_frequency_hz": matches(d_native["grid_frequency_hz"], d_params["nominal_frequency_hz"]),
+        "commands": d_native["commands"] == ["ComLdf:loaded"] + [f"ComShc:{s}" for s in d_sealed["cases"]],
+        "load_flow.scope": d_native["load_flow"]["scope"] == d_sealed["load_flow_scope"],
+        "load_flow.success": d_native["load_flow"]["success"] is True,
+    }
+    for s_side, s_key in (("HV", "high_voltage_kv"), ("LV", "low_voltage_kv")):
+        d_checks[f"{s_side}.uknom"] = matches(d_buses[s_side]["uknom"], d_params[s_key])
+        d_checks[f"{s_side}.outserv"] = d_buses[s_side]["outserv"] == 0
+    for s_kind, d_case in d_sealed["cases"].items():
+        d_fault = d_native[s_kind]
+        d_currents = d_fault["raw_fault_bus_ka"]
+        d_checks[f"{s_kind}.success"] = d_fault["success"] is True
+        d_checks[f"{s_kind}.rf_ohm"] = matches(d_fault["rf_ohm"], d_case["rf_ohm"])
+        d_checks[f"{s_kind}.m:Ikss"] = matches(d_currents["m:Ikss"], d_currents["m:Ikss:A"])
+    return [s_name for s_name, b_agrees in d_checks.items() if not b_agrees]
+
+
 class FT64Table10MidpointCoverageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -88,11 +120,48 @@ class FT64Table10MidpointCoverageTest(unittest.TestCase):
                     self.assertTrue(native["inventory_passed"] and native["context_restored"])
                     self.assertEqual(native["inventory_after_sha256"], result["inventory_before_sha256"])
                     self.assertEqual((native["cleanup_errors"], native["native_error_count_after"]), ([], 0))
+                    self.assertEqual(find_record_problems(frozen, native), [])
                     for part in ("type_readback", "element_readback"):
                         self.assertEqual(native[part].keys(), frozen[part].keys())
                         for key, expected in frozen[part].items():
                             self.assertTrue(matches(native[part][key], expected), (key, native[part][key], expected))
         self.assertEqual(len(fixtures), 224)
+
+    def test_record_checks_catch_planted_errors(self):
+        """
+        Plant one wrong value at a time in a valid record and expect exactly that field to be reported.
+
+        Inputs:
+            None.
+
+        Outputs:
+            None. The test fails if a planted error is missed or another field is reported.
+        """
+        matrix, result = self.launches[1]
+        d_sealed = matrix["rows"][0]
+        l_planted = [
+            ("grid_frequency_hz", ("grid_frequency_hz",), 60.0),
+            ("HV.uknom", ("bus_readback", "HV", "uknom"), 24.0),
+            ("LV.uknom", ("bus_readback", "LV", "uknom"), 0.48),
+            ("LV.outserv", ("bus_readback", "LV", "outserv"), 1),
+            ("commands", ("commands",), ["ComLdf:loaded"]),
+            ("load_flow.scope", ("load_flow", "scope"), "no load"),
+            ("load_flow.success", ("load_flow", "success"), False),
+            ("SLG.success", ("SLG", "success"), False),
+            ("SLG.rf_ohm", ("SLG", "rf_ohm"), 0.0),
+            ("LLG.rf_ohm", ("LLG", "rf_ohm"), 1.0),
+            ("SLG.m:Ikss", ("SLG", "raw_fault_bus_ka", "m:Ikss"), 0.0),
+            ("LLG.m:Ikss", ("LLG", "raw_fault_bus_ka", "m:Ikss"), 9.0),
+        ]
+        for s_name, l_path, wrong in l_planted:
+            with self.subTest(field=s_name):
+                d_native = copy.deepcopy(result["rows"][0])
+                # Walk to the parent of the field and replace only this value.
+                d_parent = d_native
+                for s_key in l_path[:-1]:
+                    d_parent = d_parent[s_key]
+                d_parent[l_path[-1]] = wrong
+                self.assertEqual(find_record_problems(d_sealed, d_native), [s_name])
 
     def test_independent_rescore_of_raw_values(self):
         for number, (matrix, result) in self.launches.items():
