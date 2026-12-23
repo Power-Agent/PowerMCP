@@ -24,7 +24,7 @@ This guide provides practical examples of how to interact with the PSCAD MCP ser
 *   "Locate a component by its ID `10234` and tell me its current definition."
 
 ### 📊 Batching & Data Analysis
-*   "List all simulation sets in the active project."
+*   "List all simulation sets in the current workspace."
 *   "Read the results from the latest `.psout` file for 'Wind_Farm_Test'."
 *   "Add a new task to the 'Batch_Run' simulation set using the 'Scenario_HighLoad' configuration."
 

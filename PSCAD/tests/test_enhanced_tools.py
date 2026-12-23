@@ -10,7 +10,12 @@ from pscad_mcp.tools.project_tools import (
     validate_component_parameters,
     get_project_settings
 )
-from pscad_mcp.tools.simset_tools import list_simulation_sets, run_simulation_set
+from pscad_mcp.tools.simset_tools import (
+    add_task_to_set,
+    create_simulation_set,
+    list_simulation_sets,
+    run_simulation_set,
+)
 
 class TestEnhancedPSCADTools(unittest.IsolatedAsyncioTestCase):
 
@@ -24,7 +29,10 @@ class TestEnhancedPSCADTools(unittest.IsolatedAsyncioTestCase):
         # Configure the hierarchy
         self.mock_pscad.project.return_value = self.mock_project
         self.mock_project.component.return_value = self.mock_component
-        self.mock_project.simulation_set.return_value = self.mock_sim_set
+        # Simulation sets belong to the workspace (PSCAD), not to a project.
+        self.mock_pscad.simulation_set.return_value = self.mock_sim_set
+        self.mock_project.simulation_set.side_effect = AttributeError("Project has no simulation sets")
+        self.mock_project.simulation_sets.side_effect = AttributeError("Project has no simulation sets")
         
         # Patch the connection manager to return our mock pscad
         self.conn_patcher = patch('pscad_mcp.tools.project_tools.pscad_manager')
@@ -77,22 +85,31 @@ class TestEnhancedPSCADTools(unittest.IsolatedAsyncioTestCase):
         self.assertIn("No range defined", result["InvalidParam"]["error"])
 
     async def test_list_simulation_sets(self):
-        """Test listing simulation sets."""
-        set1 = MagicMock()
-        set1.name = "Batch1"
-        self.mock_project.simulation_sets.return_value = [set1]
-        
-        result = await list_simulation_sets("TestProj")
-        
-        self.assertIn("Batch1", result)
-        self.assertEqual(len(result), 1)
+        """Simulation sets and their tasks come from the workspace."""
+        self.mock_pscad.simulation_sets.return_value = ["Batch1"]
+        self.mock_sim_set.list_tasks.return_value = ["CaseA", "CaseB"]
+
+        result = await list_simulation_sets()
+
+        self.assertEqual(result["simulation_sets"], {"Batch1": ["CaseA", "CaseB"]})
+        self.mock_pscad.simulation_set.assert_called_with("Batch1")
+
+    async def test_create_and_add_task(self):
+        await create_simulation_set("Batch1")
+        self.mock_pscad.create_simulation_set.assert_called_once_with("Batch1")
+
+        await add_task_to_set(sim_set_name="Batch1", task_project_name="CaseA")
+        self.mock_sim_set.add_tasks.assert_called_once_with("CaseA")
 
     async def test_run_simulation_set(self):
-        """Test triggering a simulation set run."""
-        result = await run_simulation_set("TestProj", "Batch1")
-        
-        self.assertIn("started", result)
+        """The set runs to completion with the executor watchdog disabled."""
+        with patch("pscad_mcp.tools.simset_tools.robust_executor.run_safe",
+                   new=AsyncMock(side_effect=lambda f, *a, **k: f(*a))) as run_safe:
+            result = await run_simulation_set(sim_set_name="Batch1", project_name="TestProj")
+
+        self.assertEqual(result["status"], "finished")
         self.mock_sim_set.run.assert_called_once()
+        self.assertEqual(run_safe.await_args_list[-1].kwargs.get("_timeout"), 0)
 
     async def test_get_project_settings(self):
         """Test retrieving project settings."""
