@@ -1,0 +1,158 @@
+{
+  "archived_replay": [
+    {
+      "archive": "FT-60 SLG",
+      "family": "Dyn5",
+      "cases": 2,
+      "max_relative_error": 2.8532191019148508e-08,
+      "max_zero_current_error_ka": 0.0,
+      "worst": {
+        "fixture": "N01-50",
+        "kind": "SLG",
+        "relative_error": 2.8532191019148508e-08,
+        "zero_current_error_ka": 0.0
+      }
+    },
+    {
+      "archive": "FT-60 SLG",
+      "family": "YNd11",
+      "cases": 2,
+      "max_relative_error": 7.3331209285809495e-09,
+      "max_zero_current_error_ka": 0.0,
+      "worst": {
+        "fixture": "N02-50",
+        "kind": "SLG",
+        "relative_error": 7.3331209285809495e-09,
+        "zero_current_error_ka": 0.0
+      }
+    },
+    {
+      "archive": "FT-60 SLG",
+      "family": "YNd11-25",
+      "cases": 2,
+      "max_relative_error": 9.758650471818259e-09,
+      "max_zero_current_error_ka": 0.0,
+      "worst": {
+        "fixture": "N03-50",
+        "kind": "SLG",
+        "relative_error": 9.758650471818259e-09,
+        "zero_current_error_ka": 0.0
+      }
+    },
+    {
+      "archive": "FT-60 SLG",
+      "family": "YNyn",
+      "cases": 8,
+      "max_relative_error": 2.7680261541949882e-08,
+      "max_zero_current_error_ka": 0.0,
+      "worst": {
+        "fixture": "N06-50",
+        "kind": "SLG",
+        "relative_error": 2.7680261541949882e-08,
+        "zero_current_error_ka": 0.0
+      }
+    },
+    {
+      "archive": "FT-60 combined",
+      "family": "Dyn5",
+      "cases": 2,
+      "max_relative_error": 5.059346977042991e-08,
+      "max_zero_current_error_ka": 0.0,
+      "worst": {
+        "fixture": "N01-50-F",
+        "kind": "LLG",
+        "relative_error": 5.059346977042991e-08,
+        "zero_current_error_ka": 0.0
+      }
+    },
+    {
+      "archive": "FT-60 combined",
+      "family": "YNd11",
+      "cases": 2,
+      "max_relative_error": 2.7155893374136584e-08,
+      "max_zero_current_error_ka": 0.0,
+      "worst": {
+        "fixture": "N02-50-F",
+        "kind": "LLG",
+        "relative_error": 2.7155893374136584e-08,
+        "zero_current_error_ka": 0.0
+      }
+    },
+    {
+      "archive": "FT-60 combined",
+      "family": "YNd11-25",
+      "cases": 2,
+      "max_relative_error": 1.6806556458946105e-08,
+      "max_zero_current_error_ka": 0.0,
+      "worst": {
+        "fixture": "N03-50-F",
+        "kind": "LLG",
+        "relative_error": 1.6806556458946105e-08,
+        "zero_current_error_ka": 0.0
+      }
+    },
+    {
+      "archive": "FT-60 combined",
+      "family": "YNyn",
+      "cases": 21,
+      "max_relative_error": 4.4688677565800675e-08,
+      "max_zero_current_error_ka": 0.0,
+      "worst": {
+        "fixture": "N07-50-R",
+        "kind": "LLG",
+        "relative_error": 4.4688677565800675e-08,
+        "zero_current_error_ka": 0.0
+      }
+    },
+    {
+      "archive": "FT-60 Block",
+      "family": "Block",
+      "cases": 32,
+      "max_relative_error": 4.7161710463051454e-08,
+      "max_zero_current_error_ka": 0.0,
+      "worst": {
+        "fixture": "N13-50-BLK",
+        "kind": "SLG",
+        "relative_error": 4.7161710463051454e-08,
+        "zero_current_error_ka": 0.0
+      }
+    },
+    {
+      "archive": "FT-62 Block",
+      "family": "Block",
+      "cases": 32,
+      "max_relative_error": 9.035898010509057e-08,
+      "max_zero_current_error_ka": 0.0,
+      "worst": {
+        "fixture": "FT62-800-345-50",
+        "kind": "LLG",
+        "relative_error": 9.035898010509057e-08,
+        "zero_current_error_ka": 0.0
+      }
+    }
+  ],
+  "controls": {
+    "by_launch": [
+      {
+        "launch": 1,
+        "cases": 112,
+        "smallest_percent": 8.702431110515677,
+        "smallest_combined_tolerances": 9.098318563100205
+      },
+      {
+        "launch": 2,
+        "cases": 112,
+        "smallest_percent": 24.488756688395544,
+        "smallest_combined_tolerances": 27.905627270747495
+      },
+      {
+        "launch": 3,
+        "cases": 112,
+        "smallest_percent": 16.192556035820427,
+        "smallest_combined_tolerances": 14.979753542612743
+      }
+    ],
+    "below_two_primary_tolerances": [],
+    "below_two_combined_tolerances": []
+  }
+}

@@ -173,7 +173,7 @@
         "345/25": {"vector_group": "YNd", "clock_number": 11, "limb_count": "inferred from transformer MVA"},
         "380/110": {"vector_group": "YNyn", "clock_number": 0, "limb_count": [3, 5], "delta_sampling_branch": [false, true]}
       },
-      "validation": "PowerFactory validation pending for new creator configurations"
+      "validation": "FT-64 passed 112 out-of-service readbacks, 112 loaded load flows and 224 loaded faults at 50 and 60 Hz on PowerFactory 2026 SP4. The evidence covers the linear impedance equivalent. Physical core and limb response, native internal delta, saturation, RMS and EMT are outside scope."
     },
     "partial_table_10_mapping": {
       "option": "zero_sequence_model=ynd11_equivalent",
@@ -389,7 +389,7 @@
     "out_of_service_required": true,
     "sampling": "Fixed Table 11 midpoint nameplate controls; no additional random draws",
     "validation": "FT-46 copied native type/nameplate round trips passed; FT-47 sixteen complete creation offloads and final aggregate type/element/bus readbacks. Historical preview/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation.",
-    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Generator and transformer ratings must be in the same LV band, a creator restriction. The unchanged mode leaves native zero-sequence defaults. The fourteen additional Block ratings await PowerFactory validation. FT-62 passed 16 readbacks and 32 loaded HV faults for the opt-in linear impedance equivalent. Readback confirms the leakage split. Physical core and limb response are outside scope. No saturation, internal delta or RMS/EMT validation for this creator.",
+    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Generator and transformer ratings must be in the same LV band, a creator restriction. The unchanged mode leaves native zero-sequence defaults. FT-64 passed readback and loaded load flow for the fourteen additional Block ratings in both modes, and 112 loaded HV faults with the opt-in. FT-62 passed 16 readbacks and 32 loaded HV faults for the opt-in linear impedance equivalent. Readback confirms the leakage split. Physical core and limb response are outside scope. No saturation, internal delta or RMS/EMT validation for this creator.",
     "ratings": [
       {"rated_power_mva": 20, "short_circuit_voltage_pct": {"value": 11.0}, "winding_losses_kw": {"value": 97.5}, "no_load_losses_kw": {"value": 15.0}, "no_load_current_pct": {"value": 0.45}, "vector_groups": ["YNd"]},
       {"rated_power_mva": 25, "short_circuit_voltage_pct": {"value": 11.0}, "winding_losses_kw": {"value": 112.5}, "no_load_losses_kw": {"value": 17.5}, "no_load_current_pct": {"value": 0.45}, "vector_groups": ["YNd"]},
@@ -413,7 +413,7 @@
   },
   "catalog_only": {
     "Block": {
-      "reason": "Block creation is restricted to fixed Table 11 midpoint nameplates with explicit HV and same-band generator MVA. The new ratings await PowerFactory validation.",
+      "reason": "Block creation is restricted to fixed Table 11 midpoint nameplates with explicit HV and same-band generator MVA. FT-62 and FT-64 cover the opt-in impedance equivalent. Sampling and sizing are not validated.",
       "source_tables": [10, 11]
     },
     "other_component_families": {

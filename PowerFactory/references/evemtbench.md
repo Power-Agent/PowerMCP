@@ -415,8 +415,14 @@ and used in [FT-51](../evidence/FT-51_provenance.json). Neither these
 multipliers nor the clock numbers come from Tables 10 or 11.
 The pinned author script assigns Dyn5 and YNyn0 and chooses YNd5 or
 YNd11. This creator uses the already supported YNd11 convention;
-YNd5 remains outside scope. PowerFactory validation of the new
-configurations is pending.
+YNd5 remains outside scope.
+
+FT-64 passed all 112 readbacks, 112 loaded load flows and 224 loaded faults
+of this mode at 50 and 60 Hz. The currents confirm the 0.9/0.1 split of the
+YNyn0 equivalent. For Dyn5 and YNd11 only readback confirms the split.
+Native internal delta, physical core and limb response, saturation, RMS and
+EMT are outside this scope. See the
+[FT-64 validation](local_transformer_validation.md#ft-64-table-10-midpoint-coverage).
 
 ## Restricted block voltage selection
 
@@ -455,13 +461,14 @@ remain unsupported. Obtain a fresh preview and approval before confirmation.
 The generator rating is confirmation-bound even within the same voltage band.
 
 `zero_sequence_model="block_ynd11_equivalent"` accepts the following explicit
-midpoint ratios for the same 16 configurations.
+midpoint ratios for all 18 ratings at both HV levels and frequencies.
 
 | Transformer MVA | HV kV | Limb selector | `r0_r1_ratio` | `x0_x1_ratio` |
 |---|---|---:|---:|---:|
-| 40, 200 | 110 | 3 | 2.15 | 0.925 |
-| 40, 200 | 345 | 3 | 1.90 | 0.90 |
-| 800, 1200 | 110, 345 | 5 | 1.05 | 1.00 |
+| 20 to 31.5 | 110, 345 | 3 | 2.00 | 0.925 |
+| 40 to 200 | 110 | 3 | 2.15 | 0.925 |
+| 40 to 200 | 345 | 3 | 1.90 | 0.90 |
+| 250 to 1200 | 110, 345 | 5 | 1.05 | 1.00 |
 
 The mode applies the ratios to the fixed Table 11 winding resistance and
 leakage reactance in per unit on the transformer rating. Use
@@ -470,10 +477,13 @@ Solid HV star grounding, zero neutral impedance, equal leakage splits,
 `zx0hl_n=100` and `rtox0_n=0` are PowerFactory engineering settings for this
 linear impedance equivalent. FT-62 passed 16 native readbacks, 16 loaded
 prefault solves and 32 HV faults. The same readings rejected the old-default
-control in all 32 faults. Readback confirms the leakage split. The evidence
+control in all 32 faults. FT-64 added the other 14 ratings with 56 readbacks,
+56 loaded prefault solves and 112 HV faults, and passed 56 more readbacks and
+load flows in the unchanged mode. Readback confirms the leakage split. The evidence
 covers the terminal impedance equivalent and the tested fault conditions.
 Physical core and limb response are outside this scope. See the
-[FT-62 validation and post-run analysis](local_transformer_validation.md#ft-62-block-zero-sequence-creator).
+[FT-62 validation and post-run analysis](local_transformer_validation.md#ft-62-block-zero-sequence-creator)
+and the [FT-64 validation](local_transformer_validation.md#ft-64-table-10-midpoint-coverage).
 
 The legacy five-class list is unchanged. Discovery exposes the additional
 bounded option separately as `restricted_block_creation`, including fixed

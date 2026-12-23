@@ -997,20 +997,30 @@ cleanup/rollback is claimed. Physical internal-delta and other unvalidated
 configurations remain unsupported. Updated status descriptions alter resolved
 plans: obtain fresh previews/confirmation tokens for any future creation.
 
+### Table 10 midpoint creator test
+
+Pass `zero_sequence_model="table10_midpoint"` without manual ratios. Seed 42,
+50/60 Hz, `out_of_service=True` and unchanged saturation are required. Set
+`limb_count` to 3 or 5 for 110/20, 110/11 and 380/110 kV, and add
+`delta_sampling_branch` for 380/110 kV YNyn0. FT-64 passed 112 readbacks and
+224 loaded faults for this mode. See
+[midpoint coverage](evemtbench.md#table-10-midpoint-coverage).
+
 ### Restricted block creator test
 
 Unified `component_type="transformer"`, `voltage_class="Block"` requires explicit
 `generator_rated_power_mva` and `high_voltage_kv`. All 18 Table 11 Block ratings are available with explicit HV at 110 or 345 kV.
 Generator MVA selects the inclusive LV band. The transformer rating must be
 in that same band, including when a larger transformer would cross into the
-next band. This pairing restriction is local to the creator. PowerFactory
-validation is pending for the additional Block ratings.
+next band. This pairing restriction is local to the creator. FT-64 passed
+readback and loaded load flow for the 14 additional ratings in both modes.
 YNd11, seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are
 mandatory. The default leaves native zero-sequence settings in place. To request
 `block_ynd11_equivalent`, pass both explicit
 [Block midpoint ratios](evemtbench.md#restricted-block-voltage-selection).
 The mode uses fixed Table 11 midpoint nameplates. FT-62 passed all 16 native
-readbacks and 32 loaded HV faults. Readback confirms the leakage split.
+readbacks and 32 loaded HV faults for the first four ratings. FT-64 passed 56
+readbacks and 112 loaded HV faults for the others. Readback confirms the leakage split.
 FT-46 validates native copied type retention. FT-47 adds sixteen complete
 creation offloads and final aggregate readbacks; historical preview/individual
 envelopes, exact creation arguments and complete pre-creation baselines are

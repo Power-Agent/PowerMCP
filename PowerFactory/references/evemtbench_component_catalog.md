@@ -263,16 +263,16 @@ The paper's `Block` class uses the same rows as 110/20 and 345/25 plus the follo
 | 1000 | `[16.0; 20.0]` | `[1600; 2400]` | `[400; 600]` | `[0.16; 0.24]` | `YNd` |
 | 1200 | `[16.0; 20.0]` | `[1680; 2640]` | `[480; 720]` | `[0.14; 0.22]` | `YNd` |
 
-Only a separate bounded creator option is executable: 40/200/800/1200 MVA
-midpoint nameplates with 6.3/10.5/21/27 kV respectively, explicit generator
+Only a separate bounded creator option is executable. It covers all 18 ratings with
+midpoint nameplates and 6.3/10.5/21/27 kV by rating band, explicit generator
 rating/HV selection, HV 110/345 kV, YNd11, seed 42, 50/60 Hz and out-of-service
 creation. FT-46 is copied type retention; FT-47 adds sixteen complete creation
 offloads and final aggregate readbacks with historical preview/individual and
 pre-creation-baseline capture gaps, not sizing/electrical-response validation.
 The Block `block_ynd11_equivalent` opt-in uses explicit Table 10 midpoint ratios
-for those same configurations. It selects the row by transformer rating and HV,
-while generator MVA still selects the LV band. The below-40 MVA row and other
-ratio values remain catalog-only. FT-62 passed 16 native readbacks and 32 loaded
+for the same configurations. It selects the row by transformer rating and HV,
+while generator MVA still selects the LV band. Other ratio values remain
+catalog-only. FT-62 and FT-64 together passed 72 native readbacks and 144 loaded
 HV faults for the linear impedance equivalent. See
 [block mapping limits](evemtbench.md#restricted-block-voltage-selection).
 

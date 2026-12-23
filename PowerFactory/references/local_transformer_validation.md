@@ -332,3 +332,40 @@ cases distinguish nonzero R0 under the tested conditions. Readback confirms
 R0 in every fixture. The frozen verdict still uses the 0.5% current tolerance
 and the 1e-7 kA absolute floor. The result covers a linear impedance
 equivalent. Physical core and limb response are outside the tested scope.
+
+## FT-64 Table 10 midpoint coverage
+
+Three PowerFactory 2026 SP4 launches on creator commit `3aa5c85` ran once each
+on 23 December 2026. The matrices, tolerances and references were sealed first.
+
+| Launch | Configurations | Readbacks | Load flows | SLG | LLG |
+|---|---|---:|---:|---:|---:|
+| 1 | Dyn5 and YNd11 main classes | 56 | 56 | 56 | 56 |
+| 2 | YNyn0 380/110 kV, four limb and delta rows | 56 | 56 | 56 | 56 |
+| 3 | 14 Block ratings, opt-in and unchanged mode | 112 | 112 | 56 | 56 |
+
+All checks passed. SLG faults used `Rf = 0.02 pu` and LLG faults were bolted.
+The unchanged Block mode was checked by readback and load flow only. Every
+fault also rejected a wrong-impedance control, which doubles X0 for the main
+classes and uses the native default of 3 % for Block.
+
+The gated inventory of 5,271 objects and the study context matched after every
+fixture. In launch 1 the full inventory differs only by one excluded tab group
+of the Case 1 graphics board. The incomplete operation-scenario warning
+occurred once per fixture. No native errors occurred during the launches. After
+launch 3 had written its result, the start script failed on its closing message. [FT-64 evidence](../evidence/FT-64_table10_midpoint_coverage/provenance.json)
+
+### Independent rescore
+
+Separately written network equations use only the raw recorded values. The
+largest relative differences are `2.8e-7` for the load flows and `1.03e-7` for
+the fault currents.
+
+Two single changes of the model show what the currents identify at the 0.5%
+tolerance. An equal leakage split fails in all 112 YNyn0 faults, so the
+currents confirm the 0.9/0.1 split there. For Dyn5, YNd11 and Block the
+currents do not depend on the split and only readback confirms it. Setting R0
+to zero fails in 58 of 112 Dyn5 and YNd11 faults, in 36 of 112 Block faults and
+in no YNyn0 fault. Readback confirms R0 in every fixture. The result covers
+linear impedance equivalents. Physical core and limb response are outside the
+tested scope.

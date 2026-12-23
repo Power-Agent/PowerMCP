@@ -1571,7 +1571,7 @@ class EvEMTBenchMixin:
                 sampling="Fixed Table 11 midpoint nameplate controls; not a full block sampler",
                 validation="FT-46 copied type round trips; FT-47 sixteen complete creation offloads and final aggregate readbacks. Historical previews/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation")
             if not b_legacy_block:
-                block_selection["validation"] = "New Table 11 Block rating. PowerFactory validation pending."
+                block_selection["validation"] = "FT-64 readbacks and loaded load flows passed for this Block rating at both HV levels, 50 and 60 Hz. No sizing validation."
         if saturation_model not in ("unchanged", "native_polynomial"):
             raise RuntimeError("saturation_model must be unchanged or native_polynomial")
         b_saturation_corner = saturation_psi0_pu is not None or saturation_xmair_factor_of_uk is not None
@@ -1871,7 +1871,8 @@ class EvEMTBenchMixin:
                 d_zero["limitations"] = [
                     "Table 10 midpoint impedance equivalent with sampled Table 11 nameplate and no-load losses.",
                     "Leakage and magnetising settings are engineering choices. Native internal delta is disabled.",
-                    "Out-of-service creation only. PowerFactory validation pending.",
+                    "Out-of-service creation only. FT-64 passed all 112 main-class readbacks and 224 loaded faults.",
+                    "Current response supports the impedance equivalent. Physical core and limb response are outside scope.",
                 ]
             if b_block_zero:
                 item["zero_sequence"]["limitations"] = [
@@ -1883,7 +1884,8 @@ class EvEMTBenchMixin:
                 ]
                 if not b_legacy_block:
                     item["zero_sequence"]["limitations"][-2:] = [
-                        "Out-of-service creation only. PowerFactory validation pending for this Block rating."
+                        "Out-of-service creation only. FT-64 passed 56 readbacks and 112 loaded HV faults for the 14 additional ratings.",
+                        "Current response supports the terminal impedance equivalent. Readback confirms the leakage split.",
                     ]
             if ynyn:
                 zero = item["zero_sequence"]

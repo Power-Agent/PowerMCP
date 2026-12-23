@@ -228,12 +228,19 @@ generator MVA and HV inputs, same-band rating pairs, 50/60 Hz and out-of-service
 creation. FT-46 covers copied type retention; FT-47 adds sixteen complete
 creation offloads and final aggregate readbacks, with historical preview,
 individual-envelope and pre-creation-baseline capture gaps. No sizing or
-electrical-response validation for those earlier checks. The 14 additional
-Table 11 ratings await PowerFactory validation.
+electrical-response validation for those earlier checks. FT-64 passed readback
+and loaded load flow for the 14 additional Table 11 ratings in both modes.
 The optional `block_ynd11_equivalent` mode uses explicit Table 10 midpoint
 ratios. FT-62 passed 16 readbacks and 32 loaded HV faults for this linear
-impedance equivalent. Readback confirms the leakage split.
+impedance equivalent, and FT-64 passed 56 readbacks and 112 loaded HV faults
+for the additional ratings. Readback confirms the leakage split.
 See [block limits](references/evemtbench.md#restricted-block-voltage-selection).
+
+The `table10_midpoint` mode resolves Table 10 midpoint ratios for Dyn5, YNd11
+and YNyn0 transformers of the main classes. FT-64 passed 112 readbacks and 224
+loaded faults at 50 and 60 Hz. Creation is out of service, and physical core
+response is outside scope.
+See [midpoint coverage](references/evemtbench.md#table-10-midpoint-coverage).
 
 YNyn has a restricted diagnostic opt-in, `zero_sequence_model="ynyn_author_equivalent"`:
 100 MVA 380/110 kV YNyn0, 50/60 Hz, seed=42, R0/R1=1 and one of four explicit
