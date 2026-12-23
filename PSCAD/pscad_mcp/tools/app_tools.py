@@ -7,7 +7,12 @@ from pscad_mcp.utils.doc_manager import doc_manager
 from pscad_mcp.utils.sandbox import PathNotAllowed, checked_path, checked_read_tree
 
 async def get_local_pscad() -> str:
-    """Attach to a running local PSCAD instance or launch a new one."""
+    """Launch a dedicated local PSCAD instance (or reuse the live connection).
+
+    The version is pinned with PSCAD_VERSION, and the instance starts with an
+    empty workspace instead of the one in the user's profile. Set
+    PSCAD_MCP_ATTACH_EXISTING=1 to attach to an already running PSCAD instead.
+    """
     return await pscad_manager.attach_local()
 
 async def get_pscad_status() -> Dict[str, Any]:
@@ -74,12 +79,22 @@ async def repair_connection() -> str:
     pscad_manager.disconnect()
     return await pscad_manager.attach_local()
 
-async def quit_pscad() -> str:
-    """Terminate the PSCAD application."""
+async def quit_pscad(force: bool = False) -> str:
+    """Close the PSCAD instance this server launched.
+
+    An instance the server only attached to (typically the user's own PSCAD
+    session, with PSCAD_MCP_ATTACH_EXISTING=1) is not closed unless
+    ``force=True``: unsaved work there would be lost.
+    """
     try:
         pscad = pscad_manager.pscad
+        if not pscad_manager.launched_by_mcp and not force:
+            return (
+                "Not closed: this PSCAD instance was not launched by the MCP server "
+                "and may be the user's own session. Pass force=True only if the user asked."
+            )
         await robust_executor.run_safe(pscad.quit)
-        pscad_manager.disconnect()
+        pscad_manager.forget_launched_instance()
         return "PSCAD terminated."
     except Exception as e:
         return f"Error during quit: {str(e)}"
