@@ -18,21 +18,29 @@ and run return. The script can then read the project's output messages.
    - `completed`: PSCAD was seen running, or a fresh output file confirms a
      short run that finished between polls.
    - `build_failed`: new build errors appeared during this attempt.
-   - `not_completed`: PSCAD returned to idle, but completion could not be
-     confirmed.
+   - `not_completed`: PSCAD stayed idle for `post_build_grace_seconds`
+     (default 120) after starting, with no new build errors and no fresh
+     output, so completion could not be confirmed. A few seconds of idle
+     between Build and Run are normal (PSCAD prepares the compiler
+     environment) and do not end the wait.
    - `timeout`: the wait ended. PSCAD is not cancelled and may still be
      running, so check `get_run_status` before retrying.
    - `already_running`: a build or run was already in progress, for example
      after a timeout. It is not restarted.
    - `failed`: build diagnostics could not be read after PSCAD went idle.
-   - `not_started`: PSCAD is not licensed.
+   - `not_started`: PSCAD is not licensed, or it did not act on the start
+     request. PSCAD ignores a start that arrives within about 3 s of the
+     previous run ending, so the tool repeats an ignored start up to five
+     times before reporting this.
 4. To start and poll separately, first call `get_build_messages` and note
    the existing errors. These messages carry no timestamp or run id, so this
    snapshot is how you tell new diagnostics from earlier ones. Then start the
-   build and simulation with `run_project`. When it reports `started: true`,
-   poll `get_run_status` to follow the `building` and `running` states. An
-   initial `idle_or_finished` can precede startup, so keep polling for
-   activity. A short run can also finish between polls. In that case, compare
+   build and simulation with `run_project`, which confirms that PSCAD acted
+   on the start and repeats it if not. When it reports `started: true`,
+   poll `get_run_status` to follow the `building` and `running` states.
+   `idle_or_finished` right after `building` is normal for a few seconds
+   before `running`, so keep polling for activity. A short run can also
+   finish between polls. In that case, compare
    `get_build_messages` with your snapshot and check for a new output file
    before deciding whether it failed. Use `get_build_messages` for compiler
    diagnostics and `get_project_output` for runtime messages.
