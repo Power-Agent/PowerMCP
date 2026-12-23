@@ -82,7 +82,7 @@ The server is built using a modular package structure to ensure maintainability 
 ### Safety Mechanisms
 1. **JSON-RPC Compliance**: The server enforces strict JSON serializability of all return types and prevents `stdout` pollution.
 2. **Heartbeat Checks**: Before every command, the server performs a "heartbeat" check (`is_busy()`) to ensure the connection is still valid.
-3. **Parameter Validation**: The `validate_component_parameters` tool uses the library's internal `range()` metadata to verify values before execution.
+3. **Parameter Validation**: `validate_component_parameters` checks each value against the parameter's form definition (integer range, choices, real min/max in the parameter's units), and `set_component_parameters` refuses invalid values unless `force=True`.
 
 ---
 
@@ -102,10 +102,10 @@ The server is built using a modular package structure to ensure maintainability 
 - `list_projects`: Get a list of loaded cases/libraries.
 - `run_project`: Start a simulation (includes license verification).
 - `get_run_status`: Monitor simulation progress.
-- `find_components`: Locate components by name or definition.
+- `find_components`: Locate components by definition (`master:pgb`, `<project>:<definition>`, or a bare definition name) and/or Name; returns the `id` used by the parameter tools.
 - `get_component_parameters`: Retrieve all parameter values for a component.
-- `set_component_parameters`: Update multiple parameters at once.
-- `validate_component_parameters`: Check if values are within the legal range before setting.
+- `set_component_parameters`: Update multiple parameters at once (validated first; `force=True` skips the check).
+- `validate_component_parameters`: Check proposed values against each parameter's legal range or choices, without changing anything.
 - `get_project_settings`: Retrieve project runtime settings.
 - `set_project_settings`: Update project runtime settings (Duration, TimeStep, etc.).
 
