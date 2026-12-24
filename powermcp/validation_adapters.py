@@ -34,12 +34,33 @@ def _put_metric(values: dict[str, float], key: str, value: Any) -> None:
         raise ValueError(
             f"duplicate normalized metric key {key!r}; source element names must be unique"
         )
-    values[key] = float(value)
+    numeric = float(value)
+    if not math.isfinite(numeric):
+        raise ValueError(f"non-finite result for normalized metric {key!r}")
+    values[key] = numeric
 
 
 def _table_element_id(table: Any, index: Any) -> str:
     name = table.at[index, "name"] if "name" in table.columns else None
     return _element_id(name, index)
+
+
+def _add_branch_results(
+    values: dict[str, float],
+    *,
+    result_table: Any,
+    element_table: Any,
+    terminal_columns: tuple[str, str],
+    element_type: str,
+) -> None:
+    """Normalize two-terminal active-power results for an element class."""
+    available = set(result_table.columns)
+    if not set(terminal_columns).issubset(available):
+        return
+    for index, row in result_table.iterrows():
+        name = _table_element_id(element_table, index)
+        _put_metric(values, f"branch:{element_type}:{name}:p_from_mw", row[terminal_columns[0]])
+        _put_metric(values, f"branch:{element_type}:{name}:p_to_mw", row[terminal_columns[1]])
 
 
 def snapshot_from_pandapower(
@@ -48,7 +69,13 @@ def snapshot_from_pandapower(
     case_id: str,
     study_type: str = "ac_power_flow",
 ) -> ResultSnapshot:
-    """Build a snapshot from a solved pandapower network (angles in degrees)."""
+    """Build a snapshot from a solved pandapower network (angles in degrees).
+
+    Captures bus voltage, line terminal powers, and two-/three-winding
+    transformer terminal powers when their result tables are present. Element
+    class is included in branch keys to prevent same-name collisions across
+    equipment classes.
+    """
     values: dict[str, float] = {}
     bus_table = net.bus
     for index, row in net.res_bus.iterrows():
@@ -56,11 +83,32 @@ def snapshot_from_pandapower(
         _put_metric(values, f"bus:{name}:vm_pu", row["vm_pu"])
         _put_metric(values, f"bus:{name}:va_deg", row["va_degree"])
 
-    if hasattr(net, "res_line") and hasattr(net, "line"):
-        for index, row in net.res_line.iterrows():
-            name = _element_id(net.line.at[index, "name"], index)
-            _put_metric(values, f"branch:{name}:p_from_mw", row["p_from_mw"])
-            _put_metric(values, f"branch:{name}:p_to_mw", row["p_to_mw"])
+    branch_specs = (
+        ("line", "line", "res_line", ("p_from_mw", "p_to_mw")),
+        ("trafo", "trafo", "res_trafo", ("p_hv_mw", "p_lv_mw")),
+        ("trafo3w", "trafo3w", "res_trafo3w", ("p_hv_mw", "p_lv_mw")),
+    )
+    for element_type, element_attr, result_attr, columns in branch_specs:
+        element_table = getattr(net, element_attr, None)
+        result_table = getattr(net, result_attr, None)
+        if element_table is not None and result_table is not None:
+            _add_branch_results(
+                values,
+                result_table=result_table,
+                element_table=element_table,
+                terminal_columns=columns,
+                element_type=element_type,
+            )
+
+    if hasattr(net, "res_trafo3w") and hasattr(net, "trafo3w"):
+        result_table = net.res_trafo3w
+        element_table = net.trafo3w
+        columns = ("p_hv_mw", "p_mv_mw", "p_lv_mw")
+        if set(columns).issubset(set(result_table.columns)):
+            for index, row in result_table.iterrows():
+                name = _table_element_id(element_table, index)
+                for terminal, column in zip(("hv", "mv", "lv"), columns):
+                    _put_metric(values, f"branch:trafo3w:{name}:p_{terminal}_mw", row[column])
 
     return ResultSnapshot(
         engine="pandapower",
@@ -108,13 +156,25 @@ def snapshot_from_pypsa(
             angle = math.degrees(angle)
         _put_metric(values, f"bus:{name}:va_deg", angle)
 
-    if hasattr(network, "lines_t") and hasattr(network.lines_t, "p0"):
-        p0 = network.lines_t.p0.loc[snapshot]
-        p1 = network.lines_t.p1.loc[snapshot]
-        for line_id in network.lines.index:
-            name = _table_element_id(network.lines, line_id)
-            _put_metric(values, f"branch:{name}:p_from_mw", p0[line_id])
-            _put_metric(values, f"branch:{name}:p_to_mw", p1[line_id])
+    branch_specs = (
+        ("line", "lines", "lines_t", "p0", "p1"),
+        ("transformer", "transformers", "transformers_t", "p0", "p1"),
+    )
+    for element_type, table_attr, results_attr, from_attr, to_attr in branch_specs:
+        table = getattr(network, table_attr, None)
+        results = getattr(network, results_attr, None)
+        if table is None or results is None:
+            continue
+        from_table = getattr(results, from_attr, None)
+        to_table = getattr(results, to_attr, None)
+        if from_table is None or to_table is None:
+            continue
+        from_values = from_table.loc[snapshot]
+        to_values = to_table.loc[snapshot]
+        for element_id in table.index:
+            name = _table_element_id(table, element_id)
+            _put_metric(values, f"branch:{element_type}:{name}:p_from_mw", from_values[element_id])
+            _put_metric(values, f"branch:{element_type}:{name}:p_to_mw", to_values[element_id])
 
     return ResultSnapshot(
         engine="pypsa",
