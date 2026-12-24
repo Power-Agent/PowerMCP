@@ -203,3 +203,66 @@ def test_unused_tolerance_keys_are_reported_and_cannot_pass():
 def test_same_engine_label_can_be_used_for_version_regression_comparison():
     report = compare_snapshots(snapshot("pandapower 2"), snapshot("pandapower 3"))
     assert report.passed
+
+
+def test_topology_fingerprint_is_order_independent():
+    from powermcp.validation import topology_fingerprint
+    first = topology_fingerprint(
+        buses={"B1": {"vn_kv": 110.0}, "B2": {"vn_kv": 110.0}},
+        branches={"L1": {"from": "B1", "to": "B2", "kind": "line"}},
+    )
+    reordered = topology_fingerprint(
+        buses={"B2": {"vn_kv": 110.0}, "B1": {"vn_kv": 110.0}},
+        branches={"L1": {"kind": "line", "to": "B2", "from": "B1"}},
+    )
+    assert first == reordered
+
+
+def test_topology_fingerprint_changes_when_connectivity_changes():
+    from powermcp.validation import topology_fingerprint
+    base = topology_fingerprint(
+        buses={"B1": {}, "B2": {}, "B3": {}},
+        branches={"L1": {"from": "B1", "to": "B2"}},
+    )
+    changed = topology_fingerprint(
+        buses={"B1": {}, "B2": {}, "B3": {}},
+        branches={"L1": {"from": "B1", "to": "B3"}},
+    )
+    assert base != changed
+
+
+def test_topology_mismatch_prevents_comparison_from_passing():
+    left = snapshot(topology_fingerprint="topology-A")
+    right = snapshot("pypsa", topology_fingerprint="topology-B")
+    report = compare_snapshots(left, right)
+    assert report.topology_mismatch
+    assert not report.passed
+
+
+def test_matching_topology_fingerprints_allow_comparison():
+    left = snapshot(topology_fingerprint="sha256:abc")
+    right = snapshot("pypsa", topology_fingerprint="sha256:abc")
+    report = compare_snapshots(left, right)
+    assert not report.topology_mismatch
+    assert report.passed
+
+
+def test_legacy_snapshots_without_fingerprint_remain_comparable():
+    report = compare_snapshots(snapshot(), snapshot("pypsa"))
+    assert not report.topology_mismatch
+    assert report.passed
+
+
+def test_invalid_topology_fingerprint_is_rejected():
+    with pytest.raises(ValueError, match="topology_fingerprint"):
+        compare_snapshots(
+            snapshot(topology_fingerprint=" "),
+            snapshot("pypsa", topology_fingerprint="sha256:abc"),
+        )
+
+
+@pytest.mark.parametrize("bad", [float("nan"), object()])
+def test_topology_fingerprint_rejects_non_json_values(bad):
+    from powermcp.validation import topology_fingerprint
+    with pytest.raises(ValueError, match="JSON-compatible"):
+        topology_fingerprint(buses={"B1": {"vn_kv": bad}}, branches={})
