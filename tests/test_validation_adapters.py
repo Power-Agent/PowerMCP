@@ -64,8 +64,8 @@ def test_pandapower_adapter_captures_transformer_terminal_power():
 
     snapshot = snapshot_from_pandapower(net, case_id="transformer-case")
 
-    assert snapshot.values["branch:trafo:T1:p_from_mw"] == 10.0
-    assert snapshot.values["branch:trafo:T1:p_to_mw"] == -9.8
+    assert snapshot.values["branch:transformer:T1:p_from_mw"] == 10.0
+    assert snapshot.values["branch:transformer:T1:p_to_mw"] == -9.8
     assert snapshot.values["branch:trafo3w:T3:p_mv_mw"] == -2.0
     assert snapshot.values["branch:trafo3w:T3:p_lv_mw"] == -2.9
 
