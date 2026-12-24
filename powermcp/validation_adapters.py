@@ -85,7 +85,7 @@ def snapshot_from_pandapower(
 
     branch_specs = (
         ("line", "line", "res_line", ("p_from_mw", "p_to_mw")),
-        ("trafo", "trafo", "res_trafo", ("p_hv_mw", "p_lv_mw")),
+        ("transformer", "trafo", "res_trafo", ("p_hv_mw", "p_lv_mw")),
         ("trafo3w", "trafo3w", "res_trafo3w", ("p_hv_mw", "p_lv_mw")),
     )
     for element_type, element_attr, result_attr, columns in branch_specs:
