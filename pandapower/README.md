@@ -56,6 +56,8 @@ and the declared rating minus the larger magnitude. A negative margin flags
 that line. Invalid IDs, disconnected networks and failed solves return no
 verdict. Existing contingency tools compare current-based percentage loading.
 
+For a worked example, import the [PYPOWER 30-bus case](https://github.com/rwl/PYPOWER/blob/c7f1cf50bedd34012b92fae4f092ec55617546a8/pypower/case30.py) at 60 Hz. Source branch row 28 has a 32 MVA rating. Map the zero-based source rows to native line IDs and confirm the terminal buses before calling the tool. With source rows 0 and 7 out, the larger terminal measures 31.701 MVA (margin +0.299 MVA). With rows 3 and 4 out, it measures 32.587 MVA (margin −0.587 MVA). The second pair overloads the monitored line. If the result is unavailable, leave that line's verdict open. Other line and bus limits need separate checks.
+
 Could you perform an N-1 contingency analysis using Pandapower on the case file `yourpath\PowerMCP\pandapower\test_case.json`? Based on the results, please provide suggestions for enhancing the system's security.
 
 ## Resources
