@@ -40,6 +40,7 @@ Configure in your MCP client (e.g., Cursor, Claude Desktop):
 - **export_network_to_format(to_format: str)**: Export the active network through PowerIO's native writer.
 - **run_power_flow(algorithm, calculate_voltage_angles, max_iteration, tolerance_mva)**: Run power flow analysis (Newton-Raphson or Backward/Forward Sweep).
 - **run_contingency_analysis(contingency_type, elements, max_contingencies)**: Run topology-aware N-1 or simultaneous N-2 contingency analysis on selected in-service elements. N-2 evaluates unordered outage pairs and rejects requests exceeding the configurable candidate limit (default 10,000).
+- **assess_line_mva_after_outages(outage_line_ids, monitor_line_id, limit_mva)**: Measure both terminals of one surviving line after a specified pair of line outages and compare them with a supplied MVA rating. This complements the topology and percentage-loading assessment introduced in [#156](https://github.com/Power-Agent/PowerMCP/pull/156).
 - **get_network_info()**: Get statistics and data for buses, lines, transformers, generators, loads, and switches.
 
 ## Prompt Example
