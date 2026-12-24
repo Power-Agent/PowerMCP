@@ -120,8 +120,10 @@ def compare_snapshots(
     final colon (for example, ``vm_pu``). For each common metric, a match
     requires ``error <= atol + rtol * max(abs(a), abs(b))``. Voltage-angle metrics
     in degrees use the shortest wrapped angular difference. Missing metrics,
-    unused tolerance keys, and non-converged runs cannot produce a passing report.
-    A comparison with no common metrics cannot pass.
+    unused tolerance keys, topology-fingerprint availability/mismatch, and
+    non-converged runs cannot produce a passing report. A comparison with no
+    common metrics cannot pass. Legacy comparisons remain supported when both
+    snapshots omit topology fingerprints.
     """
     _validate_snapshot(left, "left")
     _validate_snapshot(right, "right")
@@ -142,9 +144,11 @@ def compare_snapshots(
             if not isinstance(tolerance, MetricTolerance):
                 raise TypeError(f"tolerances[{key!r}] must be a MetricTolerance")
 
+    # A comparison is topology-verified only when both snapshots carry the
+    # same fingerprint. Preserve legacy behaviour only when neither has one.
     topology_mismatch = (
         left.topology_fingerprint != right.topology_fingerprint
-        if left.topology_fingerprint is not None and right.topology_fingerprint is not None
+        if left.topology_fingerprint is not None or right.topology_fingerprint is not None
         else False
     )
     left_keys, right_keys = set(left.values), set(right.values)
