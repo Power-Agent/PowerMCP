@@ -1,11 +1,10 @@
-"""Integration test: compare independently solved two-bus AC power flows."""
+"""Integration tests for normalized solver result adapters."""
 from __future__ import annotations
 
 import pytest
 
 from powermcp.validation import MetricTolerance, compare_snapshots
 from powermcp.validation_adapters import snapshot_from_pandapower, snapshot_from_pypsa
-
 
 
 class _FakeTable:
@@ -50,6 +49,33 @@ def test_pandapower_adapter_rejects_duplicate_element_names():
     net = _FakeNetwork(["Station", "Station"])
     with pytest.raises(ValueError, match="duplicate normalized metric key"):
         snapshot_from_pandapower(net, case_id="duplicate-buses")
+
+
+def test_pandapower_adapter_captures_transformer_terminal_power():
+    net = _FakeNetwork(["HV", "LV"])
+    net.trafo = _FakeTable({0: {"name": "T1"}})
+    net.res_trafo = _FakeTable({
+        0: {"p_hv_mw": 10.0, "p_lv_mw": -9.8}
+    })
+    net.trafo3w = _FakeTable({0: {"name": "T3"}})
+    net.res_trafo3w = _FakeTable({
+        0: {"p_hv_mw": 5.0, "p_mv_mw": -2.0, "p_lv_mw": -2.9}
+    })
+
+    snapshot = snapshot_from_pandapower(net, case_id="transformer-case")
+
+    assert snapshot.values["branch:trafo:T1:p_from_mw"] == 10.0
+    assert snapshot.values["branch:trafo:T1:p_to_mw"] == -9.8
+    assert snapshot.values["branch:trafo3w:T3:p_mv_mw"] == -2.0
+    assert snapshot.values["branch:trafo3w:T3:p_lv_mw"] == -2.9
+
+
+def test_pandapower_adapter_rejects_nonfinite_result_values():
+    net = _FakeNetwork(["HV"])
+    net.res_bus.rows[0]["vm_pu"] = float("nan")
+    with pytest.raises(ValueError, match="non-finite"):
+        snapshot_from_pandapower(net, case_id="bad-results")
+
 
 def test_pandapower_and_pypsa_two_bus_ac_power_flow_agree():
     pp = pytest.importorskip("pandapower")
