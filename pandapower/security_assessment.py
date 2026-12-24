@@ -118,8 +118,11 @@ def assess_line_mva_after_outages(net, outage_line_ids, monitor_line_id, limit_m
         raise ValueError("A requested line has an open or unspecified terminal switch")
     case.line.loc[list(outage_line_ids), "in_service"] = False
     islands = _topology_islands(case)
-    slack_count = sum(1 for _ in _active_rows(case, "ext_grid")) + sum(
-        bool(row.get("slack", False)) for _, row in _active_rows(case, "gen")
+    # pandapower drops sources on out-of-service buses from the solved system.
+    active_buses = set(case.bus.index[case.bus.in_service.astype(bool)])
+    slack_count = sum(row["bus"] in active_buses for _, row in _active_rows(case, "ext_grid")) + sum(
+        row["bus"] in active_buses and bool(row.get("slack", False))
+        for _, row in _active_rows(case, "gen")
     )
     if len(islands) != 1 or len(islands[0]["source_buses"]) != 1 or slack_count != 1:
         raise ValueError("Post-outage network must be a single island with one active slack source")

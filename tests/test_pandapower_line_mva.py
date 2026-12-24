@@ -147,3 +147,14 @@ def test_live_stdio_accepts_native_ids_and_preserves_network(tmp_path):
             # mutated the active network.
             assert report == await call("assess_line_mva_after_outages",args)
     asyncio.run(asyncio.wait_for(drive(), timeout=90))
+
+@pytest.mark.parametrize("source_type", ["ext_grid", "gen"])
+def test_offline_bus_source_does_not_disqualify_energized_grid(source_type):
+    net = mesh()
+    baseline = assess_line_mva_after_outages(net, [10, 20], 40, 2.0)
+    bus = pp.create_bus(net, vn_kv=110, in_service=False)
+    if source_type == "ext_grid":
+        pp.create_ext_grid(net, bus)
+    else:
+        pp.create_gen(net, bus, p_mw=0.0, slack=True)
+    assert assess_line_mva_after_outages(net, [10, 20], 40, 2.0) == baseline
