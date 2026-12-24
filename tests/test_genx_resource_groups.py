@@ -81,7 +81,8 @@ def test_resource_totals_survive_both_aggregations(tmp_path):
         assert (hourly[classify(resource)] == capacity_mw).all()
 
 
-def test_repeated_resource_names_keep_their_zone_and_group(tmp_path):
+@pytest.mark.parametrize("prefix", ["", "\n", "\n \t\n"], ids=["ordinary", "blank", "whitespace"])
+def test_repeated_resource_names_keep_their_zone_and_group(tmp_path, prefix):
     results = tmp_path / "results" / "results_p1"
     results.mkdir(parents=True)
     rows = [
@@ -90,7 +91,7 @@ def test_repeated_resource_names_keep_their_zone_and_group(tmp_path):
         "AnnualSum,0,0,0",
     ]
     rows.extend(f"t{hour},10,20,30" for hour in range(24))
-    (results / "power.csv").write_text("\n".join(rows))
+    (results / "power.csv").write_text(prefix + "\n".join(rows), encoding="utf-8")
     (results / "time_weights.csv").write_text("Weight\n" + "1\n" * 24)
     for zones, mw in [("all", 30), ("1", 10), ("2", 20)]:
         hourly = diurnal_by_tech(str(tmp_path), period=1, zones=zones)

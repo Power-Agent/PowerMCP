@@ -6,7 +6,6 @@ model hour by its TDR time weight (results_pN/time_weights.csv).
 Performs computation for each aggregated resource type.
 """
 import argparse
-import csv
 import logging
 import os
 
@@ -54,7 +53,7 @@ def diurnal_by_tech(case_dir, period, zones="all", verbose=False):
     # Pandas makes repeated resource names unique (e.g. CT_cc_new.1).
     # Group by the original name, but keep each zone's column distinct.
     with open(os.path.join(res_dir, "power.csv"), encoding="utf-8-sig", newline="") as src:
-        names = next(csv.reader(src))[1:]
+        names = pd.read_csv(src, header=None, nrows=1, dtype=str, keep_default_na=False).iloc[0, 1:]
         src.seek(0)
         power = pd.read_csv(src, index_col=0)
     weights = pd.read_csv(os.path.join(res_dir, "time_weights.csv"))["Weight"].to_numpy()
