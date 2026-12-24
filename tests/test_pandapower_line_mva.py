@@ -25,7 +25,7 @@ def mesh():
     net = pp.create_empty_network()
     buses = [pp.create_bus(net, vn_kv=110, index=i) for i in (101, 203, 305, 407)]
     pp.create_ext_grid(net, buses[0])
-    for idx, (f, t) in enumerate(((0, 1), (1, 2), (2, 3), (3, 0), (0, 2), (1, 3)), 1):
+    for idx, (f, t) in enumerate(((0, 1), (1, 2), (2, 3), (0, 3), (0, 2), (1, 3)), 1):
         pp.create_line_from_parameters(net, buses[f], buses[t], length_km=10, r_ohm_per_km=.13,
             x_ohm_per_km=.4, c_nf_per_km=11, max_i_ka=.02, index=10*idx)
     pp.create_load(net, buses[1], p_mw=14, q_mvar=10)
@@ -38,7 +38,7 @@ def native(net):
     network.line.loc[[10,20], "in_service"] = False
     pp.runpp(network, algorithm="nr", init="flat", calculate_voltage_angles=True,
              enforce_q_lims=False, distributed_slack=False, max_iteration=30,
-             tolerance_mva=1e-8, voltage_depend_loads=False, numba=False)
+             tolerance_mva=1e-8, voltage_depend_loads=False, numba=False, lightsim2grid=False)
     assert network.converged
     return network.res_line.loc[40]
 
@@ -56,7 +56,7 @@ def test_native_mva_both_ends_exact_threshold_and_state_isolation():
     for rating, alarm in ((s-1,True), (s,False), (s+1,False)):
         got = assess_line_mva_after_outages(net, [10,20], 40, rating)
         assert got["overload"] is alarm
-        assert (got["from_bus"], got["to_bus"]) == (407,101)
+        assert (got["from_bus"], got["to_bus"]) == (101,407)
         for field in ("p_from_mw", "p_to_mw", "q_from_mvar", "q_to_mvar"):
             assert got[field] == pytest.approx(expected[field],abs=1e-8)
         assert got["margin_mva"] == pytest.approx(rating-s,abs=1e-8)
