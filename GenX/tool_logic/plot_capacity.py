@@ -7,19 +7,8 @@ matplotlib.use("Agg")  # no display on a cluster login node
 import matplotlib.pyplot as plt
 
 from GenX.tool_logic.palette import RESOURCE_COLORS
-
-# Resource name mapping for proper capitalization
-resource_labels = {
-    "coal": "Coal",
-    "natural_gas": "Natural Gas",
-    "solar": "Solar",
-    "wind": "Wind",
-    "battery": "Battery",
-    "hydropower": "Hydro",
-    "hydro": "Hydro",
-    "nuclear": "Nuclear",
-    "biomass": "Biomass",
-}
+from GenX.tool_logic.resources import RESOURCE_LABELS as resource_labels
+from GenX.tool_logic.resources import classify_resource
 
 # Colors for capacity bar graph, keyed by resource_group (shared palette)
 resource_colors = {
@@ -34,58 +23,6 @@ column_titles = {
     "EndCap": "End Capacity",
     "NetCap": "Net Capacity Change",
 }
-
-# Classify resources for plotting
-
-def classify_resource(resource):
-    r = str(resource).lower()
-
-    # Ignore rows that should not be visualized as resource types
-    if r == "total":
-        return "ignore"
-    
-    # Ignoring distributed generation for now
-    if "distributed_generation" in r or "distributed generation" in r:
-        return "ignore"
-
-    # Storage
-    if "batt" in r:
-        return "battery"
-
-    # Hydro
-    if "hydroelectric" in r or "hydro" in r:
-        return "hydro"
-
-    # Solar
-    if "utilitypv" in r:
-        return "solar"
-    if "solar" in r or "photovoltaic" in r:
-        return "solar"
-
-    # Wind
-    if "wind" in r:
-        return "wind"
-
-    # Biomass
-    if "biomass" in r:
-        return "biomass"
-
-    # Nuclear
-    if "nuclear" in r:
-        return "nuclear"
-
-    # Coal
-    if "coal" in r:
-        return "coal"
-
-    # Natural gas bucket including petroleum
-    if "natural_gas" in r or "naturalgas" in r:
-        return "natural_gas"
-    if "petroleum" in r or "oil" in r:
-        return "natural_gas"
-
-    # Catch all for debugging
-    return "unclassified"
 
 # Filter to a user-specified list of zone numbers
 def filter_by_zones(df: pd.DataFrame, zones: list[int]) -> pd.DataFrame:
@@ -189,7 +126,7 @@ def plot_capacity_bar(
     plot_df = df[df[capacity_column].abs() >= 10].copy()
 
     # Fixed left-to-right bar order; unknown groups go last
-    resource_order = ["coal", "natural_gas", "solar", "wind", "battery", "hydro", "nuclear", "biomass"]
+    resource_order = list(resource_labels)
     plot_df["_order"] = plot_df["resource_group"].apply(
         lambda rg: resource_order.index(rg) if rg in resource_order else len(resource_order)
     )
@@ -218,6 +155,8 @@ def plot_capacity_bar(
     ax.set_xticklabels(
         [resource_labels.get(rg, rg.replace("_", " ").title()) for rg in plot_df["resource_group"]]
     )
+    if len(plot_df) > 8:
+        ax.tick_params(axis="x", labelrotation=30)
     ax.set_ylabel("Capacity (MW)", fontsize=12)
 
     if title:
