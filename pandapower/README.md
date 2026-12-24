@@ -44,6 +44,17 @@ Configure in your MCP client (e.g., Cursor, Claude Desktop):
 
 ## Prompt Example
 
+For a monitored-line MVA check, use `get_network_info` to read the native
+integer line IDs. For example, if 10, 20 and 30 are in-service lines in the
+loaded network, call `assess_line_mva_after_outages` with
+`{"outage_line_ids":[10,20],"monitor_line_id":30,"limit_mva":100.0}`.
+The tool solves both outages simultaneously on a copy using flat-start Newton
+AC power flow with one slack, fixed PQ demand and reactive-limit switching off.
+It returns signed P/Q entering each physical terminal, both MVA magnitudes,
+and the declared rating minus the larger magnitude. A negative margin flags
+that line. Invalid IDs, disconnected networks and failed solves return no
+verdict. Existing contingency tools compare current-based percentage loading.
+
 Could you perform an N-1 contingency analysis using Pandapower on the case file `yourpath\PowerMCP\pandapower\test_case.json`? Based on the results, please provide suggestions for enhancing the system's security.
 
 ## Resources

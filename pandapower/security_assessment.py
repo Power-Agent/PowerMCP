@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import math
 from itertools import combinations
+from numbers import Integral, Real
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 import pandapower as pp
@@ -84,6 +85,75 @@ def _limits(net: Any, table: str, row: Any, default: float) -> float:
     if value is None:
         return default
     return value
+
+
+def assess_line_mva_after_outages(net, outage_line_ids, monitor_line_id, limit_mva):
+    """Solve a simultaneous line pair on a private copy and measure one line in MVA.
+
+    IDs refer to the current native pandapower line table, not input file positions.
+    A failure to obtain a measurement raises an exception for the tool wrapper.
+    """
+    if not isinstance(outage_line_ids, (list, tuple)) or len(outage_line_ids) != 2:
+        raise ValueError("Specify exactly two native outage line IDs")
+    selected = [*outage_line_ids, monitor_line_id]
+    if any(isinstance(i, bool) or not isinstance(i, Integral) for i in selected):
+        raise ValueError("Native pandapower line IDs must be integers")
+    if len(set(selected)) != 3:
+        raise ValueError("The outages and monitored line must be distinct")
+    if (isinstance(limit_mva, bool) or not isinstance(limit_mva, Real)
+            or not math.isfinite(limit_mva) or limit_mva <= 0):
+        raise ValueError("limit_mva must be finite and positive")
+    case = copy.deepcopy(net)
+    if not case.line.index.is_unique or not case.bus.index.is_unique:
+        raise ValueError("Ambiguous line or bus index")
+    for i in selected:
+        if i not in case.line.index or not bool(case.line.at[i, "in_service"]):
+            raise ValueError(f"Unknown or out-of-service line ID {i}")
+        for end in ("from_bus", "to_bus"):
+            bus = case.line.at[i, end]
+            if bus not in case.bus.index or not bool(case.bus.at[bus, "in_service"]):
+                raise ValueError(f"Line {i} has an unavailable {end}")
+    line_switches = case.switch[(case.switch.et == "l") & case.switch.element.isin(selected)]
+    if line_switches.closed.isna().any() or not line_switches.closed.all():
+        raise ValueError("A requested line has an open or unspecified terminal switch")
+    case.line.loc[list(outage_line_ids), "in_service"] = False
+    islands = _topology_islands(case)
+    slack_count = sum(1 for _ in _active_rows(case, "ext_grid")) + sum(
+        bool(row.get("slack", False)) for _, row in _active_rows(case, "gen")
+    )
+    if len(islands) != 1 or len(islands[0]["source_buses"]) != 1 or slack_count != 1:
+        raise ValueError("Post-outage network must be a single island with one active slack source")
+    # Discard saved user solver options and solve from a fresh state. A previous
+    # converged res_line table cannot authorize a verdict about the outage.
+    case.user_pf_options = {}
+    case.converged = False
+    pp.runpp(case, algorithm="nr", init="flat", calculate_voltage_angles=True,
+             max_iteration=30, tolerance_mva=1e-8, enforce_q_lims=False,
+             distributed_slack=False, voltage_depend_loads=False, run_control=False,
+             tdpf=False, lightsim2grid=False, numba=False)
+    if not case.converged:
+        raise ValueError("Post-outage AC power flow did not converge")
+    buses = case.bus.index[case.bus.in_service.astype(bool)]
+    if not all(math.isfinite(v) for v in case.res_bus.loc[buses, ["vm_pu", "va_degree"]].to_numpy().flat):
+        raise ValueError("Incomplete or nonfinite post-outage bus solution")
+    row = case.res_line.loc[monitor_line_id]
+    field_names = ("p_from_mw", "q_from_mvar", "p_to_mw", "q_to_mvar")
+    terminal = {key: float(row[key]) for key in field_names}
+    if not all(map(math.isfinite, terminal.values())):
+        raise ValueError("Missing or nonfinite oriented line result")
+    s_from = math.hypot(terminal["p_from_mw"], terminal["q_from_mvar"])
+    s_to = math.hypot(terminal["p_to_mw"], terminal["q_to_mvar"])
+    maximum = max(s_from, s_to)
+    if not math.isfinite(maximum):
+        raise ValueError("Nonfinite terminal apparent power")
+    return {
+        "status": "success", "profile": "basic-ac-flat-nr", "overload": maximum > limit_mva,
+        "outage_line_ids": [int(i) for i in outage_line_ids], "monitor_line_id": int(monitor_line_id),
+        "from_bus": int(case.line.at[monitor_line_id, "from_bus"]),
+        "to_bus": int(case.line.at[monitor_line_id, "to_bus"]),
+        **terminal, "s_from_mva": s_from, "s_to_mva": s_to, "max_terminal_mva": maximum,
+        "limit_mva": float(limit_mva), "margin_mva": float(limit_mva) - maximum,
+    }
 
 
 def _evaluate_results(
