@@ -266,3 +266,21 @@ def test_topology_fingerprint_rejects_non_json_values(bad):
     from powermcp.validation import topology_fingerprint
     with pytest.raises(ValueError, match="JSON-compatible"):
         topology_fingerprint(buses={"B1": {"vn_kv": bad}}, branches={})
+
+
+@pytest.mark.parametrize(
+    ("left_fingerprint", "right_fingerprint"),
+    [
+        ("sha256:abc", None),
+        (None, "sha256:abc"),
+    ],
+)
+def test_asymmetric_topology_fingerprint_availability_prevents_comparison_from_passing(
+    left_fingerprint, right_fingerprint
+):
+    report = compare_snapshots(
+        snapshot(topology_fingerprint=left_fingerprint),
+        snapshot("pypsa", topology_fingerprint=right_fingerprint),
+    )
+    assert report.topology_mismatch
+    assert not report.passed
