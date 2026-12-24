@@ -7,6 +7,8 @@ conversions: adapters must provide normalized values and matching stable element
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
+import json
 import math
 from numbers import Real
 from typing import Mapping
@@ -27,6 +29,7 @@ class ResultSnapshot:
     base_mva: float
     converged: bool
     values: Mapping[str, float]
+    topology_fingerprint: str | None = None
 
 
 @dataclass(frozen=True)
@@ -64,6 +67,7 @@ class ComparisonReport:
     convergence_mismatch: bool
     both_converged: bool
     unused_tolerances: tuple[str, ...] = ()
+    topology_mismatch: bool = False
 
     @property
     def passed(self) -> bool:
@@ -74,6 +78,7 @@ class ComparisonReport:
             or self.convergence_mismatch
             or not self.both_converged
             or self.unused_tolerances
+            or self.topology_mismatch
         )
 
 
@@ -90,6 +95,9 @@ def _validate_snapshot(snapshot: ResultSnapshot, side: str) -> None:
         raise TypeError(f"{side}.converged must be a bool")
     if not isinstance(snapshot.values, Mapping):
         raise TypeError(f"{side}.values must be a mapping")
+    if snapshot.topology_fingerprint is not None:
+        if not isinstance(snapshot.topology_fingerprint, str) or not snapshot.topology_fingerprint.strip():
+            raise ValueError(f"{side}.topology_fingerprint must be a non-empty string or None")
     for key, value in snapshot.values.items():
         if not isinstance(key, str) or not key.strip():
             raise ValueError(f"{side}.values contains an empty or non-string metric key")
@@ -134,6 +142,11 @@ def compare_snapshots(
             if not isinstance(tolerance, MetricTolerance):
                 raise TypeError(f"tolerances[{key!r}] must be a MetricTolerance")
 
+    topology_mismatch = (
+        left.topology_fingerprint != right.topology_fingerprint
+        if left.topology_fingerprint is not None and right.topology_fingerprint is not None
+        else False
+    )
     left_keys, right_keys = set(left.values), set(right.values)
     common = sorted(left_keys & right_keys)
     differences: list[MetricDifference] = []
@@ -169,4 +182,37 @@ def compare_snapshots(
         convergence_mismatch=left.converged != right.converged,
         both_converged=left.converged and right.converged,
         unused_tolerances=tuple(sorted(set(tolerance_map) - used_tolerances)),
+        topology_mismatch=topology_mismatch,
     )
+
+
+def topology_fingerprint(
+    *,
+    buses: Mapping[str, Mapping[str, object]],
+    branches: Mapping[str, Mapping[str, object]],
+) -> str:
+    """Hash canonical normalized bus and branch topology records.
+
+    Supply stable IDs and connectivity/equipment metadata only, not operating
+    point values. Callers are responsible for mapping both engines to the same
+    canonical IDs and terminal conventions before generating fingerprints.
+    """
+    if not isinstance(buses, Mapping) or not isinstance(branches, Mapping):
+        raise TypeError("buses and branches must be mappings")
+    for label, records in (("buses", buses), ("branches", branches)):
+        for element_id, record in records.items():
+            if not isinstance(element_id, str) or not element_id.strip():
+                raise ValueError(f"{label} element IDs must be non-empty strings")
+            if not isinstance(record, Mapping):
+                raise TypeError(f"{label}[{element_id!r}] must be a mapping")
+    try:
+        encoded = json.dumps(
+            {"buses": buses, "branches": branches},
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode("utf-8")
+    except (TypeError, ValueError) as exc:
+        raise ValueError("topology records must contain finite JSON-compatible values") from exc
+    return hashlib.sha256(encoded).hexdigest()
