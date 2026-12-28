@@ -1,0 +1,16 @@
+[1212/153150.920:ERROR:disk_cache.cc(185)] Unable to create cache
+[1212/153150.926:ERROR:shader_disk_cache.cc(612)] Shader Cache Creation failed: -2
+[1212/153342.980:ERROR:disk_cache.cc(185)] Unable to create cache
+[1212/153342.983:ERROR:shader_disk_cache.cc(612)] Shader Cache Creation failed: -2
+[1216/201549.882:ERROR:disk_cache.cc(185)] Unable to create cache
+[1216/201549.918:ERROR:shader_disk_cache.cc(612)] Shader Cache Creation failed: -2
+[1216/201731.263:ERROR:disk_cache.cc(185)] Unable to create cache
+[1216/201731.266:ERROR:shader_disk_cache.cc(612)] Shader Cache Creation failed: -2
+[1216/203311.917:ERROR:disk_cache.cc(185)] Unable to create cache
+[1216/203311.918:ERROR:shader_disk_cache.cc(612)] Shader Cache Creation failed: -2
+[1218/084634.124:ERROR:disk_cache.cc(185)] Unable to create cache
+[1218/084634.151:ERROR:shader_disk_cache.cc(612)] Shader Cache Creation failed: -2
+[0325/213615.876:ERROR:disk_cache.cc(185)] Unable to create cache
+[0325/213615.894:ERROR:shader_disk_cache.cc(612)] Shader Cache Creation failed: -2
+[0325/213740.495:ERROR:disk_cache.cc(185)] Unable to create cache
+[0325/213740.496:ERROR:shader_disk_cache.cc(612)] Shader Cache Creation failed: -2
