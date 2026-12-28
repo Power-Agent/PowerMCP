@@ -36,7 +36,7 @@ def test_manifest_changes_when_a_solver_setting_changes():
     assert a["manifest_sha256"] != b["manifest_sha256"]
 
 
-def test_manifest_tampering_is_detected():
+def test_manifest_edit_without_recomputed_digest_is_detected():
     digest = hashlib.sha256(b"case-data").hexdigest()
     manifest = build_run_manifest(
         engine="psse", case_id="savnw", study_type="fault",
@@ -111,3 +111,57 @@ def test_canonical_json_is_stable_and_strict():
     assert canonical_json({"b": 2, "a": 1}) == '{"a":1,"b":2}'
     with pytest.raises(ValueError):
         canonical_json({"x": float("nan")})
+
+
+def test_digest_with_whitespace_is_rejected():
+    padded = "ab" * 31 + "  "
+    with pytest.raises(ValueError, match="hexadecimal"):
+        build_run_manifest(
+            engine="pypsa", case_id="case", study_type="opf",
+            input_hashes={"network": padded}, settings={},
+        )
+    manifest = build_run_manifest(
+        engine="pypsa", case_id="case", study_type="opf",
+        input_hashes={"network": hashlib.sha256(b"x").hexdigest()}, settings={},
+    )
+    manifest["input_hashes"]["network"] = padded
+    manifest["manifest_sha256"] = manifest_digest(manifest)
+    assert verify_run_manifest(manifest)["valid"] is False
+
+
+@pytest.mark.parametrize("manifest", [
+    {"schema_version": 1, "input_hashes": {}, "result_hashes": {}},
+    {"schema_version": True, "engine": "psse", "engine_version": None,
+     "case_id": "c", "study_type": "tds", "event_time_s": None,
+     "input_hashes": {"raw": hashlib.sha256(b"x").hexdigest()},
+     "result_hashes": {}, "settings": {}},
+])
+def test_incomplete_or_mistyped_manifest_fails_verification(manifest):
+    manifest = dict(manifest, manifest_sha256=manifest_digest(manifest))
+    result = verify_run_manifest(manifest)
+    assert result["valid"] is False
+    assert result["supplied_sha256"] == result["computed_sha256"]
+
+
+def test_artifact_errors_do_not_leak_paths(tmp_path):
+    missing = tmp_path / "private-dir" / "missing.bin"
+    result = verify_artifact_hashes(
+        {"result": hashlib.sha256(b"x").hexdigest()}, {"result": missing},
+    )
+    assert result["valid"] is False
+    assert result["errors"] and all(str(tmp_path) not in e and "private-dir" not in e
+                                    for e in result["errors"])
+    assert result["errors"][0].startswith("result: FileNotFoundError")
+
+
+def test_artifact_names_are_stripped_and_numpy_scalars_accepted():
+    np = pytest.importorskip("numpy")
+    manifest = build_run_manifest(
+        engine="pandapower", case_id="case14", study_type="load_flow",
+        input_hashes={" network ": hashlib.sha256(b"x").hexdigest()},
+        settings={"max_iter": np.int64(10), "init_dc": np.bool_(True), "tol": np.float64(1e-8)},
+    )
+    assert list(manifest["input_hashes"]) == ["network"]
+    assert manifest["settings"] == {"max_iter": 10, "init_dc": True, "tol": 1e-8}
+    assert type(manifest["settings"]["max_iter"]) is int
+    assert verify_run_manifest(manifest)["valid"] is True

@@ -12,11 +12,15 @@ artifacts.
 - **Portable:** artifact names are logical identifiers; absolute local paths
   are not included.
 - **Strict JSON:** non-finite numbers, non-string mapping keys, and arbitrary
-  Python objects are rejected.
+  Python objects are rejected. Settings are hashed by their exact JSON value,
+  so `1` and `1.0` produce different digests.
 - **Streaming:** files are hashed in fixed-size chunks instead of being loaded
   into memory.
 - **Verifiable:** manifest contents and artifact bytes can be checked after
-  moving results to an archive or another machine.
+  moving results to an archive or another machine. The manifest digest is an
+  unkeyed SHA-256, so verification detects accidental corruption or edits that
+  did not recompute the digest; it is not a signature and does not prove who
+  produced the manifest.
 
 ## Example
 
@@ -45,5 +49,5 @@ check = verify_artifact_hashes(
 The caller supplies the logical artifact names and the actual solver settings.
 The module cannot infer hidden settings from vendor binaries or guarantee
 equivalence between different network models. A valid manifest proves
-integrity of the recorded metadata and hashes, not physical validity of the
+consistency of the recorded metadata and hashes, not physical validity of the
 simulation.
