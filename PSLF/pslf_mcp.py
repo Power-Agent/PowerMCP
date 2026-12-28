@@ -59,7 +59,7 @@ except Exception as e:
         "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
     )
 try:
-    from PslfPython.powerflow.balancing_authority import BalancingAuthority, BalancingAuthoritys
+    from PslfPython.powerflow.balancing_authority import BalancingAuthority, BalancingAuthorities
 except Exception as e:
     raise RuntimeError(
         "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
@@ -95,7 +95,7 @@ except Exception as e:
         "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
     )
 try:
-    from PslfPython.powerflow.dc_bus import DCBus, DCBuss
+    from PslfPython.powerflow.dc_bus import DCBus, DCBuses
 except Exception as e:
     raise RuntimeError(
         "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
