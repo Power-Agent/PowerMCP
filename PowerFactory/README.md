@@ -122,8 +122,10 @@ select equipment. See the [equipment examples](references/tool_guide.md#evemtben
   project or a single-line diagram.
 - Lines and cables use sequence equivalents, not geometric ULM models.
   Supply a suitable engineering current rating.
-- Transformer zero sequence has a restricted opt-in YNd11 impedance equivalent;
-  full core/limb and saturation mappings remain unsupported.
+- Transformer zero sequence and saturation are opt-in. The Table 10 modes are
+  impedance equivalents, and the Table 12 mode is the native EMT polynomial,
+  tested at no load only. Physical core and limb response and the complete paper
+  saturation model remain unsupported.
   Loads default to constant power; opt-in `load_model="zip"` creates a new
   type for voltage-dependent load flow. Separate `load_model="zip_rms"` adds
   explicit zero-time-constant settings for restricted balanced 50 Hz RMS
