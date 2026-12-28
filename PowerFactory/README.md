@@ -48,7 +48,7 @@ creation and simulation require a PowerFactory connection.
 
 - Model inspection, parameter changes, and study-case management.
 - Load flow, short-circuit, contingency analysis, and RMS fault simulations.
-- Grid bootstrap, component management, and six EvEMTBench equipment catalogs.
+- Grid bootstrap, component management, and seven EvEMTBench equipment catalogs.
 - CSV results, PNG plots, single-line PDF export, and optional project export.
 
 ## Implemented Functions
@@ -70,7 +70,7 @@ inventories, parameter examples, and prompt examples.
 
 ## EvEMTBench Equipment
 
-Two public MCP tools cover six component families:
+Two public MCP tools cover seven component families:
 
 - `list_evemtbench_components(component_type, filters)` reads catalog data and
   returns source information, available filters, and creation parameters.
@@ -78,7 +78,12 @@ Two public MCP tools cover six component families:
   equipment using the selected catalog.
 
 Supported types: `transformer`, `overhead_line`, `underground_cable`,
-`external_grid`, `load`, and `synchronous_machine`.
+`external_grid`, `load`, `synchronous_machine`, and `grounding`.
+
+`grounding` creates the solid, resistive or resonant neutral grounding of
+Table 16 on a 20 or 110 kV busbar. Its load flow, fault and EMT validation in
+PowerFactory is pending. See the
+[grounding section](references/tool_guide.md#evemtbench-neutral-grounding).
 
 Discover a line profile without opening PowerFactory:
 

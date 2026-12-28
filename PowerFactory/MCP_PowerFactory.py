@@ -1187,11 +1187,11 @@ def list_evemtbench_components(
     """Inspect one EvEMTBench catalog and discover its creation parameters.
 
     component_type: transformer, overhead_line, underground_cable,
-    external_grid, load, or synchronous_machine. Omit filters to see the full
+    external_grid, load, synchronous_machine, or grounding. Omit filters to see the full
     selected catalog. Allowed filters: transformer={voltage_class,rated_power_mva},
     overhead_line={voltage_kv,profile}, underground_cable={profile},
     external_grid={voltage_kv}, load={voltage_kv},
-    synchronous_machine={machine_type}. Profile choices: p05, p50, p95.
+    synchronous_machine={machine_type}, grounding={voltage_kv}. Profile choices: p05, p50, p95.
     Returns source data, mapping limits, available_filters and creation_parameters
     (names, types, required flags and defaults). No PowerFactory connection is opened.
     """
@@ -1210,8 +1210,8 @@ def create_evemtbench_component(
     """Preview or create any supported EvEMTBench-backed component.
 
     ``component_type`` must be ``transformer``, ``overhead_line``,
-    ``underground_cable``, ``external_grid``, ``load``, or
-    ``synchronous_machine``. First call list_evemtbench_components for the
+    ``underground_cable``, ``external_grid``, ``load``,
+    ``synchronous_machine``, or ``grounding``. First call list_evemtbench_components for the
     selected type to discover its creation_parameters and catalog choices.
     Put those inputs in ``parameters``. Use an empty ``confirmation`` for the
     read-only preview, then repeat the same request with the exact returned
@@ -1226,6 +1226,14 @@ def create_evemtbench_component(
     saturation from Table 12. FT-65 validates selected ratings and seeds of
     these additions, with saturation at no load only. The catalogue lists
     them as table10_table12_extension.
+    With either Table 10 mode, star_point_resistance_ohm (0.1 to 2) sets the
+    Table 16 resistance of the 110 or 345 kV star point. Omit it for 0 ohm.
+    ``grounding`` creates a solid, resistive or resonant Table 16 neutral
+    grounding on an existing 20 or 110 kV busbar, out of service by default.
+    Resonant needs capacitive_earth_current_a, the capacitive earth fault
+    current of the network in A. Read the preview warnings about other earthed
+    star points before confirming. PowerFactory load flow, fault and EMT
+    validation of the grounding and the star point resistance is pending.
     For Block transformers, the optional block_ynd11_equivalent zero-sequence
     model requires explicit Table 10 midpoint ratios and out-of-service creation.
     The transformer catalogue lists the ratios by transformer rating and HV.

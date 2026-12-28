@@ -340,6 +340,38 @@ Salient-pole creation is intentionally unavailable because
 Table 13 leaves `x'q` and `T'q` undefined; inventing them would make a generated
 type appear more completely paper-backed than it is.
 
+### Table 16 neutral-grounding mapping
+
+| Published quantity | Unit | PowerFactory attribute |
+|---|---:|---|
+| Solid or resistive grounding resistance | ohm | `R1` of the resistor `ElmVac` |
+| Arc-suppression coil, Equation 6 | ohm | `X1` of the coil `ElmVac` |
+| Resistive share of the coil current | % | `R1` of the resistor `ElmVac`, `X1` of the coil divided by the share |
+| Solid resistance of a 110 or 345 kV transformer star point | ohm | `re0tr_h` or `re0tr_l` of the `ElmTr2` |
+
+The coil reactance is `X = 1000 * Vn / (sqrt(3) * (I_CE + I_tuning))` in ohm,
+with `Vn` in kV and the currents in A. The author script sums the PowerFactory
+line value `Ice` over all lines in service. The creator asks for `I_CE`
+instead, because one project can hold several voltage levels or separate
+networks. The author script raises a sum below 0.1 A to 0.1 A. The creator
+refuses a sum of zero or less.
+
+The elements follow the author script at commit
+`c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad`. An `ElmNec` with `iintgnd=2` leads
+the star point of the busbar to a separate neutral terminal with `phtech=8`. The
+resistor and the coil are `ElmVac` elements with one phase and zero voltage.
+With `iintgnd=2`, PowerFactory sets `cgnd=1` itself, so the internal star point
+does not bypass them. The author script isolates all transformer star points
+for resistive and resonant grounding. The creator leaves them as they are and
+lists them in the preview.
+
+The database is
+[`../data/evemtbench_grounding.json`](../data/evemtbench_grounding.json).
+Attribute writes were checked on PowerFactory 2026 SP4 without a calculation.
+Load flow, fault and EMT validation of the grounding and of the transformer
+star point resistance is pending. Coil saturation, automatic coil control and
+arc faults are outside scope.
+
 ## Additional restricted Table 10 equivalents
 
 Two additional opt-ins retain the existing Table 11 sampling without adding

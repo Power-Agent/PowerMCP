@@ -248,6 +248,11 @@ class DIgSILENTAgent(EvEMTBenchMixin):
         "data",
         "evemtbench_external_grids.json",
     )
+    _evemtbench_grounding_database_file = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "data",
+        "evemtbench_grounding.json",
+    )
     _evemtbench_load_database_file = os.path.join(
         os.path.dirname(os.path.abspath(__file__)),
         "data",
@@ -1891,6 +1896,7 @@ class DIgSILENTAgent(EvEMTBenchMixin):
         attributes=None,
         connection_attributes=("bus1",),
         start_out_of_service=False,
+        structural_attributes=None,
     ):
         grid = cls._select_grid(app, grid_name)
 
@@ -1977,6 +1983,9 @@ class DIgSILENTAgent(EvEMTBenchMixin):
 
             if start_out_of_service:
                 cls._set_and_verify_attributes(element, {"outserv": 1}, element_label)
+            if structural_attributes:
+                # Some terminals only exist once the phase or star point mode is set.
+                cls._set_and_verify_attributes(element, structural_attributes, element_label)
 
             for attribute, cubicle in zip(
                 connection_attributes,

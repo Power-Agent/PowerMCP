@@ -433,7 +433,7 @@ creator and must not be represented as a complete motor database.
 | Physical-delta YNyn diagnostic | engineering controls, not author Table 10 | four explicit FT-53 controls, 50/60 Hz, OOS only | FT-54 eight fresh OOS creations/readbacks only, not electrical response; see [limits](physical_delta_restricted_creation.md) |
 | AC1A exciters | yes | pending | pending |
 | IBRs | yes | pending | pending |
-| Grounding systems | yes | pending | pending |
+| Grounding systems | yes | attribute writes checked on PowerFactory 2026 SP4 without a calculation | implemented for 20 and 110 kV, and as a transformer star point resistance for 110 and 345 kV. Load flow, fault and EMT validation pending |
 | Shunt capacitors | yes | pending | pending |
 | Arc models | yes | pending | pending |
 | Induction motors | incomplete in paper | not mapped | blocked without another source |

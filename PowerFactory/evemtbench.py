@@ -16,6 +16,7 @@ class EvEMTBenchMixin:
         "external_grid": "create_evemtbench_external_grid",
         "load": "create_evemtbench_load",
         "synchronous_machine": "create_evemtbench_synchronous_machine",
+        "grounding": "create_evemtbench_grounding",
     }
 
     @staticmethod
@@ -51,6 +52,7 @@ class EvEMTBenchMixin:
             "external_grid": "list_evemtbench_external_grid_profiles",
             "load": "list_evemtbench_load_profiles",
             "synchronous_machine": "list_evemtbench_synchronous_machine_profiles",
+            "grounding": "list_evemtbench_grounding_profiles",
         }
         kind = str(component_type or "").strip().lower().replace("-", "_")
         if kind not in listings:
@@ -825,6 +827,321 @@ class EvEMTBenchMixin:
             return {"success": False, "message": str(exc)}
 
     @classmethod
+    def _load_evemtbench_grounding_database(cls):
+        """
+        Load and check the Table 16 grounding catalogue.
+
+        Outputs:
+            - dict: Catalogue with source data, PowerFactory mapping and voltage classes.
+
+        Raises:
+            RuntimeError: If the schema, a grounding type or a published interval is invalid.
+        """
+        with open(cls._evemtbench_grounding_database_file, "r", encoding="utf-8") as o_stream:
+            d_database = json.load(o_stream)
+        if d_database.get("schema_version") != 1:
+            raise RuntimeError("Unsupported EvEMTBench grounding database schema")
+        d_classes = d_database.get("classes")
+        if not isinstance(d_classes, dict) or not d_classes:
+            raise RuntimeError("EvEMTBench grounding database has no voltage classes")
+        d_intervals = {
+            "solid": ("solid_resistance_ohm",),
+            "resistive": ("resistive_resistance_ohm",),
+            "resonant": ("coil_tuning_a", "resistive_share_pct"),
+        }
+        for s_class, d_class in d_classes.items():
+            l_types = d_class.get("grounding_types")
+            if not l_types or not set(l_types) <= set(d_intervals):
+                raise RuntimeError(f"Invalid grounding types for class {s_class}")
+            for s_name in (s_name for s_type in l_types for s_name in d_intervals[s_type]):
+                d_range = d_class.get(s_name)
+                if not isinstance(d_range, dict):
+                    raise RuntimeError(f"Missing {s_name} for grounding class {s_class}")
+                f_min, f_max = float(d_range["min"]), float(d_range["max"])
+                if (not math.isfinite(f_min) or not math.isfinite(f_max) or f_min > f_max
+                        or (s_name != "coil_tuning_a" and f_min <= 0)):
+                    raise RuntimeError(f"Invalid {s_name} for grounding class {s_class}")
+        return d_database
+
+    @classmethod
+    def list_evemtbench_grounding_profiles(cls, voltage_kv: Optional[float] = None) -> dict[str, Any]:
+        """
+        List the Table 16 grounding ranges without opening PowerFactory.
+
+        Inputs:
+            - voltage_kv (float or None): Nominal voltage in kV. None lists all classes.
+
+        Outputs:
+            - dict: Source data, PowerFactory mapping and the selected voltage classes.
+        """
+        try:
+            d_database = cls._load_evemtbench_grounding_database()
+            d_classes = d_database["classes"]
+            if voltage_kv is not None:
+                if isinstance(voltage_kv, bool):
+                    raise ValueError
+                f_voltage_kv = float(voltage_kv)
+                d_classes = {
+                    s_class: d_class for s_class, d_class in d_classes.items()
+                    if f_voltage_kv in d_class["nominal_voltages_kv"]
+                }
+                if not d_classes:
+                    return {
+                        "success": False,
+                        "message": "voltage_kv must be one of: " + ", ".join(d_database["classes"]),
+                    }
+        except (TypeError, ValueError):
+            return {"success": False, "message": "voltage_kv must be a number"}
+        except Exception as exc:
+            return {"success": False, "message": str(exc)}
+        return {
+            "success": True,
+            "catalog_id": d_database["catalog_id"],
+            "source": d_database["source"],
+            "affiliation": d_database["affiliation"],
+            "component_type": "neutral_grounding",
+            "returned_count": len(d_classes),
+            "results": [{"voltage_class": s_class, **d_class} for s_class, d_class in d_classes.items()],
+            "powerfactory": d_database["powerfactory"],
+        }
+
+    @staticmethod
+    def _table16_value(d_range, s_label, value):
+        """
+        Check one explicit grounding value against its published interval.
+
+        Inputs:
+            - d_range (dict): Closed interval with min and max.
+            - s_label (str): Input name for the error text.
+            - value (float): Requested value in the unit of the interval.
+
+        Outputs:
+            - float: The accepted value.
+
+        Raises:
+            RuntimeError: If the value is not a number inside the interval.
+        """
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not d_range["min"] <= value <= d_range["max"]):
+            raise RuntimeError(f"{s_label} must be a number in [{d_range['min']:g}, {d_range['max']:g}]")
+        return float(value)
+
+    @classmethod
+    def _evemtbench_grounding_plan(
+        cls,
+        f_voltage_kv,
+        s_type,
+        s_name,
+        i_seed,
+        capacitive_earth_current_a=None,
+        grounding_resistance_ohm=None,
+        coil_tuning_a=None,
+        resistive_share_pct=None,
+    ):
+        """
+        Resolve one Table 16 grounding and the PowerFactory elements that represent it.
+
+        Inputs:
+            - f_voltage_kv (float): Nominal line-line voltage in kV, 20 or 110.
+            - s_type (str): solid, resistive or resonant.
+            - s_name (str): Name of the neutral earthing element. The other names are derived from it.
+            - i_seed (int): Seed for the values that are not given.
+            - capacitive_earth_current_a (float or None): I_CE of the galvanic network in A, resonant only.
+            - grounding_resistance_ohm (float or None): Explicit resistance, solid and resistive only.
+            - coil_tuning_a (float or None): Explicit tuning current in A, resonant only.
+            - resistive_share_pct (float or None): Explicit resistive share in percent, resonant only.
+
+        Outputs:
+            - tuple: Voltage class and the plan with parameters and elements in creation order.
+
+        Raises:
+            RuntimeError: If an input is missing, not applicable or outside Table 16.
+
+        Formula:
+            X_coil = 1000 * Vn / (sqrt(3) * (I_CE + I_tuning)), with Vn in kV and currents in A.
+            R_parallel = X_coil / (share / 100).
+
+        Notes:
+            - Table 16 has its own random stream, so it does not share draws with other components.
+        """
+        d_database = cls._load_evemtbench_grounding_database()
+        s_class, d_class = next(
+            ((s_key, d_item) for s_key, d_item in d_database["classes"].items()
+             if f_voltage_kv in d_item["nominal_voltages_kv"]),
+            (None, None),
+        )
+        if s_class == "345":
+            raise RuntimeError(
+                "Table 16 lists 345 kV as solid only and the author script earths the transformer star points. "
+                "Use the transformer option star_point_resistance_ohm"
+            )
+        if d_class is None:
+            raise RuntimeError("voltage_kv must be 20 or 110")
+        if s_type not in d_class["grounding_types"]:
+            raise RuntimeError("grounding_type must be one of: " + ", ".join(d_class["grounding_types"]))
+
+        o_rng = random.Random(f"evemtbench-table16-{i_seed}")
+
+        def draw(s_range):
+            return round(o_rng.uniform(d_class[s_range]["min"], d_class[s_range]["max"]), 6)
+
+        f_coil_ohm = None
+        if s_type == "resonant":
+            if grounding_resistance_ohm is not None:
+                raise RuntimeError("grounding_resistance_ohm is not valid for resonant grounding")
+            if (isinstance(capacitive_earth_current_a, bool)
+                    or not isinstance(capacitive_earth_current_a, (int, float))
+                    or not math.isfinite(capacitive_earth_current_a) or capacitive_earth_current_a < 0):
+                raise RuntimeError(
+                    "Resonant grounding requires capacitive_earth_current_a, the capacitive earth fault current of "
+                    "the galvanically connected network in A"
+                )
+            if (coil_tuning_a is None) != (resistive_share_pct is None):
+                raise RuntimeError("Give both coil_tuning_a and resistive_share_pct or neither")
+            b_drawn = coil_tuning_a is None
+            if b_drawn:
+                f_tuning_a, f_share_pct = draw("coil_tuning_a"), draw("resistive_share_pct")
+            else:
+                f_tuning_a = cls._table16_value(d_class["coil_tuning_a"], "coil_tuning_a", coil_tuning_a)
+                f_share_pct = cls._table16_value(
+                    d_class["resistive_share_pct"], "resistive_share_pct", resistive_share_pct)
+            f_coil_a = float(capacitive_earth_current_a) + f_tuning_a
+            if f_coil_a <= 0:
+                raise RuntimeError(
+                    f"capacitive_earth_current_a plus the tuning current of {f_tuning_a:g} A must be above zero"
+                )
+            f_coil_ohm = 1000.0 * f_voltage_kv / (math.sqrt(3) * f_coil_a)
+            f_resistance_ohm = f_coil_ohm / (f_share_pct / 100.0)
+            d_parameters = {
+                "capacitive_earth_current_a": float(capacitive_earth_current_a),
+                "coil_tuning_a": f_tuning_a,
+                "resistive_share_pct": f_share_pct,
+                "coil_current_a": f_coil_a,
+                "coil_reactance_ohm": f_coil_ohm,
+                "parallel_resistance_ohm": f_resistance_ohm,
+            }
+        else:
+            if any(value is not None for value in (capacitive_earth_current_a, coil_tuning_a, resistive_share_pct)):
+                raise RuntimeError(
+                    "capacitive_earth_current_a, coil_tuning_a and resistive_share_pct are only valid for "
+                    "resonant grounding"
+                )
+            s_range = f"{s_type}_resistance_ohm"
+            b_drawn = grounding_resistance_ohm is None
+            f_resistance_ohm = draw(s_range) if b_drawn else cls._table16_value(
+                d_class[s_range], "grounding_resistance_ohm", grounding_resistance_ohm)
+            d_parameters = {"grounding_resistance_ohm": f_resistance_ohm}
+
+        def single_phase_branch(s_role, f_r_ohm, f_x_ohm):
+            # A zero voltage source is a plain series impedance from the neutral terminal to earth.
+            return {
+                "role": s_role,
+                "class_name": "ElmVac",
+                "name": f"{s_name} {s_role.capitalize()}",
+                "structural_attributes": {"Unom": f_voltage_kv, "nphase": 1, "usetp": 0.0},
+                "attributes": {"R1": f_r_ohm, "X1": f_x_ohm},
+                "required_native_state": {"itype": 0},
+            }
+
+        l_elements = [
+            {
+                "role": "neutral_terminal",
+                "class_name": "ElmTerm",
+                "name": f"{s_name} Neutral",
+                "attributes": {"phtech": 8, "uknom": f_voltage_kv},
+            },
+            single_phase_branch("resistor", f_resistance_ohm, 0.0),
+        ]
+        if f_coil_ohm is not None:
+            l_elements.append(single_phase_branch("coil", 0.0, f_coil_ohm))
+        l_elements.append({
+            "role": "neutral_earthing_element",
+            "class_name": "ElmNec",
+            "name": s_name,
+            "structural_attributes": {"Unom": f_voltage_kv, "Curn": 1.0, "iintgnd": 2},
+            "attributes": {},
+            # PowerFactory opens the internal star point itself when iintgnd is 2.
+            "required_native_state": {"cgnd": 1, "R0": 0.0, "X0": 0.0},
+        })
+        return s_class, {
+            "name": s_name,
+            "catalog_id": d_database["catalog_id"],
+            "source_tables": d_database["source"]["tables"],
+            "grounding_type": s_type,
+            "parameters": {"nominal_voltage_kv": f_voltage_kv, **d_parameters},
+            "sampling": ("Seeded uniform draws from a separate Table 16 stream" if b_drawn
+                         else "Explicit values inside the Table 16 intervals"),
+            "powerfactory_elements": l_elements,
+            "limitations": [
+                "Attribute writes were checked on PowerFactory 2026 SP4 without a calculation. Validation of the "
+                "creator, load flow, faults and EMT is pending.",
+                "The coil is linear and fixed. Coil saturation and automatic coil control are outside scope.",
+                "PowerFactory may not report the area as compensated, because the coil is a separate element.",
+            ],
+        }
+
+    @classmethod
+    def _other_star_points(cls, app, f_voltage_kv):
+        """
+        Find elements at one voltage level that may earth the network besides the planned grounding.
+
+        Inputs:
+            - app (object): PowerFactory application.
+            - f_voltage_kv (float): Nominal voltage of the planned grounding in kV.
+
+        Outputs:
+            - tuple: Earthed star points of ElmTr2 and ElmNec, and elements whose earthing was not read.
+
+        Notes:
+            - The search covers all active grids at this nominal voltage. It does not trace whether an
+              element is galvanically connected, so it can list more than the network of the busbar.
+            - Elements out of service are listed too, because they can be switched on later.
+        """
+        l_earthed, l_unread = [], []
+
+        def at_voltage(o_element, s_connection):
+            o_cubicle = o_element.GetAttribute(s_connection)
+            return o_cubicle is not None and math.isclose(
+                float(o_cubicle.GetParent().GetAttribute("uknom")), f_voltage_kv, rel_tol=1e-9, abs_tol=1e-6)
+
+        def note(l_target, o_element, s_side):
+            l_target.append({
+                "element": o_element.GetFullName(),
+                "side": s_side,
+                "out_of_service": bool(o_element.GetAttribute("outserv")),
+            })
+
+        for o_transformer in app.GetCalcRelevantObjects("*.ElmTr2") or []:
+            for s_side, s_suffix, s_connection in (
+                ("high_voltage", "h", "bushv"), ("low_voltage", "l", "buslv"),
+            ):
+                if not at_voltage(o_transformer, s_connection):
+                    continue
+                o_type = o_transformer.GetAttribute("typ_id")
+                if o_type is None:
+                    note(l_unread, o_transformer, s_side)
+                elif str(o_type.GetAttribute(f"tr2cn_{s_suffix}")).upper() in ("YN", "ZN"):
+                    if o_transformer.GetAttribute(f"cgnd_{s_suffix}") == 0:
+                        note(l_earthed, o_transformer, s_side)
+                    elif o_transformer.GetAttribute("neutConfig") != 0:
+                        # The star point may be earthed outside the transformer through its neutral conductor.
+                        note(l_unread, o_transformer, s_side)
+        for o_nec in app.GetCalcRelevantObjects("*.ElmNec") or []:
+            if at_voltage(o_nec, "bus1") and (
+                    o_nec.GetAttribute("cgnd") == 0 or o_nec.GetAttribute("iintgnd") == 2):
+                note(l_earthed, o_nec, "star_point")
+        for s_class, t_connections in (
+            ("ElmXnet", ("bus1",)), ("ElmSym", ("bus1",)), ("ElmGenstat", ("bus1",)),
+            ("ElmTr3", ("bushv", "busmv", "buslv")),
+        ):
+            for o_element in app.GetCalcRelevantObjects(f"*.{s_class}") or []:
+                for s_connection in t_connections:
+                    if at_voltage(o_element, s_connection):
+                        note(l_unread, o_element, s_connection)
+        return tuple(sorted(l_items, key=lambda d_item: (d_item["element"], d_item["side"]))
+                     for l_items in (l_earthed, l_unread))
+
+    @classmethod
     def _evemtbench_external_grid_plan(
         cls,
         voltage_kv: float,
@@ -1433,6 +1750,8 @@ class EvEMTBenchMixin:
                 "saturation": database["saturation"],
                 "table10_midpoint_creation": database["powerfactory"].get("table10_midpoint_creation", {}),
                 "table10_table12_extension": database["powerfactory"].get("table10_table12_extension", {}),
+                "star_point_resistance": cls._load_evemtbench_grounding_database()["powerfactory"][
+                    "transformer_star_point"],
                 "partial_table_10_mapping": database["powerfactory"].get("partial_table_10_mapping", {}),
                 "partial_table_12_mapping": database["powerfactory"].get("partial_table_12_mapping", {}),
                 "restricted_block_creation": database.get("restricted_block_creation", {}),
@@ -1562,6 +1881,37 @@ class EvEMTBenchMixin:
         return float(psi0_pu), float(xmair_factor_of_uk), False
 
     @classmethod
+    def _table16_star_point(cls, d_vector, f_high_kv, f_low_kv, f_resistance_ohm):
+        """
+        Resolve the transformer star point that takes a Table 16 solid grounding resistance.
+
+        Inputs:
+            - d_vector (dict): Winding connections of the vector group.
+            - f_high_kv (float): Rated high-side voltage in kV.
+            - f_low_kv (float): Rated low-side voltage in kV.
+            - f_resistance_ohm (float): Requested resistance in ohm.
+
+        Outputs:
+            - dict: Resistance, side, nominal voltage and the PowerFactory attribute.
+
+        Raises:
+            RuntimeError: If no 110 or 345 kV star point exists or the value is outside Table 16.
+        """
+        for s_side, s_suffix, f_voltage_kv in (("high_voltage", "h", f_high_kv), ("low_voltage", "l", f_low_kv)):
+            s_connection = d_vector["high_winding_connection" if s_suffix == "h" else "low_winding_connection"]
+            if f_voltage_kv in (110.0, 345.0) and s_connection == "YN":
+                d_class = cls._load_evemtbench_grounding_database()["classes"][f"{f_voltage_kv:g}"]
+                return {
+                    "source_table": 16,
+                    "resistance_ohm": cls._table16_value(
+                        d_class["solid_resistance_ohm"], "star_point_resistance_ohm", f_resistance_ohm),
+                    "side": s_side,
+                    "nominal_voltage_kv": f_voltage_kv,
+                    "powerfactory_attribute": f"re0tr_{s_suffix}",
+                }
+        raise RuntimeError("star_point_resistance_ohm requires a 110 or 345 kV YN winding")
+
+    @classmethod
     def _evemtbench_transformer_plan(
         cls,
         voltage_class: str,
@@ -1583,12 +1933,15 @@ class EvEMTBenchMixin:
         saturation_xmair_factor_of_uk: Optional[float] = None,
         limb_count: Optional[int] = None,
         delta_sampling_branch: Optional[bool] = None,
+        star_point_resistance_ohm: Optional[float] = None,
     ):
         b_table10_sampled = zero_sequence_model == "table10_sampled"
         b_table10 = b_table10_sampled or zero_sequence_model == "table10_midpoint"
         b_table12 = saturation_model == "table12_polynomial"
         if not b_table10 and (limb_count is not None or delta_sampling_branch is not None):
             raise RuntimeError("limb_count and delta_sampling_branch require table10_midpoint or table10_sampled")
+        if not b_table10 and star_point_resistance_ohm is not None:
+            raise RuntimeError("star_point_resistance_ohm requires table10_midpoint or table10_sampled")
         if b_table12 and not b_table10:
             raise RuntimeError("table12_polynomial requires zero_sequence_model=table10_midpoint or table10_sampled")
         yzn = zero_sequence_model == "yzn_ft60"
@@ -1965,6 +2318,15 @@ class EvEMTBenchMixin:
                     ]
                 if b_table10_sampled:
                     d_zero["sampling"] = "Seeded uniform draws from a separate Table 10 stream"
+                if star_point_resistance_ohm is not None:
+                    d_star = cls._table16_star_point(
+                        vector, attributes["utrn_h"], attributes["utrn_l"], star_point_resistance_ohm)
+                    d_zero["star_point_resistance"] = d_star
+                    d_zero["element_attributes"][d_star["powerfactory_attribute"]] = d_star["resistance_ohm"]
+                    d_zero["limitations"].append(
+                        "The star point resistance from Table 16 has offline tests only. Load flow and fault "
+                        "validation of this option is pending."
+                    )
             if b_block_zero:
                 item["zero_sequence"]["limitations"] = [
                     "Table 10 midpoint impedance equivalent with fixed Table 11 nameplates.",
@@ -2180,6 +2542,7 @@ class EvEMTBenchMixin:
         saturation_xmair_factor_of_uk: Optional[float] = None,
         limb_count: Optional[int] = None,
         delta_sampling_branch: Optional[bool] = None,
+        star_point_resistance_ohm: Optional[float] = None,
     ) -> dict[str, Any]:
         """Preview or create a new database-backed TypTr2 and ElmTr2."""
         voltage_class = str(voltage_class or "").strip()
@@ -2289,6 +2652,7 @@ class EvEMTBenchMixin:
                 saturation_xmair_factor_of_uk=saturation_xmair_factor_of_uk,
                 limb_count=limb_count,
                 delta_sampling_branch=delta_sampling_branch,
+                star_point_resistance_ohm=star_point_resistance_ohm,
             )
         except Exception as exc:
             return failure(str(exc))
@@ -3264,6 +3628,265 @@ class EvEMTBenchMixin:
             if creating:
                 extra["rolled_back"] = "rolled_back=True" in message
             return failure(message, **extra)
+
+    @classmethod
+    def _rollback_evemtbench_grounding(cls, grid, bus, l_created, o_neutral, l_planned):
+        """
+        Remove the objects of one failed grounding request and list what is left.
+
+        Inputs:
+            - grid (object): Selected grid.
+            - bus (object): Existing busbar, which stays.
+            - l_created (list): Completed elements as (plan entry, element, terminals, connections).
+            - o_neutral (object or None): Neutral terminal made by this request.
+            - l_planned (list): Plan entries of all elements.
+
+        Outputs:
+            - list: Names of planned objects that still exist, or a note that the check failed.
+        """
+        l_remaining = []
+        for d_element, o_element, t_buses, t_connections in reversed(l_created):
+            try:
+                t_cubicles = tuple(o_element.GetAttribute(s_name) for s_name in t_connections)
+            except Exception:
+                t_cubicles = ()
+            cls._rollback_connected_element(
+                grid, t_buses, o_element, t_cubicles, d_element["class_name"], d_element["name"])
+        if o_neutral is not None:
+            try:
+                o_neutral.Delete()
+            except Exception:
+                pass
+        try:
+            for d_element in l_planned:
+                if cls._find_named_contents(grid, d_element["name"], d_element["class_name"]):
+                    l_remaining.append(f"{d_element['name']}.{d_element['class_name']}")
+            s_cubicle = cls._generated_cubicle_names(l_planned[-1]["name"], 2)[0]
+            if cls._find_named_contents(bus, s_cubicle, "StaCubic"):
+                l_remaining.append(f"{s_cubicle}.StaCubic")
+        except Exception:
+            l_remaining.append("rollback verification failed")
+        return l_remaining
+
+    @classmethod
+    def create_evemtbench_grounding(
+        cls,
+        voltage_kv: float,
+        grounding_type: str,
+        grounding_name: str,
+        bus_name: str,
+        grid_name: str = "",
+        seed: int = 0,
+        capacitive_earth_current_a: Optional[float] = None,
+        grounding_resistance_ohm: Optional[float] = None,
+        coil_tuning_a: Optional[float] = None,
+        resistive_share_pct: Optional[float] = None,
+        out_of_service: bool = True,
+        confirmation: str = "",
+        open_digsilent: bool = True,
+    ) -> dict[str, Any]:
+        """
+        Preview or create a Table 16 neutral grounding on an existing 20 or 110 kV busbar.
+
+        Inputs:
+            - voltage_kv (float): Nominal voltage of the busbar in kV, 20 or 110.
+            - grounding_type (str): solid, resistive or resonant.
+            - grounding_name (str): Name of the ElmNec, at most 31 characters.
+            - bus_name (str): Existing busbar in the selected grid.
+            - grid_name (str): Grid name. Empty selects the only active grid.
+            - seed (int): Seed for values that are not given.
+            - capacitive_earth_current_a (float or None): I_CE in A, required for resonant.
+            - grounding_resistance_ohm (float or None): Explicit value for solid or resistive.
+            - coil_tuning_a (float or None): Explicit tuning current in A for resonant.
+            - resistive_share_pct (float or None): Explicit resistive share in percent for resonant.
+            - out_of_service (bool): Create the elements out of service, the default.
+            - confirmation (str): Empty for the preview, then the exact returned text.
+            - open_digsilent (bool): Show the PowerFactory window.
+
+        Outputs:
+            - dict: Preview, creation result or failure with the rollback state.
+
+        Notes:
+            - Existing elements are never changed. Other earthed star points are listed in the preview.
+        """
+        s_name = str(grounding_name or "").strip()
+        s_bus = str(bus_name or "").strip()
+        s_type = str(grounding_type or "").strip().lower()
+
+        def failure(message, **extra):
+            return {"success": False, "applied": False, "grounding_created": False, "message": message, **extra}
+
+        for s_field, value in (("out_of_service", out_of_service), ("open_digsilent", open_digsilent)):
+            if not isinstance(value, bool):
+                return failure(f"{s_field} must be a boolean")
+        for s_field, value in (("grounding_name", s_name), ("bus_name", s_bus)):
+            if not value:
+                return failure(f"{s_field} must not be empty")
+        i_max_length = cls._max_loc_name_length - len(" Resistor")
+        if len(s_name) > i_max_length:
+            return failure(f"grounding_name must be at most {i_max_length} characters")
+        if isinstance(voltage_kv, bool) or not isinstance(voltage_kv, (int, float)):
+            return failure("voltage_kv must be a number")
+        if isinstance(seed, bool) or not isinstance(seed, int):
+            return failure("seed must be an integer")
+        f_voltage_kv = float(voltage_kv)
+        try:
+            d_database = cls._load_evemtbench_grounding_database()
+            s_class, d_item = cls._evemtbench_grounding_plan(
+                f_voltage_kv, s_type, s_name, seed, capacitive_earth_current_a, grounding_resistance_ohm,
+                coil_tuning_a, resistive_share_pct,
+            )
+        except Exception as exc:
+            return failure(str(exc))
+
+        l_planned = d_item["powerfactory_elements"]
+        l_created = []
+        o_neutral = None
+        b_creating = False
+        grid = bus = None
+        try:
+            app = cls._get_application(open_digsilent)
+            if app.GetActiveProject() is None:
+                raise RuntimeError("No PowerFactory project is active")
+            grid = cls._select_grid(app, grid_name)
+            bus = cls._select_bus(grid, s_bus)
+            f_bus_kv = float(bus.GetAttribute("uknom"))
+            if not math.isclose(f_bus_kv, f_voltage_kv, rel_tol=1e-9, abs_tol=1e-6):
+                raise RuntimeError(f"Bus nominal voltage is {f_bus_kv:g} kV; expected {f_voltage_kv:g} kV")
+            i_technology = bus.GetAttribute("phtech")
+            if i_technology not in (0, 1):
+                raise RuntimeError(f"Bus must have three phases, but its phase technology phtech is {i_technology}")
+            f_frequency_hz = float(grid.GetAttribute("frnom"))
+            if f_frequency_hz not in (50.0, 60.0):
+                raise RuntimeError(f"Grid frequency must be 50 or 60 Hz, but it is {f_frequency_hz:g} Hz")
+            for d_element in l_planned:
+                if cls._find_named_contents(grid, d_element["name"], d_element["class_name"]):
+                    raise RuntimeError(
+                        f"{d_element['class_name']} already exists in the selected grid: {d_element['name']}")
+            s_cubicle = cls._generated_cubicle_names(s_name, 2)[0]
+            if cls._find_named_contents(bus, s_cubicle, "StaCubic"):
+                raise RuntimeError(f"Cubicle already exists on bus: {s_cubicle}")
+            l_earthed, l_unread = cls._other_star_points(app, f_voltage_kv)
+            l_warnings = []
+            if s_type != "solid" and l_earthed:
+                l_warnings.append(
+                    f"{len(l_earthed)} other star points at {f_voltage_kv:g} kV are earthed. If they are connected to "
+                    f"this network, they bypass the {s_type} grounding. This tool does not change them."
+                )
+            if s_type != "solid" and l_unread:
+                l_warnings.append(
+                    f"The earthing of {len(l_unread)} other elements at {f_voltage_kv:g} kV was not read. "
+                    "Check them by hand."
+                )
+
+            s_required = cls._creation_confirmation_token(
+                f"CREATE {s_type} GROUNDING {s_name} AT {s_bus} {f_voltage_kv:g}kV seed={seed} "
+                f"grid={grid_name or '<active>'} out_of_service={int(out_of_service)}",
+                {
+                    "component": "grounding",
+                    "catalog_id": d_database["catalog_id"],
+                    "resolved_item": d_item,
+                    "seed": seed,
+                    "nominal_frequency_hz": f_frequency_hz,
+                    "requested_bus_name": s_bus,
+                    "requested_grid_name": str(grid_name or "").strip(),
+                    "resolved_grid": grid.GetFullName(),
+                    "resolved_bus": bus.GetFullName(),
+                    "other_earthed_star_points": l_earthed,
+                    "star_points_not_read": l_unread,
+                    "out_of_service": out_of_service,
+                },
+            )
+            d_result = {
+                "success": True,
+                "applied": False,
+                "grounding_created": False,
+                "voltage_class": s_class,
+                "seed": seed,
+                "catalog_id": d_database["catalog_id"],
+                "source": d_database["source"],
+                "affiliation": d_database["affiliation"],
+                "target": {
+                    "grid": grid.GetFullName(),
+                    "grounding_name": s_name,
+                    "bus": bus.GetFullName(),
+                    "nominal_frequency_hz": f_frequency_hz,
+                    "out_of_service": out_of_service,
+                },
+                "item": d_item,
+                "other_earthed_star_points": l_earthed,
+                "star_points_not_read": l_unread,
+                "warnings": l_warnings,
+                "confirmation_required": s_required,
+                "message": "Preview only; no grounding element, terminal, cubicle or switch was created.",
+            }
+            if not confirmation:
+                return d_result
+            if confirmation != s_required:
+                return failure(f"confirmation must exactly match: {s_required}", item=d_item, warnings=l_warnings)
+
+            b_creating = True
+            d_terminal = l_planned[0]
+            s_neutral = d_terminal["name"]
+            o_neutral = grid.CreateObject("ElmTerm", s_neutral)
+            if o_neutral is None:
+                raise RuntimeError(f"Could not create neutral terminal: {s_neutral}")
+            d_retained = {
+                "neutral_terminal": cls._set_and_verify_attributes(
+                    o_neutral, d_terminal["attributes"], "Neutral terminal"),
+            }
+            if str(o_neutral.GetAttribute("loc_name")) != s_neutral:
+                raise RuntimeError("PowerFactory did not retain the neutral terminal name")
+            # The earthing element comes last, so the busbar is only touched once the neutral side is complete.
+            for d_element in l_planned[1:]:
+                b_nec = d_element["class_name"] == "ElmNec"
+                t_connections = ("bus1", "bus1n") if b_nec else ("bus1",)
+                s_label = d_element["role"].replace("_", " ").capitalize()
+                _, t_buses, o_element, _ = cls._create_connected_element(
+                    app,
+                    d_element["class_name"],
+                    s_label,
+                    d_element["name"],
+                    (s_bus, s_neutral) if b_nec else (s_neutral,),
+                    grid_name,
+                    attributes={**d_element["attributes"], "outserv": int(out_of_service)},
+                    connection_attributes=t_connections,
+                    start_out_of_service=True,
+                    structural_attributes=d_element["structural_attributes"],
+                )
+                l_created.append((d_element, o_element, t_buses, t_connections))
+                d_retained[d_element["role"]] = cls._verify_attributes(
+                    o_element,
+                    {**d_element["structural_attributes"], **d_element["attributes"],
+                     **d_element["required_native_state"], "outserv": int(out_of_service)},
+                    s_label,
+                    "after completing the element",
+                )
+            d_result.update({
+                "applied": True,
+                "grounding_created": True,
+                "created_elements": {
+                    "neutral_terminal": o_neutral.GetFullName(),
+                    **{d_element["role"]: o_element.GetFullName() for d_element, o_element, _, _ in l_created},
+                },
+                "retained_powerfactory_attributes": d_retained,
+                "message": f"Created {s_type} grounding '{s_name}' on '{s_bus}'",
+            })
+            if out_of_service:
+                d_result["message"] += (
+                    ". Switch the ElmNec and every ElmVac into service together, otherwise the neutral is not earthed"
+                )
+            return d_result
+        except Exception as exc:
+            if not b_creating:
+                return failure(str(exc), item=d_item)
+            l_remaining = cls._rollback_evemtbench_grounding(grid, bus, l_created, o_neutral, l_planned)
+            return failure(
+                str(exc),
+                item=d_item,
+                rolled_back=not l_remaining and getattr(exc, "connection_rolled_back", None) is not False,
+                remaining_objects=l_remaining,
+            )
 
     @classmethod
     def create_evemtbench_load(

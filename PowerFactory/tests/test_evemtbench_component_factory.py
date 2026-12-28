@@ -5,7 +5,7 @@ import Agent_DIgSILENT as agent_module
 
 
 class UnifiedEvEMTBenchListingTest(unittest.TestCase):
-    def test_lists_all_six_catalogs_without_powerfactory(self):
+    def test_lists_all_catalogs_without_powerfactory(self):
         agent = agent_module.DIgSILENTAgent
         with patch.object(agent, "_get_application", side_effect=AssertionError("must stay offline")):
             for kind in agent._evemtbench_creators:
@@ -37,6 +37,7 @@ class UnifiedEvEMTBenchListingTest(unittest.TestCase):
             ("external_grid", {"voltage_kv": 110}),
             ("load", {"voltage_kv": 20}),
             ("synchronous_machine", {"machine_type": "salient_pole"}),
+            ("grounding", {"voltage_kv": 110}),
         )
         for kind, filters in cases:
             with self.subTest(component_type=kind):
@@ -51,7 +52,7 @@ class UnifiedEvEMTBenchListingTest(unittest.TestCase):
         self.assertEqual(transformer["results"][0]["ratings"][0]["rated_power_mva"], 800)
         line = agent.list_evemtbench_components(*cases[1])
         self.assertEqual(set(line["results"][0]["electrical_profiles"]), {"p50"})
-        machine = agent.list_evemtbench_components(*cases[-1])
+        machine = agent.list_evemtbench_components(*cases[-2])
         self.assertIsNone(machine["results"][0]["parameters"]["xq_transient_pu"])
         self.assertIn("salient-pole creation remains disabled", machine["powerfactory"]["status"])
 
@@ -59,7 +60,7 @@ class UnifiedEvEMTBenchListingTest(unittest.TestCase):
         agent = agent_module.DIgSILENTAgent
         unknown = agent.list_evemtbench_components("unsupported")
         self.assertFalse(unknown["success"])
-        self.assertEqual(len(unknown["supported_component_types"]), 6)
+        self.assertEqual(len(unknown["supported_component_types"]), 7)
         for filters in ([], {"_database_loader": "override"}, {"voltage_class": "20"}, {"open_digsilent": True}):
             with self.subTest(filters=filters):
                 result = agent.list_evemtbench_components("load", filters)
@@ -103,6 +104,10 @@ class UnifiedEvEMTBenchCreatorTest(unittest.TestCase):
         def create_evemtbench_synchronous_machine(cls, **parameters):
             return cls._record("synchronous_machine", **parameters)
 
+        @classmethod
+        def create_evemtbench_grounding(cls, **parameters):
+            return cls._record("grounding", **parameters)
+
     def setUp(self):
         self.FakeAgent.calls = []
 
@@ -114,6 +119,7 @@ class UnifiedEvEMTBenchCreatorTest(unittest.TestCase):
             "external_grid",
             "load",
             "synchronous_machine",
+            "grounding",
         ):
             parameters = {"confirmation": ""}
             result = self.FakeAgent.create_evemtbench_component(
@@ -134,6 +140,7 @@ class UnifiedEvEMTBenchCreatorTest(unittest.TestCase):
                 "external_grid",
                 "load",
                 "synchronous_machine",
+                "grounding",
             ],
         )
 

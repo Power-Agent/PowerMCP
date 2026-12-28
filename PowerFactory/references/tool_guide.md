@@ -47,7 +47,7 @@ See [the research basis](evemtbench.md#restricted-native-polynomial-saturation-e
 | `remove_contingency_result_variables` | Removes variables from matching AC or DC result recording selections without running a calculation. |
 | `export_active_grid_pdf` | Exports one active-project single-line diagram to a new PDF file. |
 | `create_evemtbench_component` | Routes one nested parameter object to any validated EvEMTBench component creator. |
-| `list_evemtbench_components` | Lists any of six EvEMTBench catalogs, filters and required creation parameters without opening PowerFactory. |
+| `list_evemtbench_components` | Lists any of seven EvEMTBench catalogs, filters and required creation parameters without opening PowerFactory. |
 | `create_grid_with_buses` | Previews or bootstraps an `ElmNet` and initial `ElmTerm` objects in the active project. |
 | `import_project` | Imports a `.pfd` project file and activates it. |
 | `create_study_case` | Creates (or activates) a study case by name, copying from a base case when needed. Supports `request_id` for idempotency. |
@@ -125,7 +125,7 @@ Its Python Reference, section 5.6.26, documents `IntMon.RemoveVar` return codes:
 | `DIgSILENTAgent.export_results_to_csv` | Exports the RMS result object to CSV via ComRes. |
 | `DIgSILENTAgent.export_active_grid_pdf` | Exports a selected Graphics Board single-line diagram to PDF via ComWr. |
 | `DIgSILENTAgent.create_evemtbench_component` | Validates and routes a unified request to an existing specialized component creator. |
-| `DIgSILENTAgent.list_evemtbench_components` | Routes catalog requests for all six types and returns parameter metadata. |
+| `DIgSILENTAgent.list_evemtbench_components` | Routes catalog requests for all seven types and returns parameter metadata. |
 | `DIgSILENTAgent.list_evemtbench_transformer_profiles` | Internal transformer catalog implementation. |
 | `DIgSILENTAgent.create_evemtbench_transformer` | Samples, previews, creates, connects, verifies, and rolls back a new transformer type and element. |
 | `DIgSILENTAgent.list_evemtbench_line_profiles` | Validates and filters the versioned overhead-line sequence profiles. |
@@ -269,9 +269,10 @@ some graphical or cubicle cleanup failed; do not retry the component deletion.
 
 ## Unified EvEMTBench Component Creator
 
-`create_evemtbench_component` is the common write entry point for the six
-validated component families: `transformer`, `overhead_line`,
-`underground_cable`, `external_grid`, `load`, and `synchronous_machine`.
+`create_evemtbench_component` is the common write entry point for the seven
+component families: `transformer`, `overhead_line`, `underground_cable`,
+`external_grid`, `load`, `synchronous_machine`, and `grounding`. The
+PowerFactory validation of `grounding` is pending.
 Use the creation inputs returned by `list_evemtbench_components` inside
 `parameters`:
 
@@ -294,7 +295,7 @@ create_evemtbench_component(
 An empty `confirmation` keeps the request in preview mode. Repeat the same
 request with the exact returned `confirmation_required` value to apply it.
 
-For all six component types, `out_of_service` and `open_digsilent` require
+For all seven component types, `out_of_service` and `open_digsilent` require
 actual JSON booleans (`true` or `false`; `True` or `False` in Python).
 Strings such as `"false"`, numbers such as `0` or `1`, and `null` are rejected
 before connecting to PowerFactory. Omit either option to use its documented
@@ -319,6 +320,7 @@ and defaults. Catalog-only data and mapping limits remain in the response.
 | `external_grid` | `voltage_kv` |
 | `load` | `voltage_kv` |
 | `synchronous_machine` | `machine_type` |
+| `grounding` | `voltage_kv` |
 
 ```python
 list_evemtbench_components(
@@ -810,6 +812,63 @@ passed. Three complete saved responses (preview, creation, type readback) are
 archived as decoded, sanitized text/JSON; separate machine/context/baseline
 readbacks are disclosed capture gaps and their summaries are compiled claims.
 This closes that specific creator retest, not dynamic or full-domain validation.
+
+---
+
+## EvEMTBench Neutral Grounding
+
+[`data/evemtbench_grounding.json`](../data/evemtbench_grounding.json) stores the
+Table 16 ranges for 20, 110 and 345 kV.
+`list_evemtbench_components(component_type="grounding")` returns them without
+opening PowerFactory.
+
+`create_evemtbench_component(component_type="grounding", parameters=...)` adds a
+solid, resistive or resonant neutral grounding to an existing 20 or 110 kV
+busbar. The first call is a read-only preview.
+
+```python
+create_evemtbench_component(
+    component_type="grounding",
+    parameters={
+        "voltage_kv": 20,
+        "grounding_type": "resonant",
+        "grounding_name": "MV Earthing",
+        "bus_name": "MV Bus",
+        "grid_name": "Research Grid",
+        "capacitive_earth_current_a": 60,
+        "seed": 42,
+        "confirmation": "",
+    },
+)
+```
+
+| Input | Used for | Meaning |
+|---|---|---|
+| `capacitive_earth_current_a` | resonant, required | Capacitive earth fault current of the galvanically connected network in A at the grid frequency |
+| `coil_tuning_a` and `resistive_share_pct` | resonant, optional | Explicit Table 16 values. Give both or neither. |
+| `grounding_resistance_ohm` | solid and resistive, optional | Explicit Table 16 value |
+| `seed` | all types | Draws the values that are not given |
+
+The tool creates a neutral terminal, an `ElmNec`, a single-phase resistor and,
+for resonant grounding, a parallel single-phase coil. All of them except the
+terminal are out of service by default. Switch them into service together,
+because the neutral is not earthed if only the `ElmNec` is in service. If one
+step fails, the tool deletes what it made and lists anything that is left.
+
+The tool never changes existing elements. The preview lists other earthed star
+points of `ElmTr2` and `ElmNec` at the same nominal voltage in
+`other_earthed_star_points`. They bypass a resistive or resonant grounding if
+they are connected to the same network. External grids, machines, static
+generators and three-winding transformers appear in `star_points_not_read`,
+because the tool does not read their earthing. Check these by hand.
+
+At 345 kV, Table 16 lists solid grounding only. Use the transformer option
+`star_point_resistance_ohm` with `table10_midpoint` or `table10_sampled`. It
+sets 0.1 to 2 ohm on the 110 or 345 kV star point. Without it the star point
+stays at 0 ohm.
+
+A PowerFactory 2026 SP4 check confirmed the attribute writes without a
+calculation. Validation of the creator, load flow, faults and EMT is pending.
 
 ---
 

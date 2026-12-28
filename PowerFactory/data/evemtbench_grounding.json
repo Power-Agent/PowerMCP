@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "catalog_id": "evemtbench-grounding-table-16-v1",
+  "source": {
+    "title": "A simulation based dataset of faults and events for machine learning in power systems",
+    "authors": [
+      "Georg Kordowich",
+      "Jonathan Loebel",
+      "Julian Oelhaf",
+      "Andreas Maier",
+      "Siming Bayer",
+      "Christian Bergler",
+      "Johann Jaeger"
+    ],
+    "arxiv": "2608.19777",
+    "year": 2026,
+    "tables": [16],
+    "equations": [6],
+    "model_reference": "EvEMTBench/evemtbench-dataset at commit c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad, licence CC0-1.0"
+  },
+  "affiliation": "Institute of Electrical Energy Systems, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
+  "sampling": {
+    "interval_distribution": "uniform",
+    "intervals_are_closed": true,
+    "seeded": true
+  },
+  "powerfactory": {
+    "element_class": "ElmNec",
+    "model": "Neutral earthing element with a separate neutral terminal, a single-phase resistor and, for resonant grounding, a parallel single-phase coil",
+    "mapped_attributes": {
+      "star_point_at_separate_terminal": "ElmNec.iintgnd",
+      "neutral_terminal_phase_technology": "ElmTerm.phtech",
+      "grounding_resistance_ohm": "ElmVac.R1",
+      "coil_reactance_ohm": "ElmVac.X1"
+    },
+    "coil_reactance_formula": "X = Vn / (sqrt(3) * (I_CE + I_tuning)), Equation 6",
+    "coil_parallel_resistance_formula": "R = X / resistive share",
+    "capacitive_earth_current": "The caller enters I_CE in ampere for the grid frequency. The creator does not add up line capacitances.",
+    "transformer_star_point": {
+      "option": "star_point_resistance_ohm",
+      "component_type": "transformer",
+      "zero_sequence_models": ["table10_midpoint", "table10_sampled"],
+      "star_points_kv": [110, 345],
+      "mapped_attributes": {"high_voltage_side": "ElmTr2.re0tr_h", "low_voltage_side": "ElmTr2.re0tr_l"},
+      "default": "Omitted, which keeps the solid star point at 0 ohm.",
+      "validation": "Offline tests only. Load flow and fault validation in PowerFactory is pending."
+    },
+    "status": "Attribute writes checked on PowerFactory 2026 SP4 without a calculation. Creator, load flow, fault and EMT validation in PowerFactory is pending."
+  },
+  "classes": {
+    "20": {
+      "nominal_voltages_kv": [20.0],
+      "grounding_types": ["solid", "resistive", "resonant"],
+      "solid_resistance_ohm": {"min": 0.1, "max": 2.0},
+      "resistive_resistance_ohm": {"min": 5.77, "max": 9.62},
+      "coil_tuning_a": {"min": -10.0, "max": 10.0},
+      "resistive_share_pct": {"min": 2.0, "max": 3.0}
+    },
+    "110": {
+      "nominal_voltages_kv": [110.0],
+      "grounding_types": ["solid", "resistive", "resonant"],
+      "solid_resistance_ohm": {"min": 0.1, "max": 2.0},
+      "resistive_resistance_ohm": {"min": 6.35, "max": 31.75},
+      "coil_tuning_a": {"min": -10.0, "max": 10.0},
+      "resistive_share_pct": {"min": 2.0, "max": 3.0}
+    },
+    "345": {
+      "nominal_voltages_kv": [345.0],
+      "grounding_types": ["solid"],
+      "solid_resistance_ohm": {"min": 0.1, "max": 2.0},
+      "creation": "Only through the transformer option star_point_resistance_ohm"
+    }
+  }
+}
