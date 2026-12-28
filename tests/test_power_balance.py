@@ -87,3 +87,25 @@ def test_cross_category_aggregation_overflow_is_rejected():
             generation_mw={"G1": 1e308},
             imports_mw={"tie-1": 1e308},
         )
+
+
+def test_negative_noise_within_tolerance_is_clamped_to_zero():
+    report = active_power_balance(
+        generation_mw={"G1": 30.0, "G2": -1e-12},
+        load_mw={"L1": 30.0},
+        losses_mw=-1.78e-15,
+    )
+
+    assert report["components"]["losses_mw"] == 0.0
+    assert report["components"]["generation_mw"] == 30.0
+    assert report["balanced"] is True
+
+
+def test_negative_values_beyond_tolerance_are_still_rejected():
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        active_power_balance(losses_mw=-1e-3, tolerance_mw=1e-6)
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        active_power_balance(load_mw={"L1": -1e-3}, tolerance_mw=1e-6)
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        active_power_balance(losses_mw=-1e-15, tolerance_mw=0.0)
+

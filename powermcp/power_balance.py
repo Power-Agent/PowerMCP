@@ -5,6 +5,10 @@ discharge are supply terms; load, exports, storage charge and network losses
 are demand terms. The caller defines the system boundary and supplies values
 from solved results. This module does not run a solver, infer signs, estimate
 losses, or perform reactive-power accounting.
+
+Negative values no larger in magnitude than ``tolerance_mw`` are treated as
+floating-point noise (for example a lossless branch reporting -1e-15 MW of
+losses) and clamped to zero; larger negative values are rejected.
 """
 from __future__ import annotations
 
@@ -14,7 +18,9 @@ from numbers import Real
 from typing import Any
 
 
-def _component_total(values: Mapping[str, Real] | None, name: str) -> float:
+def _component_total(
+    values: Mapping[str, Real] | None, name: str, noise_mw: float = 0.0
+) -> float:
     if values is None:
         return 0.0
     if not isinstance(values, Mapping):
@@ -27,9 +33,9 @@ def _component_total(values: Mapping[str, Real] | None, name: str) -> float:
         if isinstance(raw, bool) or not isinstance(raw, Real):
             raise TypeError(f"{name}[{component_id!r}] must be a real numeric MW value")
         value = float(raw)
-        if not math.isfinite(value) or value < 0:
+        if not math.isfinite(value) or value < -noise_mw:
             raise ValueError(f"{name}[{component_id!r}] must be finite and non-negative")
-        samples.append(value)
+        samples.append(max(value, 0.0))
 
     try:
         total = math.fsum(samples)
@@ -40,13 +46,13 @@ def _component_total(values: Mapping[str, Real] | None, name: str) -> float:
     return total
 
 
-def _nonnegative_scalar(value: Any, name: str) -> float:
+def _nonnegative_scalar(value: Any, name: str, noise_mw: float = 0.0) -> float:
     if isinstance(value, bool) or not isinstance(value, Real):
         raise TypeError(f"{name} must be a real numeric MW value")
     result = float(value)
-    if not math.isfinite(result) or result < 0:
+    if not math.isfinite(result) or result < -noise_mw:
         raise ValueError(f"{name} must be finite and non-negative")
-    return result
+    return max(result, 0.0)
 
 
 def active_power_balance(
@@ -66,18 +72,26 @@ def active_power_balance(
     indicates excess accounted supply; a negative residual indicates a
     shortfall. balanced is true when its absolute value is no greater than
     the explicit absolute tolerance. Component mappings use stable caller-
-    supplied IDs and non-negative MW magnitudes.
+    supplied IDs and non-negative MW magnitudes; negative values within
+    tolerance_mw are clamped to zero as floating-point noise.
+
+    There is no separate category for passive elements: active power absorbed
+    by shunts (e.g. pandapower ``res_shunt.p_mw``), ward/xward equivalents or
+    similar elements must be included in ``load_mw`` (or in ``losses_mw``),
+    otherwise it appears as a positive residual.
     """
-    totals = {
-        "generation_mw": _component_total(generation_mw, "generation_mw"),
-        "load_mw": _component_total(load_mw, "load_mw"),
-        "imports_mw": _component_total(imports_mw, "imports_mw"),
-        "exports_mw": _component_total(exports_mw, "exports_mw"),
-        "storage_charge_mw": _component_total(storage_charge_mw, "storage_charge_mw"),
-        "storage_discharge_mw": _component_total(storage_discharge_mw, "storage_discharge_mw"),
-        "losses_mw": _nonnegative_scalar(losses_mw, "losses_mw"),
-    }
     tolerance = _nonnegative_scalar(tolerance_mw, "tolerance_mw")
+    totals = {
+        "generation_mw": _component_total(generation_mw, "generation_mw", tolerance),
+        "load_mw": _component_total(load_mw, "load_mw", tolerance),
+        "imports_mw": _component_total(imports_mw, "imports_mw", tolerance),
+        "exports_mw": _component_total(exports_mw, "exports_mw", tolerance),
+        "storage_charge_mw": _component_total(storage_charge_mw, "storage_charge_mw", tolerance),
+        "storage_discharge_mw": _component_total(
+            storage_discharge_mw, "storage_discharge_mw", tolerance
+        ),
+        "losses_mw": _nonnegative_scalar(losses_mw, "losses_mw", tolerance),
+    }
 
     try:
         supply = math.fsum((

@@ -350,6 +350,10 @@ assert report["balanced"]
 Supply comprises generation, imports and storage discharge. Demand comprises
 load, exports, storage charge and network losses. All inputs are non-negative
 MW magnitudes; the returned signed residual is supply minus demand. The
-absolute tolerance is caller-defined. The report is an accounting check, not
+absolute tolerance is caller-defined; negative inputs within it (floating-point
+noise such as `-1e-15` MW of losses on a lossless branch) are clamped to zero.
+There is no separate category for passive elements: include active power
+absorbed by shunts (pandapower `res_shunt.p_mw`), ward equivalents and similar
+elements in `load_mw`, or it will show up as a positive residual. The report is an accounting check, not
 a substitute for solver convergence, AC reactive-power analysis, or validation
 of the measurements and system boundary supplied by the caller.
