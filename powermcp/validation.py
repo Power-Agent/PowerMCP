@@ -17,7 +17,8 @@ class ResultSnapshot:
     """A normalized result set for one solved network case.
 
     `values` keys should identify both the element and quantity, for example
-    `bus:BUS-1:vm_pu` or `branch:LINE-1:p_from_mw`. Values must use the same
+    `bus:BUS-1:vm_pu` or `branch:line:LINE-1:p_from_mw` (branch keys include
+    the element class: `line`, `transformer` or `trafo3w`). Values must use the same
     units and sign conventions across engines.
     """
 
