@@ -7,10 +7,13 @@ Detailed tool inventories, equipment examples, configuration, and validation not
 ## Restricted transformer saturation preview
 
 For `component_type="transformer"`, optional `parameters.saturation_model`
-defaults to `"unchanged"`. The experimental `"native_polynomial"` value accepts
-only 20 MVA, 110/20 kV, 60 Hz, YNd11, seed 42, `out_of_service=true`, with the
-separate zero-sequence mode left `"unchanged"`. It keeps sampled no-load losses
-and current, and uses the fixed FT-41 native saturation/grounding configuration.
+defaults to `"unchanged"`. The `"native_polynomial"` value requires 20 MVA,
+110/20 kV, YNd11, seed 42, `out_of_service=true` and
+`zero_sequence_model="unchanged"`. It retains sampled no-load losses and
+current. Omit both corner inputs for the original 60 Hz FT-41 point, or give
+both `saturation_psi0_pu` (1.20 or 1.25) and
+`saturation_xmair_factor_of_uk` (1 or 2) for the eight lossy FT-61 corners
+at 50 or 60 Hz. FT-63 passed all eight out-of-service creator readbacks with zero calculations. A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT.
 The preview's `item.saturation` lists every explicit write and limitation.
 Obtain a fresh preview and supply its exact token in `parameters.confirmation`.
 Do not reuse a default-mode token: the resolved saturation plan is token-bound.
@@ -388,7 +391,7 @@ Full Table 10 core/limb and Table 12 saturation mappings remain unsupported.
 The restricted opt-ins are exceptions. They are the zero-sequence equivalents
 (`ynd11_equivalent`, `dyn5_equivalent`, `ynd11_25_equivalent`,
 `ynyn_author_equivalent`, `ynyn_physical_delta_equivalent` and `yzn_ft60`),
-the `native_polynomial` saturation point and the bounded `voltage_class="Block"`
+the bounded `native_polynomial` saturation mode and the bounded `voltage_class="Block"`
 option. Unrestricted Block sampling remains catalog-only. Every restricted opt-in
 except the older `ynd11_equivalent` requires out-of-service creation into a grid
 at the planned frequency. See
@@ -1000,9 +1003,12 @@ Unified `component_type="transformer"`, `voltage_class="Block"` requires explici
 `generator_rated_power_mva` and `high_voltage_kv`. Only transformer-rating/LV
 pairs 40/6.3, 200/10.5, 800/21 and 1200/27 MVA/kV are enabled; generator MVA
 selects the inclusive LV band, while HV is explicitly 110 or 345 kV.
-YNd11, seed 42, 50/60 Hz and `out_of_service=True` are mandatory. Keep saturation
-and zero-sequence modes unchanged. Fixed Table 11 midpoint nameplates are used,
-not random samples. Existing classes/defaults do not change.
+YNd11, seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are
+mandatory. The default leaves native zero-sequence settings in place. To request
+`block_ynd11_equivalent`, pass both explicit
+[Block midpoint ratios](evemtbench.md#restricted-block-voltage-selection).
+The mode uses fixed Table 11 midpoint nameplates. FT-62 passed all 16 native
+readbacks and 32 loaded HV faults. Readback confirms the leakage split.
 FT-46 validates native copied type retention. FT-47 adds sixteen complete
 creation offloads and final aggregate readbacks; historical preview/individual
 envelopes, exact creation arguments and complete pre-creation baselines are

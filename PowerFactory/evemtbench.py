@@ -1471,6 +1471,8 @@ class EvEMTBenchMixin:
         high_voltage_kv: Optional[float] = None,
         physical_delta_control: Optional[str] = None,
         yzn_profile: Optional[str] = None,
+        saturation_psi0_pu: Optional[float] = None,
+        saturation_xmair_factor_of_uk: Optional[float] = None,
     ):
         yzn = zero_sequence_model == "yzn_ft60"
         if yzn:
@@ -1480,6 +1482,9 @@ class EvEMTBenchMixin:
                 raise RuntimeError("yzn_ft60 requires 20/0.4 kV Yzn5, seed=0, unchanged saturation and no ratio overrides")
         elif yzn_profile is not None:
             raise RuntimeError("yzn_profile requires zero_sequence_model=yzn_ft60")
+        b_block_zero = zero_sequence_model == "block_ynd11_equivalent"
+        if b_block_zero and voltage_class != "Block":
+            raise RuntimeError("block_ynd11_equivalent is only valid for Block")
         block_selection = None
         if voltage_class != "Block" and (generator_rated_power_mva is not None or high_voltage_kv is not None):
             raise RuntimeError("generator_rated_power_mva and high_voltage_kv are only valid for Block")
@@ -1492,8 +1497,8 @@ class EvEMTBenchMixin:
             if (lv != expected_lv or vector_group != "YNd" or clock_number != 11
                     or seed != 42 or nominal_frequency_hz not in (50., 60.)):
                 raise RuntimeError("Block supports only FT-46 voltage pairs: 40/6.3, 200/10.5, 800/21 or 1200/27 MVA/kV, explicit HV 110/345, YNd11, 50/60 Hz and seed=42")
-            if zero_sequence_model != "unchanged" or saturation_model != "unchanged":
-                raise RuntimeError("Block requires unchanged zero-sequence and saturation modes")
+            if saturation_model != "unchanged" or (zero_sequence_model != "unchanged" and not b_block_zero):
+                raise RuntimeError("Block requires unchanged saturation and unchanged or block_ynd11_equivalent zero sequence")
             block_selection = dict(generator_rated_power_mva=float(generator_rated_power_mva),
                 high_voltage_kv=float(high_voltage_kv), low_voltage_kv=lv,
                 basis="Generator MVA inclusive upper bounds 40/200/800/1200; explicit HV engineering choice, no project inference",
@@ -1501,9 +1506,29 @@ class EvEMTBenchMixin:
                 validation="FT-46 copied type round trips; FT-47 sixteen complete creation offloads and final aggregate readbacks. Historical previews/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation")
         if saturation_model not in ("unchanged", "native_polynomial"):
             raise RuntimeError("saturation_model must be unchanged or native_polynomial")
+        b_saturation_corner = saturation_psi0_pu is not None or saturation_xmair_factor_of_uk is not None
+        if b_saturation_corner and saturation_model != "native_polynomial":
+            raise RuntimeError("Saturation corner inputs require saturation_model=native_polynomial")
         if saturation_model == "native_polynomial":
-            if (voltage_class, rated_power_mva, nominal_frequency_hz, vector_group, clock_number, seed) != (
-                    "110/20", 20.0, 60.0, "YNd", 11, 42):
+            if b_saturation_corner:
+                if saturation_psi0_pu is None or saturation_xmair_factor_of_uk is None:
+                    raise RuntimeError("Both saturation corner inputs are required")
+                if (
+                    isinstance(saturation_psi0_pu, bool)
+                    or not isinstance(saturation_psi0_pu, (int, float))
+                    or saturation_psi0_pu not in (1.20, 1.25)
+                    or isinstance(saturation_xmair_factor_of_uk, bool)
+                    or not isinstance(saturation_xmair_factor_of_uk, (int, float))
+                    or saturation_xmair_factor_of_uk not in (1, 2)
+                ):
+                    raise RuntimeError("Saturation corners require explicit psi0 of 1.20 or 1.25 and xmair factor of 1 or 2")
+            t_saturation_frequencies_hz = (50.0, 60.0) if b_saturation_corner else (60.0,)
+            if (
+                (voltage_class, rated_power_mva, vector_group, clock_number, seed) != ("110/20", 20.0, "YNd", 11, 42)
+                or nominal_frequency_hz not in t_saturation_frequencies_hz
+            ):
+                if b_saturation_corner:
+                    raise RuntimeError("Saturation corners require 20 MVA 110/20 kV 50/60 Hz YNd11 seed=42")
                 raise RuntimeError("native_polynomial supports only the FT-41 point: 20 MVA 110/20 kV 60 Hz YNd11 seed=42")
             if zero_sequence_model != "unchanged":
                 raise RuntimeError("native_polynomial cannot be combined with a separate zero_sequence_model")
@@ -1524,7 +1549,10 @@ class EvEMTBenchMixin:
         elif physical_delta_control is not None:
             raise RuntimeError("physical_delta_control requires ynyn_physical_delta_equivalent")
         ynyn_point = None
-        if zero_sequence_model not in ("unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent", "yzn_ft60"):
+        if zero_sequence_model not in (
+            "unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent",
+            "ynyn_author_equivalent", "ynyn_physical_delta_equivalent", "yzn_ft60", "block_ynd11_equivalent",
+        ):
             raise RuntimeError("Unknown zero_sequence_model; see transformer discovery for restricted modes")
         if ynyn:
             if ((voltage_class, rated_power_mva, vector_group, clock_number, seed) != ("380/110", 100., "YNyn", 0, 42)
@@ -1663,11 +1691,23 @@ class EvEMTBenchMixin:
                                         re0tr_h=0., xe0tr_h=0., re0tr_l=0., xe0tr_l=0., nntap=0),
             )
         if zero_sequence_model != "unchanged" and not (physical_delta or yzn):
-            rules = [rule for rule in source["zero_sequence_rules"]
-                     if rule["when"] == (dict(limb_count=ynyn_point[0], internal_delta=ynyn_point[1]) if ynyn
-                                         else {"vector_group": "Dyn"} if vector_group == "Dyn" else {"limb_count": 3})]
+            if b_block_zero:
+                rules = []
+                for rule in source["zero_sequence_rules"]:
+                    d_band = rule["when"]
+                    d_rating = d_band["rated_power_mva"]
+                    if (
+                        d_band.get("high_voltage_kv", high_voltage_kv) == high_voltage_kv
+                        and d_rating.get("min", 0) <= rated_power_mva <= d_rating.get("max", math.inf)
+                        and d_rating.get("gt", 0) < rated_power_mva < d_rating.get("lt", math.inf)
+                    ):
+                        rules.append(rule)
+            else:
+                rules = [rule for rule in source["zero_sequence_rules"]
+                         if rule["when"] == (dict(limb_count=ynyn_point[0], internal_delta=ynyn_point[1]) if ynyn
+                                             else {"vector_group": "Dyn"} if vector_group == "Dyn" else {"limb_count": 3})]
             if len(rules) != 1:
-                raise RuntimeError("Expected one Table 10 three-limb numerical-ratio rule")
+                raise RuntimeError("Expected one applicable Table 10 numerical-ratio rule")
             rule = rules[0]
             for label, value, spec in (
                 ("r0_r1_ratio", r0_r1_ratio, rule["r0_r1_ratio"]),
@@ -1678,6 +1718,10 @@ class EvEMTBenchMixin:
                         or not math.isfinite(float(lower)) or not math.isfinite(float(upper))
                         or float(lower) > float(upper)):
                     raise RuntimeError("Invalid zero-sequence source interval")
+                if b_block_zero:
+                    f_midpoint = round((lower + upper) / 2, 12)
+                    if isinstance(value, bool) or not isinstance(value, (int, float)) or value != f_midpoint:
+                        raise RuntimeError(f"block_ynd11_equivalent requires explicit midpoint {label}={f_midpoint:g}")
                 if (isinstance(value, bool) or not isinstance(value, (int, float))
                         or not math.isfinite(value) or not lower <= value <= upper):
                     raise RuntimeError(f"{label} must be a finite number in [{lower}, {upper}]")
@@ -1704,10 +1748,11 @@ class EvEMTBenchMixin:
                     "Other ratings, frequencies, vector groups, internal-delta and magnetizing models are unsupported.",
                 ],
             }
-            if broader_zero:
+            if broader_zero or b_block_zero:
+                i_limb_count = rule["when"]["limb_count"] if b_block_zero else 3
                 suffix = "l" if vector_group == "Dyn" else "h"
                 item["zero_sequence"]["type_attributes"].update(
-                    itrmt=0, itrldf=0, iHyster=0, iIntDelta=0, iLimb=3,
+                    itrmt=0, itrldf=0, iHyster=0, iIntDelta=0, iLimb=i_limb_count,
                     itrdr0=0.5, itrdl0=0.5, zx0hl_n=100.0, rtox0_n=0.0)
                 item["zero_sequence"]["derived_type_attributes"].update(itrdr0_lv=0.5, itrdl0_lv=0.5)
                 item["zero_sequence"]["element_attributes"] = {
@@ -1718,6 +1763,14 @@ class EvEMTBenchMixin:
                     "Seed=42 sampled Table 11 positive-sequence/loss parameters are retained, not replaced by diagnostic midpoints.",
                     "FT-45 compiled pasted evidence records four creator creations/readbacks; full creation responses and three independent type fields were not supplied. Original lossy-type absolute currents remain unvalidated.",
                     "Solid star grounding, out-of-service creation only; no saturation combination, other ratios/seeds/configurations, YNyn, Yzn or internal delta.",
+                ]
+            if b_block_zero:
+                item["zero_sequence"]["limitations"] = [
+                    "Table 10 midpoint impedance equivalent with fixed Table 11 nameplates.",
+                    "Solid HV star grounding, equal leakage split and zero-sequence magnetising settings "
+                    "are engineering choices. The limb selector does not establish physical core response.",
+                    "Out-of-service creation only. FT-62 passed all 16 readbacks and 32 loaded HV faults.",
+                    "Current response supports the terminal impedance equivalent. Readback confirms the leakage split.",
                 ]
             if ynyn:
                 zero = item["zero_sequence"]
@@ -1791,6 +1844,21 @@ class EvEMTBenchMixin:
                     "Other seeds, frequencies, ratings, vector groups, core models, mode combinations and inrush/hysteresis are unsupported.",
                 ],
             }
+            if b_saturation_corner:
+                d_saturation = item["saturation"]
+                d_saturation["sampling"] = "Explicit FT-61 lossy Table 12 corner; no additional random draws"
+                d_saturation["type_attributes"].update(
+                    psi0=float(saturation_psi0_pu),
+                    xmair=saturation_xmair_factor_of_uk * attributes["uktr"] / 100.0,
+                )
+                d_saturation["limitations"] = [
+                    "Native polynomial equivalent for the eight lossy FT-61 corners.",
+                    "FT-63 passed all eight out-of-service creator readbacks with zero calculations.",
+                    "A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT.",
+                    "Sampled iron losses and no-load current are retained. RMS saturation stays disabled.",
+                    "Out-of-service creation only. Lossless corners, mode combinations, loaded operation, "
+                    "inrush, remanence, hysteresis and full Table 12 sampling are outside this scope.",
+                ]
         return item
 
     @classmethod
@@ -1874,6 +1942,8 @@ class EvEMTBenchMixin:
         high_voltage_kv: Optional[float] = None,
         physical_delta_control: Optional[str] = None,
         yzn_profile: Optional[str] = None,
+        saturation_psi0_pu: Optional[float] = None,
+        saturation_xmair_factor_of_uk: Optional[float] = None,
     ) -> dict[str, Any]:
         """Preview or create a new database-backed TypTr2 and ElmTr2."""
         voltage_class = str(voltage_class or "").strip()
@@ -1979,6 +2049,8 @@ class EvEMTBenchMixin:
                 high_voltage_kv,
                 physical_delta_control,
                 yzn_profile,
+                saturation_psi0_pu=saturation_psi0_pu,
+                saturation_xmair_factor_of_uk=saturation_xmair_factor_of_uk,
             )
         except Exception as exc:
             return failure(str(exc))

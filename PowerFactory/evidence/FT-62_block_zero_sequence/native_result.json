@@ -1,0 +1,4162 @@
+{
+  "success": true,
+  "runner_sha256": "cee3f175549d7cc74cb4eb110a47f7275a3580b0dddb97e5009782855e49bf72",
+  "matrix_sha256": "9e9ec4b91884be2e7fc28be999c47bcdbd9bf220d6ce30d6826d6425aa4fb66a",
+  "reference_sha256": "e00c7e7a8013915cae591c1d540097bff4656cc1b84513290c8bede4fc56b668",
+  "inventory_before_count": 5269,
+  "inventory_before_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+  "full_inventory_before_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+  "gate_policy": "Pass/fail inventory comparison excludes only SetTabgroup objects whose parent is <original study case>\\Graphics Board.SetDesktop; excluded entries are recorded.",
+  "ignored_tabgroup_entries_before": [
+    "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+  ],
+  "capture_scope": "PowerFactory warning and error categories",
+  "warnings_before": [
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - Please do not call powerfactory.GetApplication() twice. Prefer holding the created application object as long as you use PowerFactory from Python."
+  ],
+  "errors_before": [],
+  "rows": [
+    {
+      "fixture": "FT62-40-110-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 50.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 110.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 6.300000190734863,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 40.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 6.300000190734863,
+        "uktr": 12.499999046325684,
+        "pcutr": 157.5,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "r1pu": 0.003937500063329935,
+        "x1pu": 0.12493795901536942,
+        "iLimb": 3,
+        "r0pu": 0.00846562534570694,
+        "x0pu": 0.11556760966777802,
+        "ur0tr": 0.8465625047683716,
+        "uk0tr": 11.587726593017578,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.974492541991391,
+            "expected": 0.9744925405109149,
+            "absolute_error": 1.4804760750664059e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 14.295321242599066,
+            "expected": 14.295321189446216,
+            "absolute_error": 5.315284923312902e-08,
+            "tolerance": 0.07147660594723108,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 8.105171925206093,
+            "expected": 8.105171965393566,
+            "absolute_error": 4.0187472905017785e-08,
+            "tolerance": 0.04052585982696783,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -14.244535725271492,
+            "expected": -14.244535672671258,
+            "absolute_error": 5.26002335021758e-08,
+            "tolerance": 0.07122267836335629,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -7.122267843267239,
+            "expected": -7.122267836335629,
+            "absolute_error": 6.931609952687268e-09,
+            "tolerance": 0.035611339181678144,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.05078551732757397,
+            "expected": 0.05078551677495824,
+            "absolute_error": 5.526157309532209e-10,
+            "tolerance": 0.0002539275838747912,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 1.107204668478247,
+          "m:Ikss:A": 1.107204668478247,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.36906822282522306,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 6.05,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.36906822282522306,
+            "expected": 0.36925948812349224,
+            "absolute_error": 0.00019126529826918315,
+            "tolerance": 0.0018462974406174611,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 1.107204668478247,
+            "expected": 1.107778464370477,
+            "absolute_error": 0.0005737958922298336,
+            "tolerance": 0.005538892321852384,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.36906822282522306,
+            "expected": 0.43597484447332435,
+            "absolute_error": 0.0669066216481013,
+            "tolerance": 0.0021798742223666217,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 1.107204668478247,
+            "expected": 1.307924533419973,
+            "absolute_error": 0.2007198649417259,
+            "tolerance": 0.006539622667099865,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 1.0586778312945866,
+          "m:Ikss:C": 1.0952422453715462
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.4592496928194909,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.4592496928194909,
+            "expected": 0.4598442571728386,
+            "absolute_error": 0.0005945643533477041,
+            "tolerance": 0.002299221285864193,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 1.0586778312945866,
+            "expected": 1.0592057262321193,
+            "absolute_error": 0.0005278949375326913,
+            "tolerance": 0.005296028631160596,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 1.0952422453715462,
+            "expected": 1.0958542268031246,
+            "absolute_error": 0.0006119814315783678,
+            "tolerance": 0.005479271134015623,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.4592496928194909,
+            "expected": 0.7479978053159211,
+            "absolute_error": 0.2887481124964302,
+            "tolerance": 0.0037399890265796057,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 1.0586778312945866,
+            "expected": 1.3739819712364154,
+            "absolute_error": 0.3153041399418288,
+            "tolerance": 0.006869909856182077,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 1.0952422453715462,
+            "expected": 1.4146323519431319,
+            "absolute_error": 0.3193901065715856,
+            "tolerance": 0.00707316175971566,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-40-110-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 60.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 110.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 6.300000190734863,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 40.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 6.300000190734863,
+        "uktr": 12.499999046325684,
+        "pcutr": 157.5,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "r1pu": 0.003937500063329935,
+        "x1pu": 0.12493795901536942,
+        "iLimb": 3,
+        "r0pu": 0.00846562534570694,
+        "x0pu": 0.11556760966777802,
+        "ur0tr": 0.8465625047683716,
+        "uk0tr": 11.587726593017578,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.974492541991391,
+            "expected": 0.9744925405109149,
+            "absolute_error": 1.4804760750664059e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 14.295321242599066,
+            "expected": 14.295321189446216,
+            "absolute_error": 5.315284923312902e-08,
+            "tolerance": 0.07147660594723108,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 8.105171925206093,
+            "expected": 8.105171965393566,
+            "absolute_error": 4.0187472905017785e-08,
+            "tolerance": 0.04052585982696783,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -14.244535725271492,
+            "expected": -14.244535672671258,
+            "absolute_error": 5.26002335021758e-08,
+            "tolerance": 0.07122267836335629,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -7.122267843267239,
+            "expected": -7.122267836335629,
+            "absolute_error": 6.931609952687268e-09,
+            "tolerance": 0.035611339181678144,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.05078551732757397,
+            "expected": 0.05078551677495824,
+            "absolute_error": 5.526157309532209e-10,
+            "tolerance": 0.0002539275838747912,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 1.107204668478247,
+          "m:Ikss:A": 1.107204668478247,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.36906822282522306,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 6.05,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.36906822282522306,
+            "expected": 0.36925948812349224,
+            "absolute_error": 0.00019126529826918315,
+            "tolerance": 0.0018462974406174611,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 1.107204668478247,
+            "expected": 1.107778464370477,
+            "absolute_error": 0.0005737958922298336,
+            "tolerance": 0.005538892321852384,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.36906822282522306,
+            "expected": 0.43597484447332435,
+            "absolute_error": 0.0669066216481013,
+            "tolerance": 0.0021798742223666217,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 1.107204668478247,
+            "expected": 1.307924533419973,
+            "absolute_error": 0.2007198649417259,
+            "tolerance": 0.006539622667099865,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 1.0586778312945866,
+          "m:Ikss:C": 1.0952422453715462
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.4592496928194909,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.4592496928194909,
+            "expected": 0.4598442571728386,
+            "absolute_error": 0.0005945643533477041,
+            "tolerance": 0.002299221285864193,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 1.0586778312945866,
+            "expected": 1.0592057262321193,
+            "absolute_error": 0.0005278949375326913,
+            "tolerance": 0.005296028631160596,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 1.0952422453715462,
+            "expected": 1.0958542268031246,
+            "absolute_error": 0.0006119814315783678,
+            "tolerance": 0.005479271134015623,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.4592496928194909,
+            "expected": 0.7479978053159211,
+            "absolute_error": 0.2887481124964302,
+            "tolerance": 0.0037399890265796057,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 1.0586778312945866,
+            "expected": 1.3739819712364154,
+            "absolute_error": 0.3153041399418288,
+            "tolerance": 0.006869909856182077,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 1.0952422453715462,
+            "expected": 1.4146323519431319,
+            "absolute_error": 0.3193901065715856,
+            "tolerance": 0.00707316175971566,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-40-345-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 50.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 345.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 6.300000190734863,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 40.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 6.300000190734863,
+        "uktr": 12.499999046325684,
+        "pcutr": 157.5,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "r1pu": 0.003937500063329935,
+        "x1pu": 0.12493795901536942,
+        "iLimb": 3,
+        "r0pu": 0.0074812499806284904,
+        "x0pu": 0.11244416981935501,
+        "ur0tr": 0.7481250166893005,
+        "uk0tr": 11.26927661895752,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.974492541991391,
+            "expected": 0.9744925405109149,
+            "absolute_error": 1.4804760750664059e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 14.295321242599066,
+            "expected": 14.295321189446216,
+            "absolute_error": 5.315284923312902e-08,
+            "tolerance": 0.07147660594723108,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 8.105171925206093,
+            "expected": 8.105171965393566,
+            "absolute_error": 4.0187472905017785e-08,
+            "tolerance": 0.04052585982696783,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -14.244535725271492,
+            "expected": -14.244535672671258,
+            "absolute_error": 5.26002335021758e-08,
+            "tolerance": 0.07122267836335629,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -7.122267843267239,
+            "expected": -7.122267836335629,
+            "absolute_error": 6.931609952687268e-09,
+            "tolerance": 0.035611339181678144,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.05078551732757397,
+            "expected": 0.05078551677495824,
+            "absolute_error": 5.526157309532209e-10,
+            "tolerance": 0.0002539275838747912,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.35511416886814884,
+          "m:Ikss:A": 0.35511416886814884,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.11837138962247275,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 59.5125,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.11837138962247275,
+            "expected": 0.11843132847894558,
+            "absolute_error": 5.993885647283259e-05,
+            "tolerance": 0.000592156642394728,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 0.35511416886814884,
+            "expected": 0.35529398543683677,
+            "absolute_error": 0.0001798165686879294,
+            "tolerance": 0.001776469927184184,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.11837138962247275,
+            "expected": 0.139006472150915,
+            "absolute_error": 0.020635082528442247,
+            "tolerance": 0.000695032360754575,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 0.35511416886814884,
+            "expected": 0.41701941645274493,
+            "absolute_error": 0.06190524758459609,
+            "tolerance": 0.0020850970822637246,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 0.3390464515464683,
+          "m:Ikss:C": 0.35181518674219175
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.14856743025030852,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.14856743025030852,
+            "expected": 0.14875728725207996,
+            "absolute_error": 0.00018985700177143183,
+            "tolerance": 0.0007437864362603998,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 0.3390464515464683,
+            "expected": 0.33921861823820154,
+            "absolute_error": 0.00017216669173325538,
+            "tolerance": 0.0016960930911910077,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 0.35181518674219175,
+            "expected": 0.3520101672576617,
+            "absolute_error": 0.00019498051546995576,
+            "tolerance": 0.0017600508362883086,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.14856743025030852,
+            "expected": 0.23849205386884437,
+            "absolute_error": 0.08992462361853584,
+            "tolerance": 0.0011924602693442218,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 0.3390464515464683,
+            "expected": 0.4380812082203063,
+            "absolute_error": 0.09903475667383799,
+            "tolerance": 0.0021904060411015312,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 0.35181518674219175,
+            "expected": 0.4510421991702739,
+            "absolute_error": 0.09922701242808213,
+            "tolerance": 0.0022552109958513694,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-40-345-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 60.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 345.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 6.300000190734863,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 40.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 6.300000190734863,
+        "uktr": 12.499999046325684,
+        "pcutr": 157.5,
+        "pfe": 25.0,
+        "curmg": 0.375,
+        "r1pu": 0.003937500063329935,
+        "x1pu": 0.12493795901536942,
+        "iLimb": 3,
+        "r0pu": 0.0074812499806284904,
+        "x0pu": 0.11244416981935501,
+        "ur0tr": 0.7481250166893005,
+        "uk0tr": 11.26927661895752,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.974492541991391,
+            "expected": 0.9744925405109149,
+            "absolute_error": 1.4804760750664059e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 14.295321242599066,
+            "expected": 14.295321189446216,
+            "absolute_error": 5.315284923312902e-08,
+            "tolerance": 0.07147660594723108,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 8.105171925206093,
+            "expected": 8.105171965393566,
+            "absolute_error": 4.0187472905017785e-08,
+            "tolerance": 0.04052585982696783,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -14.244535725271492,
+            "expected": -14.244535672671258,
+            "absolute_error": 5.26002335021758e-08,
+            "tolerance": 0.07122267836335629,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -7.122267843267239,
+            "expected": -7.122267836335629,
+            "absolute_error": 6.931609952687268e-09,
+            "tolerance": 0.035611339181678144,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.05078551732757397,
+            "expected": 0.05078551677495824,
+            "absolute_error": 5.526157309532209e-10,
+            "tolerance": 0.0002539275838747912,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.35511416886814884,
+          "m:Ikss:A": 0.35511416886814884,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.11837138962247275,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 59.5125,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.11837138962247275,
+            "expected": 0.11843132847894558,
+            "absolute_error": 5.993885647283259e-05,
+            "tolerance": 0.000592156642394728,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 0.35511416886814884,
+            "expected": 0.35529398543683677,
+            "absolute_error": 0.0001798165686879294,
+            "tolerance": 0.001776469927184184,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.11837138962247275,
+            "expected": 0.139006472150915,
+            "absolute_error": 0.020635082528442247,
+            "tolerance": 0.000695032360754575,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 0.35511416886814884,
+            "expected": 0.41701941645274493,
+            "absolute_error": 0.06190524758459609,
+            "tolerance": 0.0020850970822637246,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 0.3390464515464683,
+          "m:Ikss:C": 0.35181518674219175
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.14856743025030852,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.14856743025030852,
+            "expected": 0.14875728725207996,
+            "absolute_error": 0.00018985700177143183,
+            "tolerance": 0.0007437864362603998,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 0.3390464515464683,
+            "expected": 0.33921861823820154,
+            "absolute_error": 0.00017216669173325538,
+            "tolerance": 0.0016960930911910077,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 0.35181518674219175,
+            "expected": 0.3520101672576617,
+            "absolute_error": 0.00019498051546995576,
+            "tolerance": 0.0017600508362883086,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.14856743025030852,
+            "expected": 0.23849205386884437,
+            "absolute_error": 0.08992462361853584,
+            "tolerance": 0.0011924602693442218,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 0.3390464515464683,
+            "expected": 0.4380812082203063,
+            "absolute_error": 0.09903475667383799,
+            "tolerance": 0.0021904060411015312,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 0.35181518674219175,
+            "expected": 0.4510421991702739,
+            "absolute_error": 0.09922701242808213,
+            "tolerance": 0.0022552109958513694,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-200-110-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 50.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 110.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 10.5,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 200.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 10.5,
+        "uktr": 15.000000953674316,
+        "pcutr": 630.0,
+        "pfe": 100.0,
+        "curmg": 0.3149999976158142,
+        "r1pu": 0.0031500000040978193,
+        "x1pu": 0.14996692538261414,
+        "iLimb": 3,
+        "r0pu": 0.006772500462830067,
+        "x0pu": 0.13871939480304718,
+        "ur0tr": 0.6772500276565552,
+        "uk0tr": 13.88846206665039,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698930882693217,
+            "expected": 0.9698930894430685,
+            "absolute_error": 1.1737467664474366e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 70.7535221872681,
+            "expected": 70.75352234783078,
+            "absolute_error": 1.6056267782005307e-07,
+            "tolerance": 0.3537676117391539,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 40.86145596866936,
+            "expected": 40.86145587235983,
+            "absolute_error": 9.630953456962743e-08,
+            "tolerance": 0.20430727936179913,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -70.55194521079282,
+            "expected": -70.55194537120651,
+            "absolute_error": 1.604136912192189e-07,
+            "tolerance": 0.3527597268560326,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -35.27597260022284,
+            "expected": -35.27597268560326,
+            "absolute_error": 8.53804138500891e-08,
+            "tolerance": 0.1763798634280163,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.2015769764752804,
+            "expected": 0.201576976624267,
+            "absolute_error": 1.489866008341778e-10,
+            "tolerance": 0.0010078848831213349,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 4.914287181700085,
+          "m:Ikss:A": 4.914287181700085,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 1.638095727232751,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 1.21,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.638095727232751,
+            "expected": 1.6390005369850762,
+            "absolute_error": 0.0009048097523252085,
+            "tolerance": 0.008195002684925382,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 4.914287181700085,
+            "expected": 4.917001610955229,
+            "absolute_error": 0.0027144292551435356,
+            "tolerance": 0.024585008054776144,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.638095727232751,
+            "expected": 1.9803195813014227,
+            "absolute_error": 0.34222385406867173,
+            "tolerance": 0.009901597906507114,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 4.914287181700085,
+            "expected": 5.940958743904269,
+            "absolute_error": 1.026671562204184,
+            "tolerance": 0.029704793719521345,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 4.652821758688633,
+          "m:Ikss:C": 4.878912020977523
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 1.9814986947895579,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.9814986947895579,
+            "expected": 1.9841668653216906,
+            "absolute_error": 0.002668170532132752,
+            "tolerance": 0.009920834326608454,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 4.652821758688633,
+            "expected": 4.655200824817612,
+            "absolute_error": 0.0023790661289790904,
+            "tolerance": 0.023276004124088062,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 4.878912020977523,
+            "expected": 4.881521619772168,
+            "absolute_error": 0.0026095987946446186,
+            "tolerance": 0.02440760809886084,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.9814986947895579,
+            "expected": 3.4384806585478263,
+            "absolute_error": 1.4569819637582684,
+            "tolerance": 0.01719240329273913,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 4.652821758688633,
+            "expected": 6.2782000562794895,
+            "absolute_error": 1.6253782975908564,
+            "tolerance": 0.03139100028139745,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 4.878912020977523,
+            "expected": 6.447665624159594,
+            "absolute_error": 1.5687536031820706,
+            "tolerance": 0.03223832812079797,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-200-110-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 60.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 110.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 10.5,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 200.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 10.5,
+        "uktr": 15.000000953674316,
+        "pcutr": 630.0,
+        "pfe": 100.0,
+        "curmg": 0.3149999976158142,
+        "r1pu": 0.0031500000040978193,
+        "x1pu": 0.14996692538261414,
+        "iLimb": 3,
+        "r0pu": 0.006772500462830067,
+        "x0pu": 0.13871939480304718,
+        "ur0tr": 0.6772500276565552,
+        "uk0tr": 13.88846206665039,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698930882693217,
+            "expected": 0.9698930894430685,
+            "absolute_error": 1.1737467664474366e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 70.7535221872681,
+            "expected": 70.75352234783078,
+            "absolute_error": 1.6056267782005307e-07,
+            "tolerance": 0.3537676117391539,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 40.86145596866936,
+            "expected": 40.86145587235983,
+            "absolute_error": 9.630953456962743e-08,
+            "tolerance": 0.20430727936179913,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -70.55194521079282,
+            "expected": -70.55194537120651,
+            "absolute_error": 1.604136912192189e-07,
+            "tolerance": 0.3527597268560326,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -35.27597260022284,
+            "expected": -35.27597268560326,
+            "absolute_error": 8.53804138500891e-08,
+            "tolerance": 0.1763798634280163,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.2015769764752804,
+            "expected": 0.201576976624267,
+            "absolute_error": 1.489866008341778e-10,
+            "tolerance": 0.0010078848831213349,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 4.914287181700085,
+          "m:Ikss:A": 4.914287181700085,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 1.638095727232751,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 1.21,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.638095727232751,
+            "expected": 1.6390005369850762,
+            "absolute_error": 0.0009048097523252085,
+            "tolerance": 0.008195002684925382,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 4.914287181700085,
+            "expected": 4.917001610955229,
+            "absolute_error": 0.0027144292551435356,
+            "tolerance": 0.024585008054776144,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.638095727232751,
+            "expected": 1.9803195813014227,
+            "absolute_error": 0.34222385406867173,
+            "tolerance": 0.009901597906507114,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 4.914287181700085,
+            "expected": 5.940958743904269,
+            "absolute_error": 1.026671562204184,
+            "tolerance": 0.029704793719521345,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 4.652821758688633,
+          "m:Ikss:C": 4.878912020977523
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 1.9814986947895579,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.9814986947895579,
+            "expected": 1.9841668653216906,
+            "absolute_error": 0.002668170532132752,
+            "tolerance": 0.009920834326608454,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 4.652821758688633,
+            "expected": 4.655200824817612,
+            "absolute_error": 0.0023790661289790904,
+            "tolerance": 0.023276004124088062,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 4.878912020977523,
+            "expected": 4.881521619772168,
+            "absolute_error": 0.0026095987946446186,
+            "tolerance": 0.02440760809886084,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.9814986947895579,
+            "expected": 3.4384806585478263,
+            "absolute_error": 1.4569819637582684,
+            "tolerance": 0.01719240329273913,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 4.652821758688633,
+            "expected": 6.2782000562794895,
+            "absolute_error": 1.6253782975908564,
+            "tolerance": 0.03139100028139745,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 4.878912020977523,
+            "expected": 6.447665624159594,
+            "absolute_error": 1.5687536031820706,
+            "tolerance": 0.03223832812079797,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-200-345-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 50.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 345.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 10.5,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 200.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 10.5,
+        "uktr": 15.000000953674316,
+        "pcutr": 630.0,
+        "pfe": 100.0,
+        "curmg": 0.3149999976158142,
+        "r1pu": 0.0031500000040978193,
+        "x1pu": 0.14996692538261414,
+        "iLimb": 3,
+        "r0pu": 0.005985000170767307,
+        "x0pu": 0.13497023284435272,
+        "ur0tr": 0.5985000133514404,
+        "uk0tr": 13.510286331176758,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698930882693217,
+            "expected": 0.9698930894430685,
+            "absolute_error": 1.1737467664474366e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 70.7535221872681,
+            "expected": 70.75352234783078,
+            "absolute_error": 1.6056267782005307e-07,
+            "tolerance": 0.3537676117391539,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 40.86145596866936,
+            "expected": 40.86145587235983,
+            "absolute_error": 9.630953456962743e-08,
+            "tolerance": 0.20430727936179913,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -70.55194521079282,
+            "expected": -70.55194537120651,
+            "absolute_error": 1.604136912192189e-07,
+            "tolerance": 0.3527597268560326,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -35.27597260022284,
+            "expected": -35.27597268560326,
+            "absolute_error": 8.53804138500891e-08,
+            "tolerance": 0.1763798634280163,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.2015769764752804,
+            "expected": 0.201576976624267,
+            "absolute_error": 1.489866008341778e-10,
+            "tolerance": 0.0010078848831213349,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 1.5765916834927907,
+          "m:Ikss:A": 1.5765916834927907,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.5255305611640907,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 11.9025,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.5255305611640907,
+            "expected": 0.5258143843702222,
+            "absolute_error": 0.0002838232061315171,
+            "tolerance": 0.0026290719218511113,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 1.5765916834927907,
+            "expected": 1.5774431531106663,
+            "absolute_error": 0.0008514696178756331,
+            "tolerance": 0.007887215765553332,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.5255305611640907,
+            "expected": 0.631406243313497,
+            "absolute_error": 0.10587568214940635,
+            "tolerance": 0.003157031216567485,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 1.5765916834927907,
+            "expected": 1.8942187299404913,
+            "absolute_error": 0.3176270464477007,
+            "tolerance": 0.009471093649702457,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 1.4907460285105678,
+          "m:Ikss:C": 1.5661267384018753
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.6412786952616755,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.6412786952616755,
+            "expected": 0.6421313590596907,
+            "absolute_error": 0.0008526637980151852,
+            "tolerance": 0.0032106567952984535,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 1.4907460285105678,
+            "expected": 1.4915203279667137,
+            "absolute_error": 0.0007742994561459327,
+            "tolerance": 0.007457601639833569,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 1.5661267384018753,
+            "expected": 1.5669614740961677,
+            "absolute_error": 0.0008347356942923767,
+            "tolerance": 0.007834807370480838,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.6412786952616755,
+            "expected": 1.0963271664935097,
+            "absolute_error": 0.45504847123183423,
+            "tolerance": 0.005481635832467548,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 1.4907460285105678,
+            "expected": 2.0017449454804166,
+            "absolute_error": 0.5109989169698488,
+            "tolerance": 0.010008724727402083,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 1.5661267384018753,
+            "expected": 2.0557774453842184,
+            "absolute_error": 0.48965070698234303,
+            "tolerance": 0.010278887226921092,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-200-345-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 60.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 345.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 10.5,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 200.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 10.5,
+        "uktr": 15.000000953674316,
+        "pcutr": 630.0,
+        "pfe": 100.0,
+        "curmg": 0.3149999976158142,
+        "r1pu": 0.0031500000040978193,
+        "x1pu": 0.14996692538261414,
+        "iLimb": 3,
+        "r0pu": 0.005985000170767307,
+        "x0pu": 0.13497023284435272,
+        "ur0tr": 0.5985000133514404,
+        "uk0tr": 13.510286331176758,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9698930882693217,
+            "expected": 0.9698930894430685,
+            "absolute_error": 1.1737467664474366e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 70.7535221872681,
+            "expected": 70.75352234783078,
+            "absolute_error": 1.6056267782005307e-07,
+            "tolerance": 0.3537676117391539,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 40.86145596866936,
+            "expected": 40.86145587235983,
+            "absolute_error": 9.630953456962743e-08,
+            "tolerance": 0.20430727936179913,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -70.55194521079282,
+            "expected": -70.55194537120651,
+            "absolute_error": 1.604136912192189e-07,
+            "tolerance": 0.3527597268560326,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -35.27597260022284,
+            "expected": -35.27597268560326,
+            "absolute_error": 8.53804138500891e-08,
+            "tolerance": 0.1763798634280163,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.2015769764752804,
+            "expected": 0.201576976624267,
+            "absolute_error": 1.489866008341778e-10,
+            "tolerance": 0.0010078848831213349,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 1.5765916834927907,
+          "m:Ikss:A": 1.5765916834927907,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.5255305611640907,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 11.9025,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.5255305611640907,
+            "expected": 0.5258143843702222,
+            "absolute_error": 0.0002838232061315171,
+            "tolerance": 0.0026290719218511113,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 1.5765916834927907,
+            "expected": 1.5774431531106663,
+            "absolute_error": 0.0008514696178756331,
+            "tolerance": 0.007887215765553332,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.5255305611640907,
+            "expected": 0.631406243313497,
+            "absolute_error": 0.10587568214940635,
+            "tolerance": 0.003157031216567485,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 1.5765916834927907,
+            "expected": 1.8942187299404913,
+            "absolute_error": 0.3176270464477007,
+            "tolerance": 0.009471093649702457,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 1.4907460285105678,
+          "m:Ikss:C": 1.5661267384018753
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 0.6412786952616755,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.6412786952616755,
+            "expected": 0.6421313590596907,
+            "absolute_error": 0.0008526637980151852,
+            "tolerance": 0.0032106567952984535,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 1.4907460285105678,
+            "expected": 1.4915203279667137,
+            "absolute_error": 0.0007742994561459327,
+            "tolerance": 0.007457601639833569,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 1.5661267384018753,
+            "expected": 1.5669614740961677,
+            "absolute_error": 0.0008347356942923767,
+            "tolerance": 0.007834807370480838,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 0.6412786952616755,
+            "expected": 1.0963271664935097,
+            "absolute_error": 0.45504847123183423,
+            "tolerance": 0.005481635832467548,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 1.4907460285105678,
+            "expected": 2.0017449454804166,
+            "absolute_error": 0.5109989169698488,
+            "tolerance": 0.010008724727402083,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 1.5661267384018753,
+            "expected": 2.0557774453842184,
+            "absolute_error": 0.48965070698234303,
+            "tolerance": 0.010278887226921092,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-800-110-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 50.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 110.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 21.0,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 800.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 21.0,
+        "uktr": 18.0,
+        "pcutr": 1760.0,
+        "pfe": 400.0,
+        "curmg": 0.2199999988079071,
+        "r1pu": 0.002199999988079071,
+        "x1pu": 0.17998656630516052,
+        "iLimb": 5,
+        "r0pu": 0.002309999894350767,
+        "x0pu": 0.17998652160167694,
+        "ur0tr": 0.23099999129772186,
+        "uk0tr": 18.00013542175293,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9643730486621709,
+            "expected": 0.9643730500905702,
+            "absolute_error": 1.4283992877395235e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 279.67875777996744,
+            "expected": 279.67875859353376,
+            "absolute_error": 8.135663165376172e-07,
+            "tolerance": 1.3983937929676689,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 164.77672332391194,
+            "expected": 164.7767228757347,
+            "absolute_error": 4.481772464259848e-07,
+            "tolerance": 0.8238836143786735,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -279.00461310602134,
+            "expected": -279.0046139222968,
+            "absolute_error": 8.162754738805234e-07,
+            "tolerance": 1.395023069611484,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -139.5023065478956,
+            "expected": -139.5023069611484,
+            "absolute_error": 4.132527919864515e-07,
+            "tolerance": 0.697511534805742,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.6741446739461026,
+            "expected": 0.6741446712369452,
+            "absolute_error": 2.70915734290611e-09,
+            "tolerance": 0.003370723356184726,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 16.9995427976718,
+          "m:Ikss:A": 16.9995427976718,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 5.666514265890418,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.3025,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 5.666514265890418,
+            "expected": 5.670018149594243,
+            "absolute_error": 0.0035038837038250392,
+            "tolerance": 0.028350090747971218,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 16.9995427976718,
+            "expected": 17.010054448782732,
+            "absolute_error": 0.010511651110931552,
+            "tolerance": 0.08505027224391366,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 5.666514265890418,
+            "expected": 7.135100510313388,
+            "absolute_error": 1.46858624442297,
+            "tolerance": 0.03567550255156694,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 16.9995427976718,
+            "expected": 21.40530153094016,
+            "absolute_error": 4.40575873326836,
+            "tolerance": 0.1070265076547008,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 15.921794612164721,
+          "m:Ikss:C": 17.079589944007925
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 6.508675766564337,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 6.508675766564337,
+            "expected": 6.518049558785989,
+            "absolute_error": 0.009373792221651911,
+            "tolerance": 0.032590247793929945,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 15.921794612164721,
+            "expected": 15.93003846936764,
+            "absolute_error": 0.008243857202918647,
+            "tolerance": 0.0796501923468382,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 17.079589944007925,
+            "expected": 17.087987369484036,
+            "absolute_error": 0.008397425476111664,
+            "tolerance": 0.08543993684742018,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 6.508675766564337,
+            "expected": 12.54102191148093,
+            "absolute_error": 6.032346144916594,
+            "tolerance": 0.06270510955740466,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 15.921794612164721,
+            "expected": 22.763159966251163,
+            "absolute_error": 6.841365354086442,
+            "tolerance": 0.11381579983125581,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 17.079589944007925,
+            "expected": 23.327433607805748,
+            "absolute_error": 6.247843663797823,
+            "tolerance": 0.11663716803902874,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-800-110-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 60.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 110.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 21.0,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 800.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 21.0,
+        "uktr": 18.0,
+        "pcutr": 1760.0,
+        "pfe": 400.0,
+        "curmg": 0.2199999988079071,
+        "r1pu": 0.002199999988079071,
+        "x1pu": 0.17998656630516052,
+        "iLimb": 5,
+        "r0pu": 0.002309999894350767,
+        "x0pu": 0.17998652160167694,
+        "ur0tr": 0.23099999129772186,
+        "uk0tr": 18.00013542175293,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9643730486621709,
+            "expected": 0.9643730500905702,
+            "absolute_error": 1.4283992877395235e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 279.67875777996744,
+            "expected": 279.67875859353376,
+            "absolute_error": 8.135663165376172e-07,
+            "tolerance": 1.3983937929676689,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 164.77672332391194,
+            "expected": 164.7767228757347,
+            "absolute_error": 4.481772464259848e-07,
+            "tolerance": 0.8238836143786735,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -279.00461310602134,
+            "expected": -279.0046139222968,
+            "absolute_error": 8.162754738805234e-07,
+            "tolerance": 1.395023069611484,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -139.5023065478956,
+            "expected": -139.5023069611484,
+            "absolute_error": 4.132527919864515e-07,
+            "tolerance": 0.697511534805742,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.6741446739461026,
+            "expected": 0.6741446712369452,
+            "absolute_error": 2.70915734290611e-09,
+            "tolerance": 0.003370723356184726,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 16.9995427976718,
+          "m:Ikss:A": 16.9995427976718,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 5.666514265890418,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.3025,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 5.666514265890418,
+            "expected": 5.670018149594243,
+            "absolute_error": 0.0035038837038250392,
+            "tolerance": 0.028350090747971218,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 16.9995427976718,
+            "expected": 17.010054448782732,
+            "absolute_error": 0.010511651110931552,
+            "tolerance": 0.08505027224391366,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 5.666514265890418,
+            "expected": 7.135100510313388,
+            "absolute_error": 1.46858624442297,
+            "tolerance": 0.03567550255156694,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 16.9995427976718,
+            "expected": 21.40530153094016,
+            "absolute_error": 4.40575873326836,
+            "tolerance": 0.1070265076547008,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 15.921794612164721,
+          "m:Ikss:C": 17.079589944007925
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 6.508675766564337,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 6.508675766564337,
+            "expected": 6.518049558785989,
+            "absolute_error": 0.009373792221651911,
+            "tolerance": 0.032590247793929945,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 15.921794612164721,
+            "expected": 15.93003846936764,
+            "absolute_error": 0.008243857202918647,
+            "tolerance": 0.0796501923468382,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 17.079589944007925,
+            "expected": 17.087987369484036,
+            "absolute_error": 0.008397425476111664,
+            "tolerance": 0.08543993684742018,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 6.508675766564337,
+            "expected": 12.54102191148093,
+            "absolute_error": 6.032346144916594,
+            "tolerance": 0.06270510955740466,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 15.921794612164721,
+            "expected": 22.763159966251163,
+            "absolute_error": 6.841365354086442,
+            "tolerance": 0.11381579983125581,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 17.079589944007925,
+            "expected": 23.327433607805748,
+            "absolute_error": 6.247843663797823,
+            "tolerance": 0.11663716803902874,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-800-345-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 50.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 345.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 21.0,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 800.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 21.0,
+        "uktr": 18.0,
+        "pcutr": 1760.0,
+        "pfe": 400.0,
+        "curmg": 0.2199999988079071,
+        "r1pu": 0.002199999988079071,
+        "x1pu": 0.17998656630516052,
+        "iLimb": 5,
+        "r0pu": 0.002309999894350767,
+        "x0pu": 0.17998652160167694,
+        "ur0tr": 0.23099999129772186,
+        "uk0tr": 18.00013542175293,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9643730486621709,
+            "expected": 0.9643730500905702,
+            "absolute_error": 1.4283992877395235e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 279.6787577799679,
+            "expected": 279.67875859353376,
+            "absolute_error": 8.135658617902664e-07,
+            "tolerance": 1.3983937929676689,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 164.77672332391194,
+            "expected": 164.7767228757347,
+            "absolute_error": 4.481772464259848e-07,
+            "tolerance": 0.8238836143786735,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -279.0046131060214,
+            "expected": -279.0046139222968,
+            "absolute_error": 8.162754170371045e-07,
+            "tolerance": 1.395023069611484,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -139.5023065478956,
+            "expected": -139.5023069611484,
+            "absolute_error": 4.132527919864515e-07,
+            "tolerance": 0.697511534805742,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.6741446739465005,
+            "expected": 0.6741446712369452,
+            "absolute_error": 2.7095552468381356e-09,
+            "tolerance": 0.003370723356184726,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 5.420144080417151,
+          "m:Ikss:A": 5.420144080417151,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 1.8067146934723262,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 2.975625,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.8067146934723262,
+            "expected": 1.8078318737836716,
+            "absolute_error": 0.0011171803113454448,
+            "tolerance": 0.009039159368918357,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 5.420144080417151,
+            "expected": 5.423495621351015,
+            "absolute_error": 0.00335154093386425,
+            "tolerance": 0.027117478106755077,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.8067146934723262,
+            "expected": 2.2749595829984712,
+            "absolute_error": 0.46824488952614507,
+            "tolerance": 0.011374797914992357,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 5.420144080417151,
+            "expected": 6.824878748995413,
+            "absolute_error": 1.4047346685782625,
+            "tolerance": 0.03412439374497707,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 5.076514224168476,
+          "m:Ikss:C": 5.445666358959112
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 2.0752299545567645,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 2.0752299545567645,
+            "expected": 2.078218699902779,
+            "absolute_error": 0.002988745346014454,
+            "tolerance": 0.010391093499513894,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 5.076514224168476,
+            "expected": 5.079142700378088,
+            "absolute_error": 0.0026284762096118186,
+            "tolerance": 0.02539571350189044,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 5.445666358959112,
+            "expected": 5.448343798965924,
+            "absolute_error": 0.0026774400068116933,
+            "tolerance": 0.02724171899482962,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 2.0752299545567645,
+            "expected": 3.9985866964142094,
+            "absolute_error": 1.9233567418574449,
+            "tolerance": 0.019992933482071047,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 5.076514224168476,
+            "expected": 7.257819119674283,
+            "absolute_error": 2.181304895505807,
+            "tolerance": 0.036289095598371415,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 5.445666358959112,
+            "expected": 7.437732454662702,
+            "absolute_error": 1.9920660957035894,
+            "tolerance": 0.03718866227331351,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-800-345-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 60.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 345.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 21.0,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 800.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 21.0,
+        "uktr": 18.0,
+        "pcutr": 1760.0,
+        "pfe": 400.0,
+        "curmg": 0.2199999988079071,
+        "r1pu": 0.002199999988079071,
+        "x1pu": 0.17998656630516052,
+        "iLimb": 5,
+        "r0pu": 0.002309999894350767,
+        "x0pu": 0.17998652160167694,
+        "ur0tr": 0.23099999129772186,
+        "uk0tr": 18.00013542175293,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9643730486621709,
+            "expected": 0.9643730500905702,
+            "absolute_error": 1.4283992877395235e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 279.6787577799679,
+            "expected": 279.67875859353376,
+            "absolute_error": 8.135658617902664e-07,
+            "tolerance": 1.3983937929676689,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 164.77672332391194,
+            "expected": 164.7767228757347,
+            "absolute_error": 4.481772464259848e-07,
+            "tolerance": 0.8238836143786735,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -279.0046131060214,
+            "expected": -279.0046139222968,
+            "absolute_error": 8.162754170371045e-07,
+            "tolerance": 1.395023069611484,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -139.5023065478956,
+            "expected": -139.5023069611484,
+            "absolute_error": 4.132527919864515e-07,
+            "tolerance": 0.697511534805742,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.6741446739465005,
+            "expected": 0.6741446712369452,
+            "absolute_error": 2.7095552468381356e-09,
+            "tolerance": 0.003370723356184726,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 5.420144080417151,
+          "m:Ikss:A": 5.420144080417151,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 1.8067146934723262,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 2.975625,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.8067146934723262,
+            "expected": 1.8078318737836716,
+            "absolute_error": 0.0011171803113454448,
+            "tolerance": 0.009039159368918357,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 5.420144080417151,
+            "expected": 5.423495621351015,
+            "absolute_error": 0.00335154093386425,
+            "tolerance": 0.027117478106755077,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 1.8067146934723262,
+            "expected": 2.2749595829984712,
+            "absolute_error": 0.46824488952614507,
+            "tolerance": 0.011374797914992357,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 5.420144080417151,
+            "expected": 6.824878748995413,
+            "absolute_error": 1.4047346685782625,
+            "tolerance": 0.03412439374497707,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 5.076514224168476,
+          "m:Ikss:C": 5.445666358959112
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 2.0752299545567645,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 2.0752299545567645,
+            "expected": 2.078218699902779,
+            "absolute_error": 0.002988745346014454,
+            "tolerance": 0.010391093499513894,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 5.076514224168476,
+            "expected": 5.079142700378088,
+            "absolute_error": 0.0026284762096118186,
+            "tolerance": 0.02539571350189044,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 5.445666358959112,
+            "expected": 5.448343798965924,
+            "absolute_error": 0.0026774400068116933,
+            "tolerance": 0.02724171899482962,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 2.0752299545567645,
+            "expected": 3.9985866964142094,
+            "absolute_error": 1.9233567418574449,
+            "tolerance": 0.019992933482071047,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 5.076514224168476,
+            "expected": 7.257819119674283,
+            "absolute_error": 2.181304895505807,
+            "tolerance": 0.036289095598371415,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 5.445666358959112,
+            "expected": 7.437732454662702,
+            "absolute_error": 1.9920660957035894,
+            "tolerance": 0.03718866227331351,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-1200-110-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 50.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 110.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 27.0,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 1200.0,
+        "frnom": 50.0,
+        "utrn_h": 110.0,
+        "utrn_l": 27.0,
+        "uktr": 18.0,
+        "pcutr": 2160.0,
+        "pfe": 600.0,
+        "curmg": 0.18000000715255737,
+        "r1pu": 0.0017999999690800905,
+        "x1pu": 0.1799909919500351,
+        "iLimb": 5,
+        "r0pu": 0.0018899999558925629,
+        "x0pu": 0.1799910068511963,
+        "ur0tr": 0.1889999955892563,
+        "uk0tr": 18.000093460083008,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9645421615407368,
+            "expected": 0.9645421630165489,
+            "absolute_error": 1.475812139162258e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 419.5862525520414,
+            "expected": 419.58625379595276,
+            "absolute_error": 1.243911356141325e-06,
+            "tolerance": 2.097931268979764,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 246.75732870101365,
+            "expected": 246.75732794748077,
+            "absolute_error": 7.535328734320501e-07,
+            "tolerance": 1.233786639737404,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -418.65371163558814,
+            "expected": -418.65371290648926,
+            "absolute_error": 1.2709011230072065e-06,
+            "tolerance": 2.0932685645324463,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -209.3268558126771,
+            "expected": -209.32685645324463,
+            "absolute_error": 6.405675208043249e-07,
+            "tolerance": 1.0466342822662231,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.932540916453263,
+            "expected": 0.9325408894634961,
+            "absolute_error": 2.6989766865881393e-08,
+            "tolerance": 0.004662704447317481,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 25.505176580074476,
+          "m:Ikss:A": 25.505176580074476,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 8.501725526691345,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.20166666666666666,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 8.501725526691345,
+            "expected": 8.506980477180306,
+            "absolute_error": 0.005254950488961185,
+            "tolerance": 0.04253490238590153,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 25.505176580074476,
+            "expected": 25.520941431540916,
+            "absolute_error": 0.015764851466439467,
+            "tolerance": 0.12760470715770458,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 8.501725526691345,
+            "expected": 10.704464124777335,
+            "absolute_error": 2.2027385980859897,
+            "tolerance": 0.05352232062388668,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 25.505176580074476,
+            "expected": 32.11339237433201,
+            "absolute_error": 6.608215794257532,
+            "tolerance": 0.16056696187166006,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 23.877516751115092,
+          "m:Ikss:C": 25.62791326026774
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 9.764478359862213,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 9.764478359862213,
+            "expected": 9.778540286113426,
+            "absolute_error": 0.014061926251212498,
+            "tolerance": 0.04889270143056713,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 23.877516751115092,
+            "expected": 23.8899264852225,
+            "absolute_error": 0.012409734107407644,
+            "tolerance": 0.1194496324261125,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 25.62791326026774,
+            "expected": 25.640472199745613,
+            "absolute_error": 0.012558939477873565,
+            "tolerance": 0.12820236099872806,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 9.764478359862213,
+            "expected": 18.812200445936014,
+            "absolute_error": 9.0477220860738,
+            "tolerance": 0.09406100222968007,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 23.877516751115092,
+            "expected": 34.150097949000035,
+            "absolute_error": 10.272581197884943,
+            "tolerance": 0.17075048974500018,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 25.62791326026774,
+            "expected": 34.988410536607134,
+            "absolute_error": 9.360497276339395,
+            "tolerance": 0.17494205268303567,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-1200-110-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 60.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 110.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 27.0,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 1200.0,
+        "frnom": 60.0,
+        "utrn_h": 110.0,
+        "utrn_l": 27.0,
+        "uktr": 18.0,
+        "pcutr": 2160.0,
+        "pfe": 600.0,
+        "curmg": 0.18000000715255737,
+        "r1pu": 0.0017999999690800905,
+        "x1pu": 0.1799909919500351,
+        "iLimb": 5,
+        "r0pu": 0.0018899999558925629,
+        "x0pu": 0.1799910068511963,
+        "ur0tr": 0.1889999955892563,
+        "uk0tr": 18.000093460083008,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9645421615407368,
+            "expected": 0.9645421630165489,
+            "absolute_error": 1.475812139162258e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 419.5862525520414,
+            "expected": 419.58625379595276,
+            "absolute_error": 1.243911356141325e-06,
+            "tolerance": 2.097931268979764,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 246.75732870101365,
+            "expected": 246.75732794748077,
+            "absolute_error": 7.535328734320501e-07,
+            "tolerance": 1.233786639737404,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -418.65371163558814,
+            "expected": -418.65371290648926,
+            "absolute_error": 1.2709011230072065e-06,
+            "tolerance": 2.0932685645324463,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -209.3268558126771,
+            "expected": -209.32685645324463,
+            "absolute_error": 6.405675208043249e-07,
+            "tolerance": 1.0466342822662231,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.932540916453263,
+            "expected": 0.9325408894634961,
+            "absolute_error": 2.6989766865881393e-08,
+            "tolerance": 0.004662704447317481,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 25.505176580074323,
+          "m:Ikss:A": 25.505176580074323,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 8.501725526691297,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.20166666666666666,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 8.501725526691297,
+            "expected": 8.506980477180306,
+            "absolute_error": 0.005254950489009147,
+            "tolerance": 0.04253490238590153,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 25.505176580074323,
+            "expected": 25.520941431540916,
+            "absolute_error": 0.015764851466592233,
+            "tolerance": 0.12760470715770458,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 8.501725526691297,
+            "expected": 10.704464124777335,
+            "absolute_error": 2.2027385980860377,
+            "tolerance": 0.05352232062388668,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 25.505176580074323,
+            "expected": 32.11339237433201,
+            "absolute_error": 6.608215794257685,
+            "tolerance": 0.16056696187166006,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 23.877516751114825,
+          "m:Ikss:C": 25.627913260267512
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 9.764478359862114,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 9.764478359862114,
+            "expected": 9.778540286113426,
+            "absolute_error": 0.014061926251311974,
+            "tolerance": 0.04889270143056713,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 23.877516751114825,
+            "expected": 23.8899264852225,
+            "absolute_error": 0.012409734107674097,
+            "tolerance": 0.1194496324261125,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 25.627913260267512,
+            "expected": 25.640472199745613,
+            "absolute_error": 0.012558939478100939,
+            "tolerance": 0.12820236099872806,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 9.764478359862114,
+            "expected": 18.812200445936014,
+            "absolute_error": 9.0477220860739,
+            "tolerance": 0.09406100222968007,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 23.877516751114825,
+            "expected": 34.150097949000035,
+            "absolute_error": 10.27258119788521,
+            "tolerance": 0.17075048974500018,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 25.627913260267512,
+            "expected": 34.988410536607134,
+            "absolute_error": 9.360497276339622,
+            "tolerance": 0.17494205268303567,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-1200-345-50",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 50.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 345.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 27.0,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 1200.0,
+        "frnom": 50.0,
+        "utrn_h": 345.0,
+        "utrn_l": 27.0,
+        "uktr": 18.0,
+        "pcutr": 2160.0,
+        "pfe": 600.0,
+        "curmg": 0.18000000715255737,
+        "r1pu": 0.0017999999690800905,
+        "x1pu": 0.1799909919500351,
+        "iLimb": 5,
+        "r0pu": 0.0018899999558925629,
+        "x0pu": 0.1799910068511963,
+        "ur0tr": 0.1889999955892563,
+        "uk0tr": 18.000093460083008,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9645421615407368,
+            "expected": 0.9645421630165489,
+            "absolute_error": 1.475812139162258e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 419.58625255204123,
+            "expected": 419.58625379595276,
+            "absolute_error": 1.2439115266715817e-06,
+            "tolerance": 2.097931268979764,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 246.75732870101365,
+            "expected": 246.75732794748077,
+            "absolute_error": 7.535328734320501e-07,
+            "tolerance": 1.233786639737404,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -418.6537116355887,
+            "expected": -418.65371290648926,
+            "absolute_error": 1.2709005545730179e-06,
+            "tolerance": 2.0932685645324463,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -209.32685581267785,
+            "expected": -209.32685645324463,
+            "absolute_error": 6.405667818398797e-07,
+            "tolerance": 1.0466342822662231,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.932540916452524,
+            "expected": 0.9325408894634961,
+            "absolute_error": 2.6989027901436202e-08,
+            "tolerance": 0.004662704447317481,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 8.13208528640056,
+          "m:Ikss:A": 8.13208528640056,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 2.710695095466805,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 1.98375,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 2.710695095466805,
+            "expected": 2.7123705869270536,
+            "absolute_error": 0.0016754914602485904,
+            "tolerance": 0.013561852934635268,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 8.13208528640056,
+            "expected": 8.13711176078116,
+            "absolute_error": 0.005026474380599666,
+            "tolerance": 0.0406855588039058,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 2.710695095466805,
+            "expected": 3.4130175470304542,
+            "absolute_error": 0.7023224515636493,
+            "tolerance": 0.017065087735152272,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 8.13208528640056,
+            "expected": 10.239052641091362,
+            "absolute_error": 2.106967354690802,
+            "tolerance": 0.05119526320545681,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 7.613121282964232,
+          "m:Ikss:C": 8.171218720665076
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 3.113311940825631,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 3.113311940825631,
+            "expected": 3.117795453543411,
+            "absolute_error": 0.004483512717779803,
+            "tolerance": 0.015588977267717056,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 7.613121282964232,
+            "expected": 7.6170780097810855,
+            "absolute_error": 0.00395672681685344,
+            "tolerance": 0.038085390048905425,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 8.171218720665076,
+            "expected": 8.175223020208746,
+            "absolute_error": 0.004004299543669987,
+            "tolerance": 0.040876115101043727,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 3.113311940825631,
+            "expected": 5.9980928958056845,
+            "absolute_error": 2.8847809549800534,
+            "tolerance": 0.029990464479028422,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 7.613121282964232,
+            "expected": 10.8884370272174,
+            "absolute_error": 3.2753157442531675,
+            "tolerance": 0.054442185136087,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 8.171218720665076,
+            "expected": 11.15572509862836,
+            "absolute_error": 2.9845063779632834,
+            "tolerance": 0.0557786254931418,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    },
+    {
+      "fixture": "FT62-1200-345-60",
+      "family": "Block",
+      "purpose": "table10_midpoint",
+      "commands": [
+        "ComLdf:loaded",
+        "ComShc:SLG",
+        "ComShc:LLG"
+      ],
+      "inventory_passed": true,
+      "grid_frequency_hz": 60.0,
+      "bus_readback": {
+        "HV": {
+          "uknom": 345.0,
+          "outserv": 0
+        },
+        "LV": {
+          "uknom": 27.0,
+          "outserv": 0
+        }
+      },
+      "element_readback": {
+        "cgnd_h": 0,
+        "neutConfig": 0,
+        "re0tr_h": 0.0,
+        "xe0tr_h": 0.0,
+        "outserv": 1
+      },
+      "type_readback": {
+        "nt2ph": 3,
+        "itrmt": 0,
+        "itrdr": 0.5,
+        "itrdl": 0.5,
+        "it0mt": 0,
+        "tr2cn_h": "YN",
+        "tr2cn_l": "D",
+        "nt2ag": 11.0,
+        "itrldf": 0,
+        "iHyster": 0,
+        "iIntDelta": 0,
+        "strn": 1200.0,
+        "frnom": 60.0,
+        "utrn_h": 345.0,
+        "utrn_l": 27.0,
+        "uktr": 18.0,
+        "pcutr": 2160.0,
+        "pfe": 600.0,
+        "curmg": 0.18000000715255737,
+        "r1pu": 0.0017999999690800905,
+        "x1pu": 0.1799909919500351,
+        "iLimb": 5,
+        "r0pu": 0.0018899999558925629,
+        "x0pu": 0.1799910068511963,
+        "ur0tr": 0.1889999955892563,
+        "uk0tr": 18.000093460083008,
+        "itrdr0": 0.5,
+        "itrdl0": 0.5,
+        "itrdr0_lv": 0.5,
+        "itrdl0_lv": 0.5,
+        "zx0hl_n": 100.0,
+        "rtox0_n": 0.0
+      },
+      "readback_passed": true,
+      "load_flow": {
+        "success": true,
+        "scope": "prerequisite; retained HV delta load",
+        "checks": {
+          "voltage_pu": {
+            "actual": 0.9645421615407368,
+            "expected": 0.9645421630165489,
+            "absolute_error": 1.475812139162258e-09,
+            "tolerance": 1e-05,
+            "passed": true
+          },
+          "p_feed_mw": {
+            "actual": 419.58625255204123,
+            "expected": 419.58625379595276,
+            "absolute_error": 1.2439115266715817e-06,
+            "tolerance": 2.097931268979764,
+            "passed": true
+          },
+          "q_feed_mvar": {
+            "actual": 246.75732870101365,
+            "expected": 246.75732794748077,
+            "absolute_error": 7.535328734320501e-07,
+            "tolerance": 1.233786639737404,
+            "passed": true
+          },
+          "p_receiving_mw": {
+            "actual": -418.6537116355887,
+            "expected": -418.65371290648926,
+            "absolute_error": 1.2709005545730179e-06,
+            "tolerance": 2.0932685645324463,
+            "passed": true
+          },
+          "q_receiving_mvar": {
+            "actual": -209.32685581267785,
+            "expected": -209.32685645324463,
+            "absolute_error": 6.405667818398797e-07,
+            "tolerance": 1.0466342822662231,
+            "passed": true
+          },
+          "p_loss_mw": {
+            "actual": 0.932540916452524,
+            "expected": 0.9325408894634961,
+            "absolute_error": 2.6989027901436202e-08,
+            "tolerance": 0.004662704447317481,
+            "passed": true
+          }
+        }
+      },
+      "SLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 8.13208528640051,
+          "m:Ikss:A": 8.13208528640051,
+          "m:Ikss:B": 0.0,
+          "m:Ikss:C": 0.0
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 2.71069509546679,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 1.98375,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 2.71069509546679,
+            "expected": 2.7123705869270536,
+            "absolute_error": 0.0016754914602636894,
+            "tolerance": 0.013561852934635268,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 8.13208528640051,
+            "expected": 8.13711176078116,
+            "absolute_error": 0.005026474380649404,
+            "tolerance": 0.0406855588039058,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 2.71069509546679,
+            "expected": 3.4130175470304542,
+            "absolute_error": 0.7023224515636644,
+            "tolerance": 0.017065087735152272,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "fault_current_ka": {
+            "actual": 8.13208528640051,
+            "expected": 10.239052641091362,
+            "absolute_error": 2.106967354690852,
+            "tolerance": 0.05119526320545681,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "LLG": {
+        "success": true,
+        "raw_fault_bus_ka": {
+          "m:Ikss": 0.0,
+          "m:Ikss:A": 0.0,
+          "m:Ikss:B": 7.613121282964147,
+          "m:Ikss:C": 8.171218720665003
+        },
+        "raw_transformer_i0_ka": {
+          "transformer_hv_i0_ka": 3.1133119408256,
+          "transformer_lv_i0_ka": 0.0
+        },
+        "rf_ohm": 0.0,
+        "checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 3.1133119408256,
+            "expected": 3.117795453543411,
+            "absolute_error": 0.004483512717810889,
+            "tolerance": 0.015588977267717056,
+            "passed": true
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 7.613121282964147,
+            "expected": 7.6170780097810855,
+            "absolute_error": 0.003956726816938705,
+            "tolerance": 0.038085390048905425,
+            "passed": true
+          },
+          "phase_c_ka": {
+            "actual": 8.171218720665003,
+            "expected": 8.175223020208746,
+            "absolute_error": 0.0040042995437428175,
+            "tolerance": 0.040876115101043727,
+            "passed": true
+          }
+        },
+        "old_default_checks": {
+          "transformer_hv_i0_ka": {
+            "actual": 3.1133119408256,
+            "expected": 5.9980928958056845,
+            "absolute_error": 2.8847809549800845,
+            "tolerance": 0.029990464479028422,
+            "passed": false
+          },
+          "transformer_lv_i0_ka": {
+            "actual": 0.0,
+            "expected": 0.0,
+            "absolute_error": 0.0,
+            "tolerance": 1e-07,
+            "passed": true
+          },
+          "phase_b_ka": {
+            "actual": 7.613121282964147,
+            "expected": 10.8884370272174,
+            "absolute_error": 3.275315744253253,
+            "tolerance": 0.054442185136087,
+            "passed": false
+          },
+          "phase_c_ka": {
+            "actual": 8.171218720665003,
+            "expected": 11.15572509862836,
+            "absolute_error": 2.9845063779633563,
+            "tolerance": 0.0557786254931418,
+            "passed": false
+          }
+        },
+        "old_defaults_rejected": true
+      },
+      "cleanup_errors": [],
+      "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+      "ignored_tabgroup_entries": [
+        "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+      ],
+      "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+      "context_restored": true,
+      "native_error_count_after": 0,
+      "success": true
+    }
+  ],
+  "inventory_after_sha256": "1451b250e2ef03169b94653afd8a23ee8649413bf689158d59bf0d5203af1559",
+  "full_inventory_after_sha256": "de0f38e6588f20db913890453e38a903685aabf984ac9a472b0e158f28adc636",
+  "ignored_tabgroup_entries_after": [
+    "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+  ],
+  "full_inventory_unchanged": true,
+  "context_restored": true,
+  "inventory_passed": true,
+  "warnings_after": [
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - Please do not call powerfactory.GetApplication() twice. Prefer holding the created application object as long as you use PowerFactory from Python.",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+    "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+  ],
+  "errors_after": []
+}

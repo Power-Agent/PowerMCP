@@ -278,7 +278,7 @@ every case passed with zero native errors.
 | Block, LV-fed, faults on the earthed HV side | 16 | SLG at Rf 0.02 pu and bolted LLG | 32 |
 | Fault-impedance convention at Rf 0.1 pu | 4 | LL and LLG | 8 |
 
-The creator writes no Block zero-sequence data, so each Block type keeps the
+This batch used the default `zero_sequence_model="unchanged"`. Each Block type kept the
 PowerFactory fresh-type defaults. Every fixture read them back before any
 calculation and matched the frozen basis: R0 = 0, X0 = 0.03 pu, a 0.9 HV
 leakage share, `zx0hl_n = 100`, a connected HV star and zero neutral
@@ -301,3 +301,34 @@ every fixture. The full inventory differs only by the excluded Case 1 docked
 tab group. The console gained 20 entries of the existing
 incomplete-operation-scenario warning and no new warning text. See
 [batch provenance](../evidence/FT-60_block_rf_local_batch/provenance.json).
+
+## FT-62 Block zero-sequence creator
+
+One PowerFactory 2026 SP4 launch on creator commit `9ef9e50` passed all 16
+out-of-service readbacks and loaded prefault solves. All 16 HV SLG faults at
+`Rf = 0.02 pu` and 16 bolted HV LLG faults passed. The same measurements
+rejected the frozen old-default control in all 32 cases. Cleanup passed and
+the full recorded project inventory matched before and after. No native errors
+occurred. The existing incomplete operation-scenario warning occurred 16 more
+times during the run, and the launcher produced one duplicate application
+lookup warning during setup. [FT-62 evidence](../evidence/FT-62_block_zero_sequence/provenance.json)
+
+### Post-run analysis
+
+The approved FT-62 reference includes a shunt of `j100 × |Z0|` in parallel
+with the LV leakage impedance. For the same recorded inputs and readings, the
+largest relative current difference fell from `1.44e-3` to `9.04e-8` with
+direct nominal `Z0 = R0 + jX0`, and to `4.99e-8` using readback values. On
+the 16 FT-60 Block fixtures, the equivalent shunt comparison gave
+`2.17e-5`, while the already-frozen direct model gave `4.72e-8`. Relative
+differences use nonzero predicted currents. Predicted zero currents use the
+absolute floor.
+
+The tested currents agree with the terminal impedance model without a
+leakage-split term. Only readback confirms the split. Holding readback X0
+fixed and setting R0 to zero fails the current tolerance in eight 40 and
+200 MVA LLG cases, with a maximum relative difference of 1.89%. Those LLG
+cases distinguish nonzero R0 under the tested conditions. Readback confirms
+R0 in every fixture. The frozen verdict still uses the 0.5% current tolerance
+and the 1e-7 kA absolute floor. The result covers a linear impedance
+equivalent. Physical core and limb response are outside the tested scope.
