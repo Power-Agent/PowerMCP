@@ -4,6 +4,8 @@ The fake codecs below mirror the behaviour of mhi.pscad.form codecs (same
 class names, same encode/decode/range semantics) so the suite runs without
 mhi-pscad installed.
 """
+import sys
+import types
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -105,6 +107,28 @@ class ComponentParameterTests(unittest.IsolatedAsyncioTestCase):
 
         self.project.find_all.assert_called_once_with("Case:Block")
         self.assertEqual(result, [{"id": 42, "name": "B1", "definition": "Case:Block"}])
+
+    async def test_find_does_not_qualify_builtins_or_their_aliases(self):
+        pscad_types = types.ModuleType("mhi.pscad.types")
+        pscad_types.BUILTIN_COMPONENTS = frozenset({"Bus", "Divider", "WireOrthogonal"})
+        pscad_types.BUILTIN_COMPONENT_ALIAS = {"Wire": "WireOrthogonal"}
+        modules = {"mhi": types.ModuleType("mhi"),
+                   "mhi.pscad": types.ModuleType("mhi.pscad"),
+                   "mhi.pscad.types": pscad_types}
+        self.project.find_all.return_value = []
+        with patch.dict(sys.modules, modules):
+            for definition, expected in (("Divider", "Divider"), ("Wire", "Wire"),
+                                         ("Bus", "Bus"), ("Block", "Case:Block")):
+                with self.subTest(definition=definition):
+                    self.project.find_all.reset_mock()
+                    await find_components("Case", definition=definition)
+                    self.project.find_all.assert_called_once_with(expected)
+
+    async def test_find_uses_fallback_builtins_without_mhi_pscad(self):
+        self.project.find_all.return_value = []
+        with patch.dict(sys.modules, {"mhi.pscad.types": None}):  # import fails
+            await find_components("Case", definition="Bus")
+        self.project.find_all.assert_called_once_with("Bus")
 
     async def test_find_by_definition_and_name(self):
         self.project.find_all.return_value = []

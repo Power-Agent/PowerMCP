@@ -373,7 +373,21 @@ def _split_messages(messages: Any) -> tuple:
             warnings.append(entry)
     return errors, warnings
 
-_BUILTIN_DEFINITIONS = ("Bus", "TLine", "Cable", "GraphFrame", "Sticky")
+# Used only when mhi.pscad.types cannot be imported (the test suite runs
+# without mhi-pscad).
+_FALLBACK_BUILTIN_DEFINITIONS = frozenset(("Bus", "TLine", "Cable", "GraphFrame", "Sticky"))
+
+
+def _builtin_definitions() -> frozenset:
+    """Names find_all() takes as built-in definitions, aliases included.
+
+    These have no namespace, so they must not be qualified with a project.
+    """
+    try:
+        from mhi.pscad.types import BUILTIN_COMPONENT_ALIAS, BUILTIN_COMPONENTS
+    except ImportError:
+        return _FALLBACK_BUILTIN_DEFINITIONS
+    return frozenset(BUILTIN_COMPONENTS) | frozenset(BUILTIN_COMPONENT_ALIAS)
 
 
 def _describe_component(component: Any) -> Dict[str, Any]:
@@ -402,14 +416,15 @@ async def find_components(
 
     ``definition`` is a definition name such as ``"master:source3"`` or
     ``"<project>:<definition>"``; a bare name without a colon is qualified
-    with ``project_name``. ``name`` matches the component's Name parameter.
+    with ``project_name``, unless it is a PSCAD built-in such as ``"Bus"``,
+    ``"Divider"`` or ``"Wire"``. ``name`` matches the component's Name parameter.
     Give at least one of the two. Returns ``id`` (use it with
     get/set/validate_component_parameters), ``name`` and ``definition``.
     """
     if not definition and not name:
         return [{"error": "Give a definition (e.g. 'master:source3' or "
                           "'<project>:<definition>') or a component name."}]
-    if definition and ":" not in definition and definition not in _BUILTIN_DEFINITIONS:
+    if definition and ":" not in definition and definition not in _builtin_definitions():
         definition = f"{project_name}:{definition}"
     # Project.find_all() takes the definition and name *positionally*
     # (find_all([[definition,] name,] layer=..., **params)); keyword arguments
