@@ -16,22 +16,492 @@ finally:
         sys.path.remove(_repo_root)
 del _repo_root, _repo_root_added
 
-# Initialize MCP server
-mcp = FastMCP("PSLF Positive Sequence Load Flow Program")
-
-# ---------------------------------------------------------------------------
-# Lazy, memoized PSLF engine initialization.
-#
-# `from PSLF_PYTHON import *` and init_pslf() used to run at import time, which
-# crashed this module on any machine without PSLF and blocked packaging. The
-# PSLF_PYTHON module is vendor-supplied (not on PyPI); its directory comes from
-# ~/.powermcp/config.toml (key pslf.python_lib) when powermcp is installed and
-# is added to sys.path before the import. The wildcard names (Pslf,
-# CaseParameters, Bus, Flox, ...) are published into this module's globals on
-# first use, so the tool functions below keep referencing them unchanged.
-# ---------------------------------------------------------------------------
+# Initialize this variable to false and set to true when init_pslf has been run.
 _pslf_ready = False
 
+# Add default paths if not already in there.
+folder_path = r"C:\Program Files\GE PSLF"
+if folder_path not in sys.path:
+    sys.path.append(folder_path)
+folder_path = r"C:\ProgramData\GE_PSLF"
+if folder_path not in sys.path:
+    sys.path.append(folder_path)
+try:
+    import PslfPython as Pslf
+except Exception as e:
+    raise RuntimeError(
+        "Could not import PslfPython. Install PSLF and configure its path: "
+        "`powermcp config set pslf.python_lib <dir containing PslfPython>`. "
+        "Original error: " + repr(e)
+    )
+try:
+    from PslfPython.core.pslfapis import PslfApis
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.case_parameters import CaseParameters
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.bus import Bus, Buses
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.area import Area, Areas
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.balancing_authority import BalancingAuthority, BalancingAuthoritys
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.bixst import Bixst, Bixsts
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.branch_interface import InterfaceBranch, InterfaceBranches
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.branch_interface import InterfaceBranch, InterfaceBranches
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.datamaintainer import Datamaintainer, Datamaintainers
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.dc_bixst import DCBixst, DCBixsts
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.dc_bus import DCBus, DCBuss
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.dc_converter import DCConverter, DCConverters
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.dc_line import DCLine, DCLines
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.flox import Flox, Floxs
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.gcd import Gcd, Gcds
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.generator import Generator, Generators
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.interface import Interface, Interfaces
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.interface_element import InterfaceElement, InterfaceElements
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.load import Load, Loads
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.mismatch_data_record import MismatchDataRecord, MismatchDataRecords
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.mismatch_summary_record import MismatchSummaryRecord
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.owner import Owner, Owners
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.motor import Motor, Motors
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.ppc import Ppc, Ppcs
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.qtable import Qtable, Qtables
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.secdd import Secdd, Secdds
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.shunt import Shunt, Shunts
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.solution_parameters import SolutionParameters
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.substation import Substation, Substations
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.svd import Svd, Svds
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.transaction import Transaction, Transactions
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.transformer import Transformer, Transformers
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.tztab import Tztab, Tztabs
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.voltage_source_converter import VoltageSourceConverter, VoltageSourceConverters
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.powerflow.zone import Zone, Zones
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.short_circuit.fault_parameter import FaultParameter
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.short_circuit.generator_sequence import GeneratorSequence, GeneratorSequences
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.short_circuit.load_sequence import LoadSequence, LoadSequences
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.short_circuit.seccp_sequence import SeccpSequence, SeccpSequences
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.short_circuit.secdd_sequence import SecddSequence, SecddSequences
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.short_circuit.shunt_sequence import ShuntSequence, ShuntSequences
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.short_circuit.svd_sequence import SvdSequence, SvdSequences
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.short_circuit.transformer_sequence import TransformerSequence, TransformerSequences
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.short_circuit.inverter_sequence import InverterSequence, InverterSequences
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.dynamics.dynamics_parameters import DynamicsParameters
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.dynamics.model import Model, Models
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.dynamics.channel_head import ChannelHead, ChannelHeads
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.dynamics.dynamics_parameters import DynamicsParameters
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.dynamics.dynamics_parameters_ext import DynamicsParametersExt
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.dynamics.generator_initial_conditions import GeneratorInitialConditions, GeneratorInitialConditionsCollection
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.dynamics.model import Model, Models
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.dynamics.model_library import ModelLibrary, ModelLibraries
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.dynamics.network_bus_variables import NetworkBusVariables, NetworkBusVariablesCollection
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.plot.channel import Channel, Channels
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:    
+    from PslfPython.plot.plot_dimensions import PlotDimensions
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.plot.plot_parameters import PlotParameters
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.plot.selx import Selx, Selxs
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.ssdy_tools.ssdy_tools import SstDyt
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.gmd.constant_e_field import ConstantEField
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.gmd.e_field import EField, EFields
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.gmd.geo_magnetic_disturbance_parameters import GeoMagneticDisturbanceParameters
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.gmd.secddg import Secddg, Secddgs
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.gmd.shuntg import Shuntg, Shuntgs
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.gmd.trang import Trang, Trangs
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.transmission_line_constants.cable import Cable, Cables
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.transmission_line_constants.conductor import Conductor, Conductors
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.transmission_line_constants.line import Line, Lines
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.transmission_line_constants.pole_geometry import PoleGeometry
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.transmission_line_constants.rating import Rating
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.transmission_line_constants.resistance import Resistance
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.economic_dispatch.area_dispatch import AreaDispatch, AreaDispatches
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.economic_dispatch.generator_dispatch import GeneratorDispatch, GeneratorDispatches
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.economic_dispatch.group_dispatch import GroupDispatch, GroupDispatches
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.miscellaneous.mailbox import Mailbox
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.miscellaneous.ret import Ret
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.miscellaneous.selector_beginning_numbers import SelectorBeginningNumber, SelectorBeginningNumbers
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+try:
+    from PslfPython.miscellaneous.selector_ending_numbers import SelectorEndingNumber, SelectorEndingNumbers
+except Exception as e:
+    raise RuntimeError(
+        "Issue importing Pslf Python stuff... Curse GE for changing everything in their API. "
+    )
+
+
+
+
+# Initialize MCP server
+mcp = FastMCP("PSLF Positive Sequence Load Flow Program")
 
 def _generated_file(name: str) -> str:
     """Preflight a fixed PSLF output in the server working directory."""
@@ -45,9 +515,14 @@ def _generated_file(name: str) -> str:
 def _resolve_pslf_lib():
     try:
         from powermcp.config import get_path
-        return get_path("pslf", "python_lib", must_exist=False)
+        configured_path = get_path("pslf", "python_lib", must_exist=False)
     except Exception:
-        return None
+        configured_path = None
+    if configured_path:
+        return configured_path
+    if os.path.isdir(_DEFAULT_PSLF_PYTHON):
+        return _DEFAULT_PSLF_PYTHON
+    return None
 
 
 def _ensure_pslf():
@@ -55,20 +530,10 @@ def _ensure_pslf():
     global _pslf_ready
     if _pslf_ready:
         return
-    lib = _resolve_pslf_lib()
-    if lib and lib not in sys.path:
-        sys.path.insert(0, lib)
-    try:
-        import PSLF_PYTHON
-    except Exception as e:
-        raise RuntimeError(
-            "Could not import PSLF_PYTHON. Install PSLF and configure its path: "
-            "`powermcp config set pslf.python_lib <dir containing PSLF_PYTHON>`. "
-            "Original error: " + repr(e)
-        )
     # Publish the wildcard names (Pslf, CaseParameters, Bus, Flox, init_pslf, ...).
-    globals().update({k: getattr(PSLF_PYTHON, k) for k in dir(PSLF_PYTHON) if not k.startswith("_")})
-    PSLF_PYTHON.init_pslf(silent=False, working_directory=os.getcwd())
+    Pslf.init_pslf(
+        working_directory=r"C:\ProgramData\GE_PSLF\samples"
+    )
     _pslf_ready = True
 
 @mcp.tool()
@@ -89,7 +554,7 @@ def open_case(case: str) -> Dict[str, Any]:
     try:
         _ensure_pslf()
         case_path = os.path.abspath(case)
-        iret = Pslf.load_case(case_path)
+        iret = PslfApis.load_case(case_path)
         cp = CaseParameters()
         
         # Get basic case information
@@ -132,7 +597,7 @@ def save_case() -> Dict[str, Any]:
     try:
         output_path = _generated_file("temp.sav")
         _ensure_pslf()
-        iret = Pslf.save_case(output_path)
+        iret = PslfApis.save_case(output_path)
         
         if (iret == 0):
             return {
@@ -159,7 +624,7 @@ def solve_case() -> Dict[str, Any]:
     try:
         
         _ensure_pslf()
-        iret = Pslf.solve_case()
+        iret = PslfApis.solve_case()
         if (iret == 0):
             return {
                 'status': 'success',
@@ -218,7 +683,7 @@ def add_bus(busnum: int, busname: str, nominalkv: float, type: int = 1) -> Dict[
     try:
         
         _ensure_pslf()
-        iret = Pslf.add_record(1, 0, busnum, 'type basekv busnam', str(type) + " " + str(nominalkv) + " " + busname)
+        iret = PslfApis.add_record(1, 0, busnum, 'type basekv busnam', str(type) + " " + str(nominalkv) + " " + busname)
         cp = CaseParameters()
         
         # Get basic case information
@@ -322,14 +787,14 @@ def add_branch(frombus: int, tobus: int, reactance: float, circuit: str = "1 ", 
         
         _ensure_pslf()
         # determine if it is a transformer or transmission line
-        index = Pslf.bus_internal_index(frombus)
+        index = PslfApis.bus_internal_index(frombus)
         if (index < 0):
             return {
                 'status': 'error from bus does not exist'
             }
         else:
             from_volt = Bus[index].Basekv
-        index = Pslf.bus_internal_index(tobus)
+        index = PslfApis.bus_internal_index(tobus)
         if (index < 0):
             return {
                 'status': 'error to bus does not exist'
@@ -339,10 +804,10 @@ def add_branch(frombus: int, tobus: int, reactance: float, circuit: str = "1 ", 
         
         if (from_volt == to_volt):
             # transmission line
-            iret = Pslf.add_record(1, 1, str(frombus) + " " + str(tobus) + " " + circuit + " 1", "st zsecr zsecx bsec rate[0]", "1 " + str(resistance) + " " + str(reactance) + " " + str(susceptance) + " " + str(rating))
+            iret = PslfApis.add_record(1, 1, str(frombus) + " " + str(tobus) + " " + circuit + " 1", "st zsecr zsecx bsec rate[0]", "1 " + str(resistance) + " " + str(reactance) + " " + str(susceptance) + " " + str(rating))
         else:
             # 2 winding transformer (tertiary kbus is -1 in the identifier)
-            iret = Pslf.add_record(1, 2, str(frombus) + " " + str(tobus) + " " + circuit + " -1", "tbase st zpsr zpsx rate[0]", "100 1 " + str(resistance) + " " + str(reactance) + " " + str(rating))
+            iret = PslfApis.add_record(1, 2, str(frombus) + " " + str(tobus) + " " + circuit + " -1", "tbase st zpsr zpsx rate[0]", "100 1 " + str(resistance) + " " + str(reactance) + " " + str(rating))
         
         cp = CaseParameters()
         
@@ -444,7 +909,7 @@ def add_generator(bus: int, power_scheduled_mw: float, genid: str = "1 ", power_
     try:
         
         _ensure_pslf()
-        iret = Pslf.add_record(1, 3, str(bus) + " " + str(genid), "st mbase pgen pmax qmax qmin", "1 100 " + str(power_scheduled_mw) + " " + str(power_max) + " " + str(reactive_power_max) + " " + str(reactive_power_min))
+        iret = PslfApis.add_record(1, 3, str(bus) + " " + str(genid), "st mbase pgen pmax qmax qmin", "1 100 " + str(power_scheduled_mw) + " " + str(power_max) + " " + str(reactive_power_max) + " " + str(reactive_power_min))
         
         cp = CaseParameters()
         
@@ -522,7 +987,7 @@ def add_load(bus: int, real_power: float, reactive_power: float, loadid: str = "
     try:
         
         _ensure_pslf()
-        iret = Pslf.add_record(1, 4, str(bus) + " " + loadid, "st p q", "1 " + str(real_power) + " " + str(reactive_power))
+        iret = PslfApis.add_record(1, 4, str(bus) + " " + loadid, "st p q", "1 " + str(real_power) + " " + str(reactive_power))
         
         cp = CaseParameters()
         
@@ -603,10 +1068,10 @@ def add_shunt(bus: int, reactive_power: float, variable_flag: int = 0, reactive_
         _ensure_pslf()
         if (variable_flag == 0):
             # Fixed shunt
-            iret = Pslf.add_record(1, 5, str(bus) + " " + shuntid, "st b", "1 " + str(reactive_power / 100.0)) # Divide by system base MVA to get in per unit
+            iret = PslfApis.add_record(1, 5, str(bus) + " " + shuntid, "st b", "1 " + str(reactive_power / 100.0)) # Divide by system base MVA to get in per unit
         else:
             # SVD
-            iret = Pslf.add_record(1, 6, str(bus) + " " + shuntid, "type st b bmax bmin", "2 1 " + str(reactive_power / 100.0) + " " + str(reactive_max / 100.0) + " " + str(reactive_min / 100.0)) # Divide by system base MVA to get in per unit
+            iret = PslfApis.add_record(1, 6, str(bus) + " " + shuntid, "type st b bmax bmin", "2 1 " + str(reactive_power / 100.0) + " " + str(reactive_max / 100.0) + " " + str(reactive_min / 100.0)) # Divide by system base MVA to get in per unit
         
         cp = CaseParameters()
         
@@ -682,7 +1147,7 @@ def get_voltage(bus: int) -> Dict[str, Any]:
     try:
         
         _ensure_pslf()
-        index = Pslf.bus_internal_index(bus)
+        index = PslfApis.bus_internal_index(bus)
 
         if (index < 0):
             return {
@@ -779,7 +1244,7 @@ def get_overload_violations(overload_threshold: float = 1.0) -> Dict[str, Any]:
                 'status': 'error case not loaded into memory'
             }
             
-        iret = Pslf.calculate_ac_flow(1)
+        iret = PslfApis.calculate_ac_flow(1)
         if (iret != 0) :
             return {
                 'status': 'error calculating flox table'
@@ -834,7 +1299,7 @@ def run_contingency_analysis() -> Dict[str, Any]:
     # Save the case into a temporary file
     try:
         _ensure_pslf()
-        iret = Pslf.save_case(generated["sstools.sav"])
+        iret = PslfApis.save_case(generated["sstools.sav"])
     except Exception as e:
         return {
             'status': 'error unknown',
@@ -844,7 +1309,7 @@ def run_contingency_analysis() -> Dict[str, Any]:
     # Generate a list of N-1 contingencies based on the case stored in the temporary file
     try:
         script_path = os.path.join(os.path.dirname(__file__), "generate-otg.p")
-        iret = Pslf.run_epcl(script_path)
+        iret = PslfApis.run_epcl(script_path)
     except Exception as e:
         return {"status": "error generate-otg.p not found", "message": str(e)}
     
@@ -886,7 +1351,7 @@ def run_contingency_analysis() -> Dict[str, Any]:
         
     # Run the batch of contingencies
     try:
-        iret = Pslf.run_sstools(generated["runs.cases"])
+        iret = PslfApis.run_sstools(generated["runs.cases"])
         
     except Exception as e:
         return {"status": "error running SSTOOLS", "message": str(e)}
@@ -949,4 +1414,5 @@ def run_contingency_analysis() -> Dict[str, Any]:
     
 
 if __name__ == "__main__":
+    _ensure_pslf()
     mcp.run(transport="stdio")
