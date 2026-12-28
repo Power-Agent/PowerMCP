@@ -18,6 +18,12 @@ classifications, and secure/violating classifications agree with their
 explicit violation lists. Islanding outcomes must include finite,
 non-negative unserved load.
 
+N-2 labels are compared as unordered pairs, so `line_0+trafo_1` matches
+`trafo_1+line_0`; missing and unexpected entries are reported with the
+original labels. A label whose shape does not match the analysis type (no
+`+` under N-2, or a `+` under N-1) is rejected in the expected list and
+reported as an error in the results.
+
 ## Example
 
 Build the expected labels from the independently selected in-service element
@@ -42,6 +48,14 @@ relative to the supplied expected-label universe. It does **not** mean the
 network is secure. Inspect original contingency classifications and detailed
 violations to determine grid security. `coverage_fraction` is a coverage
 measure, not a security score.
+
+`coverage_fraction` counts every expected contingency reported exactly once,
+including results classified as `analysis_error` or
+`power_flow_nonconvergence`. `evaluated_fraction` is the share of expected
+contingencies whose single result is a consistent `secure`,
+`limit_violations` or `islanding` outcome, i.e. was actually evaluated. A
+report in which every case errored or failed to converge can still pass with
+`coverage_fraction == 1.0` but has `evaluated_fraction == 0.0`; check both.
 
 The auditor is solver-independent and accepts report mappings, so other
 engines can use the same result contract without importing pandapower.
