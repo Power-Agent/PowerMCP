@@ -1,4 +1,4 @@
-"""Engine-independent, physics-grounded metrics for transient-stability studies.
+"""Engine-independent time-domain response metrics for transient-stability studies.
 
 The functions consume explicitly selected physical channels and never infer
 channel meaning, convert units, or impose universal stability limits. Inputs
@@ -8,6 +8,8 @@ must be continuous (unwrapped) and expressed in electrical degrees.
 from __future__ import annotations
 
 import math
+
+_MIN_TIME_STEP_S = 1e-9
 from collections.abc import Mapping, Sequence
 from numbers import Real
 from typing import Any
@@ -47,6 +49,8 @@ def _series(
         )
     if any(right <= left for left, right in zip(times, times[1:])):
         raise ValueError("time_s must be strictly increasing")
+    if any(right - left < _MIN_TIME_STEP_S for left, right in zip(times, times[1:])):
+        raise ValueError("adjacent time samples must be at least 1e-9 s apart")
     return times, samples
 
 
@@ -95,19 +99,23 @@ def frequency_response_metrics(
     nominal_hz: Real,
     event_time_s: Real,
     settling_band_hz: Real,
-    settling_duration_s: Real = 0.0,
+    settling_duration_s: Real = 1.0,
 ) -> dict[str, Any]:
     """Calculate post-event frequency nadir, zenith, RoCoF and settling.
 
-    RoCoF is the largest absolute adjacent-sample slope whose right endpoint
-    is at or after the event. It is a sampled estimate, not a filtered
-    protection-grade RoCoF measurement. Settling is measured against the
-    caller-specified band around nominal frequency.
+    RoCoF uses only complete adjacent-sample intervals beginning at or after
+    the event; an interval straddling the event is excluded. Settling is
+    measured against the nominal-frequency band for at least one second by
+    default. This is not a settling-to-any-steady-state metric.
     """
     times, values = _series(time_s, frequency_hz, "frequency_hz")
     nominal = _finite(nominal_hz, "nominal_hz")
     if nominal <= 0:
         raise ValueError("nominal_hz must be positive")
+    if any(value <= 0 for value in values):
+        raise ValueError("frequency_hz samples must be positive")
+    if nominal >= 2.0 and max(values) < 2.0:
+        raise ValueError("frequency_hz appears to be per-unit; values in Hz are required")
     band = _nonnegative(settling_band_hz, "settling_band_hz")
     duration = _nonnegative(settling_duration_s, "settling_duration_s")
     start = _event_index(times, event_time_s)
@@ -119,21 +127,12 @@ def frequency_response_metrics(
 
     slopes = []
     event = _finite(event_time_s, "event_time_s")
+    # Exclude the interval straddling the event: interpolation cannot remove
+    # its pre-event contribution from a sampled adjacent-point slope.
     for index in range(1, len(times)):
         left_time, right_time = times[index - 1], times[index]
-        if right_time <= event:
-            continue
-        if left_time < event < right_time:
-            fraction = (event - left_time) / (right_time - left_time)
-            value_at_event = values[index - 1] + fraction * (
-                values[index] - values[index - 1]
-            )
-            slope = (values[index] - value_at_event) / (right_time - event)
-        else:
-            slope = (values[index] - values[index - 1]) / (
-                right_time - left_time
-            )
-        slopes.append(abs(slope))
+        if left_time >= event:
+            slopes.append(abs((values[index] - values[index - 1]) / (right_time - left_time)))
     max_rocof = max(slopes, default=0.0)
     settle = _settling_result(
         times, values, start, nominal - band, nominal + band, duration
@@ -199,8 +198,9 @@ def rotor_angle_separation_metrics(
     """Calculate maximum pairwise rotor-angle spread across supplied machines.
 
     Angle trajectories must be continuous/unwrapped and use the same reference
-    frame and electrical-degree convention. The function does not unwrap,
-    re-reference, or infer machine equivalence.
+    frame and electrical-degree convention. Spreads above 180 degrees are
+    rejected as ambiguous for this metric. The function does not unwrap or
+    re-reference inputs.
     """
     if not isinstance(rotor_angles_deg, Mapping) or len(rotor_angles_deg) < 2:
         raise ValueError("rotor_angles_deg must contain at least two machine channels")
@@ -215,8 +215,9 @@ def rotor_angle_separation_metrics(
     for machine, raw_values in rotor_angles_deg.items():
         if not isinstance(machine, str) or not machine.strip():
             raise ValueError("machine identifiers must be non-empty strings")
+        machine = machine.strip()
         if machine in normalized:
-            raise ValueError(f"duplicate machine identifier: {machine!r}")
+            raise ValueError(f"duplicate machine identifier after whitespace normalization: {machine!r}")
         try:
             samples = tuple(_finite(item, f"rotor angle for {machine!r}") for item in raw_values)
         except TypeError:
@@ -236,6 +237,8 @@ def rotor_angle_separation_metrics(
         low_machine = min(machine_ids, key=lambda key: normalized[key][index])
         high_machine = max(machine_ids, key=lambda key: normalized[key][index])
         spread = normalized[high_machine][index] - normalized[low_machine][index]
+        if spread > 180.0:
+            raise ValueError("rotor-angle spread exceeds 180 electrical degrees; check for wrapped angles or incompatible angle references")
         if spread > maximum:
             maximum = spread
             maximum_index = index
