@@ -6,12 +6,37 @@ interpolating, clipping, or replacing measurements. It is solver-independent.
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Iterable, Mapping, Sequence, Set
 from statistics import median
 from typing import Any
 
+# Relative tolerance so a gap or ramp exactly at its limit is not flagged
+# because of floating-point rounding (e.g. 1/30 s PMU spacing).
+_REL_TOL = 1e-9
+
+
+def _scalar(value: Any) -> Any:
+    """Unwrap numpy scalars (np.float32, np.int64, ...) to Python values."""
+    if type(value).__module__ == "numpy" and getattr(value, "ndim", None) == 0 and hasattr(value, "item"):
+        return value.item()
+    return value
+
+
+def _as_list(value: Any, name: str) -> list[Any]:
+    """Accept ordered sequences, numpy arrays and pandas Series without importing them."""
+    if isinstance(value, (str, bytes, bytearray, Set, Mapping)):
+        raise TypeError(f"{name} must be a sequence")
+    if getattr(value, "ndim", 1) != 1:
+        raise ValueError(f"{name} must be one-dimensional")
+    if hasattr(value, "tolist"):
+        value = value.tolist()
+    if not isinstance(value, Iterable) or not hasattr(value, "__len__"):
+        raise TypeError(f"{name} must be a sequence")
+    return [_scalar(item) for item in value]
+
 
 def _limit(value: Any, name: str, *, positive: bool = False) -> float | None:
+    value = _scalar(value)
     if value is None:
         return None
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -54,10 +79,8 @@ def screen_telemetry_series(
 
     This function reports findings only; it never edits or fills input data.
     """
-    if not isinstance(time_s, Sequence) or isinstance(time_s, (str, bytes)):
-        raise TypeError("time_s must be a sequence")
-    if not isinstance(values, Sequence) or isinstance(values, (str, bytes)):
-        raise TypeError("values must be a sequence")
+    time_s = _as_list(time_s, "time_s")
+    values = _as_list(values, "values")
     if len(time_s) != len(values) or len(time_s) < 2:
         raise ValueError("time_s and values must have equal lengths of at least two")
     if not isinstance(unit, str) or not unit.strip():
@@ -92,7 +115,8 @@ def screen_telemetry_series(
     for index, value in enumerate(values):
         number = _numeric(value)
         samples.append(number)
-        if value is None or (isinstance(value, (int, float)) and not isinstance(value, bool) and not math.isfinite(float(value))):
+        # Python ints are always finite; one too large for float is invalid.
+        if value is None or (isinstance(value, float) and not math.isfinite(value)):
             missing_indices.append(index)
         elif number is None:
             invalid_value_indices.append(index)
@@ -101,7 +125,7 @@ def screen_telemetry_series(
         {"interval_index": index, "start_s": times[index],
          "end_s": times[index + 1], "gap_s": times[index + 1] - times[index]}
         for index in range(len(times) - 1)
-        if gap_limit is not None and times[index + 1] - times[index] > gap_limit
+        if gap_limit is not None and times[index + 1] - times[index] > gap_limit * (1 + _REL_TOL)
     ]
     bounds = []
     for index, value in enumerate(samples):
@@ -123,7 +147,7 @@ def screen_telemetry_series(
             if index in gap_intervals or left is None or right is None:
                 continue
             rate = abs(right - left) / (times[index + 1] - times[index])
-            if rate > rate_limit:
+            if rate > rate_limit * (1 + _REL_TOL):
                 rate_violations.append({
                     "interval_index": index,
                     "rate_per_s": rate,

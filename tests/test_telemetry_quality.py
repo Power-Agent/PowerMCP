@@ -87,3 +87,37 @@ def test_non_finite_limits_and_bad_window_settings_are_rejected():
         screen_telemetry_series([0, 1], [0, 0], unit="pu", max_gap_s=float("inf"))
     with pytest.raises(ValueError):
         screen_telemetry_series([0, 1], [0, 0], unit="pu", hampel_window=-1)
+
+
+def test_gap_and_rate_exactly_at_limit_are_not_flagged():
+    pmu = [i / 30 for i in range(31)]
+    assert screen_telemetry_series(pmu, [1.0] * 31, unit="pu", max_gap_s=1 / 30)["gaps"] == []
+    time = [i * 0.1 for i in range(11)]
+    result = screen_telemetry_series(
+        time, [i * 0.01 for i in range(11)], unit="pu",
+        max_gap_s=0.1, max_abs_rate_per_s=0.1,
+    )
+    assert result["gaps"] == []
+    assert result["rate_violations"] == []
+    assert result["status"] == "passed"
+
+
+def test_numpy_and_pandas_inputs_are_accepted():
+    np = pytest.importorskip("numpy")
+    result = screen_telemetry_series(
+        np.arange(4.0), np.array([1.0, np.nan, np.inf, 1.0]), unit="pu",
+        valid_min=np.float32(0.5), max_gap_s=np.float64(1.0),
+    )
+    assert result["missing_indices"] == [1, 2]
+    assert result["invalid_value_indices"] == []
+    listed = screen_telemetry_series([0, 1, 2], [1.0, np.float32("nan"), np.float32("inf")], unit="pu")
+    assert listed["missing_indices"] == [1, 2]
+    pd = pytest.importorskip("pandas")
+    series = screen_telemetry_series(pd.Series([0.0, 1.0, 2.0]), pd.Series([1.0, 1.0, 1.0]), unit="pu")
+    assert series["status"] == "passed"
+
+
+def test_integer_too_large_for_float_is_an_invalid_value():
+    result = screen_telemetry_series([0, 1], [1, 10**400], unit="MW")
+    assert result["invalid_value_indices"] == [1]
+    assert result["missing_indices"] == []

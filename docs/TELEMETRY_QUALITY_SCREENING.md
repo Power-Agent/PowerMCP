@@ -31,6 +31,14 @@ The function never interpolates, clips, removes, or replaces a sample.
 Missing values interrupt adjacent-sample rate calculations; it does not
 compute a misleading rate across a missing interval. The Hampel detector is
 optional and reports indices plus the local median, MAD, and threshold.
+`hampel_window` counts samples on each side of a point, not seconds, so with
+irregular sampling or gaps the neighbourhood can span very different
+durations.
+
+Gap and rate checks use a small relative tolerance (1e-9), so an interval or
+ramp exactly at its limit is not flagged because of floating-point rounding.
+Inputs may be lists, tuples, numpy arrays or pandas Series; numpy NaN/inf
+samples are reported as missing, like Python float NaN/inf.
 
 Engineering bounds and rate thresholds must be supplied by the caller for
 the relevant signal and sampling regime. Passing this screening is not a
