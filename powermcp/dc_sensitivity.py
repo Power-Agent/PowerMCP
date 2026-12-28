@@ -7,12 +7,13 @@ dimensionless MW/MW factors. This is not an AC power-flow or protection study.
 from __future__ import annotations
 
 import math
+import numbers
 from collections.abc import Mapping, Sequence
 from typing import Any
 
 
 def _finite(value: Any, field: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
         raise TypeError(f"{field} must be a real number")
     result = float(value)
     if not math.isfinite(result):
@@ -61,6 +62,13 @@ def compute_dc_ptdf(
     Each branch mapping requires branch_id, from_bus, to_bus, and x_pu.
     Optional tap_ratio defaults to 1.0 and in_service defaults to True.
     In-service passive branch reactances and tap ratios must be positive.
+
+    Branches use the standard DC model (as in MATPOWER makeBdc): effective
+    susceptance b = 1 / (x_pu * tap_ratio) enters the susceptance matrix
+    symmetrically and branch flow is b * (theta_from - theta_to).
+
+    base_mva is validated and echoed in the result only; the factors are
+    dimensionless MW/MW ratios and do not depend on it.
 
     Phase-shifting transformer offsets affect base-case flows but not the
     linear derivative represented by PTDF. They are intentionally excluded
@@ -128,11 +136,10 @@ def compute_dc_ptdf(
     for branch in normalized:
         i = index[branch["from_bus"]]
         j = index[branch["to_bus"]]
-        susceptance = 1.0 / branch["x_pu"]
-        tap = branch["tap_ratio"]
-        bbus[i, i] += susceptance / (tap * tap)
-        bbus[i, j] -= susceptance / tap
-        bbus[j, i] -= susceptance / tap
+        susceptance = 1.0 / (branch["x_pu"] * branch["tap_ratio"])
+        bbus[i, i] += susceptance
+        bbus[i, j] -= susceptance
+        bbus[j, i] -= susceptance
         bbus[j, j] += susceptance
 
     non_slack = [bus for bus in buses if bus != slack]
@@ -150,10 +157,9 @@ def compute_dc_ptdf(
     for branch in normalized:
         i = index[branch["from_bus"]]
         j = index[branch["to_bus"]]
-        tap = branch["tap_ratio"]
-        susceptance = 1.0 / branch["x_pu"]
+        susceptance = 1.0 / (branch["x_pu"] * branch["tap_ratio"])
         row = np.zeros(n_bus, dtype=float)
-        row[i] = susceptance / tap
+        row[i] = susceptance
         row[j] = -susceptance
         reduced_row = row[[index[bus] for bus in non_slack]]
         factors = reduced_row @ angles
