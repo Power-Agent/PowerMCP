@@ -160,7 +160,7 @@ def voltage_recovery_metrics(
     event_time_s: Real,
     lower_limit_pu: Real,
     upper_limit_pu: Real,
-    recovery_duration_s: Real = 0.0,
+    recovery_duration_s: Real = 1.0,
 ) -> dict[str, Any]:
     """Measure post-event voltage extrema and sustained return to caller limits."""
     times, values = _series(time_s, voltage_pu, "voltage_pu")
