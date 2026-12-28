@@ -793,14 +793,14 @@ def add_branch(frombus: int, tobus: int, reactance: float, circuit: str = "1 ", 
                 'status': 'error from bus does not exist'
             }
         else:
-            from_volt = Bus[index].Basekv
+            from_volt = Bus[index].basekv
         index = PslfApis.bus_internal_index(tobus)
         if (index < 0):
             return {
                 'status': 'error to bus does not exist'
             }
         else:
-            to_volt = Bus[index].Basekv
+            to_volt = Bus[index].basekv
         
         if (from_volt == to_volt):
             # transmission line
@@ -1158,11 +1158,11 @@ def get_voltage(bus: int) -> Dict[str, Any]:
                 'status': 'success',
                 'case_info': {
                     'bus_id': str(bus),
-                    'bus_name': str(Bus[index].Busnam),
-                    'base_kv': str(Bus[index].Basekv),
-                    'voltage_perunit_kv': str(Bus[index].Vm),
-                    'voltage_kv': str(Bus[index].Vm * Bus[index].Basekv),
-                    'voltage_angle_degrees': str(Bus[index].Va)
+                    'bus_name': str(Bus[index].busnam),
+                    'base_kv': str(Bus[index].basekv),
+                    'voltage_perunit_kv': str(Bus[index].vm),
+                    'voltage_kv': str(Bus[index].vm * Bus[index].basekv),
+                    'voltage_angle_degrees': str(Bus[index].va)
                 }
             }
     except Exception as e:
@@ -1186,27 +1186,27 @@ def get_voltage_violations(overvoltage_threshold: float = 1.05, undervoltage_thr
     try:
         
         _ensure_pslf()
-        bus_count = CaseParameters().Nbus
+        bus_count = CaseParameters().nbus
         
         overvoltage = {}
         undervoltage = {}
         for i in range(bus_count):
-            if Bus[i].Vm > overvoltage_threshold:
+            if Bus[i].vm > overvoltage_threshold:
                 overvoltage.update({
-                    'bus_id': str(Bus[i].Extnum),
-                    'bus_name': Bus[i].Busnam,
-                    'base_kv': str(Bus[i].Basekv),
-                    'voltage_perunit_kv': str(Bus[i].Vm),
-                    'voltage_kv': str(Bus[i].Vm * Bus[i].Basekv),
-                    'voltage_angle_degrees': str(Bus[i].Va)})
-            elif Bus[i].Vm < undervoltage_threshold:
+                    'bus_id': str(Bus[i].extnum),
+                    'bus_name': Bus[i].busnam,
+                    'base_kv': str(Bus[i].basekv),
+                    'voltage_perunit_kv': str(Bus[i].vm),
+                    'voltage_kv': str(Bus[i].vm * Bus[i].basekv),
+                    'voltage_angle_degrees': str(Bus[i].va)})
+            elif Bus[i].vm < undervoltage_threshold:
                 undervoltage.update({
-                    'bus_id': str(Bus[i].Extnum),
-                    'bus_name': Bus[i].Busnam,
-                    'base_kv': str(Bus[i].Basekv),
-                    'voltage_perunit_kv': str(Bus[i].Vm),
-                    'voltage_kv': str(Bus[i].Vm * Bus[i].Basekv),
-                    'voltage_angle_degrees': str(Bus[i].Va)})
+                    'bus_id': str(Bus[i].extnum),
+                    'bus_name': Bus[i].busnam,
+                    'base_kv': str(Bus[i].basekv),
+                    'voltage_perunit_kv': str(Bus[i].vm),
+                    'voltage_kv': str(Bus[i].vm * Bus[i].basekv),
+                    'voltage_angle_degrees': str(Bus[i].va)})
         
         if (bus_count <= 0):
             return {
@@ -1238,7 +1238,7 @@ def get_overload_violations(overload_threshold: float = 1.0) -> Dict[str, Any]:
     try:
         
         _ensure_pslf()
-        branch_count = CaseParameters().Nbrsec
+        branch_count = CaseParameters().nbrsec
         if (branch_count <= 0):
             return {
                 'status': 'error case not loaded into memory'
@@ -1252,13 +1252,13 @@ def get_overload_violations(overload_threshold: float = 1.0) -> Dict[str, Any]:
         
         overload = {}
         for i in range(branch_count):
-            if Flox[i].Pul > overload_threshold:
+            if Flox[i].pul > overload_threshold:
                 overload.update({
-                    'type' : 'transmission_line' if Flox[i].Flag == 0 else 'transformer',
-                    'from_bus': Flox[i].From,
-                    'to_bus': Flox[i].To,
-                    'circuit_id': Flox[i].Ck,
-                    'percent_loading': Flox[i].Pul * 100})        
+                    'type' : 'transmission_line' if Flox[i].flag == 0 else 'transformer',
+                    'from_bus': Flox[i].from,
+                    'to_bus': Flox[i].to,
+                    'circuit_id': Flox[i].ck,
+                    'percent_loading': Flox[i].pul * 100})        
         
         return {
             'status': 'success',
