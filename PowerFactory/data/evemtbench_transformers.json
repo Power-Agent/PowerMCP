@@ -175,6 +175,34 @@
       },
       "validation": "FT-64 passed 112 out-of-service readbacks, 112 loaded load flows and 224 loaded faults at 50 and 60 Hz on PowerFactory 2026 SP4. The evidence covers the linear impedance equivalent. Physical core and limb response, native internal delta, saturation, RMS and EMT are outside scope."
     },
+    "table10_table12_extension": {
+      "zero_sequence_models": ["table10_midpoint", "table10_sampled"],
+      "saturation_model": "table12_polynomial",
+      "nominal_frequencies_hz": [50, 60],
+      "out_of_service_required": true,
+      "seed": "42 for table10_midpoint, any integer for table10_sampled",
+      "connections": {
+        "20/0.4": {"Dyn": [5], "Yzn": [5]},
+        "110/20": {"YNd": [5, 11]},
+        "110/11": {"YNd": [5, 11]},
+        "345/25": {"YNd": [5, 11]},
+        "380/110": {"YNyn": [0]},
+        "Block": {"YNd": [5, 11]}
+      },
+      "row_selectors": "limb_count for 110/20, 110/11 and 380/110 kV, delta_sampling_branch for 380/110 kV. The other classes resolve the row themselves.",
+      "zero_sequence_shunt_ratio": {
+        "internal_delta": {"min": 1.0, "max": 2.4},
+        "3_limb": {"min": 3.0, "max": 10.0},
+        "5_limb": {"min": 10.0, "max": 100.0},
+        "source": "Pinned author script, archived with FT-51. It applies to YNyn and Yzn. Tables 10 to 12 do not list it."
+      },
+      "block_nameplate": "table10_midpoint uses the fixed Block midpoints. table10_sampled draws the nameplate from sampled_ratings.",
+      "saturation_inputs": "Omit saturation_psi0_pu and saturation_xmair_factor_of_uk for seeded values, or supply both inside the Table 12 intervals.",
+      "random_streams": "Nameplate, Table 10 and Table 12 values come from separate streams of the same seed.",
+      "existing_modes": "table10_midpoint without saturation still refers YNd11 Block, 0.4 MVA Dyn5 and three-limb 20 or 25 MVA 110/20 kV YNd11 to their earlier modes.",
+      "validation": "PowerFactory validation is pending for YNd5, Yzn5, table10_sampled and table12_polynomial. FT-64 covers table10_midpoint without saturation for Dyn5, YNd11 and YNyn0.",
+      "limitations": "Impedance equivalent with native EMT polynomial saturation. Physical core and limb response, native internal delta, RMS saturation, remanence and hysteresis are outside scope."
+    },
     "partial_table_10_mapping": {
       "option": "zero_sequence_model=ynd11_equivalent",
       "default": "unchanged",
@@ -390,6 +418,26 @@
     "sampling": "Fixed Table 11 midpoint nameplate controls; no additional random draws",
     "validation": "FT-46 copied native type/nameplate round trips passed; FT-47 sixteen complete creation offloads and final aggregate type/element/bus readbacks. Historical preview/individual envelopes and complete pre-creation baselines unavailable; FT-46 and FT-47 include no sizing or electrical response validation. FT-62 and FT-64 passed native readbacks, loaded load flows and loaded HV faults within the limits listed below.",
     "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Generator and transformer ratings must be in the same LV band, a creator restriction. The unchanged mode leaves native zero-sequence defaults. FT-64 passed readback and loaded load flow for the fourteen additional Block ratings in both modes, and 112 loaded HV faults with the opt-in. FT-62 passed 16 readbacks and 32 loaded HV faults for the opt-in linear impedance equivalent. Readback confirms the leakage split. Physical core and limb response are outside scope. No saturation, internal delta or RMS/EMT validation for this creator.",
+    "sampled_ratings": [
+      {"rated_power_mva": 20, "short_circuit_voltage_pct": {"min": 10.0, "max": 12.0}, "winding_losses_kw": {"min": 95.0, "max": 100.0}, "no_load_losses_kw": {"min": 14.0, "max": 16.0}, "no_load_current_pct": {"min": 0.4, "max": 0.5}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 25, "short_circuit_voltage_pct": {"min": 10.0, "max": 12.0}, "winding_losses_kw": {"min": 110.0, "max": 115.0}, "no_load_losses_kw": {"min": 16.0, "max": 19.0}, "no_load_current_pct": {"min": 0.4, "max": 0.5}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 31.5, "short_circuit_voltage_pct": {"min": 10.0, "max": 13.0}, "winding_losses_kw": {"min": 130.0, "max": 135.0}, "no_load_losses_kw": {"min": 19.0, "max": 23.0}, "no_load_current_pct": {"min": 0.4, "max": 0.45}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 40, "short_circuit_voltage_pct": {"min": 10.0, "max": 15.0}, "winding_losses_kw": {"min": 155.0, "max": 160.0}, "no_load_losses_kw": {"min": 23.0, "max": 27.0}, "no_load_current_pct": {"min": 0.35, "max": 0.4}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 50, "short_circuit_voltage_pct": {"min": 13.0, "max": 15.8}, "winding_losses_kw": {"value": 190.0}, "no_load_losses_kw": {"value": 32.0}, "no_load_current_pct": {"min": 0.35, "max": 0.4}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 63, "short_circuit_voltage_pct": {"min": 13.0, "max": 16.0}, "winding_losses_kw": {"value": 220.0}, "no_load_losses_kw": {"value": 38.0}, "no_load_current_pct": {"min": 0.35, "max": 0.4}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 80, "short_circuit_voltage_pct": {"min": 14.0, "max": 16.0}, "winding_losses_kw": {"value": 260.0}, "no_load_losses_kw": {"value": 45.0}, "no_load_current_pct": {"value": 0.35}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 100, "short_circuit_voltage_pct": {"min": 14.0, "max": 16.0}, "winding_losses_kw": {"min": 350.0, "max": 460.0}, "no_load_losses_kw": {"min": 40.0, "max": 60.0}, "no_load_current_pct": {"min": 0.35, "max": 0.46}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 160, "short_circuit_voltage_pct": {"min": 14.0, "max": 16.0}, "winding_losses_kw": {"min": 480.0, "max": 560.0}, "no_load_losses_kw": {"min": 64.0, "max": 96.0}, "no_load_current_pct": {"min": 0.3, "max": 0.35}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 200, "short_circuit_voltage_pct": {"min": 14.0, "max": 16.0}, "winding_losses_kw": {"min": 560.0, "max": 700.0}, "no_load_losses_kw": {"min": 80.0, "max": 120.0}, "no_load_current_pct": {"min": 0.28, "max": 0.35}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 250, "short_circuit_voltage_pct": {"min": 15.0, "max": 17.0}, "winding_losses_kw": {"min": 650.0, "max": 825.0}, "no_load_losses_kw": {"min": 100.0, "max": 150.0}, "no_load_current_pct": {"min": 0.26, "max": 0.33}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 300, "short_circuit_voltage_pct": {"min": 16.0, "max": 19.0}, "winding_losses_kw": {"min": 690.0, "max": 930.0}, "no_load_losses_kw": {"min": 120.0, "max": 180.0}, "no_load_current_pct": {"min": 0.23, "max": 0.31}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 400, "short_circuit_voltage_pct": {"min": 16.0, "max": 20.0}, "winding_losses_kw": {"min": 840.0, "max": 1160.0}, "no_load_losses_kw": {"min": 160.0, "max": 240.0}, "no_load_current_pct": {"min": 0.21, "max": 0.29}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 500, "short_circuit_voltage_pct": {"min": 16.0, "max": 20.0}, "winding_losses_kw": {"min": 1000.0, "max": 1400.0}, "no_load_losses_kw": {"min": 200.0, "max": 300.0}, "no_load_current_pct": {"min": 0.2, "max": 0.28}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 600, "short_circuit_voltage_pct": {"min": 16.0, "max": 20.0}, "winding_losses_kw": {"min": 1200.0, "max": 1680.0}, "no_load_losses_kw": {"min": 240.0, "max": 360.0}, "no_load_current_pct": {"min": 0.2, "max": 0.28}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 800, "short_circuit_voltage_pct": {"min": 16.0, "max": 20.0}, "winding_losses_kw": {"min": 1440.0, "max": 2080.0}, "no_load_losses_kw": {"min": 320.0, "max": 480.0}, "no_load_current_pct": {"min": 0.18, "max": 0.26}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 1000, "short_circuit_voltage_pct": {"min": 16.0, "max": 20.0}, "winding_losses_kw": {"min": 1600.0, "max": 2400.0}, "no_load_losses_kw": {"min": 400.0, "max": 600.0}, "no_load_current_pct": {"min": 0.16, "max": 0.24}, "vector_groups": ["YNd"]},
+      {"rated_power_mva": 1200, "short_circuit_voltage_pct": {"min": 16.0, "max": 20.0}, "winding_losses_kw": {"min": 1680.0, "max": 2640.0}, "no_load_losses_kw": {"min": 480.0, "max": 720.0}, "no_load_current_pct": {"min": 0.14, "max": 0.22}, "vector_groups": ["YNd"]}
+    ],
     "ratings": [
       {"rated_power_mva": 20, "short_circuit_voltage_pct": {"value": 11.0}, "winding_losses_kw": {"value": 97.5}, "no_load_losses_kw": {"value": 15.0}, "no_load_current_pct": {"value": 0.45}, "vector_groups": ["YNd"]},
       {"rated_power_mva": 25, "short_circuit_voltage_pct": {"value": 11.0}, "winding_losses_kw": {"value": 112.5}, "no_load_losses_kw": {"value": 17.5}, "no_load_current_pct": {"value": 0.45}, "vector_groups": ["YNd"]},

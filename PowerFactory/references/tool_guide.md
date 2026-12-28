@@ -390,9 +390,10 @@ creation fails, the new type, element, cubicles, and switches are rolled back.
 Full Table 10 core/limb and Table 12 saturation mappings remain unsupported.
 The restricted opt-ins are exceptions. They are the zero-sequence equivalents
 (`ynd11_equivalent`, `dyn5_equivalent`, `ynd11_25_equivalent`,
-`ynyn_author_equivalent`, `ynyn_physical_delta_equivalent` and `yzn_ft60`),
-the bounded `native_polynomial` saturation mode and the bounded `voltage_class="Block"`
-option. Unrestricted Block sampling remains catalog-only. Every restricted opt-in
+`ynyn_author_equivalent`, `ynyn_physical_delta_equivalent`, `yzn_ft60`,
+`table10_midpoint` and `table10_sampled`), the bounded `native_polynomial` and
+`table12_polynomial` saturation modes and the bounded `voltage_class="Block"`
+option. Every restricted opt-in
 except the older `ynd11_equivalent` requires out-of-service creation into a grid
 at the planned frequency. See
 [restricted block voltage selection](evemtbench.md#restricted-block-voltage-selection).
@@ -1000,11 +1001,21 @@ plans: obtain fresh previews/confirmation tokens for any future creation.
 ### Table 10 midpoint creator test
 
 Pass `zero_sequence_model="table10_midpoint"` without manual ratios. Seed 42,
-50/60 Hz, `out_of_service=True` and unchanged saturation are required. Set
+50/60 Hz and `out_of_service=True` are required. Set
 `limb_count` to 3 or 5 for 110/20, 110/11 and 380/110 kV, and add
 `delta_sampling_branch` for 380/110 kV YNyn0. FT-64 passed 112 readbacks and
-224 loaded faults for this mode. See
+224 loaded faults for this mode with Dyn5, YNd11 and YNyn0. See
 [midpoint coverage](evemtbench.md#table-10-midpoint-coverage).
+
+### Seeded sampling and saturation creator test
+
+Pass `zero_sequence_model="table10_sampled"` with any integer seed to draw the
+ratios from Table 10 and, for Block, the nameplate from Table 11. Add
+`saturation_model="table12_polynomial"` to this mode or to `table10_midpoint`
+for native EMT saturation. Omit both saturation inputs for seeded values or
+supply both. YNd5 and Yzn5 use `clock_number=5` with either Table 10 mode.
+PowerFactory validation of these options is pending. See
+[options and limits](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 ### Restricted block creator test
 
@@ -1015,7 +1026,7 @@ in that same band, including when a larger transformer would cross into the
 next band. This pairing restriction is local to the creator. FT-64 passed
 readback and loaded load flow for the 14 additional ratings in both modes.
 YNd11, seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are
-mandatory. The default leaves native zero-sequence settings in place. To request
+mandatory outside the Table 10 modes above. The default leaves native zero-sequence settings in place. To request
 `block_ynd11_equivalent`, pass both explicit
 [Block midpoint ratios](evemtbench.md#restricted-block-voltage-selection).
 The mode uses fixed Table 11 midpoint nameplates. FT-62 passed all 16 native

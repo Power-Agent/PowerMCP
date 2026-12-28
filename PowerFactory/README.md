@@ -242,6 +242,11 @@ loaded faults at 50 and 60 Hz. Creation is out of service, and physical core
 response is outside scope.
 See [midpoint coverage](references/evemtbench.md#table-10-midpoint-coverage).
 
+YNd5, lossy Yzn5, seeded values from Tables 10 to 12 (`table10_sampled`) and
+saturation for every class (`table12_polynomial`) are available as
+out-of-service options. Their PowerFactory validation is pending.
+See [options and limits](references/evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
+
 YNyn has a restricted diagnostic opt-in, `zero_sequence_model="ynyn_author_equivalent"`:
 100 MVA 380/110 kV YNyn0, 50/60 Hz, seed=42, R0/R1=1 and one of four explicit
 X0/X1 midpoints. It keeps native internal delta off and requires out-of-service

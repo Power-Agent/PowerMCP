@@ -132,7 +132,7 @@ class Table10MidpointTest(unittest.TestCase):
                   limb_count=None), "dyn5_equivalent"),
             (dict(rated_power_mva=20.), "ynd11_equivalent"),
             (dict(rated_power_mva=25.), "ynd11_25_equivalent"),
-            (dict(clock_number=5), "advertised"),
+            (dict(clock_number=1), "advertised"),
             (dict(voltage_class="Block", rated_power_mva=50., generator_rated_power_mva=40.,
                   high_voltage_kv=110., limb_count=None, zero_sequence_model="unchanged"), "same generator voltage band"),
         )

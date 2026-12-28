@@ -130,6 +130,9 @@ for label in component_types:
         midpoint = result.get("table10_midpoint_creation", {})
         if midpoint.get("model") != "table10_midpoint" or not inputs["delta_sampling_branch"].get("nullable"):
             raise SystemExit("installed-wheel listing omitted the Table 10 midpoint opt-in")
+        extension = result.get("table10_table12_extension", {})
+        if extension.get("saturation_model") != "table12_polynomial" or "pending" not in extension.get("validation", ""):
+            raise SystemExit("installed-wheel listing omitted the pending Table 10 to 12 extension")
         block = result.get("restricted_block_creation", {})
         if block.get("high_voltage_choices_kv") != [110, 345] or len(block.get("ratings", [])) != 18:
             raise SystemExit("installed-wheel listing omitted restricted block voltage/nameplate scope")

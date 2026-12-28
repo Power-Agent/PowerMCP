@@ -271,8 +271,9 @@ offloads and final aggregate readbacks with historical preview/individual and
 pre-creation-baseline capture gaps, not sizing/electrical-response validation.
 The Block `block_ynd11_equivalent` opt-in uses explicit Table 10 midpoint ratios
 for the same configurations. It selects the row by transformer rating and HV,
-while generator MVA still selects the LV band. Other ratio values remain
-catalog-only. FT-62 and FT-64 together passed 72 native readbacks and 144 loaded
+while generator MVA still selects the LV band. The `table10_midpoint` and
+`table10_sampled` modes add YNd5, seeded values from the ranges above and
+saturation, with PowerFactory validation pending. FT-62 and FT-64 together passed 72 native readbacks and 144 loaded
 HV faults for the linear impedance equivalent. See
 [block mapping limits](evemtbench.md#restricted-block-voltage-selection).
 
@@ -290,6 +291,9 @@ usage, but Table 11 itself does not select one clock number for each row.
 | Saturated/air-core reactance `XM,air` | `[1; 2] * uk/100 pu` |
 
 The paper additionally states that saturation sharpness `ksat` is set to 15.
+The `table12_polynomial` mode applies these ranges to every transformer class,
+with PowerFactory validation pending. See
+[options and limits](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 ## Synchronous machines - Table 13
 

@@ -1432,6 +1432,7 @@ class EvEMTBenchMixin:
                 "vector_groups": database["vector_groups"],
                 "saturation": database["saturation"],
                 "table10_midpoint_creation": database["powerfactory"].get("table10_midpoint_creation", {}),
+                "table10_table12_extension": database["powerfactory"].get("table10_table12_extension", {}),
                 "partial_table_10_mapping": database["powerfactory"].get("partial_table_10_mapping", {}),
                 "partial_table_12_mapping": database["powerfactory"].get("partial_table_12_mapping", {}),
                 "restricted_block_creation": database.get("restricted_block_creation", {}),
@@ -1455,16 +1456,18 @@ class EvEMTBenchMixin:
         return next(v for upper, v in ((40, 6.3), (200, 10.5), (800, 21), (1200, 27)) if value <= upper)
 
     @staticmethod
-    def _table10_midpoint_rule(rules, voltage_class, rated_power_mva, vector_group, clock_number,
-                              limb_count, delta_sampling_branch):
+    def _table10_rule(rules, voltage_class, rated_power_mva, vector_group, clock_number,
+                      limb_count, delta_sampling_branch, high_voltage_kv=None, b_redirect=True):
         """
-        Resolve one published Table 10 row for the main-class midpoint opt-in.
+        Resolve one published Table 10 row for the table10_midpoint and table10_sampled modes.
 
         Inputs:
             - rules (list): Numerical rules for the requested voltage class.
             - voltage_class (str), rated_power_mva (float): Transformer class and nameplate MVA.
             - vector_group (str), clock_number (int): Winding connection and clock.
             - limb_count (int or None), delta_sampling_branch (bool or None): Explicit row selectors.
+            - high_voltage_kv (float or None): Block HV level, used by the Block rating bands.
+            - b_redirect (bool): Send a point that an earlier validated mode covers to that mode.
 
         Outputs:
             - dict: The unique applicable catalogue rule.
@@ -1472,46 +1475,91 @@ class EvEMTBenchMixin:
         Raises:
             RuntimeError: If the selections are unsupported, missing or already covered.
         """
+        t_connection = (vector_group, clock_number)
         if voltage_class != "380/110" and delta_sampling_branch is not None:
             raise RuntimeError("delta_sampling_branch is only valid for 380/110 kV YNyn0")
-        if voltage_class in ("20/0.4", "345/25") and limb_count is not None:
-            raise RuntimeError("Do not supply limb_count for 20/0.4 or 345/25 kV")
-        if voltage_class == "20/0.4" and (vector_group, clock_number) == ("Dyn", 5):
-            if rated_power_mva == 0.4:
+        if voltage_class in ("20/0.4", "345/25", "Block") and limb_count is not None:
+            raise RuntimeError("Do not supply limb_count for 20/0.4, 345/25 kV or Block")
+        if voltage_class == "20/0.4" and t_connection in (("Dyn", 5), ("Yzn", 5)):
+            if b_redirect and vector_group == "Dyn" and rated_power_mva == 0.4:
                 raise RuntimeError("Use dyn5_equivalent for 0.4 MVA Dyn5")
-            d_when = {"vector_group": "Dyn"}
-        elif voltage_class in ("110/20", "110/11", "345/25") and (vector_group, clock_number) == ("YNd", 11):
-            if voltage_class == "345/25":
-                l_matches = []
-                for rule in rules:
-                    d_rating = rule["when"]["rated_power_mva"]
-                    if (
-                        d_rating.get("min", 0) <= rated_power_mva <= d_rating.get("max", math.inf)
-                        and d_rating.get("gt", 0) < rated_power_mva < d_rating.get("lt", math.inf)
-                    ):
-                        l_matches.append(rule)
-                if len(l_matches) != 1:
-                    raise RuntimeError("Expected one 345/25 kV Table 10 rating band")
-                return l_matches[0]
+            d_when = {"vector_group": vector_group}
+        elif voltage_class in ("345/25", "Block") and t_connection in (("YNd", 5), ("YNd", 11)):
+            if b_redirect and voltage_class == "Block" and clock_number == 11:
+                raise RuntimeError("Use block_ynd11_equivalent for YNd11 Block")
+            # These classes take the limb count from the rating band, and Block also from the HV level.
+            l_matches = []
+            for d_rule in rules:
+                d_rating = d_rule["when"]["rated_power_mva"]
+                if (
+                    d_rule["when"].get("high_voltage_kv", high_voltage_kv) == high_voltage_kv
+                    and d_rating.get("min", 0) <= rated_power_mva <= d_rating.get("max", math.inf)
+                    and d_rating.get("gt", 0) < rated_power_mva < d_rating.get("lt", math.inf)
+                ):
+                    l_matches.append(d_rule)
+            if len(l_matches) != 1:
+                raise RuntimeError(f"Expected one {voltage_class} Table 10 rating band")
+            return l_matches[0]
+        elif voltage_class in ("110/20", "110/11") and t_connection in (("YNd", 5), ("YNd", 11)):
             if type(limb_count) is not int or limb_count not in (3, 5):
                 raise RuntimeError("Specify limb_count=3 or 5 for 110/20 and 110/11 kV")
-            if voltage_class == "110/20" and limb_count == 3:
+            if b_redirect and voltage_class == "110/20" and limb_count == 3 and clock_number == 11:
                 s_existing = {20.: "ynd11_equivalent", 25.: "ynd11_25_equivalent"}.get(rated_power_mva)
                 if s_existing:
                     raise RuntimeError(f"Use {s_existing} for this three-limb 110/20 kV rating")
             d_when = {"limb_count": limb_count}
-        elif voltage_class == "380/110" and (vector_group, clock_number) == ("YNyn", 0):
+        elif voltage_class == "380/110" and t_connection == ("YNyn", 0):
             if type(limb_count) is not int or limb_count not in (3, 5):
                 raise RuntimeError("Specify limb_count=3 or 5 for 380/110 kV")
             if type(delta_sampling_branch) is not bool:
                 raise RuntimeError("Specify delta_sampling_branch as true or false for 380/110 kV")
             d_when = {"limb_count": limb_count, "internal_delta": delta_sampling_branch}
         else:
-            raise RuntimeError("table10_midpoint supports only the advertised Dyn5, YNd11 and YNyn0 classes")
-        l_matches = [rule for rule in rules if rule["when"] == d_when]
+            raise RuntimeError(
+                "Table 10 modes support only the advertised Dyn5, Yzn5, YNd5, YNd11 and YNyn0 classes"
+            )
+        l_matches = [d_rule for d_rule in rules if d_rule["when"] == d_when]
         if len(l_matches) != 1:
-            raise RuntimeError("Expected one applicable Table 10 midpoint rule")
+            raise RuntimeError("Expected one applicable Table 10 rule")
         return l_matches[0]
+
+    @staticmethod
+    def _table12_point(source, seed, psi0_pu, xmair_factor_of_uk):
+        """
+        Resolve one Table 12 saturation point, given explicitly or drawn from the seed.
+
+        Inputs:
+            - source (dict): Table 12 intervals of the transformer catalogue.
+            - seed (int): Request seed, used only when both values are omitted.
+            - psi0_pu (float or None): Knee flux linkage in per unit.
+            - xmair_factor_of_uk (float or None): Air-core reactance as a multiple of uk.
+
+        Outputs:
+            - tuple: Knee flux in per unit, air-core factor and a bool that is true for a drawn point.
+
+        Raises:
+            RuntimeError: If one value is missing or lies outside the published interval.
+
+        Notes:
+            - random stream (random.Random): Separate from the nameplate and Table 10 streams, so
+              enabling saturation changes no other sampled value.
+        """
+        d_psi0, d_factor = source["flux_linkage_pu"], source["air_core_reactance_multiplier_of_uk"]
+        if psi0_pu is None and xmair_factor_of_uk is None:
+            o_rng = random.Random(f"evemtbench-table12-{seed}")
+            return (round(o_rng.uniform(d_psi0["min"], d_psi0["max"]), 6),
+                    round(o_rng.uniform(d_factor["min"], d_factor["max"]), 6), True)
+        for s_label, f_value, d_range in (
+            ("saturation_psi0_pu", psi0_pu, d_psi0),
+            ("saturation_xmair_factor_of_uk", xmair_factor_of_uk, d_factor),
+        ):
+            if (isinstance(f_value, bool) or not isinstance(f_value, (int, float))
+                    or not d_range["min"] <= f_value <= d_range["max"]):
+                raise RuntimeError(
+                    f"table12_polynomial requires both saturation inputs or neither, with {s_label} "
+                    f"in [{d_range['min']}, {d_range['max']}]"
+                )
+        return float(psi0_pu), float(xmair_factor_of_uk), False
 
     @classmethod
     def _evemtbench_transformer_plan(
@@ -1536,9 +1584,13 @@ class EvEMTBenchMixin:
         limb_count: Optional[int] = None,
         delta_sampling_branch: Optional[bool] = None,
     ):
-        b_table10_midpoint = zero_sequence_model == "table10_midpoint"
-        if not b_table10_midpoint and (limb_count is not None or delta_sampling_branch is not None):
-            raise RuntimeError("limb_count and delta_sampling_branch require table10_midpoint")
+        b_table10_sampled = zero_sequence_model == "table10_sampled"
+        b_table10 = b_table10_sampled or zero_sequence_model == "table10_midpoint"
+        b_table12 = saturation_model == "table12_polynomial"
+        if not b_table10 and (limb_count is not None or delta_sampling_branch is not None):
+            raise RuntimeError("limb_count and delta_sampling_branch require table10_midpoint or table10_sampled")
+        if b_table12 and not b_table10:
+            raise RuntimeError("table12_polynomial requires zero_sequence_model=table10_midpoint or table10_sampled")
         yzn = zero_sequence_model == "yzn_ft60"
         if yzn:
             if ((voltage_class, vector_group, clock_number, seed) != ("20/0.4", "Yzn", 5, 0)
@@ -1560,11 +1612,13 @@ class EvEMTBenchMixin:
                 raise RuntimeError("Block requires explicit high_voltage_kv=110 or 345")
             b_legacy_block = rated_power_mva in (40., 200., 800., 1200.)
             expected_lv = cls._block_generator_voltage(rated_power_mva)
-            if (lv != expected_lv or vector_group != "YNd" or clock_number != 11
-                    or seed != 42 or nominal_frequency_hz not in (50., 60.)):
+            if (lv != expected_lv or vector_group != "YNd" or clock_number not in ((5, 11) if b_table10 else (11,))
+                    or (seed != 42 and not b_table10_sampled) or nominal_frequency_hz not in (50., 60.)):
                 raise RuntimeError("Block supports only FT-46 voltage pairs and additional Table 11 ratings in the same generator voltage band, explicit HV 110/345, YNd11, 50/60 Hz and seed=42")
-            if saturation_model != "unchanged" or (zero_sequence_model != "unchanged" and not b_block_zero):
-                raise RuntimeError("Block requires unchanged saturation and unchanged or block_ynd11_equivalent zero sequence")
+            if saturation_model not in ("unchanged", "table12_polynomial") or (
+                    zero_sequence_model != "unchanged" and not (b_block_zero or b_table10)):
+                raise RuntimeError("Block requires unchanged saturation with unchanged or block_ynd11_equivalent "
+                                   "zero sequence, or a Table 10 mode")
             block_selection = dict(generator_rated_power_mva=float(generator_rated_power_mva),
                 high_voltage_kv=float(high_voltage_kv), low_voltage_kv=lv,
                 basis="Generator MVA inclusive upper bounds 40/200/800/1200; explicit HV engineering choice, no project inference",
@@ -1572,11 +1626,15 @@ class EvEMTBenchMixin:
                 validation="FT-46 copied type round trips; FT-47 sixteen complete creation offloads and final aggregate readbacks. Historical previews/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation")
             if not b_legacy_block:
                 block_selection["validation"] = "FT-64 readbacks and loaded load flows passed for this Block rating at both HV levels, 50 and 60 Hz. No sizing validation."
-        if saturation_model not in ("unchanged", "native_polynomial"):
-            raise RuntimeError("saturation_model must be unchanged or native_polynomial")
+            if b_table10:
+                block_selection["validation"] = "PowerFactory validation of this Block configuration is pending."
+            if b_table10_sampled:
+                block_selection["sampling"] = "Seeded uniform draws from the Table 11 Block intervals"
+        if saturation_model not in ("unchanged", "native_polynomial", "table12_polynomial"):
+            raise RuntimeError("saturation_model must be unchanged, native_polynomial or table12_polynomial")
         b_saturation_corner = saturation_psi0_pu is not None or saturation_xmair_factor_of_uk is not None
-        if b_saturation_corner and saturation_model != "native_polynomial":
-            raise RuntimeError("Saturation corner inputs require saturation_model=native_polynomial")
+        if b_saturation_corner and saturation_model == "unchanged":
+            raise RuntimeError("Saturation inputs require saturation_model=native_polynomial or table12_polynomial")
         if saturation_model == "native_polynomial":
             if b_saturation_corner:
                 if saturation_psi0_pu is None or saturation_xmair_factor_of_uk is None:
@@ -1620,7 +1678,7 @@ class EvEMTBenchMixin:
         if zero_sequence_model not in (
             "unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent",
             "ynyn_author_equivalent", "ynyn_physical_delta_equivalent", "yzn_ft60", "block_ynd11_equivalent",
-            "table10_midpoint",
+            "table10_midpoint", "table10_sampled",
         ):
             raise RuntimeError("Unknown zero_sequence_model; see transformer discovery for restricted modes")
         if ynyn:
@@ -1654,20 +1712,34 @@ class EvEMTBenchMixin:
             if profile is None or (rated_power_mva, nominal_frequency_hz) != (profile["sn"], profile["frequency_hz"]):
                 raise RuntimeError("yzn_profile must identify an exact FT-60 row matching rating and frequency")
         source = (dict(database["restricted_block_creation"], high_voltage_kv=float(high_voltage_kv),
-                       low_voltage_kv=block_selection["low_voltage_kv"])
+                       low_voltage_kv=block_selection["low_voltage_kv"],
+                       ratings=database["restricted_block_creation"][
+                           "sampled_ratings" if b_table10_sampled else "ratings"])
                   if block_selection else database["classes"][voltage_class])
-        if b_table10_midpoint:
+        if b_table10:
             if r0_r1_ratio is not None or x0_x1_ratio is not None:
-                raise RuntimeError("table10_midpoint resolves ratios from Table 10 and rejects manual ratios")
-            if seed != 42 or nominal_frequency_hz not in (50., 60.):
-                raise RuntimeError("table10_midpoint requires seed=42 and 50/60 Hz")
-            d_midpoint_rule = cls._table10_midpoint_rule(
-                source["zero_sequence_rules"], voltage_class, rated_power_mva,
-                vector_group, clock_number, limb_count, delta_sampling_branch,
+                raise RuntimeError(f"{zero_sequence_model} resolves ratios from Table 10 and rejects manual ratios")
+            if nominal_frequency_hz not in (50., 60.) or (seed != 42 and not b_table10_sampled):
+                raise RuntimeError(f"{zero_sequence_model} requires 50/60 Hz"
+                                   + ("" if b_table10_sampled else " and seed=42"))
+            d_table10_rule = cls._table10_rule(
+                source["zero_sequence_rules"], voltage_class, rated_power_mva, vector_group, clock_number,
+                limb_count, delta_sampling_branch, high_voltage_kv,
+                b_redirect=not (b_table10_sampled or b_table12),
             )
-            d_midpoint_when = d_midpoint_rule["when"]
-            r0_r1_ratio = round((d_midpoint_rule["r0_r1_ratio"]["min"] + d_midpoint_rule["r0_r1_ratio"]["max"]) / 2, 12)
-            x0_x1_ratio = round((d_midpoint_rule["x0_x1_ratio"]["min"] + d_midpoint_rule["x0_x1_ratio"]["max"]) / 2, 12)
+            i_table10_limbs = d_table10_rule["when"].get("limb_count", 3)
+            # Only YNyn and Yzn have a published range for the magnetising ratio, in the author script.
+            d_shunt = {"min": 100., "max": 100.}
+            if vector_group in ("YNyn", "Yzn"):
+                d_shunts = database["powerfactory"]["table10_table12_extension"]["zero_sequence_shunt_ratio"]
+                d_shunt = d_shunts["internal_delta" if delta_sampling_branch else f"{i_table10_limbs}_limb"]
+            # The Table 10 stream is separate, so the seeded nameplate draws below stay unchanged.
+            o_table10_rng = random.Random(f"evemtbench-table10-{seed}")
+            r0_r1_ratio, x0_x1_ratio, f_shunt_ratio = (
+                round(o_table10_rng.uniform(d["min"], d["max"]), 6) if b_table10_sampled
+                else round((d["min"] + d["max"]) / 2, 12)
+                for d in (d_table10_rule["r0_r1_ratio"], d_table10_rule["x0_x1_ratio"], d_shunt)
+            )
         rng = random.Random(seed)
 
         def sampled(value):
@@ -1783,8 +1855,8 @@ class EvEMTBenchMixin:
                         and d_rating.get("gt", 0) < rated_power_mva < d_rating.get("lt", math.inf)
                     ):
                         rules.append(rule)
-            elif b_table10_midpoint:
-                rules = [d_midpoint_rule]
+            elif b_table10:
+                rules = [d_table10_rule]
             else:
                 rules = [rule for rule in source["zero_sequence_rules"]
                          if rule["when"] == (dict(limb_count=ynyn_point[0], internal_delta=ynyn_point[1]) if ynyn
@@ -1847,25 +1919,25 @@ class EvEMTBenchMixin:
                     "FT-45 compiled pasted evidence records four creator creations/readbacks; full creation responses and three independent type fields were not supplied. Original lossy-type absolute currents remain unvalidated.",
                     "Solid star grounding, out-of-service creation only; no saturation combination, other ratios/seeds/configurations, YNyn, Yzn or internal delta.",
                 ]
-            if b_table10_midpoint:
+            if b_table10:
                 d_zero = item["zero_sequence"]
-                b_ynyn_midpoint = vector_group == "YNyn"
-                i_limb_count = d_midpoint_when.get("limb_count", 3)
-                f_hv_share = 0.9 if b_ynyn_midpoint else 0.5
-                f_lv_share = 0.1 if b_ynyn_midpoint else 0.5
-                f_mag_ratio = 100.0
-                if b_ynyn_midpoint:
-                    f_mag_ratio = {(3, True): 1.7, (3, False): 6.5,
-                                   (5, True): 1.7, (5, False): 55.0}[i_limb_count, delta_sampling_branch]
+                b_ynyn = vector_group == "YNyn"
+                b_yzn = vector_group == "Yzn"
+                f_hv_share, f_lv_share = (0.9, 0.1) if b_ynyn or b_yzn else (0.5, 0.5)
+                if b_ynyn:
                     d_zero.update(delta_sampling_branch=delta_sampling_branch, physical_internal_delta=False)
                     d_zero["element_attributes"].update(cgnd_l=0, re0tr_l=0., xe0tr_l=0.)
                 elif vector_group == "Dyn":
                     d_zero["element_attributes"] = dict(neutConfig=0, cgnd_l=0, re0tr_l=0., xe0tr_l=0.)
+                elif b_yzn:
+                    # The FT-60 grounding is an isolated HV star point and a solidly grounded LV zigzag.
+                    d_zero["element_attributes"] = dict(neutConfig=0, cgnd_h=1, cgnd_l=0, re0tr_h=0., xe0tr_h=0.,
+                                                        re0tr_l=0., xe0tr_l=0., nntap=0)
                 d_zero["type_attributes"] = dict(
-                    itrmt=0, itrldf=0, iHyster=0, iIntDelta=0, iLimb=i_limb_count, r0pu=r0, x0pu=x0,
-                    itrdr0=f_hv_share, itrdl0=f_hv_share, zx0hl_n=f_mag_ratio, rtox0_n=0.,
+                    itrmt=0, itrldf=0, iHyster=0, iIntDelta=0, iLimb=i_table10_limbs, r0pu=r0, x0pu=x0,
+                    itrdr0=f_hv_share, itrdl0=f_hv_share, zx0hl_n=f_shunt_ratio, rtox0_n=0.,
                 )
-                if b_ynyn_midpoint:
+                if b_ynyn or b_yzn:
                     d_zero["type_attributes"]["itapch"] = 0
                 d_zero["derived_type_attributes"].update(itrdr0_lv=f_lv_share, itrdl0_lv=f_lv_share)
                 d_zero["limitations"] = [
@@ -1874,6 +1946,18 @@ class EvEMTBenchMixin:
                     "Out-of-service creation only. FT-64 passed all 112 main-class readbacks and 224 loaded faults.",
                     "Current response supports the impedance equivalent. Physical core and limb response are outside scope.",
                 ]
+                if b_table10_sampled or b_table12 or b_yzn or clock_number == 5 and vector_group == "YNd":
+                    # FT-64 covers only the midpoint mode without saturation for Dyn5, YNd11 and YNyn0.
+                    d_zero["limitations"][0] = (
+                        "Seeded Table 10 impedance equivalent with a sampled Table 11 nameplate."
+                        if b_table10_sampled else "Table 10 midpoint impedance equivalent with a Table 11 nameplate."
+                    )
+                    d_zero["limitations"][2:] = [
+                        "Out-of-service creation only. PowerFactory validation of this configuration is pending.",
+                        "Physical core and limb response are outside scope.",
+                    ]
+                if b_table10_sampled:
+                    d_zero["sampling"] = "Seeded uniform draws from a separate Table 10 stream"
             if b_block_zero:
                 item["zero_sequence"]["limitations"] = [
                     "Table 10 midpoint impedance equivalent with fixed Table 11 nameplates.",
@@ -1937,11 +2021,35 @@ class EvEMTBenchMixin:
                     "FT-54 fresh-type creation/readback passed for eight out-of-service objects; no integrated calculation certification.",
                     "FT-53 combined console retains nine scenario warnings and earlier launcher failure; exact configured scripts not supplied, launcher hash unreconciled.",
                     "No other branches/ratings/seeds, tertiary thermal/current rating, Yzn, saturation combinations or RMS/EMT response."])
-        if saturation_model == "native_polynomial":
+        if saturation_model != "unchanged":
             g = attributes["pfe"] / (1000 * attributes["strn"])
             y = attributes["curmg"] / 100
             if not (0 < g < y):
                 raise RuntimeError("Sampled no-load data cannot define a positive lossy magnetizing branch")
+        if b_table12:
+            f_psi0_pu, f_xmair_factor, b_drawn = cls._table12_point(
+                database["saturation"], seed, saturation_psi0_pu, saturation_xmair_factor_of_uk)
+            # Limb, zero-sequence and grounding data stay in the Table 10 item. Only itrmt is replaced here.
+            item["saturation"] = {
+                "model": saturation_model, "source_table": 12,
+                "sampling": ("Seeded uniform draws from a separate Table 12 stream" if b_drawn
+                             else "Explicit values inside the Table 12 intervals"),
+                "xmair_factor_of_uk": f_xmair_factor,
+                "type_attributes": {
+                    "itrmt": 2, "itrldf": 0, "iHyster": 0, "iIntDelta": 0, "psi0": f_psi0_pu,
+                    "ksat": int(database["saturation"]["saturation_sharpness"]["value"]),
+                    "xmair": f_xmair_factor * attributes["uktr"] / 100.0,
+                },
+                "derived_type_attributes": {"xmlin": 1 / math.sqrt(y*y - g*g), "gm1": g},
+                "element_attributes": {},
+                "limitations": [
+                    "Native PowerFactory polynomial for EMT. RMS saturation stays disabled.",
+                    "Out-of-service creation only. PowerFactory validation of this configuration is pending.",
+                    "Sampled iron losses and no-load current are retained.",
+                    "Remanence and hysteresis are outside scope.",
+                ],
+            }
+        if saturation_model == "native_polynomial":
             item["saturation"] = {
                 "model": saturation_model, "source_table": 12,
                 "sampling": "Fixed FT-41 diagnostic point; no new random draws or full Table 12 sampler",
@@ -2174,20 +2282,20 @@ class EvEMTBenchMixin:
         except Exception as exc:
             return failure(str(exc))
 
-        if saturation_model == "native_polynomial" and not out_of_service:
-            return failure("native_polynomial integrated testing requires out_of_service=True")
+        if saturation_model != "unchanged" and not out_of_service:
+            return failure(f"{saturation_model} integrated testing requires out_of_service=True")
         if voltage_class == "Block" and not out_of_service:
             return failure("Block integrated testing requires out_of_service=True")
-        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent", "yzn_ft60", "table10_midpoint") and not out_of_service:
+        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent", "yzn_ft60", "table10_midpoint", "table10_sampled") and not out_of_service:
             return failure("New zero-sequence integrated testing requires out_of_service=True")
 
         yzn = zero_sequence_model == "yzn_ft60"
         # Opt-in restricted modes promise out-of-service creation into a grid at the planned frequency.
         restricted_opt_in = (
-            saturation_model == "native_polynomial"
+            saturation_model != "unchanged"
             or voltage_class == "Block"
             or zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent",
-                                       "ynyn_physical_delta_equivalent", "yzn_ft60", "table10_midpoint")
+                                       "ynyn_physical_delta_equivalent", "yzn_ft60", "table10_midpoint", "table10_sampled")
         )
         confirmation_prefix = (
             f"CREATE {transformer_name} WITH {type_name} {voltage_class} "
@@ -2495,6 +2603,14 @@ class EvEMTBenchMixin:
                 retained_saturation_derived = cls._verify_attributes(created_type, saturation["derived_type_attributes"], "Transformer saturation derived")
                 cls._verify_attributes(created_type, {n: v for n, v in attributes.items() if n != "itrmt"},
                                        "Transformer type", "after saturation assignment; sampled losses retained")
+                if "zero_sequence" in item:
+                    # Saturation replaces itrmt, so the reported Table 10 data are read again without it.
+                    retained_zero_sequence = cls._verify_attributes(
+                        created_type, {n: v for n, v in zero["type_attributes"].items() if n != "itrmt"},
+                        "Transformer zero sequence", "after saturation assignment")
+                    retained_zero_derived = cls._verify_attributes(
+                        created_type, zero["derived_type_attributes"], "Transformer zero sequence",
+                        "after saturation assignment")
             if str(created_type.GetAttribute("loc_name")) != type_name:
                 raise RuntimeError(
                     f"PowerFactory did not retain type name: {type_name}"

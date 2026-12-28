@@ -383,8 +383,8 @@ FT-53 covers copied-type/isolated faults. FT-54 verifies eight fresh integrated
 creations/readbacks only, without integrated electrical-response validation. See [limits](physical_delta_restricted_creation.md).
 FT-43/48/49 engineering probes are not reclassified as author mappings. Yzn and physical
 internal delta are available only through their restricted opt-ins, `yzn_ft60` and
-`ynyn_physical_delta_equivalent`. Additional Table 10 rating coverage is documented below. Physical core
-behaviour and saturation on the new ratings remain outside scope.
+`ynyn_physical_delta_equivalent`. Additional Table 10 coverage, lossy Yzn5 and saturation for all
+classes are documented below. Physical core behaviour remains outside scope.
 Every restricted opt-in except the older `ynd11_equivalent` requires out-of-service
 creation into a grid at the planned frequency.
 Updated plans require fresh preview/confirmation tokens; do not reuse old ones.
@@ -394,10 +394,11 @@ Updated plans require fresh preview/confirmation tokens; do not reuse old ones.
 `zero_sequence_model="table10_midpoint"` is an out-of-service, seed-42
 opt-in at 50/60 Hz. It retains the sampled Table 11 nameplate, including
 iron losses and no-load current, and resolves both zero-sequence ratios
-from the chosen Table 10 row. Manual ratios and saturation combinations
-are rejected. Prefer the existing `dyn5_equivalent` for 0.4 MVA Dyn5 and
+from the chosen Table 10 row. Manual ratios are rejected. The
+[extension below](#ynd5-yzn5-seeded-sampling-and-saturation) adds YNd5, Yzn5
+and saturation to this mode. Without saturation, use the existing `dyn5_equivalent` for 0.4 MVA Dyn5 and
 `ynd11_equivalent` or `ynd11_25_equivalent` for three-limb 110/20 kV
-YNd11 at 20 or 25 MVA, respectively.
+YNd11 at 20 or 25 MVA, respectively. The creator rejects these points here.
 
 Set `limb_count` to 3 or 5 for 110/20, 110/11 and 380/110 kV. The
 345/25 kV limb count is selected by transformer rating. Dyn5 requires
@@ -414,8 +415,7 @@ script's ranges, recorded in [FT-50](../evidence/FT-50_provenance.json)
 and used in [FT-51](../evidence/FT-51_provenance.json). Neither these
 multipliers nor the clock numbers come from Tables 10 or 11.
 The pinned author script assigns Dyn5 and YNyn0 and chooses YNd5 or
-YNd11. This creator uses the already supported YNd11 convention;
-YNd5 remains outside scope.
+YNd11. FT-64 covers YNd11 only.
 
 FT-64 passed all 112 readbacks, 112 loaded load flows and 224 loaded faults
 of this mode at 50 and 60 Hz. The YNyn0 currents agree with the 0.9/0.1 split
@@ -424,6 +424,49 @@ establishes the configured split for all three groups.
 Native internal delta, physical core and limb response, saturation, RMS and
 EMT are outside this scope. See the
 [FT-64 validation](local_transformer_validation.md#ft-64-table-10-midpoint-coverage).
+
+## YNd5, Yzn5, seeded sampling and saturation
+
+**PowerFactory validation is pending for every option in this section.** The
+offline tests check the resolved values, the writes and the readback logic
+against a simulated engine. They do not show how PowerFactory responds.
+
+| Request | Options |
+|---|---|
+| YNd5 for 110/20, 110/11 and 345/25 kV and Block | `clock_number=5` with `table10_midpoint` or `table10_sampled` |
+| Yzn5 at 0.16 and 0.25 MVA with iron losses | `vector_group="Yzn"`, `clock_number=5` with either Table 10 mode |
+| Seeded values inside Tables 10 and 11 | `zero_sequence_model="table10_sampled"` with any integer seed |
+| Saturation for every class | `saturation_model="table12_polynomial"` with either Table 10 mode |
+
+All requests need `out_of_service=True` and a 50 or 60 Hz grid at the planned
+frequency. `limb_count` and `delta_sampling_branch` follow the midpoint rules
+above. Block takes no limb input.
+
+`table10_sampled` draws R0/R1 and X0/X1 uniformly from the applicable Table 10
+row. For Block it also draws the nameplate from the Table 11 intervals, while
+`table10_midpoint` keeps the fixed Block midpoints. For YNyn0 and Yzn5 it draws
+the magnetising ratio `zx0hl_n` from the ranges of the pinned author script,
+which are 1 to 2.4 with a delta winding, 3 to 10 for three limbs and 10 to 100
+for five limbs. The tables do not list these ranges. Dyn5 and YNd keep
+`zx0hl_n=100`. Yzn5 uses the FT-60 grounding, with an isolated HV star point
+and a solidly grounded LV zigzag, and a 0.9/0.1 leakage split.
+
+`table12_polynomial` writes `itrmt=2`, `ksat=15`, `psi0` and
+`xmair = factor * uktr / 100`. Omit `saturation_psi0_pu` and
+`saturation_xmair_factor_of_uk` to draw both from Table 12, or supply both
+inside [1.20, 1.25] and [1, 2]. The limb count and the zero-sequence values
+come from the Table 10 mode, and the creator reads them again after the
+saturation write. PowerFactory derives the linear magnetising reactance from
+the sampled no-load current and iron losses. The paper describes its saturation
+model as mostly in line with PowerFactory. The author script stores the curve
+as an RMS table instead of the native polynomial. RMS saturation, remanence and
+hysteresis are not configured.
+
+One seed feeds three separate random streams for the nameplate, Table 10 and
+Table 12. Enabling a Table 10 mode or saturation therefore does not change the
+sampled nameplate of a main class. The streams do not reproduce the author
+script's own random sequence. Discovery lists the options as
+`table10_table12_extension`.
 
 ## Restricted block voltage selection
 
@@ -439,7 +482,8 @@ The generator rating must be in the same LV band as the transformer rating.
 This is a creator restriction. The paper gives generator voltage bands and
 does not impose this pairing rule. A larger transformer in the next band is
 also rejected. YNd11,
-seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are required.
+seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are required,
+except in the [Table 10 modes](#ynd5-yzn5-seeded-sampling-and-saturation).
 Block-only inputs are rejected for other classes. Both bus voltages and grid
 frequency must match the resolved plan.
 
@@ -457,8 +501,9 @@ before-state evidence; exporter-materialized project/case payloads are
 distinguished from original offloads. Selected-active-grid flag was unavailable
 and no physical-grid selection is inferred. FT-46 and FT-47 claim no
 calculation, sizing, response, cleanup or rollback validation. FT-62 and FT-64
-cover the later calculations described below. Full block sampling, other
-ratings and voltages, physical core behaviour, saturation and RMS/EMT response
+cover the later calculations described below. Block sampling, YNd5 and
+saturation are available through the Table 10 modes, with validation pending.
+Other ratings and voltages, physical core behaviour and RMS/EMT response
 remain unsupported. Obtain a fresh preview and approval before confirmation.
 The generator rating is confirmation-bound even within the same voltage band.
 

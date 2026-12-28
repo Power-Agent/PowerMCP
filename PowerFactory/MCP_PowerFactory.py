@@ -1220,6 +1220,11 @@ def create_evemtbench_component(
     The table10_midpoint opt-in resolves ratios for supported main-class
     Dyn5, YNd11 and YNyn0 transformers. Discover the limb_count and
     delta_sampling_branch requirements in the transformer catalogue.
+    It also accepts YNd5 and Yzn5. The table10_sampled opt-in draws ratios
+    from Table 10 for any integer seed and Block nameplates from Table 11.
+    With either mode, saturation_model table12_polynomial adds native EMT
+    saturation from Table 12. PowerFactory validation of these additions is
+    pending. The catalogue lists them as table10_table12_extension.
     For Block transformers, the optional block_ynd11_equivalent zero-sequence
     model requires explicit Table 10 midpoint ratios and out-of-service creation.
     The transformer catalogue lists the ratios by transformer rating and HV.
