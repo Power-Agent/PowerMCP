@@ -83,3 +83,33 @@ def test_zero_weight_scenarios_do_not_affect_risk_metrics():
 def test_scenario_ids_must_be_unique_after_normalization():
     with pytest.raises(ValueError, match="unique"):
         scenario_risk_metrics({"base": 1, " base ": 2})
+
+
+def test_zero_weight_scenarios_do_not_affect_extremes_or_zero_quantile():
+    result = scenario_risk_metrics(
+        {"base": 1, "zp": 1e9, "zn": -1e9},
+        weights={"base": 1, "zp": 0, "zn": 0},
+        confidence=0,
+    )
+    assert result["weighted_maximum"] == 1
+    assert result["weighted_minimum"] == 1
+    assert result["value_at_risk"] == 1
+    assert result["upper_tail_cvar"] == 1
+
+
+def test_public_functions_accept_whitespace_padded_ids():
+    assert weighted_quantile({" a ": 1, "b": 2}, None, 0.5) == 1
+    assert upper_tail_cvar({" a ": 1, "b": 2}, {"a": 1, " b": 1}, 0.5) == pytest.approx(2.0)
+
+
+def test_weighted_quantile_tolerates_cumulative_rounding():
+    # 0.7 + 0.1 < 0.8 in binary floating point; the 0.8 quantile is still b.
+    values = {"a": 1, "b": 2, "c": 3}
+    weights = {"a": 0.7, "b": 0.1, "c": 0.2}
+    assert weighted_quantile(values, weights, 0.8) == 2
+    assert upper_tail_cvar(values, weights, 0.8) == pytest.approx(3.0)
+
+
+def test_duplicate_weight_ids_are_named_in_error():
+    with pytest.raises(ValueError, match=r"duplicates=\['a'\]"):
+        scenario_risk_metrics({"a": 1, "b": 2}, weights={"a": 1, " a": 1, "b": 1})

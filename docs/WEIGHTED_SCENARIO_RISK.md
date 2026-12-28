@@ -28,7 +28,10 @@ risk = scenario_risk_metrics(
 Weights are normalized and must be non-negative with positive total mass.
 Scenario IDs must match exactly between values and weights. The weighted
 quantile is the left-continuous inverse empirical CDF. Upper-tail CVaR is the
-average of the worst (1-confidence) probability mass.
+average of the worst (1-confidence) probability mass. Both always measure the
+upper tail of the values, regardless of the `exceedance` mode, so negate the
+values to study a lower tail. Zero-weight scenarios do not affect the weighted
+minimum, maximum, quantile or CVaR.
 
 The module does not invent scenario probabilities or set universal grid
 limits. The caller is responsible for selecting defensible scenarios,

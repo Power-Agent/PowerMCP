@@ -32,8 +32,18 @@ def _normalized_weights(values: Mapping[str, Any], weights: Mapping[str, Any] | 
         return {key: equal for key in clean}
     if not isinstance(weights, Mapping):
         raise TypeError("weights must be a scenario-to-weight mapping")
-    normalized_keys = {_scenario_id(key): value for key, value in weights.items()}
-    if len(normalized_keys) != len(weights) or set(normalized_keys) != set(clean):
+    normalized_keys: dict[str, Any] = {}
+    duplicates: set[str] = set()
+    for key, value in weights.items():
+        scenario = _scenario_id(key)
+        if scenario in normalized_keys:
+            duplicates.add(scenario)
+        normalized_keys[scenario] = value
+    if duplicates:
+        raise ValueError(
+            f"weight scenario IDs must be unique after whitespace normalization (duplicates={sorted(duplicates)})"
+        )
+    if set(normalized_keys) != set(clean):
         missing = sorted(set(clean) - set(normalized_keys))
         extra = sorted(set(normalized_keys) - set(clean))
         raise ValueError(f"weights must match scenario IDs (missing={missing}, extra={extra})")
@@ -46,22 +56,35 @@ def _normalized_weights(values: Mapping[str, Any], weights: Mapping[str, Any] | 
     return {key: weight / total for key, weight in raw.items()}
 
 
+def _weighted_rows(values: Mapping[str, Any], normalized: Mapping[str, float]) -> list[tuple[float, float, str]]:
+    """Return (value, weight, ID) rows for scenarios with positive weight."""
+    rows = []
+    for key, value in values.items():
+        scenario = _scenario_id(key)
+        weight = normalized[scenario]
+        if weight > 0:
+            rows.append((_finite(value, f"values[{key!r}]"), weight, scenario))
+    return rows
+
+
 def weighted_quantile(values: Mapping[str, Any], weights: Mapping[str, Any] | None, quantile: float) -> float:
-    """Return the left-continuous weighted empirical quantile (inverse CDF)."""
+    """Return the left-continuous weighted empirical quantile (inverse CDF).
+
+    Zero-weight scenarios carry no probability mass and are ignored.
+    """
     q = _finite(quantile, "quantile")
     if not 0 <= q <= 1:
         raise ValueError("quantile must lie in [0, 1]")
     normalized = _normalized_weights(values, weights)
-    ordered = sorted(
-        ((_finite(value, f"values[{key!r}]"), normalized[key], key) for key, value in values.items()),
-        key=lambda row: (row[0], row[2]),
-    )
+    ordered = sorted(_weighted_rows(values, normalized), key=lambda row: (row[0], row[2]))
     if q == 0:
         return ordered[0][0]
+    # Tolerate floating-point rounding in the cumulative sum, e.g. 0.7 + 0.1 < 0.8.
+    target = q - 1e-12 * max(1.0, q)
     cumulative = 0.0
     for value, weight, _ in ordered:
         cumulative = math.fsum((cumulative, weight))
-        if cumulative >= q:
+        if cumulative >= target:
             return value
     return ordered[-1][0]
 
@@ -77,10 +100,7 @@ def upper_tail_cvar(values: Mapping[str, Any], weights: Mapping[str, Any] | None
     if not 0 <= q < 1:
         raise ValueError("confidence must lie in [0, 1)")
     normalized = _normalized_weights(values, weights)
-    ordered = sorted(
-        ((_finite(value, f"values[{key!r}]"), normalized[key], key) for key, value in values.items()),
-        key=lambda row: (-row[0], row[2]),
-    )
+    ordered = sorted(_weighted_rows(values, normalized), key=lambda row: (-row[0], row[2]))
     remaining = 1.0 - q
     weighted_sum: list[float] = []
     for value, weight, _ in ordered:
@@ -111,6 +131,10 @@ def scenario_risk_metrics(
     exceedance is above, below, or absolute when a limit is supplied. The
     output describes scenario risk; it does not prescribe planning criteria or
     imply that scenario probabilities are objectively calibrated.
+
+    value_at_risk and upper_tail_cvar always measure the upper tail of the
+    values, independent of exceedance. Zero-weight scenarios do not affect the
+    weighted minimum, maximum, quantile or CVaR.
     """
     normalized_values = {
         _scenario_id(key): _finite(value, f"values[{key!r}]")
@@ -124,7 +148,10 @@ def scenario_risk_metrics(
     q = _finite(confidence, "confidence")
     if not 0 <= q < 1:
         raise ValueError("confidence must lie in [0, 1)")
-    ordered = sorted(normalized_values.items(), key=lambda row: (row[1], row[0]))
+    ordered = sorted(
+        ((key, value) for key, value in normalized_values.items() if normalized[key] > 0),
+        key=lambda row: (row[1], row[0]),
+    )
     mean = math.fsum(normalized[key] * value for key, value in normalized_values.items())
     if not math.isfinite(mean):
         raise ValueError("weighted mean calculation overflowed")
