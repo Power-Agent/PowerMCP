@@ -461,10 +461,17 @@ and a solidly grounded LV zigzag, and a 0.9/0.1 leakage split.
 inside [1.20, 1.25] and [1, 2]. The limb count and the zero-sequence values
 come from the Table 10 mode, and the creator reads them again after the
 saturation write. PowerFactory derives the linear magnetising reactance from
-the sampled no-load current and iron losses. The paper describes its saturation
-model as mostly in line with PowerFactory. The author script stores the curve
-as an RMS table instead of the native polynomial. RMS saturation, remanence and
+the sampled no-load current and iron losses. RMS saturation, remanence and
 hysteresis are not configured.
+
+The paper describes its saturation model as mostly in line with PowerFactory.
+Above 1.11 pu flux, its Equation 4 and the native polynomial are the same. Up to
+1.11 pu the paper is linear, while the native polynomial already bends. In the
+FT-65 records of four five-limb types, the reactive magnetising current at
+1.0 pu flux is 2.3 to 3.35 times the linear value. The native formula gives 1.4
+to 8.6 times over the limits of Tables 11 and 12. The EMT no-load current at
+rated voltage is therefore higher than the Table 11 value. The author script
+stores the curve as an RMS table that includes the linear part.
 
 `limb_count` also decides which flux saturates the native polynomial in EMT.
 

@@ -427,6 +427,11 @@ data and the balanced load flow that initialised the unbalanced simulation.
 The runs at 0.8 pu check the iron losses and the linear part. The core is not
 saturated there, and most of these runs do not separate the core rules.
 
+The core rules and the time-domain calculation use the native PowerFactory
+polynomial. FT-65 therefore confirms the PowerFactory curve and not Equation 4
+of the paper, which is linear up to 1.11 pu flux. See
+[the difference and its size](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
+
 ### Correction after the pilot
 
 The first scoring version passed five of the six pilot runs and failed Dyn5. It

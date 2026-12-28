@@ -1614,7 +1614,10 @@ class EvEMTBenchMixin:
             expected_lv = cls._block_generator_voltage(rated_power_mva)
             if (lv != expected_lv or vector_group != "YNd" or clock_number not in ((5, 11) if b_table10 else (11,))
                     or (seed != 42 and not b_table10_sampled) or nominal_frequency_hz not in (50., 60.)):
-                raise RuntimeError("Block supports only FT-46 voltage pairs and additional Table 11 ratings in the same generator voltage band, explicit HV 110/345, YNd11, 50/60 Hz and seed=42")
+                raise RuntimeError(
+                    "Block supports only FT-46 voltage pairs and additional Table 11 ratings in the same generator "
+                    "voltage band, explicit HV 110/345, YNd11, 50/60 Hz and seed=42. YNd5 requires table10_midpoint "
+                    "or table10_sampled, and other seeds require table10_sampled")
             if saturation_model not in ("unchanged", "table12_polynomial") or (
                     zero_sequence_model != "unchanged" and not (b_block_zero or b_table10)):
                 raise RuntimeError("Block requires unchanged saturation with unchanged or block_ynd11_equivalent "
@@ -2051,7 +2054,9 @@ class EvEMTBenchMixin:
                     "Out-of-service creation only. FT-65 passed eight saturation readbacks and 24 no-load EMT runs of "
                     "eight types with the creator's field values.",
                     "Saturation under load or during faults has not been tested.",
-                    "Sampled iron losses and no-load current are retained.",
+                    "Sampled iron losses and no-load current are retained as type data.",
+                    "The native curve already bends below 1.11 pu flux, where Equation 4 of the paper is linear. The "
+                    "EMT no-load current at rated voltage is therefore higher than the Table 11 value.",
                     "Remanence and hysteresis are outside scope.",
                 ],
             }

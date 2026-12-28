@@ -248,7 +248,8 @@ YNd5, lossy Yzn5, seeded values from Tables 10 to 12 (`table10_sampled`) and
 saturation for every class (`table12_polynomial`) are available as
 out-of-service options. FT-65 passed 56 readbacks, load flows and voltage
 angles, 112 loaded faults and 24 no-load EMT runs at selected ratings and
-seeds. Saturation under load has not been tested.
+seeds. Saturation under load has not been tested. The native saturation curve
+gives a higher no-load current at rated voltage than Table 11.
 See [options and limits](references/evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 YNyn has a restricted diagnostic opt-in, `zero_sequence_model="ynyn_author_equivalent"`:

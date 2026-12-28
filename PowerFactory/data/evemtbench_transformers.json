@@ -201,7 +201,7 @@
       "random_streams": "Nameplate, Table 10 and Table 12 values come from separate streams of the same seed.",
       "existing_modes": "table10_midpoint without saturation still refers YNd11 Block, 0.4 MVA Dyn5 and three-limb 20 or 25 MVA 110/20 kV YNd11 to their earlier modes.",
       "validation": "FT-65 passed 56 out-of-service readbacks, loaded load flows and voltage angles and 112 loaded faults for YNd5, Yzn5 and table10_sampled, eight table12_polynomial readbacks and 24 no-load EMT runs of eight saturated types. It covers selected ratings and seeds. FT-64 covers table10_midpoint without saturation for Dyn5, YNd11 and YNyn0.",
-      "limitations": "Impedance equivalent with native EMT polynomial saturation. Saturation under load or during faults, physical core and limb response, native internal delta, RMS saturation, remanence and hysteresis are outside scope."
+      "limitations": "Impedance equivalent with native EMT polynomial saturation. The native curve already bends below 1.11 pu flux, where Equation 4 of the paper is linear, so the EMT no-load current at rated voltage is higher than the Table 11 value. Saturation under load or during faults, physical core and limb response, native internal delta, RMS saturation, remanence and hysteresis are outside scope."
     },
     "partial_table_10_mapping": {
       "option": "zero_sequence_model=ynd11_equivalent",
@@ -417,7 +417,7 @@
     "out_of_service_required": true,
     "sampling": "Fixed Table 11 midpoint nameplate controls; no additional random draws",
     "validation": "FT-46 copied native type/nameplate round trips passed; FT-47 sixteen complete creation offloads and final aggregate type/element/bus readbacks. Historical preview/individual envelopes and complete pre-creation baselines unavailable; FT-46 and FT-47 include no sizing or electrical response validation. FT-62 and FT-64 passed native readbacks, loaded load flows and loaded HV faults within the limits listed below.",
-    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Generator and transformer ratings must be in the same LV band, a creator restriction. The unchanged mode leaves native zero-sequence defaults. FT-64 passed readback and loaded load flow for the fourteen additional Block ratings in both modes, and 112 loaded HV faults with the opt-in. FT-62 passed 16 readbacks and 32 loaded HV faults for the opt-in linear impedance equivalent. Readback confirms the leakage split. Physical core and limb response are outside scope. No saturation, internal delta or RMS/EMT validation for this creator.",
+    "limitations": "Explicit generator rating and HV choice; generator rating is not inferred from transformer rating and sizing is not validated. Generator and transformer ratings must be in the same LV band, a creator restriction. The unchanged mode leaves native zero-sequence defaults. FT-64 passed readback and loaded load flow for the fourteen additional Block ratings in both modes, and 112 loaded HV faults with the opt-in. FT-62 passed 16 readbacks and 32 loaded HV faults for the opt-in linear impedance equivalent. Readback confirms the leakage split. Physical core and limb response are outside scope. No saturation, internal delta or RMS/EMT validation for these two midpoint modes. YNd5, sampled nameplates and native EMT saturation are available for Block through table10_table12_extension, where FT-65 covers selected ratings.",
     "sampled_ratings": [
       {"rated_power_mva": 20, "short_circuit_voltage_pct": {"min": 10.0, "max": 12.0}, "winding_losses_kw": {"min": 95.0, "max": 100.0}, "no_load_losses_kw": {"min": 14.0, "max": 16.0}, "no_load_current_pct": {"min": 0.4, "max": 0.5}, "vector_groups": ["YNd"]},
       {"rated_power_mva": 25, "short_circuit_voltage_pct": {"min": 10.0, "max": 12.0}, "winding_losses_kw": {"min": 110.0, "max": 115.0}, "no_load_losses_kw": {"min": 16.0, "max": 19.0}, "no_load_current_pct": {"min": 0.4, "max": 0.5}, "vector_groups": ["YNd"]},
@@ -461,7 +461,7 @@
   },
   "catalog_only": {
     "Block": {
-      "reason": "Block creation is restricted to fixed Table 11 midpoint nameplates with explicit HV and same-band generator MVA. FT-62 and FT-64 cover the opt-in impedance equivalent. Sampling and sizing are not validated.",
+      "reason": "Block creation requires explicit HV and same-band generator MVA. restricted_block_creation gives fixed Table 11 midpoint nameplates, covered by FT-62 and FT-64. table10_table12_extension adds YNd5, sampled nameplates and saturation, covered by FT-65 at selected ratings and seeds. Sizing is not validated.",
       "source_tables": [10, 11]
     },
     "other_component_families": {
