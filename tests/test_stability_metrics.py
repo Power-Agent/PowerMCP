@@ -157,3 +157,56 @@ def test_rotor_angles_reject_duplicate_machine_identifiers():
         rotor_angle_separation_metrics(
             [0, 1], DuplicateKeys(), event_time_s=0
         )
+
+
+
+def test_undamped_oscillation_is_not_settled_by_default():
+    times = [index / 100 for index in range(1001)]
+    frequency = [50.0 + 0.5 * math.sin(2 * math.pi * time) for time in times]
+    result = frequency_response_metrics(
+        times, frequency, nominal_hz=50.0, event_time_s=0.0,
+        settling_band_hz=0.036,
+    )
+    assert result["settled"] is False
+    assert result["settling_duration_s"] == pytest.approx(1.0)
+
+
+def test_rocof_excludes_interval_straddling_event():
+    result = frequency_response_metrics(
+        [0.0, 1.0, 2.0], [40.0, 50.0, 49.0],
+        nominal_hz=50.0, event_time_s=0.999, settling_band_hz=0.1,
+    )
+    assert result["maximum_absolute_rocof_hz_per_s"] == pytest.approx(1.0)
+
+
+def test_frequency_metrics_reject_per_unit_values_labelled_hz():
+    with pytest.raises(ValueError, match="appears to be per-unit"):
+        frequency_response_metrics(
+            [0.0, 1.0], [1.0, 0.99], nominal_hz=50.0,
+            event_time_s=0.0, settling_band_hz=0.01,
+        )
+
+
+def test_metrics_reject_near_duplicate_timestamps():
+    with pytest.raises(ValueError, match="at least 1e-9"):
+        frequency_response_metrics(
+            [0.0, 1e-12, 1.0], [50.0, 49.9, 50.0],
+            nominal_hz=50.0, event_time_s=0.0, settling_band_hz=0.1,
+        )
+
+
+def test_rotor_angles_reject_wrapped_ambiguous_spread():
+    with pytest.raises(ValueError, match="exceeds 180"):
+        rotor_angle_separation_metrics(
+            [0.0, 1.0], {"G1": [179.0, 179.0], "G2": [-179.0, -179.0]},
+            event_time_s=0.0,
+        )
+
+
+def test_rotor_angle_machine_ids_are_stripped_and_collisions_rejected():
+    with pytest.raises(ValueError, match="after whitespace normalization"):
+        rotor_angle_separation_metrics(
+            [0.0, 1.0],
+            {"G1": [0.0, 1.0], " G1 ": [1.0, 2.0]},
+            event_time_s=0.0,
+        )
