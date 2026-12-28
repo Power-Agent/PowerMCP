@@ -68,13 +68,21 @@ class TestEnhancedPSCADTools(unittest.IsolatedAsyncioTestCase):
 
     async def test_validate_parameters_error(self):
         """Test validation behavior when a parameter doesn't exist."""
-        self.mock_component.range.side_effect = Exception("No range defined")
-        
+        self.mock_component.range.side_effect = ValueError("No such parameter")
+
         params_to_test = {"InvalidParam": 1.0}
         result = await validate_component_parameters("TestProj", 101, params_to_test)
-        
+
         self.assertFalse(result["InvalidParam"]["valid"])
-        self.assertIn("No range defined", result["InvalidParam"]["error"])
+        self.assertIn("No such parameter", result["InvalidParam"]["reason"])
+
+    async def test_validate_parameters_out_of_range(self):
+        """A value outside the range must not be reported as valid."""
+        self.mock_component.range.return_value = (0.0, 200.0)
+
+        result = await validate_component_parameters("TestProj", 101, {"KV": 500.0})
+
+        self.assertFalse(result["KV"]["valid"])
 
     async def test_list_simulation_sets(self):
         """Test listing simulation sets."""
