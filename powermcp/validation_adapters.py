@@ -3,6 +3,16 @@
 These functions do not run solvers or infer base-MVA/unit conversions. Callers
 must solve both networks first and provide a common study base and snapshot.
 Stable bus/branch names are preferred; indices are used only when names are empty.
+Out-of-service elements (pandapower ``in_service`` / PyPSA ``active`` False) are
+omitted, so their placeholder or NaN results are never compared.
+
+Cross-engine transformer caveats:
+
+* PyPSA has no three-winding transformer component, so a case that contains
+  one cannot be compared directly between pandapower and PyPSA.
+* pandapower's transformer "from" terminal is always the HV side, whereas
+  PyPSA's is ``bus0``. Define PyPSA transformers with the HV bus as ``bus0``
+  when building cases for comparison, or the from/to keys will not line up.
 """
 from __future__ import annotations
 
@@ -26,6 +36,13 @@ def _element_id(name: Any, fallback: Any) -> str:
         pass
     text = str(name).strip()
     return text if text else str(fallback)
+
+
+def _is_in_service(table: Any, index: Any, column: str) -> bool:
+    """Treat elements as in service unless the table flags them otherwise."""
+    if column not in table.columns:
+        return True
+    return bool(table.at[index, column])
 
 
 def _put_metric(values: dict[str, float], key: str, value: Any) -> None:
@@ -58,6 +75,8 @@ def _add_branch_results(
     if not set(terminal_columns).issubset(available):
         return
     for index, row in result_table.iterrows():
+        if not _is_in_service(element_table, index, "in_service"):
+            continue
         name = _table_element_id(element_table, index)
         _put_metric(values, f"branch:{element_type}:{name}:p_from_mw", row[terminal_columns[0]])
         _put_metric(values, f"branch:{element_type}:{name}:p_to_mw", row[terminal_columns[1]])
@@ -74,11 +93,16 @@ def snapshot_from_pandapower(
     Captures bus voltage, line terminal powers, and two-/three-winding
     transformer terminal powers when their result tables are present. Element
     class is included in branch keys to prevent same-name collisions across
-    equipment classes.
+    equipment classes. Two-winding transformers use ``p_from_mw``/``p_to_mw``
+    for the HV/LV terminals; three-winding transformers use
+    ``p_hv_mw``/``p_mv_mw``/``p_lv_mw`` and have no PyPSA counterpart.
+    Elements with ``in_service`` False are skipped.
     """
     values: dict[str, float] = {}
     bus_table = net.bus
     for index, row in net.res_bus.iterrows():
+        if not _is_in_service(bus_table, index, "in_service"):
+            continue
         name = _element_id(bus_table.at[index, "name"], index)
         _put_metric(values, f"bus:{name}:vm_pu", row["vm_pu"])
         _put_metric(values, f"bus:{name}:va_deg", row["va_degree"])
@@ -86,7 +110,6 @@ def snapshot_from_pandapower(
     branch_specs = (
         ("line", "line", "res_line", ("p_from_mw", "p_to_mw")),
         ("transformer", "trafo", "res_trafo", ("p_hv_mw", "p_lv_mw")),
-        ("trafo3w", "trafo3w", "res_trafo3w", ("p_hv_mw", "p_lv_mw")),
     )
     for element_type, element_attr, result_attr, columns in branch_specs:
         element_table = getattr(net, element_attr, None)
@@ -106,6 +129,8 @@ def snapshot_from_pandapower(
         columns = ("p_hv_mw", "p_mv_mw", "p_lv_mw")
         if set(columns).issubset(set(result_table.columns)):
             for index, row in result_table.iterrows():
+                if not _is_in_service(element_table, index, "in_service"):
+                    continue
                 name = _table_element_id(element_table, index)
                 for terminal, column in zip(("hv", "mv", "lv"), columns):
                     _put_metric(values, f"branch:trafo3w:{name}:p_{terminal}_mw", row[column])
@@ -136,6 +161,10 @@ def snapshot_from_pypsa(
     only if the supplied result table has already been converted to degrees.
     base_mva and converged are explicit because PyPSA networks do not expose a
     universally equivalent pandapower sn_mva/converged pair.
+
+    Transformer ``p_from_mw``/``p_to_mw`` come from ``bus0``/``bus1``; define
+    transformers HV-first to match pandapower's HV/LV orientation. Lines and
+    transformers with ``active`` False are skipped.
     """
     if angle_unit not in {"rad", "deg"}:
         raise ValueError("angle_unit must be 'rad' or 'deg'")
@@ -172,6 +201,8 @@ def snapshot_from_pypsa(
         from_values = from_table.loc[snapshot]
         to_values = to_table.loc[snapshot]
         for element_id in table.index:
+            if not _is_in_service(table, element_id, "active"):
+                continue
             name = _table_element_id(table, element_id)
             _put_metric(values, f"branch:{element_type}:{name}:p_from_mw", from_values[element_id])
             _put_metric(values, f"branch:{element_type}:{name}:p_to_mw", to_values[element_id])

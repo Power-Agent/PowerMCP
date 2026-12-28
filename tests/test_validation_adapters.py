@@ -115,3 +115,80 @@ def test_pandapower_and_pypsa_two_bus_ac_power_flow_agree():
     )
     assert report.compared >= 6
     assert report.passed, report
+
+
+def test_pandapower_adapter_emits_three_winding_transformer_terminals_once():
+    pp = pytest.importorskip("pandapower")
+
+    net = pp.create_empty_network(sn_mva=100.0)
+    hv = pp.create_bus(net, vn_kv=110.0, name="HV")
+    mv = pp.create_bus(net, vn_kv=20.0, name="MV")
+    lv = pp.create_bus(net, vn_kv=10.0, name="LV")
+    pp.create_ext_grid(net, hv, vm_pu=1.0)
+    pp.create_transformer3w_from_parameters(
+        net, hv, mv, lv, vn_hv_kv=110.0, vn_mv_kv=20.0, vn_lv_kv=10.0,
+        sn_hv_mva=40.0, sn_mv_mva=20.0, sn_lv_mva=20.0,
+        vk_hv_percent=10.0, vk_mv_percent=10.0, vk_lv_percent=10.0,
+        vkr_hv_percent=1.0, vkr_mv_percent=1.0, vkr_lv_percent=1.0,
+        pfe_kw=0.0, i0_percent=0.0, name="T3",
+    )
+    pp.create_load(net, mv, p_mw=5.0)
+    pp.create_load(net, lv, p_mw=3.0)
+    pp.runpp(net, calculate_voltage_angles=True)
+
+    snapshot = snapshot_from_pandapower(net, case_id="trafo3w")
+
+    trafo3w_keys = {key for key in snapshot.values if key.startswith("branch:trafo3w:")}
+    assert trafo3w_keys == {
+        "branch:trafo3w:T3:p_hv_mw",
+        "branch:trafo3w:T3:p_mv_mw",
+        "branch:trafo3w:T3:p_lv_mw",
+    }
+
+
+def test_pandapower_adapter_skips_out_of_service_elements():
+    pp = pytest.importorskip("pandapower")
+
+    net = pp.create_empty_network(sn_mva=100.0)
+    b0 = pp.create_bus(net, vn_kv=20.0, name="B0")
+    b1 = pp.create_bus(net, vn_kv=20.0, name="B1")
+    pp.create_bus(net, vn_kv=20.0, name="SPARE", in_service=False)
+    pp.create_ext_grid(net, b0, vm_pu=1.0)
+    pp.create_line_from_parameters(
+        net, b0, b1, length_km=1.0, r_ohm_per_km=0.1, x_ohm_per_km=0.4,
+        c_nf_per_km=0.0, max_i_ka=1.0, name="L0",
+    )
+    pp.create_line_from_parameters(
+        net, b0, b1, length_km=1.0, r_ohm_per_km=0.1, x_ohm_per_km=0.4,
+        c_nf_per_km=0.0, max_i_ka=1.0, name="L1", in_service=False,
+    )
+    pp.create_load(net, b1, p_mw=5.0)
+    pp.runpp(net, calculate_voltage_angles=True)
+
+    snapshot = snapshot_from_pandapower(net, case_id="spare-bus")
+
+    assert "bus:B1:vm_pu" in snapshot.values
+    assert "branch:line:L0:p_from_mw" in snapshot.values
+    assert not any("SPARE" in key for key in snapshot.values)
+    assert not any(":L1:" in key for key in snapshot.values)
+
+
+def test_pypsa_adapter_skips_inactive_branches():
+    pypsa = pytest.importorskip("pypsa")
+
+    network = pypsa.Network()
+    network.add("Bus", "B0", v_nom=20.0)
+    network.add("Bus", "B1", v_nom=20.0)
+    network.add("Line", "L0", bus0="B0", bus1="B1", r=0.1, x=0.4, s_nom=100.0)
+    network.add("Line", "L1", bus0="B0", bus1="B1", r=0.1, x=0.4, s_nom=100.0)
+    if "active" not in network.lines.columns:
+        pytest.skip("PyPSA version has no 'active' attribute")
+    network.lines.loc["L1", "active"] = False
+    network.add("Load", "load", bus="B1", p_set=5.0)
+    network.add("Generator", "slack", bus="B0", control="Slack")
+    network.pf()
+
+    snapshot = snapshot_from_pypsa(network, case_id="inactive", base_mva=100.0, converged=True)
+
+    assert "branch:line:L0:p_from_mw" in snapshot.values
+    assert not any(":L1:" in key for key in snapshot.values)
