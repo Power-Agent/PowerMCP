@@ -8,11 +8,11 @@ must be continuous (unwrapped) and expressed in electrical degrees.
 from __future__ import annotations
 
 import math
-
-_MIN_TIME_STEP_S = 1e-9
 from collections.abc import Mapping, Sequence
 from numbers import Real
 from typing import Any
+
+_MIN_TIME_STEP_S = 1e-9
 
 
 def _finite(value: Any, name: str) -> float:
@@ -132,7 +132,9 @@ def frequency_response_metrics(
     for index in range(1, len(times)):
         left_time, right_time = times[index - 1], times[index]
         if left_time >= event:
-            slopes.append(abs((values[index] - values[index - 1]) / (right_time - left_time)))
+            slopes.append(
+                abs((values[index] - values[index - 1]) / (right_time - left_time))
+            )
     max_rocof = max(slopes, default=0.0)
     settle = _settling_result(
         times, values, start, nominal - band, nominal + band, duration
@@ -209,6 +211,8 @@ def rotor_angle_separation_metrics(
         raise ValueError("time_s must contain at least two samples")
     if any(right <= left for left, right in zip(times, times[1:])):
         raise ValueError("time_s must be strictly increasing")
+    if any(right - left < _MIN_TIME_STEP_S for left, right in zip(times, times[1:])):
+        raise ValueError("adjacent time samples must be at least 1e-9 s apart")
     start = _event_index(times, event_time_s)
 
     normalized: dict[str, tuple[float, ...]] = {}
@@ -217,7 +221,9 @@ def rotor_angle_separation_metrics(
             raise ValueError("machine identifiers must be non-empty strings")
         machine = machine.strip()
         if machine in normalized:
-            raise ValueError(f"duplicate machine identifier after whitespace normalization: {machine!r}")
+            raise ValueError(
+                f"duplicate machine identifier after whitespace normalization: {machine!r}"
+            )
         try:
             samples = tuple(_finite(item, f"rotor angle for {machine!r}") for item in raw_values)
         except TypeError:
@@ -238,7 +244,10 @@ def rotor_angle_separation_metrics(
         high_machine = max(machine_ids, key=lambda key: normalized[key][index])
         spread = normalized[high_machine][index] - normalized[low_machine][index]
         if spread > 180.0:
-            raise ValueError("rotor-angle spread exceeds 180 electrical degrees; check for wrapped angles or incompatible angle references")
+            raise ValueError(
+                "rotor-angle spread exceeds 180 electrical degrees; check for "
+                "wrapped angles or incompatible angle references"
+            )
         if spread > maximum:
             maximum = spread
             maximum_index = index
