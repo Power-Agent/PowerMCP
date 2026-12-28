@@ -96,7 +96,9 @@ def _validate_snapshot(snapshot: ResultSnapshot, side: str) -> None:
     if not isinstance(snapshot.values, Mapping):
         raise TypeError(f"{side}.values must be a mapping")
     if snapshot.topology_fingerprint is not None:
-        if not isinstance(snapshot.topology_fingerprint, str) or not snapshot.topology_fingerprint.strip():
+        if not isinstance(snapshot.topology_fingerprint, str):
+            raise TypeError(f"{side}.topology_fingerprint must be a string or None")
+        if not snapshot.topology_fingerprint.strip():
             raise ValueError(f"{side}.topology_fingerprint must be a non-empty string or None")
     for key, value in snapshot.values.items():
         if not isinstance(key, str) or not key.strip():
@@ -190,6 +192,26 @@ def compare_snapshots(
     )
 
 
+def _canonical_topology_value(value: object) -> object:
+    """Normalize a topology record value before JSON encoding.
+
+    NumPy scalars (as read from pandapower/PyPSA tables) are unwrapped with
+    ``.item()``; integral floats become ints so ``110.0`` and ``110`` hash alike.
+    """
+    if getattr(value, "ndim", None) == 0 and callable(getattr(value, "item", None)):
+        value = value.item()
+    if isinstance(value, float) and math.isfinite(value) and value.is_integer():
+        return int(value)
+    if isinstance(value, Mapping):
+        return {
+            _canonical_topology_value(key): _canonical_topology_value(item)
+            for key, item in value.items()
+        }
+    if isinstance(value, (list, tuple)):
+        return [_canonical_topology_value(item) for item in value]
+    return value
+
+
 def topology_fingerprint(
     *,
     buses: Mapping[str, Mapping[str, object]],
@@ -200,6 +222,18 @@ def topology_fingerprint(
     Supply stable IDs and connectivity/equipment metadata only, not operating
     point values. Callers are responsible for mapping both engines to the same
     canonical IDs and terminal conventions before generating fingerprints.
+
+    Build records from topology identifiers and nominal ratings (bus IDs,
+    terminal buses, element kind, ``vn_kv``, in-service flags), not from
+    computed or unit-converted floats: floats are hashed exactly, so
+    ``1.0000000000000002`` and ``1.0`` differ. Integral floats are hashed as
+    ints (``110.0`` == ``110``) and NumPy scalars are unwrapped, so values read
+    straight from engine tables are accepted.
+
+    The hash is independent of mapping key order only. List order and branch
+    end order are significant: ``{"from": "B1", "to": "B2"}`` differs from the
+    reversed branch. Non-string record keys are stringified by JSON, so a key
+    ``1`` collides with ``"1"``; use string keys.
     """
     if not isinstance(buses, Mapping) or not isinstance(branches, Mapping):
         raise TypeError("buses and branches must be mappings")
@@ -211,7 +245,7 @@ def topology_fingerprint(
                 raise TypeError(f"{label}[{element_id!r}] must be a mapping")
     try:
         encoded = json.dumps(
-            {"buses": buses, "branches": branches},
+            _canonical_topology_value({"buses": buses, "branches": branches}),
             sort_keys=True,
             separators=(",", ":"),
             ensure_ascii=False,

@@ -7,6 +7,7 @@ from powermcp.validation import (
     MetricTolerance,
     ResultSnapshot,
     compare_snapshots,
+    topology_fingerprint,
 )
 
 
@@ -239,9 +240,12 @@ def test_topology_mismatch_prevents_comparison_from_passing():
     assert not report.passed
 
 
+FINGERPRINT = topology_fingerprint(buses={"B1": {}}, branches={})
+
+
 def test_matching_topology_fingerprints_allow_comparison():
-    left = snapshot(topology_fingerprint="sha256:abc")
-    right = snapshot("pypsa", topology_fingerprint="sha256:abc")
+    left = snapshot(topology_fingerprint=FINGERPRINT)
+    right = snapshot("pypsa", topology_fingerprint=FINGERPRINT)
     report = compare_snapshots(left, right)
     assert not report.topology_mismatch
     assert report.passed
@@ -257,7 +261,7 @@ def test_invalid_topology_fingerprint_is_rejected():
     with pytest.raises(ValueError, match="topology_fingerprint"):
         compare_snapshots(
             snapshot(topology_fingerprint=" "),
-            snapshot("pypsa", topology_fingerprint="sha256:abc"),
+            snapshot("pypsa", topology_fingerprint=FINGERPRINT),
         )
 
 
@@ -271,8 +275,8 @@ def test_topology_fingerprint_rejects_non_json_values(bad):
 @pytest.mark.parametrize(
     ("left_fingerprint", "right_fingerprint"),
     [
-        ("sha256:abc", None),
-        (None, "sha256:abc"),
+        (FINGERPRINT, None),
+        (None, FINGERPRINT),
     ],
 )
 def test_asymmetric_topology_fingerprint_availability_prevents_comparison_from_passing(
@@ -284,3 +288,63 @@ def test_asymmetric_topology_fingerprint_availability_prevents_comparison_from_p
     )
     assert report.topology_mismatch
     assert not report.passed
+
+
+def test_topology_fingerprint_returns_sha256_hex_digest():
+    assert len(FINGERPRINT) == 64
+    assert int(FINGERPRINT, 16) >= 0
+
+
+def test_non_string_topology_fingerprint_is_type_error():
+    with pytest.raises(TypeError, match="topology_fingerprint"):
+        compare_snapshots(
+            snapshot(topology_fingerprint=123),
+            snapshot("pypsa", topology_fingerprint=FINGERPRINT),
+        )
+
+
+def test_topology_fingerprint_canonicalizes_integral_floats():
+    assert topology_fingerprint(
+        buses={"B1": {"vn_kv": 110}}, branches={"L1": {"parallel": [1, 2.5]}}
+    ) == topology_fingerprint(
+        buses={"B1": {"vn_kv": 110.0}}, branches={"L1": {"parallel": [1.0, 2.5]}}
+    )
+    assert topology_fingerprint(
+        buses={"B1": {"vn_kv": 110.5}}, branches={}
+    ) != topology_fingerprint(buses={"B1": {"vn_kv": 110}}, branches={})
+
+
+def test_topology_fingerprint_accepts_numpy_scalars():
+    np = pytest.importorskip("numpy")
+    native = topology_fingerprint(
+        buses={"B1": {"vn_kv": 110.0, "in_service": True}},
+        branches={"L1": {"from": 0, "to": 1, "in_service": True}},
+    )
+    from_numpy = topology_fingerprint(
+        buses={"B1": {"vn_kv": np.float64(110.0), "in_service": np.bool_(True)}},
+        branches={"L1": {"from": np.uint32(0), "to": np.int64(1), "in_service": np.bool_(True)}},
+    )
+    assert from_numpy == native
+
+
+def test_topology_fingerprint_accepts_pandapower_table_values():
+    pp = pytest.importorskip("pandapower")
+    net = pp.create_empty_network()
+    b0 = pp.create_bus(net, vn_kv=110.0, name="B0")
+    b1 = pp.create_bus(net, vn_kv=110.0, name="B1")
+    pp.create_line_from_parameters(
+        net, b0, b1, length_km=1.0, r_ohm_per_km=0.1, x_ohm_per_km=0.4,
+        c_nf_per_km=0.0, max_i_ka=1.0, name="L0",
+    )
+    fingerprint = topology_fingerprint(
+        buses={str(row["name"]): {"vn_kv": row["vn_kv"]} for _, row in net.bus.iterrows()},
+        branches={
+            str(net.line.at[index, "name"]): {
+                "from": net.line.at[index, "from_bus"],
+                "to": net.line.at[index, "to_bus"],
+                "in_service": net.line.at[index, "in_service"],
+            }
+            for index in net.line.index
+        },
+    )
+    assert len(fingerprint) == 64
