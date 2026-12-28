@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import MagicMock, AsyncMock, patch
 import asyncio
 import os
+import time
 
 # Import the tools we want to test
 from pscad_mcp.tools.project_tools import (
@@ -10,6 +11,7 @@ from pscad_mcp.tools.project_tools import (
     validate_component_parameters,
     get_project_settings
 )
+from pscad_mcp.core.executor import RobustExecutor
 from pscad_mcp.tools.simset_tools import (
     add_task_to_set,
     create_simulation_set,
@@ -102,14 +104,43 @@ class TestEnhancedPSCADTools(unittest.IsolatedAsyncioTestCase):
         self.mock_sim_set.add_tasks.assert_called_once_with("CaseA")
 
     async def test_run_simulation_set(self):
-        """The set runs to completion with the executor watchdog disabled."""
+        """The set runs to completion under its own, longer watchdog."""
         with patch("pscad_mcp.tools.simset_tools.robust_executor.run_safe",
                    new=AsyncMock(side_effect=lambda f, *a, **k: f(*a))) as run_safe:
             result = await run_simulation_set(sim_set_name="Batch1", project_name="TestProj")
 
         self.assertEqual(result["status"], "finished")
         self.mock_sim_set.run.assert_called_once()
-        self.assertEqual(run_safe.await_args_list[-1].kwargs.get("_timeout"), 0)
+        self.assertEqual(run_safe.await_args_list[-1].kwargs.get("_timeout"), 3600)
+
+    async def test_run_simulation_set_timeout_is_reported(self):
+        """A set stuck behind a dialog must not hang the caller."""
+        self.mock_sim_set.run.side_effect = lambda: time.sleep(0.5)
+        with patch("pscad_mcp.tools.simset_tools.robust_executor", RobustExecutor()):
+            result = await run_simulation_set("Batch1", timeout_seconds=0.05)
+
+        self.assertEqual(result["status"], "timeout")
+        self.assertIn("not cancelled", result["message"])
+
+    async def test_run_simulation_set_zero_means_no_limit(self):
+        self.mock_sim_set.run.side_effect = lambda: time.sleep(0.1)
+        # A short default watchdog shows that 0 disables it.
+        with patch("pscad_mcp.tools.simset_tools.robust_executor", RobustExecutor(timeout=0.05)):
+            result = await run_simulation_set("Batch1", timeout_seconds=0)
+
+        self.assertEqual(result["status"], "finished")
+
+    async def test_run_simulation_set_does_not_hide_pscad_errors(self):
+        self.mock_sim_set.run.side_effect = RuntimeError("no tasks")
+        with patch("pscad_mcp.tools.simset_tools.robust_executor", RobustExecutor()):
+            with self.assertRaisesRegex(RuntimeError, "no tasks"):
+                await run_simulation_set("Batch1")
+
+    async def test_run_simulation_set_rejects_invalid_timeout(self):
+        for value in (-1, True, float("nan"), float("inf"), "60"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                await run_simulation_set("Batch1", timeout_seconds=value)
+        self.mock_sim_set.run.assert_not_called()
 
     async def test_get_project_settings(self):
         """Test retrieving project settings."""

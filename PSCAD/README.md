@@ -114,7 +114,7 @@ Simulation sets belong to the workspace, not to a project.
 - `list_simulation_sets`: List the workspace's simulation sets and their tasks.
 - `create_simulation_set`: Create an empty simulation set.
 - `add_task_to_set`: Add a loaded case project as a task of a simulation set.
-- `run_simulation_set`: Build and run every task of a set; blocks until the set finishes.
+- `run_simulation_set`: Build and run every task of a set; blocks until the set finishes or `timeout_seconds` (default 3600, `0` = no limit) elapses. A timeout does not cancel the set.
 
 ### Data & Results
 - `get_project_output`: Capture simulation runtime messages.

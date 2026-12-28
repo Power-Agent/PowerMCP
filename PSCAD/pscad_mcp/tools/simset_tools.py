@@ -5,6 +5,8 @@ the API is ``PSCAD.simulation_sets()``, ``PSCAD.simulation_set(name)`` and
 ``PSCAD.create_simulation_set(name)``. ``project_name`` is still accepted by
 the tools for compatibility and ignored.
 """
+import asyncio
+import math
 import time
 from typing import Any, Dict, Optional
 from mcp.server.mcpserver import MCPServer as FastMCP
@@ -54,17 +56,48 @@ async def add_task_to_set(
     return f"Task '{task_project_name}' added to set '{sim_set_name}'."
 
 
-async def run_simulation_set(sim_set_name: str, project_name: Optional[str] = None) -> Dict[str, Any]:
+async def run_simulation_set(
+    sim_set_name: str,
+    project_name: Optional[str] = None,
+    timeout_seconds: float = 3600.0,
+) -> Dict[str, Any]:
     """Build and run every task of a simulation set, and return when it ends.
 
-    ``SimulationSet.run()`` blocks until the whole set has run, so the
-    executor watchdog is disabled for it and no other PSCAD tool can run in
-    the meantime. ``project_name`` is ignored.
+    ``SimulationSet.run()`` blocks the single PSCAD worker until the whole set
+    has run, so no other PSCAD tool can run in the meantime. The wait ends
+    with status ``timeout`` after ``timeout_seconds`` (``0`` means no limit).
+    That does not cancel the set or free the worker: calls to other PSCAD
+    tools queue behind it, and time out themselves, until the set ends or a
+    dialog blocking PSCAD is closed.
+    ``project_name`` is ignored.
     """
+    if (
+        isinstance(timeout_seconds, bool)
+        or not isinstance(timeout_seconds, (int, float))
+        or not math.isfinite(timeout_seconds)
+        or timeout_seconds < 0
+    ):
+        raise ValueError("timeout_seconds must be a finite number >= 0 (0 means no limit).")
+
     pscad = pscad_manager.pscad
     sim_set = await robust_executor.run_safe(pscad.simulation_set, sim_set_name)
     started = time.monotonic()
-    await robust_executor.run_safe(sim_set.run, _timeout=0)
+    try:
+        await robust_executor.run_safe(sim_set.run, _timeout=timeout_seconds)
+    except RuntimeError as exc:
+        # run_safe() reports its watchdog as a RuntimeError raised while
+        # handling the TimeoutError; any other error is PSCAD's own.
+        if not isinstance(exc.__context__, asyncio.TimeoutError):
+            raise
+        return {
+            "status": "timeout",
+            "simulation_set": sim_set_name,
+            "elapsed_seconds": round(time.monotonic() - started, 2),
+            "message": (
+                "Wait timed out; the set was not cancelled and still holds the PSCAD worker. "
+                "It may still be running, or PSCAD may be showing a dialog: check the PSCAD window."
+            ),
+        }
     return {
         "status": "finished",
         "simulation_set": sim_set_name,
