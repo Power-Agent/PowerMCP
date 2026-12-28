@@ -558,11 +558,11 @@ def open_case(case: str) -> Dict[str, Any]:
         cp = CaseParameters()
         
         # Get basic case information
-        bus_data = cp.Nbus
-        branch_data = cp.Nbrsec + cp.Ntran
-        gen_data = cp.Ngen
-        load_data = cp.Nload
-        shunt_data = cp.Nshunt + cp.Nsvd
+        bus_data = cp.nbus
+        branch_data = cp.nbrsec + cp.ntran
+        gen_data = cp.ngen
+        load_data = cp.nload
+        shunt_data = cp.nshunt + cp.nsvd
         
         if (iret == 0):
             return {
@@ -687,11 +687,11 @@ def add_bus(busnum: int, busname: str, nominalkv: float, type: int = 1) -> Dict[
         cp = CaseParameters()
         
         # Get basic case information
-        bus_data = cp.Nbus
-        branch_data = cp.Nbrsec + cp.Ntran
-        gen_data = cp.Ngen
-        load_data = cp.Nload
-        shunt_data = cp.Nshunt + cp.Nsvd
+        bus_data = cp.nbus
+        branch_data = cp.nbrsec + cp.ntran
+        gen_data = cp.ngen
+        load_data = cp.nload
+        shunt_data = cp.nshunt + cp.nsvd
         
         if (iret == 0):
             return {
@@ -812,11 +812,11 @@ def add_branch(frombus: int, tobus: int, reactance: float, circuit: str = "1 ", 
         cp = CaseParameters()
         
         # Get basic case information
-        bus_data = cp.Nbus
-        branch_data = cp.Nbrsec + cp.Ntran
-        gen_data = cp.Ngen
-        load_data = cp.Nload
-        shunt_data = cp.Nshunt + cp.Nsvd
+        bus_data = cp.nbus
+        branch_data = cp.nbrsec + cp.ntran
+        gen_data = cp.ngen
+        load_data = cp.nload
+        shunt_data = cp.nshunt + cp.nsvd
         
         if (iret == 0):
             return {
@@ -914,11 +914,11 @@ def add_generator(bus: int, power_scheduled_mw: float, genid: str = "1 ", power_
         cp = CaseParameters()
         
         # Get basic case information
-        bus_data = cp.Nbus
-        branch_data = cp.Nbrsec + cp.Ntran
-        gen_data = cp.Ngen
-        load_data = cp.Nload
-        shunt_data = cp.Nshunt + cp.Nsvd
+        bus_data = cp.nbus
+        branch_data = cp.nbrsec + cp.ntran
+        gen_data = cp.ngen
+        load_data = cp.nload
+        shunt_data = cp.nshunt + cp.nsvd
         
         if (iret == 0):
             return {
@@ -992,11 +992,11 @@ def add_load(bus: int, real_power: float, reactive_power: float, loadid: str = "
         cp = CaseParameters()
         
         # Get basic case information
-        bus_data = cp.Nbus
-        branch_data = cp.Nbrsec + cp.Ntran
-        gen_data = cp.Ngen
-        load_data = cp.Nload
-        shunt_data = cp.Nshunt + cp.Nsvd
+        bus_data = cp.nbus
+        branch_data = cp.nbrsec + cp.ntran
+        gen_data = cp.ngen
+        load_data = cp.nload
+        shunt_data = cp.nshunt + cp.nsvd
         
         if (iret == 0):
             return {
@@ -1076,11 +1076,11 @@ def add_shunt(bus: int, reactive_power: float, variable_flag: int = 0, reactive_
         cp = CaseParameters()
         
         # Get basic case information
-        bus_data = cp.Nbus
-        branch_data = cp.Nbrsec + cp.Ntran
-        gen_data = cp.Ngen
-        load_data = cp.Nload
-        shunt_data = cp.Nshunt + cp.Nsvd
+        bus_data = cp.nbus
+        branch_data = cp.nbrsec + cp.ntran
+        gen_data = cp.ngen
+        load_data = cp.nload
+        shunt_data = cp.nshunt + cp.nsvd
         
         if (iret == 0):
             return {
@@ -1252,13 +1252,13 @@ def get_overload_violations(overload_threshold: float = 1.0) -> Dict[str, Any]:
         
         overload = {}
         for i in range(branch_count):
-            if Flox[i].pul > overload_threshold:
+            if getattr(Flox[i], 'pul') > overload_threshold:
                 overload.update({
-                    'type' : 'transmission_line' if Flox[i].flag == 0 else 'transformer',
-                    'from_bus': Flox[i].from,
-                    'to_bus': Flox[i].to,
-                    'circuit_id': Flox[i].ck,
-                    'percent_loading': Flox[i].pul * 100})        
+                    'type' : 'transmission_line' if getattr(Flox[i], 'flag') == 0 else 'transformer',
+                    'from_bus': getattr(Flox[i], 'from'),
+                    'to_bus': getattr(Flox[i], 'to'),
+                    'circuit_id': getattr(Flox[i], 'ck'),
+                    'percent_loading': getattr(Flox[i], 'pul') * 100})        
         
         return {
             'status': 'success',
