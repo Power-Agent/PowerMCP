@@ -373,3 +373,74 @@ in 58 of 112 Dyn5 and YNd11 faults, in 36 of 112 Block faults and in no YNyn0
 fault. Readback confirms R0 in every fixture. The result covers
 linear impedance equivalents. Physical core and limb response are outside the
 tested scope.
+
+## FT-65 Table 10 to 12 extension
+
+FT-65 ran on 28 December 2026 with creator commit `cd1c394`. The matrices,
+tolerances and references were sealed first, and no archived configuration was
+repeated.
+
+| Launch | PowerFactory | Transformers | Checks |
+|---|---|---:|---|
+| Faults 1 | 2026 SP4 | 56 | Readback, load flow, voltage angle, SLG and LLG for each |
+| Faults 2 | 2026 SP4 | 8 | Readback of the saturation fields |
+| EMT pilot | 2026 SP1 | 6 types | 6 no-load EMT runs |
+| EMT main | 2026 SP1 | 8 types | 18 no-load EMT runs |
+
+### Load flows and faults
+
+The 56 transformers cover YNd5 and Yzn5 at the Table 10 midpoints and two seeds
+for each of the 16 Table 10 rows. The tolerances are those of FT-64. The voltage
+angle is new, because YNd5 and YNd11 give the same current magnitudes.
+All checks passed, and all 112 faults rejected a wrong zero-sequence impedance.
+
+Separately written network equations use only the raw values. The largest
+relative differences are `2.8e-7` for the load flows and `9.6e-8` for the fault
+currents, and the largest angle difference is `3.2e-7` degrees.
+
+The gated inventory and the study context matched after every transformer. Each
+one gave the known warning on incomplete operation-scenario data, and there were
+no errors. In launch 1 a graphics-board tab group was replaced, as in FT-64.
+
+### Saturation in EMT
+
+Eight sampled types cover Dyn5, Yzn5, YNd5 and YNyn0 with three and five limbs
+each, YNd11 with five limbs and one YNd5 Block transformer. Each type ran at 0.8 pu, at 1.6 pu
+and with energisation at 1.0 pu, without load. The runner wrote the creator's
+field values in the creator's order, and the readback matched the fields of
+launch 2. The creator itself did not run on the EMT computer.
+
+The pass marks were a deviation of at most 1 % or 0.00001 pu between recorded
+and calculated magnetising current, at least ten samples per phase above the knee at 1.6 pu, a
+next-best core rule at least ten times worse at 1.6 pu, and at most 1 %
+difference from a separate time-domain calculation. All 24 runs passed.
+
+| Result | Value |
+|---|---:|
+| Largest error of the correct core rule | 0.0006 pu |
+| Next-best rule at 1.6 pu and during energisation | at least 1,300 times worse |
+| Largest difference from the time-domain calculation, relative to the peak | 0.42 % |
+
+PowerFactory reported no errors. Its warnings concerned the operation-scenario
+data and the balanced load flow that initialised the unbalanced simulation.
+
+The runs at 0.8 pu check the iron losses and the linear part. The core is not
+saturated there, and most of these runs do not separate the core rules.
+
+### Correction after the pilot
+
+The first scoring version passed five of the six pilot runs and failed Dyn5. It
+assumed phase flux, while PowerFactory reports flux and current per limb of the
+delta winding. The pilot data led to this correction, so the pilot run is no
+independent proof. The two Dyn5 runs of the main launch are, with differences of
+0.02 % and 0.03 % from the time-domain calculation.
+
+The separate calculation also switched on half a time step too early during
+energisation. This run had passed with 0.89 %, and the corrected value is 0.03 %.
+The pass marks, the runner and the matrix did not change. Both scoring versions
+are in the archive. To repeat the scoring, decompress a copy of the `emt`
+folder and run `python stage3_score.py main results/main` in it.
+
+Saturation under load or during faults, remanence, hysteresis, RMS saturation,
+native internal delta and physical core response are outside the tested scope.
+[FT-65 evidence](../evidence/FT-65_table10_12_extension/provenance.json)

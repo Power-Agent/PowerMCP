@@ -1014,7 +1014,8 @@ ratios from Table 10 and, for Block, the nameplate from Table 11. Add
 `saturation_model="table12_polynomial"` to this mode or to `table10_midpoint`
 for native EMT saturation. Omit both saturation inputs for seeded values or
 supply both. YNd5 and Yzn5 use `clock_number=5` with either Table 10 mode.
-PowerFactory validation of these options is pending. See
+FT-65 validates selected ratings and seeds of these options, with saturation
+at no load only. See
 [options and limits](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 ### Restricted block creator test

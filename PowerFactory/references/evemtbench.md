@@ -54,10 +54,11 @@ select a clock number for every generated transformer, so the caller must
 provide that engineering choice explicitly.
 
 The unrestricted `Block` family remains catalog-only; the restricted midpoint
-option below requires explicit generator rating and HV selection. Table 12 has the fixed native equivalent
-described below; the complete paper saturation model remains unsupported.
-Table 10 has only the restricted opt-in impedance equivalent below; full
-core/limb mapping is not implemented. The paper's ranges are a research basis,
+option below requires explicit generator rating and HV selection. Table 12 is
+available through the native polynomial modes described below. The complete
+paper saturation model remains unsupported. Table 10 is available through the
+opt-in impedance equivalents below, and full core/limb mapping is not
+implemented. The paper's ranges are a research basis,
 not a claim that every sampled type is suitable for a specific study.
 
 #### Restricted native polynomial saturation equivalent
@@ -415,7 +416,7 @@ script's ranges, recorded in [FT-50](../evidence/FT-50_provenance.json)
 and used in [FT-51](../evidence/FT-51_provenance.json). Neither these
 multipliers nor the clock numbers come from Tables 10 or 11.
 The pinned author script assigns Dyn5 and YNyn0 and chooses YNd5 or
-YNd11. FT-64 covers YNd11 only.
+YNd11. FT-64 covers YNd11 only, and FT-65 covers YNd5.
 
 FT-64 passed all 112 readbacks, 112 loaded load flows and 224 loaded faults
 of this mode at 50 and 60 Hz. The YNyn0 currents agree with the 0.9/0.1 split
@@ -427,9 +428,12 @@ EMT are outside this scope. See the
 
 ## YNd5, Yzn5, seeded sampling and saturation
 
-**PowerFactory validation is pending for every option in this section.** The
-offline tests check the resolved values, the writes and the readback logic
-against a simulated engine. They do not show how PowerFactory responds.
+FT-65 validates selected ratings and seeds of every option in this section.
+It passed 56 readbacks, load flows and voltage angles and 112 loaded faults
+without saturation, and 24 EMT runs with saturation at no load. Other ratings
+and seeds rest on the offline tests of the resolved values and writes.
+Saturation under load or during faults has not been tested. See the
+[FT-65 validation](local_transformer_validation.md#ft-65-table-10-to-12-extension).
 
 | Request | Options |
 |---|---|
@@ -461,6 +465,20 @@ the sampled no-load current and iron losses. The paper describes its saturation
 model as mostly in line with PowerFactory. The author script stores the curve
 as an RMS table instead of the native polynomial. RMS saturation, remanence and
 hysteresis are not configured.
+
+`limb_count` also decides which flux saturates the native polynomial in EMT.
+
+| Transformer | Flux that drives the saturation current |
+|---|---|
+| HV star winding, three limbs (YNd, YNyn0 and Yzn5) | Phase flux without its zero-sequence part |
+| HV star winding, five limbs (YNd and YNyn0) | Phase flux with its zero-sequence part |
+| HV delta winding (Dyn5) | Flux per limb of the delta winding |
+
+For Dyn5, PowerFactory reports `s:psim` and `s:im` per limb of the delta
+winding, for example `(psi_a - psi_b)/sqrt(3)`, and not per phase. The rules
+follow the PowerFactory 2026 technical reference for the two-winding
+transformer, sections 6.2.2 and 6.3, and FT-65 confirmed them in EMT. They
+describe the PowerFactory model and not measurements of a real core.
 
 One seed feeds three separate random streams for the nameplate, Table 10 and
 Table 12. Enabling a Table 10 mode or saturation therefore does not change the
@@ -502,7 +520,8 @@ distinguished from original offloads. Selected-active-grid flag was unavailable
 and no physical-grid selection is inferred. FT-46 and FT-47 claim no
 calculation, sizing, response, cleanup or rollback validation. FT-62 and FT-64
 cover the later calculations described below. Block sampling, YNd5 and
-saturation are available through the Table 10 modes, with validation pending.
+saturation are available through the Table 10 modes, and FT-65 covers selected
+ratings of them.
 Other ratings and voltages, physical core behaviour and RMS/EMT response
 remain unsupported. Obtain a fresh preview and approval before confirmation.
 The generator rating is confirmation-bound even within the same voltage band.

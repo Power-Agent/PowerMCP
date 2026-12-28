@@ -227,9 +227,8 @@ class Table10Table12ExtensionTest(unittest.TestCase):
                                       d_eleven["powerfactory_attributes"].pop("nt2ag")), (5, 11))
                     self.assertEqual(d_five, d_eleven)
 
-    def test_only_ft64_configurations_claim_ft64(self):
-        s_pending = "PowerFactory validation of this configuration is pending"
-        for t_point, d_options, b_pending in (
+    def test_configurations_name_their_own_evidence(self):
+        for t_point, d_options, b_extension in (
             (("110/20", 40., "YNd", 11), dict(limb_count=3), False),
             (("110/20", 40., "YNd", 5), dict(limb_count=3), True),
             (("110/20", 40., "YNd", 11), dict(limb_count=3, saturation_model="table12_polynomial"), True),
@@ -238,13 +237,16 @@ class Table10Table12ExtensionTest(unittest.TestCase):
         ):
             with self.subTest(point=t_point, options=d_options):
                 s_text = str(plan(t_point, zero_sequence_model="table10_midpoint", **d_options))
-                self.assertEqual((s_pending in s_text, "FT-64" in s_text), (b_pending, not b_pending))
+                self.assertEqual(("FT-65" in s_text, "FT-64" in s_text), (b_extension, not b_extension))
+                self.assertNotIn("pending", s_text)
         s_text = str(plan(("110/20", 40., "YNd", 11), limb_count=3, zero_sequence_model="table10_sampled"))
-        self.assertIn(s_pending, s_text)
+        self.assertIn("FT-65", s_text)
         self.assertNotIn("FT-64", s_text)
         s_text = str(plan(("Block", 50., "YNd", 5), zero_sequence_model="table10_midpoint",
                           generator_rated_power_mva=100., high_voltage_kv=110.))
-        self.assertNotIn("FT-", s_text.replace("Generator MVA inclusive", ""))
+        self.assertIn("FT-65", s_text)
+        self.assertNotIn("FT-64", s_text)
+        self.assertNotIn("FT-46", s_text)
 
     def test_explicit_saturation_point(self):
         d_options = dict(zero_sequence_model="table10_midpoint", saturation_model="table12_polynomial", limb_count=5)
@@ -371,12 +373,13 @@ class Table10Table12ExtensionTest(unittest.TestCase):
         self.assertEqual(self.transformer_types(o_folder), [])
         self.assertEqual(d_grid["ElmTr2"], [])
 
-    def test_discovery_marks_the_extension_as_pending(self):
+    def test_discovery_names_the_extension_evidence(self):
         d_listing = DIgSILENTAgent.list_evemtbench_components("transformer")
         d_extension = d_listing["table10_table12_extension"]
         self.assertEqual(d_extension["zero_sequence_models"], ["table10_midpoint", "table10_sampled"])
         self.assertEqual(d_extension["saturation_model"], "table12_polynomial")
-        self.assertIn("pending", d_extension["validation"])
+        self.assertIn("FT-65", d_extension["validation"])
+        self.assertIn("under load", d_extension["limitations"])
         t_advertised = {(s_class, s_group, i_clock) for s_class, d_groups in d_extension["connections"].items()
                         for s_group, l_clocks in d_groups.items() for i_clock in l_clocks}
         self.assertEqual(t_advertised, {(t_row[0][0], *t_row[0][2:]) for t_row in configurations()})

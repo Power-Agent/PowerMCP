@@ -1,0 +1,210 @@
+{
+ "success": true,
+ "launch": "main",
+ "started_utc": "20261228T184923Z",
+ "matrix_sha256": "e72b10ab7b46d29923cee9d97af4ebcadb8a160914f5d5bcd7e68bc42cb80895",
+ "runner_sha256": "23a37e3a776abadece169d5e1d746bb4d31fcdc32a777ac9dd0eaf57d95fdc07",
+ "project_objects": 4928,
+ "channels": [
+  "time_s",
+  "s:psim_a",
+  "s:im_a",
+  "s:psim_b",
+  "s:im_b",
+  "s:psim_c",
+  "s:im_c"
+ ],
+ "warnings_before": [
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+ ],
+ "errors_before": [],
+ "rows": [
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | steady_0.8",
+   "success": true,
+   "seconds": 0.7
+  },
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | inrush_1.0",
+   "success": true,
+   "seconds": 0.68
+  },
+  {
+   "id": "Yzn5 | Yzn5 | 0.25 MVA | 20 kV | 60 Hz | seed 2 | steady_0.8",
+   "success": true,
+   "seconds": 0.68
+  },
+  {
+   "id": "Yzn5 | Yzn5 | 0.25 MVA | 20 kV | 60 Hz | seed 2 | inrush_1.0",
+   "success": true,
+   "seconds": 0.72
+  },
+  {
+   "id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | steady_0.8",
+   "success": true,
+   "seconds": 0.69
+  },
+  {
+   "id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | steady_1.6",
+   "success": true,
+   "seconds": 0.68
+  },
+  {
+   "id": "110/20 5 limbs | YNd5 | 80 MVA | 110 kV | 60 Hz | seed 4 | steady_0.8",
+   "success": true,
+   "seconds": 0.68
+  },
+  {
+   "id": "110/20 5 limbs | YNd5 | 80 MVA | 110 kV | 60 Hz | seed 4 | inrush_1.0",
+   "success": true,
+   "seconds": 0.69
+  },
+  {
+   "id": "110/20 5 limbs | YNd11 | 20 MVA | 110 kV | 50 Hz | seed 5 | steady_0.8",
+   "success": true,
+   "seconds": 0.68
+  },
+  {
+   "id": "110/20 5 limbs | YNd11 | 20 MVA | 110 kV | 50 Hz | seed 5 | steady_1.6",
+   "success": true,
+   "seconds": 0.69
+  },
+  {
+   "id": "110/20 5 limbs | YNd11 | 20 MVA | 110 kV | 50 Hz | seed 5 | inrush_1.0",
+   "success": true,
+   "seconds": 0.69
+  },
+  {
+   "id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | steady_0.8",
+   "success": true,
+   "seconds": 0.68
+  },
+  {
+   "id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | inrush_1.0",
+   "success": true,
+   "seconds": 0.68
+  },
+  {
+   "id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | steady_0.8",
+   "success": true,
+   "seconds": 0.68
+  },
+  {
+   "id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | inrush_1.0",
+   "success": true,
+   "seconds": 0.7
+  },
+  {
+   "id": "Block above 200 MVA | YNd5 | 1200 MVA | 345 kV | 60 Hz | seed 8 | steady_0.8",
+   "success": true,
+   "seconds": 0.72
+  },
+  {
+   "id": "Block above 200 MVA | YNd5 | 1200 MVA | 345 kV | 60 Hz | seed 8 | steady_1.6",
+   "success": true,
+   "seconds": 0.7
+  },
+  {
+   "id": "Block above 200 MVA | YNd5 | 1200 MVA | 345 kV | 60 Hz | seed 8 | inrush_1.0",
+   "success": true,
+   "seconds": 0.7
+  }
+ ],
+ "rows_sha256": "2cfa8aed00f6610e3deb5b175764907a95e833daca45bdb113dd0e52d2caf35f",
+ "context_restored": true,
+ "project_differences": [],
+ "warnings_after": [
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - Unbalanced simulation is initialised with balanced load flow.",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+ ],
+ "errors_after": []
+}

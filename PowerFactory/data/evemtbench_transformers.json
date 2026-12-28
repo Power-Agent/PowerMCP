@@ -200,8 +200,8 @@
       "saturation_inputs": "Omit saturation_psi0_pu and saturation_xmair_factor_of_uk for seeded values, or supply both inside the Table 12 intervals.",
       "random_streams": "Nameplate, Table 10 and Table 12 values come from separate streams of the same seed.",
       "existing_modes": "table10_midpoint without saturation still refers YNd11 Block, 0.4 MVA Dyn5 and three-limb 20 or 25 MVA 110/20 kV YNd11 to their earlier modes.",
-      "validation": "PowerFactory validation is pending for YNd5, Yzn5, table10_sampled and table12_polynomial. FT-64 covers table10_midpoint without saturation for Dyn5, YNd11 and YNyn0.",
-      "limitations": "Impedance equivalent with native EMT polynomial saturation. Physical core and limb response, native internal delta, RMS saturation, remanence and hysteresis are outside scope."
+      "validation": "FT-65 passed 56 out-of-service readbacks, loaded load flows and voltage angles and 112 loaded faults for YNd5, Yzn5 and table10_sampled, eight table12_polynomial readbacks and 24 no-load EMT runs of eight saturated types. It covers selected ratings and seeds. FT-64 covers table10_midpoint without saturation for Dyn5, YNd11 and YNyn0.",
+      "limitations": "Impedance equivalent with native EMT polynomial saturation. Saturation under load or during faults, physical core and limb response, native internal delta, RMS saturation, remanence and hysteresis are outside scope."
     },
     "partial_table_10_mapping": {
       "option": "zero_sequence_model=ynd11_equivalent",

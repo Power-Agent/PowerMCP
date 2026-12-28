@@ -1627,7 +1627,10 @@ class EvEMTBenchMixin:
             if not b_legacy_block:
                 block_selection["validation"] = "FT-64 readbacks and loaded load flows passed for this Block rating at both HV levels, 50 and 60 Hz. No sizing validation."
             if b_table10:
-                block_selection["validation"] = "PowerFactory validation of this Block configuration is pending."
+                block_selection["validation"] = (
+                    "FT-65 readbacks, loaded load flows, voltage angles and faults passed for selected ratings of the "
+                    "Table 10 Block modes. No sizing validation."
+                )
             if b_table10_sampled:
                 block_selection["sampling"] = "Seeded uniform draws from the Table 11 Block intervals"
         if saturation_model not in ("unchanged", "native_polynomial", "table12_polynomial"):
@@ -1947,13 +1950,14 @@ class EvEMTBenchMixin:
                     "Current response supports the impedance equivalent. Physical core and limb response are outside scope.",
                 ]
                 if b_table10_sampled or b_table12 or b_yzn or clock_number == 5 and vector_group == "YNd":
-                    # FT-64 covers only the midpoint mode without saturation for Dyn5, YNd11 and YNyn0.
+                    # FT-64 covers the midpoint mode without saturation for Dyn5, YNd11 and YNyn0, FT-65 these additions.
                     d_zero["limitations"][0] = (
                         "Seeded Table 10 impedance equivalent with a sampled Table 11 nameplate."
                         if b_table10_sampled else "Table 10 midpoint impedance equivalent with a Table 11 nameplate."
                     )
                     d_zero["limitations"][2:] = [
-                        "Out-of-service creation only. PowerFactory validation of this configuration is pending.",
+                        "Out-of-service creation only. FT-65 passed 56 readbacks, load flows and voltage angles and 112 "
+                        "loaded faults at selected ratings and seeds of the Table 10 modes, all without saturation.",
                         "Physical core and limb response are outside scope.",
                     ]
                 if b_table10_sampled:
@@ -2044,7 +2048,9 @@ class EvEMTBenchMixin:
                 "element_attributes": {},
                 "limitations": [
                     "Native PowerFactory polynomial for EMT. RMS saturation stays disabled.",
-                    "Out-of-service creation only. PowerFactory validation of this configuration is pending.",
+                    "Out-of-service creation only. FT-65 passed eight saturation readbacks and 24 no-load EMT runs of "
+                    "eight types with the creator's field values.",
+                    "Saturation under load or during faults has not been tested.",
                     "Sampled iron losses and no-load current are retained.",
                     "Remanence and hysteresis are outside scope.",
                 ],

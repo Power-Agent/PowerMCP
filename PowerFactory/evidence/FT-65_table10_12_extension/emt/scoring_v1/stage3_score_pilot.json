@@ -1,0 +1,294 @@
+{
+ "success": false,
+ "checks": {
+  "launch": true,
+  "matrix": true,
+  "runner": true,
+  "rows": true,
+  "complete": true,
+  "channels": true,
+  "project_unchanged": true,
+  "one_delta_reading": true
+ },
+ "runs": [
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | steady_1.6",
+   "success": false,
+   "problems": [
+    "rule identification",
+    "rule tolerance",
+    "time domain"
+   ],
+   "best_rule": "delta_line",
+   "within_tolerance": [
+    "projected"
+   ],
+   "error_pu": {
+    "delta_line": [
+     3.151504562947288,
+     3.1515039806996272,
+     3.1515049646997206
+    ],
+    "delta_limb": [
+     4.714702893827676,
+     4.741140631835129,
+     4.778197985118921
+    ],
+    "projected": [
+     2.11149490285667e-05,
+     1.9597866698362054e-05,
+     1.781924599741913e-05
+    ]
+   },
+   "tolerance_pu": [
+    0.03220980609878987,
+    0.031890256798110125,
+    0.03224996652183245
+   ],
+   "next_rule_factor": 6.699957406089176e-06,
+   "flux_peak_pu": [
+    1.5430269819333333,
+    1.5361876071,
+    1.5428641938333334
+   ],
+   "current_peak_pu": [
+    5.216598346,
+    5.103189699,
+    5.213926092
+   ],
+   "samples_above_knee": [
+    410,
+    414,
+    413
+   ],
+   "zero_flux_peak_pu": 3.333332868985887e-10,
+   "time_domain_relative": 0.9958332633363624,
+   "peak_relative": 0.7266870409458224
+  },
+  {
+   "id": "Yzn5 | Yzn5 | 0.25 MVA | 20 kV | 60 Hz | seed 2 | steady_1.6",
+   "success": true,
+   "problems": [],
+   "best_rule": "projected",
+   "within_tolerance": [
+    "projected"
+   ],
+   "error_pu": {
+    "projected": [
+     0.00040493716787670664,
+     0.00040582056520266363,
+     0.0004065512274618044
+    ],
+    "full": [
+     0.7069298087280251,
+     0.6974965467208425,
+     0.6971550144647476
+    ]
+   },
+   "tolerance_pu": [
+    0.0444359509714015,
+    0.04384499744798487,
+    0.04382457385749491
+   ],
+   "next_rule_factor": 1738.8455893776422,
+   "flux_peak_pu": [
+    1.5257466456,
+    1.5215109043000001,
+    1.5213642786333332
+   ],
+   "current_peak_pu": [
+    4.442599688,
+    4.383504064,
+    4.381454999
+   ],
+   "samples_above_knee": [
+    409,
+    412,
+    442
+   ],
+   "zero_flux_peak_pu": 0.05065617860000001,
+   "time_domain_relative": 0.0020088323141083174,
+   "peak_relative": 0.00014237560435104157
+  },
+  {
+   "id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | inrush_1.0",
+   "success": true,
+   "problems": [],
+   "best_rule": "projected",
+   "within_tolerance": [
+    "projected"
+   ],
+   "error_pu": {
+    "projected": [
+     3.0374148355605257e-05,
+     2.979137866759851e-05,
+     2.9681950203167603e-05
+    ],
+    "full": [
+     0.18920677185469303,
+     0.1399431850952399,
+     0.15401933903949
+    ]
+   },
+   "tolerance_pu": [
+    0.033513114944060854,
+    0.01149757363885257,
+    0.01137830426229526
+   ],
+   "next_rule_factor": 6229.204178486102,
+   "flux_peak_pu": [
+    1.8767133214666667,
+    1.4408784254533333,
+    1.43852658386
+   ],
+   "current_peak_pu": [
+    3.350314402,
+    1.148735704,
+    1.136853386
+   ],
+   "samples_above_knee": [
+    600,
+    259,
+    256
+   ],
+   "zero_flux_peak_pu": 0.037456386700000066,
+   "time_domain_relative": 0.008853851574885118,
+   "peak_relative": 3.164095802321576e-05
+  },
+  {
+   "id": "110/20 5 limbs | YNd5 | 80 MVA | 110 kV | 60 Hz | seed 4 | steady_1.6",
+   "success": true,
+   "problems": [],
+   "best_rule": "full",
+   "within_tolerance": [
+    "full"
+   ],
+   "error_pu": {
+    "full": [
+     4.925397127653053e-06,
+     5.098134594871961e-06,
+     5.238047882438757e-06
+    ],
+    "projected": [
+     0.07004522854664263,
+     0.0696773334160048,
+     0.0696673827764569
+    ]
+   },
+   "tolerance_pu": [
+    0.012804799769118766,
+    0.01279092554140105,
+    0.012792892137261943
+   ],
+   "next_rule_factor": 13372.391799143048,
+   "flux_peak_pu": [
+    1.523191306,
+    1.522873348,
+    1.522918027
+   ],
+   "current_peak_pu": [
+    1.279478456,
+    1.278091055,
+    1.278288045
+   ],
+   "samples_above_knee": [
+    399,
+    399,
+    432
+   ],
+   "zero_flux_peak_pu": 0.01603500323333329,
+   "time_domain_relative": 0.0012954245574825394,
+   "peak_relative": 0.00033336731043243084
+  },
+  {
+   "id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | steady_1.6",
+   "success": true,
+   "problems": [],
+   "best_rule": "projected",
+   "within_tolerance": [
+    "projected"
+   ],
+   "error_pu": {
+    "projected": [
+     0.0006287150351046988,
+     0.000628588874161562,
+     0.0006286732924266625
+    ],
+    "full": [
+     0.8607649178598724,
+     0.8571173660303957,
+     0.8572448451950719
+    ]
+   },
+   "tolerance_pu": [
+    0.010373264822174629,
+    0.010353216251522404,
+    0.010354725020685294
+   ],
+   "next_rule_factor": 1369.0859448216165,
+   "flux_peak_pu": [
+    1.547216043,
+    1.5466054406666667,
+    1.546651337
+   ],
+   "current_peak_pu": [
+    1.0363251,
+    1.034321604,
+    1.034474291
+   ],
+   "samples_above_knee": [
+    402,
+    401,
+    435
+   ],
+   "zero_flux_peak_pu": 0.26899782699999997,
+   "time_domain_relative": 0.0023411496097619383,
+   "peak_relative": 0.000348837534128732
+  },
+  {
+   "id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | steady_1.6",
+   "success": true,
+   "problems": [],
+   "best_rule": "full",
+   "within_tolerance": [
+    "full"
+   ],
+   "error_pu": {
+    "full": [
+     1.9266637777404227e-06,
+     1.8047826265688016e-06,
+     2.180317958289102e-06
+    ],
+    "projected": [
+     1.0408359381804424,
+     1.0399918301220294,
+     1.0401205015086041
+    ]
+   },
+   "tolerance_pu": [
+    0.004641044248102591,
+    0.004631600008709229,
+    0.004640349163808107
+   ],
+   "next_rule_factor": 477378.05131742696,
+   "flux_peak_pu": [
+    1.348993172,
+    1.348719772,
+    1.348971402
+   ],
+   "current_peak_pu": [
+    0.4631043188,
+    0.4621604642,
+    0.4630354405
+   ],
+   "samples_above_knee": [
+    333,
+    336,
+    336
+   ],
+   "zero_flux_peak_pu": 0.301315768,
+   "time_domain_relative": 0.004180357229045143,
+   "peak_relative": 0.0015419390947470912
+  }
+ ]
+}
