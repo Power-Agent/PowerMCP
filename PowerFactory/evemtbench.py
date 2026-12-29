@@ -1073,8 +1073,8 @@ class EvEMTBenchMixin:
                          else "Explicit values inside the Table 16 intervals"),
             "powerfactory_elements": l_elements,
             "limitations": [
-                "Attribute writes were checked on PowerFactory 2026 SP4 without a calculation. Validation of the "
-                "creator, load flow, faults and EMT is pending.",
+                "FT-66 passed 32 readbacks, load flows and earth faults at the ends of the Table 16 ranges, and "
+                "eight EMT earth faults with the values of the creator.",
                 "The coil is linear and fixed. Coil saturation and automatic coil control are outside scope.",
                 "PowerFactory may not report the area as compensated, because the coil is a separate element.",
             ],
@@ -2324,8 +2324,8 @@ class EvEMTBenchMixin:
                     d_zero["star_point_resistance"] = d_star
                     d_zero["element_attributes"][d_star["powerfactory_attribute"]] = d_star["resistance_ohm"]
                     d_zero["limitations"].append(
-                        "The star point resistance from Table 16 has offline tests only. Load flow and fault "
-                        "validation of this option is pending."
+                        "FT-66 passed 16 readbacks, load flows and earth faults of the star point resistance from "
+                        "Table 16. EMT with this option is outside scope."
                     )
             if b_block_zero:
                 item["zero_sequence"]["limitations"] = [

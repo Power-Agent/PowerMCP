@@ -271,8 +271,7 @@ some graphical or cubicle cleanup failed; do not retry the component deletion.
 
 `create_evemtbench_component` is the common write entry point for the seven
 component families: `transformer`, `overhead_line`, `underground_cable`,
-`external_grid`, `load`, `synchronous_machine`, and `grounding`. The
-PowerFactory validation of `grounding` is pending.
+`external_grid`, `load`, `synchronous_machine`, and `grounding`.
 Use the creation inputs returned by `list_evemtbench_components` inside
 `parameters`:
 
@@ -867,8 +866,10 @@ At 345 kV, Table 16 lists solid grounding only. Use the transformer option
 sets 0.1 to 2 ohm on the 110 or 345 kV star point. Without it the star point
 stays at 0 ohm.
 
-A PowerFactory 2026 SP4 check confirmed the attribute writes without a
-calculation. Validation of the creator, load flow, faults and EMT is pending.
+FT-66 passed 48 load flows and earth faults of the grounding and the star point
+resistance, and eight EMT earth faults of the grounding. EMT with a star point
+resistance has not been tested. See
+[FT-66 validation](local_transformer_validation.md#ft-66-table-16-neutral-grounding).
 
 ---
 

@@ -367,10 +367,10 @@ lists them in the preview.
 
 The database is
 [`../data/evemtbench_grounding.json`](../data/evemtbench_grounding.json).
-Attribute writes were checked on PowerFactory 2026 SP4 without a calculation.
-Load flow, fault and EMT validation of the grounding and of the transformer
-star point resistance is pending. Coil saturation, automatic coil control and
-arc faults are outside scope.
+FT-66 validates the grounding and the transformer star point resistance in load
+flow and earth faults, and the grounding also in EMT, at the ends of the Table 16
+ranges. Coil saturation, automatic coil control and arc faults are outside scope. See
+[FT-66 validation](local_transformer_validation.md#ft-66-table-16-neutral-grounding).
 
 ## Additional restricted Table 10 equivalents
 

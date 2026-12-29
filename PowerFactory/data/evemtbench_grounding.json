@@ -43,9 +43,9 @@
       "star_points_kv": [110, 345],
       "mapped_attributes": {"high_voltage_side": "ElmTr2.re0tr_h", "low_voltage_side": "ElmTr2.re0tr_l"},
       "default": "Omitted, which keeps the solid star point at 0 ohm.",
-      "validation": "Offline tests only. Load flow and fault validation in PowerFactory is pending."
+      "validation": "FT-66 passed 16 readbacks, load flows and earth faults with 0.1 and 2 ohm on PowerFactory 2026 SP4. EMT with this option is outside scope."
     },
-    "status": "Attribute writes checked on PowerFactory 2026 SP4 without a calculation. Creator, load flow, fault and EMT validation in PowerFactory is pending."
+    "status": "FT-66 passed 32 readbacks, load flows and earth faults on PowerFactory 2026 SP4 and eight EMT earth faults on SP1, at the ends of the Table 16 ranges."
   },
   "classes": {
     "20": {

@@ -28,7 +28,7 @@ class EvidenceFilesTest(unittest.TestCase):
 
     def test_compressed_files_are_linked_and_carry_no_header_metadata(self):
         set_compressed = {p.relative_to(EVIDENCE).as_posix() for p in stored_files() if p.suffix == ".gz"}
-        self.assertEqual(len(set_compressed), 68)
+        self.assertEqual(len(set_compressed), 70)
         for s_stored in sorted(set_compressed):
             with self.subTest(path=s_stored):
                 s_archived = s_stored.removesuffix(".gz")
@@ -40,7 +40,7 @@ class EvidenceFilesTest(unittest.TestCase):
 
     def test_links_point_from_archived_paths_to_stored_files(self):
         d_links = stored_at_links()
-        self.assertEqual(sum(s_stored != s_archived + ".gz" for s_archived, s_stored in d_links.items()), 203)
+        self.assertEqual(sum(s_stored != s_archived + ".gz" for s_archived, s_stored in d_links.items()), 205)
         for s_archived, s_stored in d_links.items():
             with self.subTest(path=s_archived):
                 self.assertFalse((EVIDENCE / s_archived).exists())

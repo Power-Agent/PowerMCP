@@ -1,0 +1,299 @@
+{
+ "success": true,
+ "checks": {
+  "launch": true,
+  "matrix": true,
+  "runner": true,
+  "rows": true,
+  "complete": true,
+  "project_unchanged": true
+ },
+ "runs": [
+  {
+   "id": "20 kV | resonant | -10 A, 2 % | 50 Hz | fault at voltage maximum",
+   "success": true,
+   "problems": [],
+   "waveform": {
+    "grounding_ka": 3.146620763918422e-05,
+    "resistor_ka": 0.00023942363719668008,
+    "coil_ka": 3.148107917446362e-05,
+    "neutral_kv": 0.00023942635647289086,
+    "voltage_b_kv": 0.000222919439153686,
+    "voltage_c_kv": 0.00020486669476951666,
+    "fault_ka": 0.0002000155907449246
+   },
+   "phasor": {
+    "grounding_ka": 1.6056370712127523e-05,
+    "resistor_ka": 8.833840884604764e-07,
+    "coil_ka": 1.6067602091185303e-05,
+    "neutral_kv": 8.831190771914592e-07,
+    "voltage_b_kv": 8.996330976678511e-07,
+    "voltage_c_kv": 8.896420641655454e-07,
+    "fault_ka": 0.00013983970955952632
+   },
+   "healthy": 9.306855255924172e-07,
+   "bolted_phase": 8.209021495521362e-12,
+   "wrong_models": {
+    "single": 7.834990591699081,
+    "series": 0.0683408665642615,
+    "no_resistor": 0.0786919681257776,
+    "no_coil": 3.937090698240525
+   },
+   "fault_instant_in_steps": 0.0,
+   "largest_step_s": 1.0000000000010001e-05,
+   "current_sign": {
+    "grounding_ka": 1.0,
+    "resistor_ka": 1.0,
+    "coil_ka": 1.0,
+    "fault_ka": 1.0
+   }
+  },
+  {
+   "id": "110 kV | resonant | +10 A, 3 % | 60 Hz | fault at voltage maximum",
+   "success": true,
+   "problems": [],
+   "waveform": {
+    "grounding_ka": 6.803714980213103e-05,
+    "resistor_ka": 0.00033408231433349524,
+    "coil_ka": 6.761768693959483e-05,
+    "neutral_kv": 0.0003340809368931618,
+    "voltage_b_kv": 0.00029502105052221696,
+    "voltage_c_kv": 0.0002488779339512424,
+    "fault_ka": 0.0045238978465315955
+   },
+   "phasor": {
+    "grounding_ka": 1.7991544507348767e-05,
+    "resistor_ka": 1.762798821296294e-06,
+    "coil_ka": 1.8046504412334173e-05,
+    "neutral_kv": 1.7627360585268158e-06,
+    "voltage_b_kv": 1.795268155030682e-06,
+    "voltage_c_kv": 1.4408524767553518e-06,
+    "fault_ka": 0.00029979143497991763
+   },
+   "healthy": 2.262383374089077e-06,
+   "bolted_phase": 2.652154352571133e-11,
+   "wrong_models": {
+    "single": 7.0397274292407,
+    "series": 0.09336323842761575,
+    "no_resistor": 0.11472901876782869,
+    "no_coil": 3.712467290973481
+   },
+   "fault_instant_in_steps": 0.0,
+   "largest_step_s": 1.0000000000010001e-05,
+   "current_sign": {
+    "grounding_ka": 1.0,
+    "resistor_ka": 1.0,
+    "coil_ka": 1.0,
+    "fault_ka": 1.0
+   }
+  },
+  {
+   "id": "20 kV | resistive | 9.62 ohm | 60 Hz | fault at voltage maximum",
+   "success": true,
+   "problems": [],
+   "waveform": {
+    "grounding_ka": 0.00028840780194651074,
+    "resistor_ka": 0.00028840780194651074,
+    "neutral_kv": 0.0002884070152201581,
+    "voltage_b_kv": 0.0002573213298030654,
+    "voltage_c_kv": 0.00023559331271590531,
+    "fault_ka": 1.0356783858959619e-05
+   },
+   "phasor": {
+    "grounding_ka": 9.379503694277193e-06,
+    "resistor_ka": 9.379357433405073e-06,
+    "neutral_kv": 9.378989741762816e-06,
+    "voltage_b_kv": 7.026266588848634e-06,
+    "voltage_c_kv": 5.863436607237182e-06,
+    "fault_ka": 1.0089405937741378e-05
+   },
+   "healthy": 1.1123811588979576e-06,
+   "bolted_phase": 4.15239502811744e-11,
+   "wrong_models": {
+    "single": 1.9534196252085447
+   },
+   "fault_instant_in_steps": 0.0,
+   "largest_step_s": 1.0000000000010001e-05,
+   "current_sign": {
+    "grounding_ka": 1.0,
+    "resistor_ka": 1.0,
+    "fault_ka": 1.0
+   }
+  },
+  {
+   "id": "110 kV | resistive | 6.35 ohm | 50 Hz | fault at voltage maximum",
+   "success": true,
+   "problems": [],
+   "waveform": {
+    "grounding_ka": 0.00025404928166605615,
+    "resistor_ka": 0.00025404928166605615,
+    "neutral_kv": 0.00025404492607325046,
+    "voltage_b_kv": 0.0002799552177047464,
+    "voltage_c_kv": 0.00011050344782114798,
+    "fault_ka": 0.00026191998863456153
+   },
+   "phasor": {
+    "grounding_ka": 0.0001216070555289216,
+    "resistor_ka": 0.0001216070555289216,
+    "neutral_kv": 0.0001216071795409973,
+    "voltage_b_kv": 0.00015711846633064818,
+    "voltage_c_kv": 5.106401448516994e-05,
+    "fault_ka": 0.00012148300549890629
+   },
+   "healthy": 2.3209113773815123e-06,
+   "bolted_phase": 7.595447172914867e-10,
+   "wrong_models": {
+    "single": 0.7082570593607286
+   },
+   "fault_instant_in_steps": 0.0,
+   "largest_step_s": 1.0000000000010001e-05,
+   "current_sign": {
+    "grounding_ka": 1.0,
+    "resistor_ka": 1.0,
+    "fault_ka": 1.0
+   }
+  },
+  {
+   "id": "20 kV | solid | 0.1 ohm | 50 Hz | fault at voltage maximum",
+   "success": true,
+   "problems": [],
+   "waveform": {
+    "grounding_ka": 0.00024212726755515896,
+    "resistor_ka": 0.00024212726755515896,
+    "neutral_kv": 0.00024212726755514237,
+    "voltage_b_kv": 0.00022875574567234115,
+    "voltage_c_kv": 0.00012611762064453067,
+    "fault_ka": 0.00021548725017533888
+   },
+   "phasor": {
+    "grounding_ka": 0.0001922146427698523,
+    "resistor_ka": 0.0001922146427698523,
+    "neutral_kv": 0.00019221464277061057,
+    "voltage_b_kv": 0.00021330464116489336,
+    "voltage_c_kv": 0.00011197965976687765,
+    "fault_ka": 0.00019221195857186408
+   },
+   "healthy": 1.4504677685766576e-06,
+   "bolted_phase": 8.208066790242743e-10,
+   "wrong_models": {
+    "single": 0.6695016406854655
+   },
+   "fault_instant_in_steps": 0.0,
+   "largest_step_s": 1.0000000000010001e-05,
+   "current_sign": {
+    "grounding_ka": 1.0,
+    "resistor_ka": 1.0,
+    "fault_ka": 1.0
+   }
+  },
+  {
+   "id": "110 kV | solid | 2 ohm | 60 Hz | fault at voltage maximum",
+   "success": true,
+   "problems": [],
+   "waveform": {
+    "grounding_ka": 0.00034459502898553246,
+    "resistor_ka": 0.00034459502898553246,
+    "neutral_kv": 0.00034461075631731636,
+    "voltage_b_kv": 0.00010548098733342572,
+    "voltage_c_kv": 7.135081553452712e-05,
+    "fault_ka": 0.0003673778625390118
+   },
+   "phasor": {
+    "grounding_ka": 0.0001331946832108569,
+    "resistor_ka": 0.0001331946832108569,
+    "neutral_kv": 0.00013319441485846288,
+    "voltage_b_kv": 3.9935719815476474e-05,
+    "voltage_c_kv": 2.7785832823648002e-05,
+    "fault_ka": 0.00013313897637959104
+   },
+   "healthy": 2.4294516201659702e-06,
+   "bolted_phase": 8.450215246319756e-10,
+   "wrong_models": {
+    "single": 0.6710455601494392
+   },
+   "fault_instant_in_steps": 0.0,
+   "largest_step_s": 1.0000000000010001e-05,
+   "current_sign": {
+    "grounding_ka": 1.0,
+    "resistor_ka": 1.0,
+    "fault_ka": 1.0
+   }
+  },
+  {
+   "id": "20 kV | resonant | -10 A, 2 % | 50 Hz | fault at voltage zero",
+   "success": true,
+   "problems": [],
+   "waveform": {
+    "grounding_ka": 1.250967814634825e-05,
+    "resistor_ka": 1.9190015221302237e-05,
+    "coil_ka": 1.2509906846953638e-05,
+    "neutral_kv": 1.9188429554399503e-05,
+    "voltage_b_kv": 1.717623468317864e-05,
+    "voltage_c_kv": 1.6324121105587982e-05,
+    "fault_ka": 3.5490428466612166e-05
+   },
+   "phasor": {
+    "grounding_ka": 1.6411712992732064e-05,
+    "resistor_ka": 8.839428669507148e-07,
+    "coil_ka": 1.642336414092349e-05,
+    "neutral_kv": 8.836068596521238e-07,
+    "voltage_b_kv": 8.997064629496815e-07,
+    "voltage_c_kv": 8.895844089581743e-07,
+    "fault_ka": 0.00014113153711951818
+   },
+   "healthy": 9.306855255924172e-07,
+   "bolted_phase": 1.8842683322441714e-12,
+   "wrong_models": {
+    "single": 3.1785070007350793,
+    "series": 0.3335938443449546,
+    "no_coil": 1.5983564674041209
+   },
+   "fault_instant_in_steps": 0.0,
+   "largest_step_s": 1.0000000000010001e-05,
+   "current_sign": {
+    "grounding_ka": 1.0,
+    "resistor_ka": 1.0,
+    "coil_ka": 1.0,
+    "fault_ka": 1.0
+   }
+  },
+  {
+   "id": "110 kV | resonant | +10 A, 3 % | 60 Hz | fault at voltage zero",
+   "success": true,
+   "problems": [],
+   "waveform": {
+    "grounding_ka": 1.2398775207683341e-05,
+    "resistor_ka": 5.4699774619875865e-05,
+    "coil_ka": 1.2292001668638674e-05,
+    "neutral_kv": 5.470396653430183e-05,
+    "voltage_b_kv": 4.6002769753645947e-05,
+    "voltage_c_kv": 4.5900027967625365e-05,
+    "fault_ka": 0.0001863918938194417
+   },
+   "phasor": {
+    "grounding_ka": 1.785545918593301e-05,
+    "resistor_ka": 1.734984993525887e-06,
+    "coil_ka": 1.790894083250729e-05,
+    "neutral_kv": 1.735028335374663e-06,
+    "voltage_b_kv": 1.7772820370995934e-06,
+    "voltage_c_kv": 1.4110009884476276e-06,
+    "fault_ka": 0.00030482582668692605
+   },
+   "healthy": 2.262383374089077e-06,
+   "bolted_phase": 1.753781389717697e-11,
+   "wrong_models": {
+    "single": 3.3652217171886907,
+    "series": 0.5451288326593402,
+    "no_coil": 1.7773305615901296
+   },
+   "fault_instant_in_steps": 0.0,
+   "largest_step_s": 1.0000000000010001e-05,
+   "current_sign": {
+    "grounding_ka": 1.0,
+    "resistor_ka": 1.0,
+    "coil_ka": 1.0,
+    "fault_ka": 1.0
+   }
+  }
+ ]
+}

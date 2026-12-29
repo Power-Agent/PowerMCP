@@ -10,7 +10,8 @@ or full Table 10/Table 12/continuous-range claims follow. Historical sections
 below describe their original evidence stage and are not rewritten as later passes.
 
 Byte-identical files are stored once, and JSON and TXT records of 256 KiB or more are
-stored as `.gz`. Failed and stopped runs are kept in full. A provenance entry with
+stored as `.gz`. Failed and stopped runs are kept in full, except that FT-66 keeps every
+tenth sample of its failed EMT launch. A provenance entry with
 `stored_at` names the stored file, while its `path` and hashes still describe the
 archived, decompressed file. To read a record, run `python -m gzip -d <file>.gz` and
 delete the decompressed copy before committing. Commit `166a99a` of PR #162 is the last
@@ -19,6 +20,8 @@ describe the tree at each run's recorded base commit, so later `stored_at` entri
 not change them.
 
 Latest follow-up records:
+
+- [FT-66](FT-66_table16_neutral_grounding/provenance.json) validates the neutral grounding of Table 16. On SP4, 48 cases created by the tool passed readback, two load flows and a single-line-to-earth fault each. They cover solid, resistive and resonant grounding at 20 and 110 kV and the star point resistance at 110 and 345 kV, all at the ends of the Table 16 ranges and at 50 and 60 Hz. On SP1, eight EMT earth faults of the 20 and 110 kV groundings passed. The first EMT launch failed four of its eight runs, because the test runner did not consider the voltage dependency of the test load. The runner was corrected and all eight runs were repeated with unchanged limits. The archive holds the full records of the second launch and every tenth sample of the first. EMT with a star point resistance, arc faults, coil saturation and fault clearing are outside scope.
 
 - [FT-65](FT-65_table10_12_extension/provenance.json) validates YNd5, Yzn5, seeded Table 10 to 12 values and native EMT saturation at selected ratings and seeds. On SP4, 56 transformers passed readback, a loaded load flow, a voltage angle check and two loaded faults each, and eight saturation types passed readback. On SP1, all 24 no-load EMT runs of these eight types passed at 0.8 pu, at 1.6 pu and during energisation. The first scoring version passed five of the six pilot runs, because it assumed phase flux for Dyn5. PowerFactory reports flux per limb of the delta winding. The corrected version passed all 24 runs with unchanged pass marks, and the two later Dyn5 runs tested the correction independently. Both versions are archived. Saturation under load or during faults, remanence, hysteresis, RMS saturation and physical core response are outside scope.
 

@@ -449,3 +449,94 @@ folder and run `python stage3_score.py main results/main` in it.
 Saturation under load or during faults, remanence, hysteresis, RMS saturation,
 native internal delta and physical core response are outside the tested scope.
 [FT-65 evidence](../evidence/FT-65_table10_12_extension/provenance.json)
+
+## FT-66 Table 16 neutral grounding
+
+FT-66 ran on 28 and 29 December 2026 with creator commit `ab1648a`. The matrices,
+limits and references were sealed before each launch.
+
+| Launch | PowerFactory | Runs | Result |
+|---|---|---:|---|
+| Load flow and earth faults | 2026 SP4 | 48 | 48 passed |
+| EMT, first launch | 2026 SP1 | 8 | 4 passed, 4 failed |
+| EMT, repeated launch | 2026 SP1 | 8 | 8 passed |
+
+### Load flow and earth faults
+
+The creator made all 48 cases out of service. The runner read them back, put them
+into a small test network and deleted them after the calculation.
+
+- 32 cases use the `grounding` tool at 20 and 110 kV, 50 and 60 Hz. Solid and
+  resistive grounding use both ends of the Table 16 range. Resonant grounding uses
+  the four corners of coil tuning and resistive share.
+- 16 cases use `star_point_resistance_ohm` with 0.1 and 2 ohm at 50 and 60 Hz.
+  They cover the 110 kV star points of 110/20, 110/11 and 380/110 kV and the 345 kV
+  star point of a Block transformer.
+
+One open-ended line supplies the capacitive earth fault current of 50 A at 50 Hz
+and 60 A at 60 Hz. Its length stands for a whole network and is a test choice, not
+a value of Table 16.
+
+| Compared value | Largest relative difference | Limit |
+|---|---:|---:|
+| Fault current | 1.7e-6 | 0.5 % |
+| Zero-sequence current of the grounding | 3.8e-8 | 0.5 % |
+| R0 at the fault | 7.2e-5 | 0.5 % |
+| X0 at the fault | 3.6e-6 | 0.5 % |
+| Load flow | 7.8e-8 | 0.5 % |
+
+R0 and X0 follow from the raw phase voltages and the fault current. All 96 controls
+were rejected. One counts the neutral impedance once instead of three times, and the
+other leaves out the resistance. The gated inventory of 5,275 objects and the study
+context were unchanged. There were no new errors, and each case gave the known warning on
+incomplete operation-scenario data.
+
+### Earth faults in EMT
+
+Each voltage and grounding type has one bolted single-line-to-earth fault at the
+voltage maximum. The two resonant cases were repeated at the voltage zero, where
+the coil carries a direct current of 56 and 98 A. The step is 10 microseconds and
+each run ends after 0.12 s. The runner wrote the values of the creator in the same
+order. The creator itself did not run on the EMT computer.
+
+| Compared value, repeated launch | Largest difference | Limit |
+|---|---:|---:|
+| Waveforms from 1 ms after the fault, fault current from 20 ms | 0.45 % of the peak | 1 % |
+| 50 or 60 Hz part of the last cycle | 0.03 % | 0.5 % |
+| Healthy network before the fault | 0.0002 % of the peak | 0.1 % |
+
+The reference is an exact solution of the network equations. A second solver, phase
+by phase and step by step, agrees with the recorded waveforms within 0.33 %, except for the
+fault current of the two resonant runs at the voltage maximum. It differs there by
+0.6 and 1.3 %, which is mostly the integration error of that solver. The closest wrong
+model, R and X in series, differs by 6.8 % of the peak.
+
+### Correction after the first EMT launch
+
+The four 20 kV runs passed. The four 110 kV runs exceeded the limit for the healthy
+network with 0.16 to 0.22 %, and one of them also exceeded the limit for the fault
+current with 2.8 %.
+
+The runner had not set `iopt_pq` in the load flow. PowerFactory therefore gave the
+test load its power at the actual voltage, while the reference expects it at the
+nominal voltage. The 110 kV busbar is at 1.011 to 1.014 pu, so the load resistance was 2
+to 3 % too high. With the load that PowerFactory used, the reference agrees with all eight
+runs. The grounding elements are not involved.
+
+The corrected runner sets `iopt_pq=1` and the error limits of the load flow, and reads them
+back. The eight runs, the limits, the reference and the scoring did not change. All
+eight runs were repeated, and only the repeated launch counts as the result. The
+provenance holds the changed lines. To keep the repository small, the archive
+holds every tenth sample of the first launch and the hash of its full record.
+
+An earlier check without calculation on SP4 stopped at the first network, because the
+study case held a second load-flow command. The corrected check created, read back
+and deleted all eight networks.
+
+To repeat the EMT scoring, decompress a copy of the `emt` folder and run
+`python stage3_score.py lab_results/main_v3` in it. `diagnosis_load.py` repeats the
+analysis of the first launch.
+
+EMT with a star point resistance, fault clearing, arc faults, coil saturation,
+automatic coil control and the PowerFactory report on compensated areas are outside the
+tested scope. [FT-66 evidence](../evidence/FT-66_table16_neutral_grounding/provenance.json)

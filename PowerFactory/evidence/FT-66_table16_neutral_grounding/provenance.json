@@ -1,0 +1,241 @@
+{
+ "stage": "FT-66",
+ "tested_creator_commit": "ab1648a3ca8613dc6700a69a288185333fcc354d",
+ "classification": "Table 16 neutral grounding at 20 and 110 kV and star point resistance at 110 and 345 kV",
+ "native_dates": [
+  "2026-12-28",
+  "2026-12-29"
+ ],
+ "environment": {
+  "faults": "PowerFactory 2026 SP4",
+  "emt": "PowerFactory 2026 SP1 with EMT licence"
+ },
+ "fault_launch": {
+  "scope": "Creation, readback, healthy network, load flow and single-line-to-earth fault",
+  "matrix_sha256": "4a0ac47f27eb1fe545c1ba6f7fdb32d41e1df7e77860a0dd2f74ed07b2fbf0bf",
+  "runner_sha256": "e41e39405e19d0b9f448a1b75fa403d38a639a908a208b8e50ad10bf2d8a25f4",
+  "cases": 48,
+  "success": true,
+  "inventory_objects": 5275,
+  "gated_inventory_unchanged": true,
+  "context_restored": true,
+  "new_native_errors": 0,
+  "additional_incomplete_scenario_warnings": 48
+ },
+ "independent_rescore": {
+  "counts": {
+   "wrong models rejected": 96,
+   "cases": 48,
+   "cases A": 32,
+   "cases B": 16
+  },
+  "largest_relative_differences": {
+   "fault_current_ka": 1.67212127709967e-06,
+   "z0_r_ohm": 7.19796120747381e-05,
+   "grounding_i0_ka": 3.7974686845097973e-08,
+   "load flow": 7.794358642345653e-08,
+   "z0_x_ohm": 3.560940585841072e-06,
+   "transformer_hv_i0_ka": 5.3076316080402875e-08,
+   "transformer_lv_i0_ka": 5.452466227108076e-08
+  }
+ },
+ "emt_launches": {
+  "version_2": {
+   "started_utc": "20261229T141600Z",
+   "runs": 8,
+   "recorded": true,
+   "runs_passed": 4,
+   "matrix_sha256": "cc53feaa617a2186b7c826f650dc40358bf398cf7350fe564ff389530e17a598",
+   "runner_sha256": "8687bbb4b22ab546c02c2fd59251991607dca0225c362648337b52b6d9a6352b",
+   "rows_sha256": "58d1bb96bd07937eac438a868cfa8173245cd58390d241530fda3a813dfc225e",
+   "project_objects": 4929,
+   "project_unchanged": true,
+   "context_restored": true,
+   "native_errors": 0,
+   "additional_incomplete_scenario_warnings": 8,
+   "largest_waveform_difference": 0.027886946896363386,
+   "largest_phasor_difference": 0.0020893727858276767,
+   "largest_healthy_network_difference": 0.002233245417001442,
+   "closest_wrong_model": 0.06948069542662573,
+   "failed": {
+    "110 kV | resonant | +10 A, 3 % | 60 Hz | fault at voltage maximum": [
+     "waveform fault_ka",
+     "healthy network"
+    ],
+    "110 kV | resistive | 6.35 ohm | 50 Hz | fault at voltage maximum": [
+     "healthy network"
+    ],
+    "110 kV | solid | 2 ohm | 60 Hz | fault at voltage maximum": [
+     "healthy network"
+    ],
+    "110 kV | resonant | +10 A, 3 % | 60 Hz | fault at voltage zero": [
+     "healthy network"
+    ]
+   }
+  },
+  "version_3": {
+   "started_utc": "20261229T143114Z",
+   "runs": 8,
+   "recorded": true,
+   "runs_passed": 8,
+   "matrix_sha256": "24f334db574ad303cfe2076f9e65edee3821681dfa4c047d999691ccf4204459",
+   "runner_sha256": "659d5d2cde984f536df47b9e0b826244b0b013e39e0d733df4af17d6a7c1dc20",
+   "rows_sha256": "7055fcd86ccb0824f42d12cd8543e0148d55e049cdc0ac277b7f6eda740c044b",
+   "project_objects": 4930,
+   "project_unchanged": true,
+   "context_restored": true,
+   "native_errors": 0,
+   "additional_incomplete_scenario_warnings": 8,
+   "largest_waveform_difference": 0.0045238978465315955,
+   "largest_phasor_difference": 0.00030482582668692605,
+   "largest_healthy_network_difference": 2.4294516201659702e-06,
+   "closest_wrong_model": 0.0683408665642615,
+   "failed": {}
+  }
+ },
+ "emt_correction": {
+  "cause": "The runner of the first launch did not consider the voltage dependency of loads in the load flow. PowerFactory gave the test load its power at the actual voltage and not at the nominal voltage of the reference. The grounding elements are not involved.",
+  "runner_change": {
+   "version_2": "        write(o_ldf, iopt_net=1, iopt_at=0)\n",
+   "version_3": "        # iopt_pq considers the voltage dependency. Without it the EMT run sizes the load at the actual voltage and not\n        # at the nominal voltage of the reference. The error limits are the ones of stage 2.\n        store(\"load_flow\", o_ldf, iopt_net=1, iopt_at=0, iopt_pq=1, errlf=.0001, allowedBusErrMv=.0001,\n              allowedBusErrLv=.0001)\n"
+  },
+  "unchanged": "The eight runs, the pass marks, the reference and the scoring of the results",
+  "repeated": "All eight runs were recorded again. Only the second launch counts as the result."
+ },
+ "emt_checks_without_calculation": {
+  "version_1": "Stopped at the first network before the readback, because the study case held a second load-flow command. The network was deleted and the project was unchanged.",
+  "version_2": "Eight networks created, read back and deleted on SP4."
+ },
+ "archived_files": [
+  {
+   "path": "FT-66_table16_neutral_grounding/faults/launch_1_sealed.json",
+   "sha256": "4a0ac47f27eb1fe545c1ba6f7fdb32d41e1df7e77860a0dd2f74ed07b2fbf0bf"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/faults/native_result.json",
+   "sha256": "389472296d17993bb8c04031f2e15a6b4049cc48881b7446c3b6511d5a1c50ec"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/faults/native_runner.py",
+   "sha256": "e41e39405e19d0b9f448a1b75fa403d38a639a908a208b8e50ad10bf2d8a25f4"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/faults/reference.py",
+   "sha256": "f06c438232f98904dedc8b1fd0c687ce25b112defa7fcfb02f41843e86d7972e"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/faults/rescore.py",
+   "sha256": "8a8566c459343a7c4fad5334d86a5891674addf5e422012d2e57ecd3de719013"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/reference.py",
+   "sha256": "cfc1a7eaf359e1addd278f2bd343efe149ad71102d47557fdc0b396d6dcca1b4"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/phase_solver.py",
+   "sha256": "a54832473636d69762f9f09641671a1c33ab00f487a76461ed6f8b4e838cf1f1"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/stage3_matrix.py",
+   "sha256": "70f3d283bf1fe96fea5aad96aaeaad0ee999d24daee5b0f3f604c7321c2dd379"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/stage3_score.py",
+   "sha256": "e2139847a037e2708fafec2215aeb714edb29993d946b5b177d661448c1305ac"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/check_results_v3.py",
+   "sha256": "1d7b6061335adb62ff8a4c20aa5e7c049fb89d466bfaa7ed78766e5a659bdf25"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/diagnosis_load.py",
+   "sha256": "c80ff0f75df668c3f1741b4ca0d5ec39924eb552452a1acae8cdb69b53893fff"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/sealed_v3/emt_runner.py",
+   "sha256": "659d5d2cde984f536df47b9e0b826244b0b013e39e0d733df4af17d6a7c1dc20"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/sealed_v3/stage3_sealed.json",
+   "sha256": "24f334db574ad303cfe2076f9e65edee3821681dfa4c047d999691ccf4204459"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/lab_results/main_v3/main_20261229T143114Z_rows.ndjson",
+   "sha256": "7055fcd86ccb0824f42d12cd8543e0148d55e049cdc0ac277b7f6eda740c044b",
+   "stored_at": "FT-66_table16_neutral_grounding/emt/lab_results/main_v3/main_20261229T143114Z_rows.ndjson.gz"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/lab_results/main_v3/main_20261229T143114Z_summary.json",
+   "sha256": "dbc8a13c108d08b848778c157b21ef8f64b44d89044510dac2a47a1cb9c0bf4a"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/lab_results/main_v3_score.json",
+   "sha256": "81dfc3717c27e22e794a217cd395a5bf418c53d7156d59a5a47087e8c030f05e"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/lab_results/main_v2/main_20261229T141600Z_rows_every_10th_sample.ndjson",
+   "sha256": "cf1d08af3077555f809622869ed1deeb6d2119afd783372c84857f4cabd72962",
+   "stored_at": "FT-66_table16_neutral_grounding/emt/lab_results/main_v2/main_20261229T141600Z_rows_every_10th_sample.ndjson.gz"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/lab_results/main_v2/main_20261229T141600Z_summary.json",
+   "sha256": "5430136e20b367af90f7a9f65625590c2ab7e4813555a69642fc5078ae52fc7c"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/lab_results/main_v2_score.json",
+   "sha256": "9536620ca925c9add302b750e41d62258d9979bb518f28ef49401bb21d36d98c"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/emt/laptop_check_v1/check_20261228T222532Z_rows.ndjson",
+   "sha256": "1c6805d09e3fb191cde5ac1962b0a5c850aa4735953b17696c776f6607635f61"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/faults/yzn_loaded_fault_250_lossy_reference.py",
+   "sha256": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726",
+   "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_reference.py"
+  },
+  {
+   "path": "FT-66_table16_neutral_grounding/faults/yzn_loaded_fault_250_lossy_validation.py",
+   "sha256": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+   "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_validation.py"
+  }
+ ],
+ "reduced_record": {
+  "path": "FT-66_table16_neutral_grounding/emt/lab_results/main_v2/main_20261229T141600Z_rows_every_10th_sample.ndjson",
+  "rule": "Every tenth sample of each trace, all other fields in full",
+  "full_record_sha256": "58d1bb96bd07937eac438a868cfa8173245cd58390d241530fda3a813dfc225e",
+  "reason": "Repository size. The full record has 3.7 MB compressed and failed because of the test load."
+ },
+ "sanitisation": {
+  "rule": "PowerFactory user segment replaced with <user>",
+  "replacements": 4,
+  "raw_result_sha256": "71ad83d8c21c3e9a871394364074f9e0ba2177950b6480a7264dfb513f4a372d",
+  "emt": "The runner removed user, host and personal path names before it wrote the results"
+ },
+ "private_artifact_sha256": {
+  "faults": {
+   "before_inventory": "e961faa501e191b3e04219a2c743bebef40c4138b791361b3551ed191eaa510e",
+   "after_inventory": "35dc0eea570d6115aa30db36fd2d89ac12cf0688721ab732e5997c2a2446eae2",
+   "journal": "01e1458fa6e7efac1f305e101cddaaed7867da1e87c50a0b3241adde6b9c5cbb",
+   "launch_marker": "3aedffbf271391d589fcf731ef6563c97c7c8c74c7bc1b396e6fe2c015c58310",
+   "approval": "0d1bfec11ef817114d0c1ca9e6fe43f676461235adf71ae1a2ccb33066f1724d",
+   "start_script": "1a493f7bddc331b006da97b06060861f1cdfd35f47fc0c3c0967b631f8cfec31"
+  },
+  "emt_check_version_1": {
+   "matrix": "af89c2eea8e825af06d96a46a27bce7175cc001eb4686ea7f9bfe41c3e79851f",
+   "runner": "84255f73c2508672d3ca56d1587e7f5380ec962a6e88278e560a145c6bc3c5df",
+   "summary": "27ce1a6134fca868b2b3079da84102f7045ca4786e9b8a6e021331f2f532305f"
+  },
+  "emt_check_version_2": {
+   "rows": "9f0186580f380dcc90395166a5952bb289ceb5405151bb64d926fe21bd984e06",
+   "summary": "bd3c7bf744ca40cd9c80739e050b94394009fe3bace26ee94839663ecc4b612d"
+  },
+  "emt_main": {
+   "approval_version_2": "41d3236c0d7abea09c1ac4779bf738d20c46cea77c874f35f400ff4d0bf13fab",
+   "approval_version_3": "c13668a97d25523ce9264fdc96eba665f1a3bbe8eb3ba62ff205f18ecca193b9",
+   "start_script_version_2": "c54f6d4c2de019e91002a0f7f66e9f524dd0465153fdbe531aaaf94e6ac50935",
+   "start_script_version_3": "70288cfbef5274a0719207289f46a679875c230c8afab222fa72bdc0fcd3799d"
+  }
+ },
+ "scope": "Out-of-service creation, readback, load flow and bolted single-line-to-earth faults at the ends of the Table 16 ranges, and eight EMT runs of the 20 and 110 kV groundings. In EMT the runner wrote the values and the order of the creator, not the creator itself. EMT with a star point resistance, fault clearing, arc faults, coil saturation, automatic coil control and the PowerFactory report on compensated areas are outside scope."
+}

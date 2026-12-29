@@ -1,0 +1,6042 @@
+{
+ "status": "sealed",
+ "launch": 1,
+ "scope": "Readback, load flow and single-line-to-earth fault",
+ "rows": [
+  {
+   "id": "A | 20 kV | solid | 0.1 ohm | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "solid",
+     "grounding_resistance_ohm": 0.1
+    },
+    "resistor_ohm": 0.1,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 50.009887,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.970320489875884,
+    "p_feed_mw": 28.332662550234083,
+    "q_feed_mvar": 15.848757202724464,
+    "p_receiving_mw": -28.246434123837044,
+    "q_receiving_mvar": -13.57861866244232,
+    "p_loss_mw": 0.08622842639703876
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 13.695453642571604,
+     "z0_r_ohm": 0.29999926058626736,
+     "z0_x_ohm": -0.00013015465699025677,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 4.565140392043981
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 13.944167743676008,
+      "z0_r_ohm": 0.09999992202557786,
+      "z0_x_ohm": -1.4461674869795548e-05,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 4.648052338868697
+     },
+     "resistor missing": {
+      "fault_current_ka": 14.037104832811867,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 4.679034944270623
+     }
+    },
+    "control_separation": 79.9998537302567
+   }
+  },
+  {
+   "id": "A | 20 kV | solid | 2 ohm | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "solid",
+     "grounding_resistance_ohm": 2.0
+    },
+    "resistor_ohm": 2.0,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 50.009887,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.970320489875884,
+    "p_feed_mw": 28.332662550234083,
+    "q_feed_mvar": 15.848757202724464,
+    "p_receiving_mw": -28.246434123837044,
+    "q_receiving_mvar": -13.57861866244232,
+    "p_loss_mw": 0.08622842639703876
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 4.983869549135638,
+     "z0_r_ohm": 5.999275185180682,
+     "z0_x_ohm": -0.05205345041561951,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 1.6611516871624006
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 10.115602598666431,
+      "z0_r_ohm": 1.9999529168765975,
+      "z0_x_ohm": -0.0057844548792519036,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 3.3718022569652524
+     },
+     "resistor missing": {
+      "fault_current_ka": 14.037104832811867,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 4.679034944270623
+     }
+    },
+    "control_separation": 99.99270472798545
+   }
+  },
+  {
+   "id": "A | 20 kV | resistive | 5.77 ohm | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resistive",
+     "grounding_resistance_ohm": 5.77
+    },
+    "resistor_ohm": 5.77,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 50.009887,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.970320489875884,
+    "p_feed_mw": 28.332662550234083,
+    "q_feed_mvar": 15.848757202724464,
+    "p_receiving_mw": -28.246434123837044,
+    "q_receiving_mvar": -13.57861866244232,
+    "p_loss_mw": 0.08622842639703876
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 1.8950828101270045,
+     "z0_r_ohm": 17.29689012842168,
+     "z0_x_ohm": -0.43293960226151595,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.6314135474330413
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 5.1472217061942045,
+      "z0_r_ohm": 5.769345695701156,
+      "z0_x_ohm": -0.04813961605822172,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 1.7156057274311092
+     },
+     "resistor missing": {
+      "fault_current_ka": 14.037104832811867,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 4.679034944270623
+     }
+    },
+    "control_separation": 121.59137612132028
+   }
+  },
+  {
+   "id": "A | 20 kV | resistive | 9.62 ohm | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resistive",
+     "grounding_resistance_ohm": 9.62
+    },
+    "resistor_ohm": 9.62,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 50.009887,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.970320489875884,
+    "p_feed_mw": 28.332662550234083,
+    "q_feed_mvar": 15.848757202724464,
+    "p_receiving_mw": -28.246434123837044,
+    "q_receiving_mvar": -13.57861866244232,
+    "p_loss_mw": 0.08622842639703876
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 1.152675061802435,
+     "z0_r_ohm": 28.80352926713038,
+     "z0_x_ohm": -1.2018940732339674,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.3838069032372152
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 3.2954955571980356,
+      "z0_r_ohm": 9.617436632072534,
+      "z0_x_ohm": -0.1337894797631645,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 1.0983120676642315
+     },
+     "resistor missing": {
+      "fault_current_ka": 14.037104832811867,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 4.679034944270623
+     }
+    },
+    "control_separation": 152.38021386406746
+   }
+  },
+  {
+   "id": "A | 20 kV | resonant | -10 A, 2 % | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 50.009887,
+     "coil_tuning_a": -10.0,
+     "resistive_share_pct": 2.0
+    },
+    "resistor_ohm": 14430.18994754036,
+    "coil_ohm": 288.60379895080723
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 50.009887,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.970320489875884,
+    "p_feed_mw": 28.332662550234083,
+    "q_feed_mvar": 15.848757202724464,
+    "p_receiving_mw": -28.246434123837044,
+    "q_receiving_mvar": -13.57861866244232,
+    "p_loss_mw": 0.08622842639703876
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 0.009848431715185416,
+     "z0_r_ohm": 357.96244958675805,
+     "z0_x_ohm": -3396.5315817824567,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.012952202327373099
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.06758124612721302,
+      "z0_r_ohm": 18.83842308129467,
+      "z0_x_ohm": 494.62919878379915,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.03864419288240147
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.00979758992261806,
+      "z0_r_ohm": 89.43670520152777,
+      "z0_x_ohm": -3431.9267150197556,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.012949712679295766
+     }
+    },
+    "control_separation": 120.0385568507833
+   }
+  },
+  {
+   "id": "A | 20 kV | resonant | -10 A, 3 % | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 50.009887,
+     "coil_tuning_a": -10.0,
+     "resistive_share_pct": 3.0
+    },
+    "resistor_ohm": 9620.126631693574,
+    "coil_ohm": 288.60379895080723
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 50.009887,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.970320489875884,
+    "p_feed_mw": 28.332662550234083,
+    "q_feed_mvar": 15.848757202724464,
+    "p_receiving_mw": -28.246434123837044,
+    "q_receiving_mvar": -13.57861866244232,
+    "p_loss_mw": 0.08622842639703876
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 0.00989665504590743,
+     "z0_r_ohm": 487.89303530758076,
+     "z0_x_ohm": -3363.485750878749,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.012955388634649734
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.06763450162263979,
+      "z0_r_ohm": 27.284372475907702,
+      "z0_x_ohm": 493.8392299847551,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.03865340537490537
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.00979758992261806,
+      "z0_r_ohm": 89.43670520152777,
+      "z0_x_ohm": -3431.9267150197556,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.012949712679295766
+     }
+    },
+    "control_separation": 138.03422971235847
+   }
+  },
+  {
+   "id": "A | 20 kV | resonant | +10 A, 2 % | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 50.009887,
+     "coil_tuning_a": 10.0,
+     "resistive_share_pct": 2.0
+    },
+    "resistor_ohm": 9620.919119371543,
+    "coil_ohm": 192.41838238743085
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 50.009887,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.970320489875884,
+    "p_feed_mw": 28.332662550234083,
+    "q_feed_mvar": 15.848757202724464,
+    "p_receiving_mw": -28.246434123837044,
+    "q_receiving_mvar": -13.57861866244232,
+    "p_loss_mw": 0.08622842639703876
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 0.009716350035413457,
+     "z0_r_ohm": 504.7504935226108,
+     "z0_x_ohm": 3419.973396813232,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.019400051651816897
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.1250156495839459,
+      "z0_r_ohm": 7.920364178035793,
+      "z0_x_ohm": 266.37151504808793,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.05772488696039516
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.00961571473912428,
+      "z0_r_ohm": 92.59809602729392,
+      "z0_x_ohm": 3492.0135897167484,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.01939639690168907
+     }
+    },
+    "control_separation": 137.9939300788737
+   }
+  },
+  {
+   "id": "A | 20 kV | resonant | +10 A, 3 % | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 50.009887,
+     "coil_tuning_a": 10.0,
+     "resistive_share_pct": 3.0
+    },
+    "resistor_ohm": 6413.946079581028,
+    "coil_ohm": 192.41838238743085
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 50.009887,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.970320489875884,
+    "p_feed_mw": 28.332662550234083,
+    "q_feed_mvar": 15.848757202724464,
+    "p_receiving_mw": -28.246434123837044,
+    "q_receiving_mvar": -13.57861866244232,
+    "p_loss_mw": 0.08622842639703876
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 0.009818142757100847,
+     "z0_r_ohm": 697.091044396629,
+     "z0_x_ohm": 3349.386974579652,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.019404786974078124
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.12507694571948813,
+      "z0_r_ohm": 11.599324760632026,
+      "z0_x_ohm": 266.1014083302264,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.057738324375402474
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.00961571473912428,
+      "z0_r_ohm": 92.59809602729392,
+      "z0_x_ohm": 3492.0135897167484,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.01939639690168907
+     }
+    },
+    "control_separation": 153.09643185540824
+   }
+  },
+  {
+   "id": "A | 20 kV | solid | 0.1 ohm | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "solid",
+     "grounding_resistance_ohm": 0.1
+    },
+    "resistor_ohm": 0.1,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 60.011865,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9705280125021845,
+    "p_feed_mw": 28.344989279443162,
+    "q_feed_mvar": 15.740467921707634,
+    "p_receiving_mw": -28.258861104637948,
+    "q_receiving_mvar": -13.475416031108923,
+    "p_loss_mw": 0.08612817480521429
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 13.693894954089101,
+     "z0_r_ohm": 0.29999893382677106,
+     "z0_x_ohm": -0.0001562376009251808,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 4.564616048091172
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 13.94239191011871,
+      "z0_r_ohm": 0.09999988756327624,
+      "z0_x_ohm": -1.735981360371454e-05,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 4.647458814612136
+     },
+     "resistor missing": {
+      "fault_current_ka": 14.03529291405467,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 4.678430971351557
+     }
+    },
+    "control_separation": 79.99978909266483
+   }
+  },
+  {
+   "id": "A | 20 kV | solid | 2 ohm | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "solid",
+     "grounding_resistance_ohm": 2.0
+    },
+    "resistor_ohm": 2.0,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 60.011865,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9705280125021845,
+    "p_feed_mw": 28.344989279443162,
+    "q_feed_mvar": 15.740467921707634,
+    "p_receiving_mw": -28.258861104637948,
+    "q_receiving_mvar": -13.475416031108923,
+    "p_loss_mw": 0.08612817480521429
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 4.987441099318714,
+     "z0_r_ohm": 5.998955353849621,
+     "z0_x_ohm": -0.06248048459494286,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 1.662281068087082
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 10.11810034434732,
+      "z0_r_ohm": 1.999932124390458,
+      "z0_x_ohm": -0.006943553228007644,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 3.3726059793429033
+     },
+     "resistor missing": {
+      "fault_current_ka": 14.03529291405467,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 4.678430971351557
+     }
+    },
+    "control_separation": 99.98948579631804
+   }
+  },
+  {
+   "id": "A | 20 kV | resistive | 5.77 ohm | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resistive",
+     "grounding_resistance_ohm": 5.77
+    },
+    "resistor_ohm": 5.77,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 60.011865,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9705280125021845,
+    "p_feed_mw": 28.344989279443162,
+    "q_feed_mvar": 15.740467921707634,
+    "p_receiving_mw": -28.258861104637948,
+    "q_receiving_mvar": -13.475416031108923,
+    "p_loss_mw": 0.08612817480521429
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 1.8970583289585077,
+     "z0_r_ohm": 17.291114000325877,
+     "z0_x_ohm": -0.5194979171323827,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.6319478730252299
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 5.150842753174723,
+      "z0_r_ohm": 5.76905696786806,
+      "z0_x_ohm": -0.057782887801095216,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 1.716753077553107
+     },
+     "resistor missing": {
+      "fault_current_ka": 14.03529291405467,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 4.678430971351557
+     }
+    },
+    "control_separation": 128.34367364717056
+   }
+  },
+  {
+   "id": "A | 20 kV | resistive | 9.62 ohm | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resistive",
+     "grounding_resistance_ohm": 9.62
+    },
+    "resistor_ohm": 9.62,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 60.011865,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9705280125021845,
+    "p_feed_mw": 28.344989279443162,
+    "q_feed_mvar": 15.740467921707634,
+    "p_receiving_mw": -28.258861104637948,
+    "q_receiving_mvar": -13.475416031108923,
+    "p_loss_mw": 0.08612817480521429
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 1.154234989980979,
+     "z0_r_ohm": 28.778698266699916,
+     "z0_x_ohm": -1.4413729494244067,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.3841420300185115
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 3.2983176238660423,
+      "z0_r_ohm": 9.616306071919695,
+      "z0_x_ohm": -0.16057711741088718,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 1.0991702534158116
+     },
+     "resistor missing": {
+      "fault_current_ka": 14.03529291405467,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 4.678430971351557
+     }
+    },
+    "control_separation": 156.06396248490222
+   }
+  },
+  {
+   "id": "A | 20 kV | resonant | -10 A, 2 % | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 60.011865,
+     "coil_tuning_a": -10.0,
+     "resistive_share_pct": 2.0
+    },
+    "resistor_ohm": 11544.265929487448,
+    "coil_ohm": 230.88531858974898
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 60.011865,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9705280125021845,
+    "p_feed_mw": 28.344989279443162,
+    "q_feed_mvar": 15.740467921707634,
+    "p_receiving_mw": -28.258861104637948,
+    "q_receiving_mvar": -13.475416031108923,
+    "p_loss_mw": 0.08612817480521429
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 0.00992355206405907,
+     "z0_r_ohm": 457.6347272772003,
+     "z0_x_ohm": -3359.1832664243975,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.016193551456020035
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.08677442436649425,
+      "z0_r_ohm": 14.466087437840278,
+      "z0_x_ohm": 384.78745584171685,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.04824903275095082
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.009839709411136347,
+      "z0_r_ohm": 127.92089107261634,
+      "z0_x_ohm": -3416.739352731869,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.01619047014716087
+     }
+    },
+    "control_separation": 112.6157194542055
+   }
+  },
+  {
+   "id": "A | 20 kV | resonant | -10 A, 3 % | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 60.011865,
+     "coil_tuning_a": -10.0,
+     "resistive_share_pct": 3.0
+    },
+    "resistor_ohm": 7696.177286324966,
+    "coil_ohm": 230.88531858974898
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 60.011865,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9705280125021845,
+    "p_feed_mw": 28.344989279443162,
+    "q_feed_mvar": 15.740467921707634,
+    "p_receiving_mw": -28.258861104637948,
+    "q_receiving_mvar": -13.475416031108923,
+    "p_loss_mw": 0.08612817480521429
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 0.01000065484805985,
+     "z0_r_ohm": 613.985058037144,
+     "z0_x_ohm": -3307.5538850103226,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.016197519442002848
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.0868395916322537,
+      "z0_r_ohm": 20.85598317501877,
+      "z0_x_ohm": 384.199156015101,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.04826039766464359
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.009839709411136347,
+      "z0_r_ohm": 127.92089107261634,
+      "z0_x_ohm": -3416.739352731869,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.01619047014716087
+     }
+    },
+    "control_separation": 131.03120888780407
+   }
+  },
+  {
+   "id": "A | 20 kV | resonant | +10 A, 2 % | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 60.011865,
+     "coil_tuning_a": 10.0,
+     "resistive_share_pct": 2.0
+    },
+    "resistor_ohm": 8246.463212908639,
+    "coil_ohm": 164.92926425817276
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 60.011865,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9705280125021845,
+    "p_feed_mw": 28.344989279443162,
+    "q_feed_mvar": 15.740467921707634,
+    "p_receiving_mw": -28.258861104637948,
+    "q_receiving_mvar": -13.475416031108923,
+    "p_loss_mw": 0.08612817480521429
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 0.009732094248127933,
+     "z0_r_ohm": 612.1233596160528,
+     "z0_x_ohm": 3397.460594358224,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.022638324723689804
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.14406420827799382,
+      "z0_r_ohm": 7.053901490828297,
+      "z0_x_ohm": 230.8797318757741,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.06726859720863468
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.009585061427899548,
+      "z0_r_ohm": 134.43944531828117,
+      "z0_x_ohm": 3502.5872042955443,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.022634103749722224
+     }
+    },
+    "control_separation": 127.96884900789763
+   }
+  },
+  {
+   "id": "A | 20 kV | resonant | +10 A, 3 % | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 20.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 60.011865,
+     "coil_tuning_a": 10.0,
+     "resistive_share_pct": 3.0
+    },
+    "resistor_ohm": 5497.642141939093,
+    "coil_ohm": 164.92926425817276
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "capacitive_earth_current_a": 60.011865,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9705280125021845,
+    "p_feed_mw": 28.344989279443162,
+    "q_feed_mvar": 15.740467921707634,
+    "p_receiving_mw": -28.258861104637948,
+    "q_receiving_mvar": -13.475416031108923,
+    "p_loss_mw": 0.08612817480521429
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 0.00987506402114979,
+     "z0_r_ohm": 828.4517306871783,
+     "z0_x_ohm": 3299.7522911563283,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.02264382852512736
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.1441370646768225,
+      "z0_r_ohm": 10.278129550793981,
+      "z0_x_ohm": 230.6372094848153,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.06728406684697637
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.009585061427899548,
+      "z0_r_ohm": 134.43944531828117,
+      "z0_x_ohm": 3502.5872042955443,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.022634103749722224
+     }
+    },
+    "control_separation": 144.15175933961663
+   }
+  },
+  {
+   "id": "A | 110 kV | solid | 0.1 ohm | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "solid",
+     "grounding_resistance_ohm": 0.1
+    },
+    "resistor_ohm": 0.1,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 50.02144,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9823320758534193,
+    "p_feed_mw": 29.040672223514186,
+    "q_feed_mvar": 9.58093103137649,
+    "p_receiving_mw": -28.958668540483334,
+    "q_receiving_mvar": -7.531113958798331,
+    "p_loss_mw": 0.0820036830308517
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 2.5316534892473035,
+     "z0_r_ohm": 0.29999992310804635,
+     "z0_x_ohm": -2.3881937786432453e-05,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.843884282796604
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 2.532645283112816,
+      "z0_r_ohm": 0.0999999915972746,
+      "z0_x_ohm": -2.6535495422924356e-06,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.844215023731082
+     },
+     "resistor missing": {
+      "fault_current_ka": 2.5331349270771253,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8443783090257083
+     }
+    },
+    "control_separation": 79.99998490701896
+   }
+  },
+  {
+   "id": "A | 110 kV | solid | 2 ohm | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "solid",
+     "grounding_resistance_ohm": 2.0
+    },
+    "resistor_ohm": 2.0,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 50.02144,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9823320758534193,
+    "p_feed_mw": 29.040672223514186,
+    "q_feed_mvar": 9.58093103137649,
+    "p_receiving_mw": -28.958668540483334,
+    "q_receiving_mvar": -7.531113958798331,
+    "p_loss_mw": 0.0820036830308517
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 2.4966567911910134,
+     "z0_r_ohm": 5.9999547948229655,
+     "z0_x_ohm": -0.009552660220943868,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.8322137150638546
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 2.5225583912165885,
+      "z0_r_ohm": 1.999996103777194,
+      "z0_x_ohm": -0.0010614161579713122,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8408512774110394
+     },
+     "resistor missing": {
+      "fault_current_ka": 2.5331349270771253,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8443783090257083
+     }
+    },
+    "control_separation": 99.99958104107085
+   }
+  },
+  {
+   "id": "A | 110 kV | resistive | 6.35 ohm | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resistive",
+     "grounding_resistance_ohm": 6.35
+    },
+    "resistor_ohm": 6.35,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 50.02144,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9823320758534193,
+    "p_feed_mw": 29.040672223514186,
+    "q_feed_mvar": 9.58093103137649,
+    "p_receiving_mw": -28.958668540483334,
+    "q_receiving_mvar": -7.531113958798331,
+    "p_loss_mw": 0.0820036830308517
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 2.375392678994481,
+     "z0_r_ohm": 19.049210871124412,
+     "z0_x_ohm": -0.09629247488033481,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.7917748758305958
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 2.494104054480474,
+      "z0_r_ohm": 6.3499483733772015,
+      "z0_x_ohm": -0.010699633329482428,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.831362439194619
+     },
+     "resistor missing": {
+      "fault_current_ka": 2.5331349270771253,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8443783090257083
+     }
+    },
+    "control_separation": 99.9975028740082
+   }
+  },
+  {
+   "id": "A | 110 kV | resistive | 31.75 ohm | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resistive",
+     "grounding_resistance_ohm": 31.75
+    },
+    "resistor_ohm": 31.75,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 50.02144,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9823320758534193,
+    "p_feed_mw": 29.040672223514186,
+    "q_feed_mvar": 9.58093103137649,
+    "p_receiving_mw": -28.958668540483334,
+    "q_receiving_mvar": -7.531113958798331,
+    "p_loss_mw": 0.0820036830308517
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 1.4717118566263432,
+     "z0_r_ohm": 95.18164592690025,
+     "z0_x_ohm": -2.4055312406109888,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.49037510466989914
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 2.2219784958074094,
+      "z0_r_ohm": 31.7469067656062,
+      "z0_x_ohm": -0.2674612870343555,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.7406136220205569
+     },
+     "resistor missing": {
+      "fault_current_ka": 2.5331349270771253,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8443783090257083
+     }
+    },
+    "control_separation": 159.97575237968007
+   }
+  },
+  {
+   "id": "A | 110 kV | resonant | -10 A, 2 % | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 50.02144,
+     "coil_tuning_a": -10.0,
+     "resistive_share_pct": 2.0
+    },
+    "resistor_ohm": 79343.13409369932,
+    "coil_ohm": 1586.8626818739865
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 50.02144,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9823320758534193,
+    "p_feed_mw": 29.040672223514186,
+    "q_feed_mvar": 9.58093103137649,
+    "p_receiving_mw": -28.958668540483334,
+    "q_receiving_mvar": -7.531113958798331,
+    "p_loss_mw": 0.0820036830308517
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.010433778942267111,
+     "z0_r_ohm": 1632.9028590395912,
+     "z0_x_ohm": -17935.527115861736,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.013159919595021595
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.06654064875574621,
+      "z0_r_ohm": 100.8205159904955,
+      "z0_x_ohm": 2737.370082018106,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.038294918982656835
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.010392446790251586,
+      "z0_r_ohm": 272.4364158085236,
+      "z0_x_ohm": -18080.086211755737,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.01315787477110407
+     }
+    },
+    "control_separation": 142.80568937933825
+   }
+  },
+  {
+   "id": "A | 110 kV | resonant | -10 A, 3 % | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 50.02144,
+     "coil_tuning_a": -10.0,
+     "resistive_share_pct": 3.0
+    },
+    "resistor_ohm": 52895.422729132886,
+    "coil_ohm": 1586.8626818739865
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 50.02144,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9823320758534193,
+    "p_feed_mw": 29.040672223514186,
+    "q_feed_mvar": 9.58093103137649,
+    "p_receiving_mw": -28.958668540483334,
+    "q_receiving_mvar": -7.531113958798331,
+    "p_loss_mw": 0.0820036830308517
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.010476710431361875,
+     "z0_r_ohm": 2295.195148252924,
+     "z0_x_ohm": -17788.04180843641,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.0131629140814264
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.0665886007522653,
+      "z0_r_ohm": 147.87279437575563,
+      "z0_x_ohm": 2733.082796238427,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.038302061776544334
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.010392446790251586,
+      "z0_r_ohm": 272.4364158085236,
+      "z0_x_ohm": -18080.086211755737,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.01315787477110407
+     }
+    },
+    "control_separation": 157.55833202524008
+   }
+  },
+  {
+   "id": "A | 110 kV | resonant | +10 A, 2 % | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 50.02144,
+     "coil_tuning_a": 10.0,
+     "resistive_share_pct": 2.0
+    },
+    "resistor_ohm": 52904.87000216825,
+    "coil_ohm": 1058.097400043365
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 50.02144,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9823320758534193,
+    "p_feed_mw": 29.040672223514186,
+    "q_feed_mvar": 9.58093103137649,
+    "p_receiving_mw": -28.958668540483334,
+    "q_receiving_mvar": -7.531113958798331,
+    "p_loss_mw": 0.0820036830308517
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.009357986439477032,
+     "z0_r_ohm": 2832.48502577356,
+     "z0_x_ohm": 19723.73431853519,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.019584972563069628
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.12121983384309636,
+      "z0_r_ohm": 42.6766639759851,
+      "z0_x_ohm": 1469.9169241983864,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.056168054142730586
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.009264870818178917,
+      "z0_r_ohm": 337.5612557238314,
+      "z0_x_ohm": 20124.839645021108,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.019582346233438727
+     }
+    },
+    "control_separation": 157.4061416460605
+   }
+  },
+  {
+   "id": "A | 110 kV | resonant | +10 A, 3 % | 50 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 50.02144,
+     "coil_tuning_a": 10.0,
+     "resistive_share_pct": 3.0
+    },
+    "resistor_ohm": 35269.91333477884,
+    "coil_ohm": 1058.097400043365
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 50.02144,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9823320758534193,
+    "p_feed_mw": 29.040672223514186,
+    "q_feed_mvar": 9.58093103137649,
+    "p_receiving_mw": -28.958668540483334,
+    "q_receiving_mvar": -7.531113958798331,
+    "p_loss_mw": 0.0820036830308517
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.00945906569464219,
+     "z0_r_ohm": 3996.2450964543723,
+     "z0_x_ohm": 19303.17807798348,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.01958921971743686
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.1212693556136751,
+      "z0_r_ohm": 63.05103448406935,
+      "z0_x_ohm": 1468.448739170453,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.05617696435728093
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.009264870818178917,
+      "z0_r_ohm": 337.5612557238314,
+      "z0_x_ohm": 20124.839645021108,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.019582346233438727
+     }
+    },
+    "control_separation": 168.8439004152393
+   }
+  },
+  {
+   "id": "A | 110 kV | solid | 0.1 ohm | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "solid",
+     "grounding_resistance_ohm": 0.1
+    },
+    "resistor_ohm": 0.1,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 60.025727,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9850040883747604,
+    "p_feed_mw": 29.20215567946302,
+    "q_feed_mvar": 8.18683829342411,
+    "p_receiving_mw": -29.120642130071257,
+    "q_receiving_mvar": -6.1649147256636185,
+    "p_loss_mw": 0.08151354939176159
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 2.527418417282727,
+     "z0_r_ohm": 0.29999988833312324,
+     "z0_x_ohm": -2.8720453714430253e-05,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.8424724960339193
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 2.52840833920738,
+      "z0_r_ohm": 0.09999998779623655,
+      "z0_x_ohm": -3.1911630945918916e-06,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8428026773112708
+     },
+     "resistor missing": {
+      "fault_current_ka": 2.5288971714799144,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8429657238266381
+     }
+    },
+    "control_separation": 79.99997808145005
+   }
+  },
+  {
+   "id": "A | 110 kV | solid | 2 ohm | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "solid",
+     "grounding_resistance_ohm": 2.0
+    },
+    "resistor_ohm": 2.0,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 60.025727,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9850040883747604,
+    "p_feed_mw": 29.20215567946302,
+    "q_feed_mvar": 8.18683829342411,
+    "p_receiving_mw": -29.120642130071257,
+    "q_receiving_mvar": -6.1649147256636185,
+    "p_loss_mw": 0.08151354939176159
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 2.492608508257848,
+     "z0_r_ohm": 5.999934437511285,
+     "z0_x_ohm": -0.011487980984384681,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.8308619467464677
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 2.5183524449003345,
+      "z0_r_ohm": 1.9999943445639428,
+      "z0_x_ohm": -0.0012764588490828282,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8394486122066444
+     },
+     "resistor missing": {
+      "fault_current_ka": 2.5288971714799144,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8429657238266381
+     }
+    },
+    "control_separation": 99.99939254233547
+   }
+  },
+  {
+   "id": "A | 110 kV | resistive | 6.35 ohm | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resistive",
+     "grounding_resistance_ohm": 6.35
+    },
+    "resistor_ohm": 6.35,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 60.025727,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9850040883747604,
+    "p_feed_mw": 29.20215567946302,
+    "q_feed_mvar": 8.18683829342411,
+    "p_receiving_mw": -29.120642130071257,
+    "q_receiving_mvar": -6.1649147256636185,
+    "p_loss_mw": 0.08151354939176159
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 2.3725521059223804,
+     "z0_r_ohm": 19.04885688576384,
+     "z0_x_ohm": -0.11579851581957099,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.7908178579513561
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 2.490075191173905,
+      "z0_r_ohm": 6.349925128373125,
+      "z0_x_ohm": -0.012867319914855038,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8300169811572463
+     },
+     "resistor missing": {
+      "fault_current_ka": 2.5288971714799144,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8429657238266381
+     }
+    },
+    "control_separation": 99.99638368739483
+   }
+  },
+  {
+   "id": "A | 110 kV | resistive | 31.75 ohm | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resistive",
+     "grounding_resistance_ohm": 31.75
+    },
+    "resistor_ohm": 31.75,
+    "coil_ohm": null
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 60.025727,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9850040883747604,
+    "p_feed_mw": 29.20215567946302,
+    "q_feed_mvar": 8.18683829342411,
+    "p_receiving_mw": -29.120642130071257,
+    "q_receiving_mvar": -6.1649147256636185,
+    "p_loss_mw": 0.08151354939176159
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 1.4762106196711882,
+     "z0_r_ohm": 95.15113119699333,
+     "z0_x_ohm": -2.8918648183256215,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.49178641410483287
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 2.220852686011741,
+      "z0_r_ohm": 31.745521468883528,
+      "z0_x_ohm": -0.3216315284109601,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.7402177952373413
+     },
+     "resistor missing": {
+      "fault_current_ka": 2.5288971714799144,
+      "z0_r_ohm": 0.0,
+      "z0_x_ohm": 0.0,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.8429657238266381
+     }
+    },
+    "control_separation": 159.96491127334397
+   }
+  },
+  {
+   "id": "A | 110 kV | resonant | -10 A, 2 % | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 60.025727,
+     "coil_tuning_a": -10.0,
+     "resistive_share_pct": 2.0
+    },
+    "resistor_ohm": 63475.86873735871,
+    "coil_ohm": 1269.5173747471742
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 60.025727,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9850040883747604,
+    "p_feed_mw": 29.20215567946302,
+    "q_feed_mvar": 8.18683829342411,
+    "p_receiving_mw": -29.120642130071257,
+    "q_receiving_mvar": -6.1649147256636185,
+    "p_loss_mw": 0.08151354939176159
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.010725404540514615,
+     "z0_r_ohm": 1994.553934789803,
+     "z0_x_ohm": -17455.744315697724,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.016495842203314747
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.08505303451480752,
+      "z0_r_ohm": 77.15941726945957,
+      "z0_x_ohm": 2131.2932626806232,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.04763699782063495
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.010659105910545525,
+      "z0_r_ohm": 378.26794519633984,
+      "z0_x_ohm": -17675.553799984915,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.01649347158187468
+     }
+    },
+    "control_separation": 136.23323379021622
+   }
+  },
+  {
+   "id": "A | 110 kV | resonant | -10 A, 3 % | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 60.025727,
+     "coil_tuning_a": -10.0,
+     "resistive_share_pct": 3.0
+    },
+    "resistor_ohm": 42317.24582490581,
+    "coil_ohm": 1269.5173747471742
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 60.025727,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9850040883747604,
+    "p_feed_mw": 29.20215567946302,
+    "q_feed_mvar": 8.18683829342411,
+    "p_receiving_mw": -29.120642130071257,
+    "q_receiving_mvar": -6.1649147256636185,
+    "p_loss_mw": 0.08151354939176159
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.010792470569427197,
+     "z0_r_ohm": 2770.1391895131665,
+     "z0_x_ohm": -17238.501751567197,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.016499499123938076
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.08510999512604149,
+      "z0_r_ohm": 112.8179495326089,
+      "z0_x_ohm": 2128.1058187853064,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.0476451438946595
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.010659105910545525,
+      "z0_r_ohm": 378.26794519633984,
+      "z0_x_ohm": -17675.553799984915,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.01649347158187468
+     }
+    },
+    "control_separation": 151.94167348610821
+   }
+  },
+  {
+   "id": "A | 110 kV | resonant | +10 A, 2 % | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 60.025727,
+     "coil_tuning_a": 10.0,
+     "resistive_share_pct": 2.0
+    },
+    "resistor_ohm": 45346.569276502356,
+    "coil_ohm": 906.9313855300471
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 60.025727,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9850040883747604,
+    "p_feed_mw": 29.20215567946302,
+    "q_feed_mvar": 8.18683829342411,
+    "p_receiving_mw": -29.120642130071257,
+    "q_receiving_mvar": -6.1649147256636185,
+    "p_loss_mw": 0.08151354939176159
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.009194930154046268,
+     "z0_r_ohm": 3540.3597288809074,
+     "z0_x_ohm": 20025.272796554073,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.022912901529787602
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.13906371056845426,
+      "z0_r_ohm": 37.861167064344436,
+      "z0_x_ohm": 1275.1954136341712,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.06521883654001279
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.009058043307506024,
+      "z0_r_ohm": 515.790789822276,
+      "z0_x_ohm": 20638.2986099281,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.022910097144637594
+     }
+    },
+    "control_separation": 149.13494581190417
+   }
+  },
+  {
+   "id": "A | 110 kV | resonant | +10 A, 3 % | 60 Hz",
+   "part": "A",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": {
+    "options": {
+     "voltage_kv": 110.0,
+     "grounding_type": "resonant",
+     "capacitive_earth_current_a": 60.025727,
+     "coil_tuning_a": 10.0,
+     "resistive_share_pct": 3.0
+    },
+    "resistor_ohm": 30231.046184334904,
+    "coil_ohm": 906.9313855300471
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "capacitive_earth_current_a": 60.025727,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9850040883747604,
+    "p_feed_mw": 29.20215567946302,
+    "q_feed_mvar": 8.18683829342411,
+    "p_receiving_mw": -29.120642130071257,
+    "q_receiving_mvar": -6.1649147256636185,
+    "p_loss_mw": 0.08151354939176159
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.009338766126509787,
+     "z0_r_ohm": 4905.245517133908,
+     "z0_x_ohm": 19411.653731138915,
+     "transformer_hv_i0_ka": 0.0,
+     "transformer_lv_i0_ka": 0.0,
+     "grounding_i0_ka": 0.0229177355558794
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.13912075623441586,
+      "z0_r_ohm": 55.749343638021195,
+      "z0_x_ohm": 1273.879747607302,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.06522821772146621
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.009058043307506024,
+      "z0_r_ohm": 515.790789822276,
+      "z0_x_ohm": 20638.2986099281,
+      "transformer_hv_i0_ka": 0.0,
+      "transformer_lv_i0_ka": 0.0,
+      "grounding_i0_ka": 0.022910097144637594
+     }
+    },
+    "control_separation": 161.9415358528094
+   }
+  },
+  {
+   "id": "B | 110/20 YNd, 110 kV star point | 0.1 ohm | 50 Hz",
+   "part": "B",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3,
+    "star_point_resistance_ohm": 0.1
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.1,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9692852342316256,
+    "p_feed_mw": 28.27216126241154,
+    "q_feed_mvar": 16.389009135415638,
+    "p_receiving_mw": -28.185415958983718,
+    "q_receiving_mvar": -14.092707979491859,
+    "p_loss_mw": 0.08674530342782205
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 1.9713595426944963,
+     "z0_r_ohm": 1.3568593750000002,
+     "z0_x_ohm": 21.37123516320028,
+     "transformer_hv_i0_ka": 0.6571198475648321,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 1.9718682863914643,
+      "z0_r_ohm": 1.156859375,
+      "z0_x_ohm": 21.37123516320028,
+      "transformer_hv_i0_ka": 0.6572894287971548,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 1.9721194324744071,
+      "z0_r_ohm": 1.056859375,
+      "z0_x_ohm": 21.37123516320028,
+      "transformer_hv_i0_ka": 0.6573731441581357,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 15.912679173037967
+   }
+  },
+  {
+   "id": "B | 110/20 YNd, 110 kV star point | 0.1 ohm | 60 Hz",
+   "part": "B",
+   "row": "110/20 3 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 14.481871,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 114,
+    "zero_sequence_model": "table10_sampled",
+    "limb_count": 3,
+    "star_point_resistance_ohm": 0.1
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.1,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.1447822373983221,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0088518625,
+    "x0pu": 0.14352436931980547,
+    "ur0tr": 0.88518625,
+    "uk0tr": 14.379707945005984,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 14.481871,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9708538290600066,
+    "p_feed_mw": 28.36367259816303,
+    "q_feed_mvar": 16.335442790023905,
+    "p_receiving_mw": -28.276714722014297,
+    "q_receiving_mvar": -14.138357361007149,
+    "p_loss_mw": 0.08695787614873396
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 2.0130636991710955,
+     "z0_r_ohm": 1.6388442031250001,
+     "z0_x_ohm": 21.708060859620577,
+     "transformer_hv_i0_ka": 0.6710212330570319,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 2.013599468127839,
+      "z0_r_ohm": 1.438844203125,
+      "z0_x_ohm": 21.708060859620577,
+      "transformer_hv_i0_ka": 0.6711998227092796,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 2.0138639323685403,
+      "z0_r_ohm": 1.338844203125,
+      "z0_x_ohm": 21.708060859620577,
+      "transformer_hv_i0_ka": 0.67128797745618,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 12.996767287672863
+   }
+  },
+  {
+   "id": "B | 110/20 YNd, 110 kV star point | 2 ohm | 50 Hz",
+   "part": "B",
+   "row": "110/20 5 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 11,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 5,
+    "star_point_resistance_ohm": 2.0
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 2.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 11.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.00349375,
+    "x0pu": 0.15275397034228475,
+    "ur0tr": 0.349375,
+    "uk0tr": 15.279391919966615,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 5,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9692852342316256,
+    "p_feed_mw": 28.27216126241154,
+    "q_feed_mvar": 16.389009135415638,
+    "p_receiving_mw": -28.185415958983718,
+    "q_receiving_mvar": -14.092707979491859,
+    "p_loss_mw": 0.08674530342782205
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 1.9205899544277754,
+     "z0_r_ohm": 6.5284296875,
+     "z0_x_ohm": 23.104038014270568,
+     "transformer_hv_i0_ka": 0.6401966514759251,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 1.9328295365415809,
+      "z0_r_ohm": 2.5284296875,
+      "z0_x_ohm": 23.104038014270568,
+      "transformer_hv_i0_ka": 0.644276512180527,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 1.9377563803996811,
+      "z0_r_ohm": 0.5284296875,
+      "z0_x_ohm": 23.104038014270568,
+      "transformer_hv_i0_ka": 0.6459187934665604,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 88.33084040238838
+   }
+  },
+  {
+   "id": "B | 110/20 YNd, 110 kV star point | 2 ohm | 60 Hz",
+   "part": "B",
+   "row": "110/20 5 limbs",
+   "parameters": {
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 20.0,
+    "short_circuit_voltage_pct": 14.481871,
+    "winding_losses_kw": 260.0,
+    "no_load_losses_kw": 45.0,
+    "no_load_current_pct": 0.35
+   },
+   "options": {
+    "voltage_class": "110/20",
+    "rated_power_mva": 80.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 11,
+    "seed": 114,
+    "zero_sequence_model": "table10_sampled",
+    "limb_count": 5,
+    "star_point_resistance_ohm": 2.0
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 2.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 11.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.1447822373983221,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0035654547499999996,
+    "x0pu": 0.15118277054922713,
+    "ur0tr": 0.35654547499999995,
+    "uk0tr": 15.122480807894767,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 5,
+    "uktr": 14.481871,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9708538290600066,
+    "p_feed_mw": 28.36367259816303,
+    "q_feed_mvar": 16.335442790023905,
+    "p_receiving_mw": -28.276714722014297,
+    "q_receiving_mvar": -14.138357361007149,
+    "p_loss_mw": 0.08695787614873396
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 1.9728559662153646,
+     "z0_r_ohm": 6.5392750309375005,
+     "z0_x_ohm": 22.866394045570605,
+     "transformer_hv_i0_ka": 0.6576186554051215,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 1.985756930983026,
+      "z0_r_ohm": 2.5392750309374996,
+      "z0_x_ohm": 22.866394045570605,
+      "transformer_hv_i0_ka": 0.661918976994342,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 1.9909177310957098,
+      "z0_r_ohm": 0.5392750309375,
+      "z0_x_ohm": 22.866394045570605,
+      "transformer_hv_i0_ka": 0.66363924369857,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 88.11979826597722
+   }
+  },
+  {
+   "id": "B | 110/11 YNd, 110 kV star point | 0.1 ohm | 50 Hz",
+   "part": "B",
+   "row": "110/11 3 limbs",
+   "parameters": {
+    "rated_power_mva": 20.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 11.0,
+    "short_circuit_voltage_pct": 11.278854,
+    "winding_losses_kw": 95.125054,
+    "no_load_losses_kw": 14.550059,
+    "no_load_current_pct": 0.422321
+   },
+   "options": {
+    "voltage_class": "110/11",
+    "rated_power_mva": 20.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3,
+    "star_point_resistance_ohm": 0.1
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.1,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 20.0,
+    "utrn_h": 110.0,
+    "utrn_l": 11.0,
+    "r1pu": 0.0047562527000000005,
+    "x1pu": 0.11268821063263602,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.00072750295,
+    "xmlin": 240.3801555123397,
+    "r0pu": 0.010225943305,
+    "x0pu": 0.10423659483518832,
+    "ur0tr": 1.0225943305,
+    "uk0tr": 10.47369926020042,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 11.278854,
+    "pcutr": 95.125054,
+    "pfe": 14.550059,
+    "curmg": 0.422321
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.976573777735994,
+    "p_feed_mw": 7.182971668809671,
+    "q_feed_mvar": 4.037769931873894,
+    "p_receiving_mw": -7.152722575211628,
+    "q_receiving_mvar": -3.576361287605814,
+    "p_loss_mw": 0.03024909359804262
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.602544754331004,
+     "z0_r_ohm": 6.486695699525,
+     "z0_x_ohm": 63.06313987528893,
+     "transformer_hv_i0_ka": 0.20084825144366797,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.6025969021975025,
+      "z0_r_ohm": 6.286695699525,
+      "z0_x_ohm": 63.06313987528893,
+      "transformer_hv_i0_ka": 0.2008656340658342,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.6026228863860876,
+      "z0_r_ohm": 6.186695699525,
+      "z0_x_ohm": 63.06313987528893,
+      "transformer_hv_i0_ka": 0.2008742954620292,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 3.131509772962486
+   }
+  },
+  {
+   "id": "B | 110/11 YNd, 110 kV star point | 0.1 ohm | 60 Hz",
+   "part": "B",
+   "row": "110/11 3 limbs",
+   "parameters": {
+    "rated_power_mva": 20.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 11.0,
+    "short_circuit_voltage_pct": 10.481871,
+    "winding_losses_kw": 95.489436,
+    "no_load_losses_kw": 15.331852,
+    "no_load_current_pct": 0.424347
+   },
+   "options": {
+    "voltage_class": "110/11",
+    "rated_power_mva": 20.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 114,
+    "zero_sequence_model": "table10_sampled",
+    "limb_count": 3,
+    "star_point_resistance_ohm": 0.1
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.1,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 20.0,
+    "utrn_h": 110.0,
+    "utrn_l": 11.0,
+    "r1pu": 0.0047744718,
+    "x1pu": 0.10470991540964543,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0007665926,
+    "xmlin": 239.59830164104676,
+    "r0pu": 0.01300399011807,
+    "x0pu": 0.10380019566456643,
+    "ur0tr": 1.300399011807,
+    "uk0tr": 10.461158816781788,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 10.481871,
+    "pcutr": 95.489436,
+    "pfe": 15.331852,
+    "curmg": 0.424347
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9781220712176422,
+    "p_feed_mw": 7.206571525746447,
+    "q_feed_mvar": 4.023749938945117,
+    "p_receiving_mw": -7.1754208965231765,
+    "q_receiving_mvar": -3.5877104482615882,
+    "p_loss_mw": 0.031150629223270165
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.6212630605870545,
+     "z0_r_ohm": 8.16741402143235,
+     "z0_x_ohm": 62.79911837706269,
+     "transformer_hv_i0_ka": 0.2070876868623515,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.6213206477747637,
+      "z0_r_ohm": 7.96741402143235,
+      "z0_x_ohm": 62.79911837706269,
+      "transformer_hv_i0_ka": 0.20710688259158788,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.6213493437634154,
+      "z0_r_ohm": 7.86741402143235,
+      "z0_x_ohm": 62.79911837706269,
+      "transformer_hv_i0_ka": 0.20711644792113848,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 2.4791091602422886
+   }
+  },
+  {
+   "id": "B | 110/11 YNd, 110 kV star point | 2 ohm | 50 Hz",
+   "part": "B",
+   "row": "110/11 5 limbs",
+   "parameters": {
+    "rated_power_mva": 20.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 11.0,
+    "short_circuit_voltage_pct": 11.278854,
+    "winding_losses_kw": 95.125054,
+    "no_load_losses_kw": 14.550059,
+    "no_load_current_pct": 0.422321
+   },
+   "options": {
+    "voltage_class": "110/11",
+    "rated_power_mva": 20.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 11,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 5,
+    "star_point_resistance_ohm": 2.0
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 2.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 11.0,
+    "strn": 20.0,
+    "utrn_h": 110.0,
+    "utrn_l": 11.0,
+    "r1pu": 0.0047562527000000005,
+    "x1pu": 0.11268821063263602,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.00072750295,
+    "xmlin": 240.3801555123397,
+    "r0pu": 0.0051129716525,
+    "x0pu": 0.11268821063263602,
+    "ur0tr": 0.51129716525,
+    "uk0tr": 11.280414573367688,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 5,
+    "uktr": 11.278854,
+    "pcutr": 95.125054,
+    "pfe": 14.550059,
+    "curmg": 0.422321
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.976573777735994,
+    "p_feed_mw": 7.182971668809671,
+    "q_feed_mvar": 4.037769931873894,
+    "p_receiving_mw": -7.152722575211628,
+    "q_receiving_mvar": -3.576361287605814,
+    "p_loss_mw": 0.03024909359804262
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.5921474473439561,
+     "z0_r_ohm": 9.093347849762502,
+     "z0_x_ohm": 68.1763674327448,
+     "transformer_hv_i0_ka": 0.19738248244798537,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.5931567390000569,
+      "z0_r_ohm": 5.0933478497625,
+      "z0_x_ohm": 68.1763674327448,
+      "transformer_hv_i0_ka": 0.19771891300001895,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.5936270650558607,
+      "z0_r_ohm": 3.0933478497625,
+      "z0_x_ohm": 68.1763674327448,
+      "transformer_hv_i0_ka": 0.19787568835195357,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 56.39086204032598
+   }
+  },
+  {
+   "id": "B | 110/11 YNd, 110 kV star point | 2 ohm | 60 Hz",
+   "part": "B",
+   "row": "110/11 5 limbs",
+   "parameters": {
+    "rated_power_mva": 20.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 110.0,
+    "low_voltage_kv": 11.0,
+    "short_circuit_voltage_pct": 10.104727,
+    "winding_losses_kw": 95.435933,
+    "no_load_losses_kw": 14.814484,
+    "no_load_current_pct": 0.41077
+   },
+   "options": {
+    "voltage_class": "110/11",
+    "rated_power_mva": 20.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 11,
+    "seed": 123,
+    "zero_sequence_model": "table10_sampled",
+    "limb_count": 5,
+    "star_point_resistance_ohm": 2.0
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 2.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 11.0,
+    "strn": 20.0,
+    "utrn_h": 110.0,
+    "utrn_l": 11.0,
+    "r1pu": 0.00477179665,
+    "x1pu": 0.10093453686020434,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0007407242,
+    "xmlin": 247.50256117564342,
+    "r0pu": 0.0050400002525099,
+    "x0pu": 0.09714404126295623,
+    "ur0tr": 0.5040000252509901,
+    "uk0tr": 9.727469535004591,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 5,
+    "uktr": 10.104727,
+    "pcutr": 95.435933,
+    "pfe": 14.814484,
+    "curmg": 0.41077
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9788646073384584,
+    "p_feed_mw": 7.216987672457949,
+    "q_feed_mvar": 4.0143218824363585,
+    "p_receiving_mw": -7.186319396249057,
+    "q_receiving_mvar": -3.5931596981245284,
+    "p_loss_mw": 0.030668276208892564
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.6388373643072199,
+     "z0_r_ohm": 9.04920015276849,
+     "z0_x_ohm": 58.77214496408852,
+     "transformer_hv_i0_ka": 0.21294578810240664,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.6400429200836689,
+      "z0_r_ohm": 5.049200152768489,
+      "z0_x_ohm": 58.77214496408852,
+      "transformer_hv_i0_ka": 0.21334764002788964,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.6406029093645341,
+      "z0_r_ohm": 3.0492001527684898,
+      "z0_x_ohm": 58.77214496408852,
+      "transformer_hv_i0_ka": 0.2135343031215114,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 56.74402646134325
+   }
+  },
+  {
+   "id": "B | 380/110 YNyn, 110 kV star point | 0.1 ohm | 50 Hz",
+   "part": "B",
+   "row": "380/110 3 limbs, delta row",
+   "parameters": {
+    "rated_power_mva": 500.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 380.0,
+    "low_voltage_kv": 110.0,
+    "short_circuit_voltage_pct": 18.557707,
+    "winding_losses_kw": 1010.004302,
+    "no_load_losses_kw": 227.502932,
+    "no_load_current_pct": 0.217857
+   },
+   "options": {
+    "voltage_class": "380/110",
+    "rated_power_mva": 500.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNyn",
+    "clock_number": 0,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 3,
+    "delta_sampling_branch": true,
+    "star_point_resistance_ohm": 0.1
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0,
+    "cgnd_l": 0,
+    "re0tr_l": 0.1,
+    "xe0tr_l": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "YN",
+    "nt2ag": 0.0,
+    "strn": 500.0,
+    "utrn_h": 380.0,
+    "utrn_l": 110.0,
+    "r1pu": 0.002020008604,
+    "x1pu": 0.18556607576554685,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 0,
+    "nntap0": 0,
+    "gm1": 0.000455005864,
+    "xmlin": 469.3678719327725,
+    "r0pu": 0.002020008604,
+    "x0pu": 0.4453585818373124,
+    "ur0tr": 0.2020008604,
+    "uk0tr": 44.53631628804771,
+    "itrdr0": 0.9,
+    "itrdl0": 0.9,
+    "itrdr0_lv": 0.09999999999999998,
+    "itrdl0_lv": 0.09999999999999998,
+    "zx0hl_n": 1.7,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 18.557707,
+    "pcutr": 1010.004302,
+    "pfe": 227.502932,
+    "curmg": 0.217857
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9633314994575131,
+    "p_feed_mw": 174.3856981266218,
+    "q_feed_mvar": 103.21357808583072,
+    "p_receiving_mw": -174.00142084632384,
+    "q_receiving_mvar": -87.00071042316192,
+    "p_loss_mw": 0.38427728029796526
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 8.599168388763344,
+     "z0_r_ohm": 0.40812729134039144,
+     "z0_x_ohm": 8.369001168039388,
+     "transformer_lv_i0_ka": 2.8663894629211146,
+     "transformer_hv_i0_ka": 0.49957407321303826
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 8.607212407985497,
+      "z0_r_ohm": 0.20812729134039137,
+      "z0_x_ohm": 8.369001168039388,
+      "transformer_lv_i0_ka": 2.8690708026618323,
+      "transformer_hv_i0_ka": 0.5000413955477266
+     },
+     "resistor missing": {
+      "fault_current_ka": 8.610958571024375,
+      "z0_r_ohm": 0.10812729134039138,
+      "z0_x_ohm": 8.369001168039388,
+      "transformer_lv_i0_ka": 2.870319523674792,
+      "transformer_hv_i0_ka": 0.5002590312356959
+     }
+    },
+    "control_separation": 64.90823942597736
+   }
+  },
+  {
+   "id": "B | 380/110 YNyn, 110 kV star point | 0.1 ohm | 60 Hz",
+   "part": "B",
+   "row": "380/110 3 limbs, delta row",
+   "parameters": {
+    "rated_power_mva": 500.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 380.0,
+    "low_voltage_kv": 110.0,
+    "short_circuit_voltage_pct": 19.040646,
+    "winding_losses_kw": 1205.526641,
+    "no_load_losses_kw": 299.710218,
+    "no_load_current_pct": 0.243138
+   },
+   "options": {
+    "voltage_class": "380/110",
+    "rated_power_mva": 500.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNyn",
+    "clock_number": 0,
+    "seed": 95,
+    "zero_sequence_model": "table10_sampled",
+    "limb_count": 3,
+    "delta_sampling_branch": true,
+    "star_point_resistance_ohm": 0.1
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0,
+    "cgnd_l": 0,
+    "re0tr_l": 0.1,
+    "xe0tr_l": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "YN",
+    "nt2ag": 0.0,
+    "strn": 500.0,
+    "utrn_h": 380.0,
+    "utrn_l": 110.0,
+    "r1pu": 0.002411053282,
+    "x1pu": 0.1903911942076181,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 0,
+    "nntap0": 0,
+    "gm1": 0.000599420436,
+    "xmlin": 424.38828578739435,
+    "r0pu": 0.0025247464995127103,
+    "x0pu": 0.556425690328338,
+    "ur0tr": 0.252474649951271,
+    "uk0tr": 55.64314182379121,
+    "itrdr0": 0.9,
+    "itrdl0": 0.9,
+    "itrdr0_lv": 0.09999999999999998,
+    "itrdl0_lv": 0.09999999999999998,
+    "zx0hl_n": 2.227689,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 19.040646,
+    "pcutr": 1205.526641,
+    "pfe": 299.710218,
+    "curmg": 0.243138
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9622246170676769,
+    "p_feed_mw": 174.08687682566705,
+    "q_feed_mvar": 103.4891499349618,
+    "p_receiving_mw": -173.60179006706954,
+    "q_receiving_mvar": -86.80089503353477,
+    "p_loss_mw": 0.48508675859750383
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 7.543698546988481,
+     "z0_r_ohm": 0.44036543309951015,
+     "z0_x_ohm": 11.134668380746561,
+     "transformer_lv_i0_ka": 2.514566182329494,
+     "transformer_hv_i0_ka": 0.49039724051634725
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 7.5493690884000815,
+      "z0_r_ohm": 0.24036543309951006,
+      "z0_x_ohm": 11.134668380746561,
+      "transformer_lv_i0_ka": 2.516456362800027,
+      "transformer_hv_i0_ka": 0.4907658684305145
+     },
+     "resistor missing": {
+      "fault_current_ka": 7.55201692155493,
+      "z0_r_ohm": 0.14036543309951008,
+      "z0_x_ohm": 11.134668380746561,
+      "transformer_lv_i0_ka": 2.5173389738516434,
+      "transformer_hv_i0_ka": 0.4909379975346134
+     }
+    },
+    "control_separation": 58.76037357222688
+   }
+  },
+  {
+   "id": "B | 380/110 YNyn, 110 kV star point | 2 ohm | 50 Hz",
+   "part": "B",
+   "row": "380/110 5 limbs, no delta row",
+   "parameters": {
+    "rated_power_mva": 100.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 380.0,
+    "low_voltage_kv": 110.0,
+    "short_circuit_voltage_pct": 15.278854,
+    "winding_losses_kw": 352.751183,
+    "no_load_losses_kw": 45.500586,
+    "no_load_current_pct": 0.374553
+   },
+   "options": {
+    "voltage_class": "380/110",
+    "rated_power_mva": 100.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNyn",
+    "clock_number": 0,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "limb_count": 5,
+    "delta_sampling_branch": false,
+    "star_point_resistance_ohm": 2.0
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0,
+    "cgnd_l": 0,
+    "re0tr_l": 2.0,
+    "xe0tr_l": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "YN",
+    "nt2ag": 0.0,
+    "strn": 100.0,
+    "utrn_h": 380.0,
+    "utrn_l": 110.0,
+    "r1pu": 0.0035275118300000003,
+    "x1pu": 0.15274781378344113,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 0,
+    "nntap0": 0,
+    "gm1": 0.00045500586,
+    "xmlin": 268.97697871929364,
+    "r0pu": 0.0035275118300000003,
+    "x0pu": 8.401129758089262,
+    "ur0tr": 0.352751183,
+    "uk0tr": 840.1130498664609,
+    "itrdr0": 0.9,
+    "itrdl0": 0.9,
+    "itrdr0_lv": 0.09999999999999998,
+    "itrdl0_lv": 0.09999999999999998,
+    "zx0hl_n": 55.0,
+    "rtox0_n": 0.0,
+    "iLimb": 5,
+    "uktr": 15.278854,
+    "pcutr": 352.751183,
+    "pfe": 45.500586,
+    "curmg": 0.374553
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9691726748300817,
+    "p_feed_mw": 35.326200119029686,
+    "q_feed_mvar": 20.507125222828464,
+    "p_receiving_mw": -35.223587761398576,
+    "q_receiving_mvar": -17.611793880699288,
+    "p_loss_mw": 0.10261235763110932
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 0.17243542949087654,
+     "z0_r_ohm": 7.5794456090141,
+     "z0_x_ohm": 1013.4598757531824,
+     "transformer_lv_i0_ka": 0.05747847649695884,
+     "transformer_hv_i0_ka": 0.016367155571032653
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.17244366274324546,
+      "z0_r_ohm": 3.5794456090141007,
+      "z0_x_ohm": 1013.4598757531824,
+      "transformer_lv_i0_ka": 0.057481220914415154,
+      "transformer_hv_i0_ka": 0.01636793705151364
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.17244687738546224,
+      "z0_r_ohm": 1.5794456090141005,
+      "z0_x_ohm": 1013.4598757531824,
+      "transformer_lv_i0_ka": 0.05748229246182075,
+      "transformer_hv_i0_ka": 0.016368242177608797
+     }
+    },
+    "control_separation": 71.69171061615219
+   }
+  },
+  {
+   "id": "B | 380/110 YNyn, 110 kV star point | 2 ohm | 60 Hz",
+   "part": "B",
+   "row": "380/110 5 limbs, no delta row",
+   "parameters": {
+    "rated_power_mva": 100.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 380.0,
+    "low_voltage_kv": 110.0,
+    "short_circuit_voltage_pct": 15.096316,
+    "winding_losses_kw": 364.508061,
+    "no_load_losses_kw": 54.230937,
+    "no_load_current_pct": 0.383248
+   },
+   "options": {
+    "voltage_class": "380/110",
+    "rated_power_mva": 100.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNyn",
+    "clock_number": 0,
+    "seed": 48,
+    "zero_sequence_model": "table10_sampled",
+    "limb_count": 5,
+    "delta_sampling_branch": false,
+    "star_point_resistance_ohm": 2.0
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0,
+    "cgnd_l": 0,
+    "re0tr_l": 2.0,
+    "xe0tr_l": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "YN",
+    "nt2ag": 0.0,
+    "strn": 100.0,
+    "utrn_h": 380.0,
+    "utrn_l": 110.0,
+    "r1pu": 0.00364508061,
+    "x1pu": 0.15091914744170867,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 0,
+    "nntap0": 0,
+    "gm1": 0.00054230937,
+    "xmlin": 263.5798553246487,
+    "r0pu": 0.00353965029843636,
+    "x0pu": 1.8587974904955742,
+    "ur0tr": 0.353965029843636,
+    "uk0tr": 185.88008607155527,
+    "itrdr0": 0.9,
+    "itrdl0": 0.9,
+    "itrdr0_lv": 0.09999999999999998,
+    "itrdl0_lv": 0.09999999999999998,
+    "zx0hl_n": 25.522731,
+    "rtox0_n": 0.0,
+    "iLimb": 5,
+    "uktr": 15.096316,
+    "pcutr": 364.508061,
+    "pfe": 54.230937,
+    "curmg": 0.383248
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "HV",
+   "receiving": "LV",
+   "load_flow": {
+    "voltage_pu": 0.9694867653502202,
+    "p_feed_mw": 35.359513485124666,
+    "q_feed_mvar": 20.497987159339402,
+    "p_receiving_mw": -35.24642205709623,
+    "q_receiving_mvar": -17.623211028548116,
+    "p_loss_mw": 0.11309142802843297
+   },
+   "case": {
+    "fault_side": "LV",
+    "expected": {
+     "fault_current_ka": 0.644644451942322,
+     "z0_r_ohm": 7.519866734877934,
+     "z0_x_ohm": 229.23106122880623,
+     "transformer_lv_i0_ka": 0.21488148398077403,
+     "transformer_hv_i0_ka": 0.059962338995416184
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.6450715249865077,
+      "z0_r_ohm": 3.519866734877934,
+      "z0_x_ohm": 229.23106122880623,
+      "transformer_lv_i0_ka": 0.21502384166216923,
+      "transformer_hv_i0_ka": 0.06000206368175158
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.645238133664473,
+      "z0_r_ohm": 1.5198667348779338,
+      "z0_x_ohm": 229.23106122880623,
+      "transformer_lv_i0_ka": 0.21507937788815767,
+      "transformer_hv_i0_ka": 0.06001756097797065
+     }
+    },
+    "control_separation": 72.46551759529854
+   }
+  },
+  {
+   "id": "B | Block YNd, 345 kV star point | 0.1 ohm | 50 Hz",
+   "part": "B",
+   "row": "Block above 200 MVA",
+   "parameters": {
+    "rated_power_mva": 1200.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 345.0,
+    "low_voltage_kv": 27.0,
+    "short_circuit_voltage_pct": 18.0,
+    "winding_losses_kw": 2160.0,
+    "no_load_losses_kw": 600.0,
+    "no_load_current_pct": 0.18
+   },
+   "options": {
+    "voltage_class": "Block",
+    "rated_power_mva": 1200.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "high_voltage_kv": 345.0,
+    "generator_rated_power_mva": 1200.0,
+    "star_point_resistance_ohm": 0.1
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.1,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 1200.0,
+    "utrn_h": 345.0,
+    "utrn_l": 27.0,
+    "r1pu": 0.0018,
+    "x1pu": 0.17999099977498875,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005,
+    "xmlin": 578.3149319662402,
+    "r0pu": 0.00189,
+    "x0pu": 0.17999099977498875,
+    "ur0tr": 0.189,
+    "uk0tr": 18.00009224976361,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 5,
+    "uktr": 18.0,
+    "pcutr": 2160.0,
+    "pfe": 600.0,
+    "curmg": 0.18
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.964542163016549,
+    "p_feed_mw": 419.58625379595264,
+    "q_feed_mvar": 246.75732794747637,
+    "p_receiving_mw": -418.6537129064893,
+    "q_receiving_mvar": -209.32685645324466,
+    "p_loss_mw": 0.9325408894633256
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 8.230298884209054,
+     "z0_r_ohm": 0.48746437500000006,
+     "z0_x_ohm": 17.852857290181696,
+     "transformer_hv_i0_ka": 2.743432961403018,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 8.23285715289138,
+      "z0_r_ohm": 0.287464375,
+      "z0_x_ohm": 17.852857290181696,
+      "transformer_hv_i0_ka": 2.74428571763046,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 8.234111973966753,
+      "z0_r_ohm": 0.187464375,
+      "z0_x_ohm": 17.852857290181696,
+      "transformer_hv_i0_ka": 2.744703991322251,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 51.617648719317756
+   }
+  },
+  {
+   "id": "B | Block YNd, 345 kV star point | 0.1 ohm | 60 Hz",
+   "part": "B",
+   "row": "Block above 200 MVA",
+   "parameters": {
+    "rated_power_mva": 1200.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 345.0,
+    "low_voltage_kv": 27.0,
+    "short_circuit_voltage_pct": 16.963742,
+    "winding_losses_kw": 1773.971739,
+    "no_load_losses_kw": 639.822262,
+    "no_load_current_pct": 0.159478
+   },
+   "options": {
+    "voltage_class": "Block",
+    "rated_power_mva": 1200.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 114,
+    "zero_sequence_model": "table10_sampled",
+    "high_voltage_kv": 345.0,
+    "generator_rated_power_mva": 1200.0,
+    "star_point_resistance_ohm": 0.1
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.1,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 1200.0,
+    "utrn_h": 345.0,
+    "utrn_l": 27.0,
+    "r1pu": 0.0014783097825,
+    "x1pu": 0.1696309784928548,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005331852183333333,
+    "xmlin": 665.3319050280522,
+    "r0pu": 0.0016174586473973777,
+    "x0pu": 0.17713002479006693,
+    "ur0tr": 0.16174586473973776,
+    "uk0tr": 17.71374095288902,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 5,
+    "uktr": 16.963742,
+    "pcutr": 1773.971739,
+    "pfe": 639.822262,
+    "curmg": 0.159478
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9667137221754688,
+    "p_feed_mw": 421.4512365511913,
+    "q_feed_mvar": 245.5479669867463,
+    "p_receiving_mw": -420.5409392890573,
+    "q_receiving_mvar": -210.27046964452865,
+    "p_loss_mw": 0.9102972621340086
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 8.503792058421107,
+     "z0_r_ohm": 0.46043167958872744,
+     "z0_x_ohm": 17.56908433386476,
+     "transformer_hv_i0_ka": 2.834597352807035,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 8.506443654677327,
+      "z0_r_ohm": 0.26043167958872737,
+      "z0_x_ohm": 17.56908433386476,
+      "transformer_hv_i0_ka": 2.8354812182257754,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 8.507742702333681,
+      "z0_r_ohm": 0.1604316795887274,
+      "z0_x_ohm": 17.56908433386476,
+      "transformer_hv_i0_ka": 2.8359142341112276,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 55.48901812077428
+   }
+  },
+  {
+   "id": "B | Block YNd, 345 kV star point | 2 ohm | 50 Hz",
+   "part": "B",
+   "row": "Block 40 to 200 MVA, 345 kV",
+   "parameters": {
+    "rated_power_mva": 40.0,
+    "nominal_frequency_hz": 50.0,
+    "high_voltage_kv": 345.0,
+    "low_voltage_kv": 6.3,
+    "short_circuit_voltage_pct": 12.5,
+    "winding_losses_kw": 157.5,
+    "no_load_losses_kw": 25.0,
+    "no_load_current_pct": 0.375
+   },
+   "options": {
+    "voltage_class": "Block",
+    "rated_power_mva": 40.0,
+    "nominal_frequency_hz": 50.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 42,
+    "zero_sequence_model": "table10_midpoint",
+    "high_voltage_kv": 345.0,
+    "generator_rated_power_mva": 40.0,
+    "star_point_resistance_ohm": 2.0
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 2.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 40.0,
+    "utrn_h": 345.0,
+    "utrn_l": 6.3,
+    "r1pu": 0.0039375,
+    "x1pu": 0.12493796898361202,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.000625,
+    "xmlin": 270.4493615131253,
+    "r0pu": 0.00748125,
+    "x0pu": 0.11244417208525082,
+    "ur0tr": 0.748125,
+    "uk0tr": 11.269277233922322,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 12.5,
+    "pcutr": 157.5,
+    "pfe": 25.0,
+    "curmg": 0.375
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9744925405109153,
+    "p_feed_mw": 14.295321189446213,
+    "q_feed_mvar": 8.105171965393424,
+    "p_receiving_mw": -14.244535672671265,
+    "q_receiving_mvar": -7.122267836335633,
+    "p_loss_mw": 0.05078551677494758
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.361951764110946,
+     "z0_r_ohm": 28.26139453125,
+     "z0_x_ohm": 334.59168956117446,
+     "transformer_hv_i0_ka": 0.120650588036982,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.3620655699116014,
+      "z0_r_ohm": 24.26139453125,
+      "z0_x_ohm": 334.59168956117446,
+      "transformer_hv_i0_ka": 0.12068852330386713,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.36212167284951124,
+      "z0_r_ohm": 22.26139453125,
+      "z0_x_ohm": 334.59168956117446,
+      "transformer_hv_i0_ka": 0.1207072242831704,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 15.231483595588044
+   }
+  },
+  {
+   "id": "B | Block YNd, 345 kV star point | 2 ohm | 60 Hz",
+   "part": "B",
+   "row": "Block 40 to 200 MVA, 345 kV",
+   "parameters": {
+    "rated_power_mva": 40.0,
+    "nominal_frequency_hz": 60.0,
+    "high_voltage_kv": 345.0,
+    "low_voltage_kv": 6.3,
+    "short_circuit_voltage_pct": 10.261818,
+    "winding_losses_kw": 155.435933,
+    "no_load_losses_kw": 24.628967,
+    "no_load_current_pct": 0.355385
+   },
+   "options": {
+    "voltage_class": "Block",
+    "rated_power_mva": 40.0,
+    "nominal_frequency_hz": 60.0,
+    "vector_group": "YNd",
+    "clock_number": 5,
+    "seed": 123,
+    "zero_sequence_model": "table10_sampled",
+    "high_voltage_kv": 345.0,
+    "generator_rated_power_mva": 40.0,
+    "star_point_resistance_ohm": 2.0
+   },
+   "element_readback": {
+    "outserv": 1,
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 2.0,
+    "xe0tr_h": 0.0
+   },
+   "type_readback": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 40.0,
+    "utrn_h": 345.0,
+    "utrn_l": 6.3,
+    "r1pu": 0.003885898325,
+    "x1pu": 0.10254457889484048,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.000615724175,
+    "xmlin": 285.7057314300124,
+    "r0pu": 0.0070910805250198,
+    "x0pu": 0.0884391618895396,
+    "ur0tr": 0.70910805250198,
+    "uk0tr": 8.87229890092557,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 10.261818,
+    "pcutr": 155.435933,
+    "pfe": 24.628967,
+    "curmg": 0.355385
+   },
+   "grounding": null,
+   "line": null,
+   "capacitive_earth_current_a": null,
+   "feed": "LV",
+   "receiving": "HV",
+   "load_flow": {
+    "voltage_pu": 0.9788909465197283,
+    "p_feed_mw": 14.423830716445398,
+    "q_feed_mvar": 8.018234018051709,
+    "p_receiving_mw": -14.373412277674344,
+    "q_receiving_mvar": -7.186706138837172,
+    "p_loss_mw": 0.050418438771053786
+   },
+   "case": {
+    "fault_side": "HV",
+    "expected": {
+     "fault_current_ka": 0.41291301523633567,
+     "z0_r_ohm": 27.100396487262042,
+     "z0_x_ohm": 263.1617810975613,
+     "transformer_hv_i0_ka": 0.13763767174544522,
+     "transformer_lv_i0_ka": 0.0
+    },
+    "controls": {
+     "neutral impedance counted once": {
+      "fault_current_ka": 0.4130645964365131,
+      "z0_r_ohm": 23.100396487262042,
+      "z0_x_ohm": 263.1617810975613,
+      "transformer_hv_i0_ka": 0.13768819881217104,
+      "transformer_lv_i0_ka": 0.0
+     },
+     "resistor missing": {
+      "fault_current_ka": 0.41313921310721075,
+      "z0_r_ohm": 21.100396487262042,
+      "z0_x_ohm": 263.1617810975613,
+      "transformer_hv_i0_ka": 0.13771307103573693,
+      "transformer_lv_i0_ka": 0.0
+     }
+    },
+    "control_separation": 15.936003250107706
+   }
+  }
+ ],
+ "tolerances": {
+  "voltage_abs_pu": 1e-05,
+  "power_abs_mva": 2e-06,
+  "power_relative": 0.005,
+  "current_abs_ka": 1e-06,
+  "current_relative": 0.005,
+  "impedance_abs_ohm": 0.001,
+  "impedance_relative": 0.005,
+  "readback_absolute": 1e-06,
+  "readback_relative": 1e-06
+ },
+ "source": {
+  "load_p_pu": 0.375,
+  "load_q_pu": 0.1875,
+  "source_r_over_x": 0.1,
+  "short_circuit_mva_per_transformer_mva": 10.0
+ },
+ "creator_commit": "ab1648a3ca8613dc6700a69a288185333fcc354d",
+ "draft_sha256": "fe05c43aa7f750f9d25c213c02519ae4058cc065b72201c953b7007e489b1d29",
+ "package_sha256": {
+  "native_runner.py": "e41e39405e19d0b9f448a1b75fa403d38a639a908a208b8e50ad10bf2d8a25f4",
+  "yzn_loaded_fault_250_lossy_reference.py": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726",
+  "yzn_loaded_fault_250_lossy_validation.py": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212"
+ },
+ "checkout_sha256": {
+  "PowerFactory/Agent_DIgSILENT.py": "626bcb647a3dd24d07a11205ccc698415ee3445de728d28c8b19345f4bd6a4b4",
+  "PowerFactory/evemtbench.py": "62ebccaab1dc4c8554795488282fa6d3553bbe65ed4df7fb98e765e36710730a",
+  "PowerFactory/MCP_PowerFactory.py": "b14a79bf2870c75622d7142c60db22b59348eb862d7602deef577db21ae870a1",
+  "PowerFactory/data/evemtbench_transformers.json": "d21b52d8dc53bccce2217f2aad4b3536a543754e9932444dc2eabfecfa601296",
+  "PowerFactory/data/evemtbench_grounding.json": "2005854e3767e4f0bc99842f7f92d9694edcbb60293f6e14a7044075e4b113b3"
+ }
+}

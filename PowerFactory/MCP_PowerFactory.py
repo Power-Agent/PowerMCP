@@ -1232,8 +1232,8 @@ def create_evemtbench_component(
     grounding on an existing 20 or 110 kV busbar, out of service by default.
     Resonant needs capacitive_earth_current_a, the capacitive earth fault
     current of the network in A. Read the preview warnings about other earthed
-    star points before confirming. PowerFactory load flow, fault and EMT
-    validation of the grounding and the star point resistance is pending.
+    star points before confirming. FT-66 validates both options in load flow
+    and earth faults, and the grounding in EMT, at selected Table 16 values.
     For Block transformers, the optional block_ynd11_equivalent zero-sequence
     model requires explicit Table 10 midpoint ratios and out-of-service creation.
     The transformer catalogue lists the ratios by transformer rating and HV.

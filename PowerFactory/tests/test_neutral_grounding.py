@@ -144,7 +144,7 @@ class NeutralGroundingTest(unittest.TestCase):
         self.assertEqual(d_classes["345"]["grounding_types"], ["solid"])
         self.assertEqual(d_classes["345"]["solid_resistance_ohm"], {"min": 0.1, "max": 2.0})
         self.assertTrue(d_listing["creation_parameters"]["out_of_service"]["default"])
-        self.assertIn("pending", d_listing["powerfactory"]["status"])
+        self.assertIn("FT-66", d_listing["powerfactory"]["status"])
         d_110 = DIgSILENTAgent.list_evemtbench_components("grounding", {"voltage_kv": 110})
         self.assertEqual(d_110["returned_count"], 1)
         for value in (10, True, "x"):
@@ -484,7 +484,7 @@ class StarPointResistanceTest(unittest.TestCase):
             d_star = d_item["zero_sequence"].pop("star_point_resistance")
             self.assertEqual((d_star["resistance_ohm"], d_star["nominal_voltage_kv"], d_star["powerfactory_attribute"]),
                              (f_ohm, f_kv, s_field))
-            self.assertIn("pending", d_item["zero_sequence"]["limitations"].pop())
+            self.assertIn("FT-66", d_item["zero_sequence"]["limitations"].pop())
             self.assertEqual(d_item["zero_sequence"]["element_attributes"].pop(s_field), f_ohm)
             self.assertEqual(d_base["zero_sequence"]["element_attributes"].pop(s_field), 0.0)
             self.assertEqual(d_item, d_base)
@@ -546,7 +546,7 @@ class StarPointResistanceTest(unittest.TestCase):
     def test_discovery_names_the_option(self):
         d_listing = DIgSILENTAgent.list_evemtbench_components("transformer")
         self.assertEqual(d_listing["star_point_resistance"]["option"], "star_point_resistance_ohm")
-        self.assertIn("pending", d_listing["star_point_resistance"]["validation"])
+        self.assertIn("FT-66", d_listing["star_point_resistance"]["validation"])
         self.assertEqual(d_listing["creation_parameters"]["star_point_resistance_ohm"],
                          {"type": "number", "required": False, "nullable": True, "default": None})
 
