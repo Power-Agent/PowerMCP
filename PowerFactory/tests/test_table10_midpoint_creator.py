@@ -125,7 +125,7 @@ class Table10MidpointTest(unittest.TestCase):
         common = dict(zero_sequence_model="table10_midpoint", rated_power_mva=31.5, out_of_service=True, limb_count=3)
         cases = (
             (dict(r0_r1_ratio=2.15), "manual ratios"), (dict(x0_x1_ratio=.925), "manual ratios"),
-            (dict(limb_count=None), "limb_count"), (dict(out_of_service=False), "out_of_service=True"),
+            (dict(limb_count=None), "limb_count"),
             (dict(voltage_class="380/110", rated_power_mva=100., vector_group="YNyn", clock_number=0),
              "delta_sampling_branch"),
             (dict(voltage_class="20/0.4", rated_power_mva=.4, vector_group="Dyn", clock_number=5,

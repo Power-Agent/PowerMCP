@@ -1902,7 +1902,26 @@ class DIgSILENTAgent(EvEMTBenchMixin):
         connection_attributes=("bus1",),
         start_out_of_service=False,
         structural_attributes=None,
+        switch_on=False,
     ):
+        """
+        Create an element with its cubicles and circuit-breakers and read it back.
+
+        Inputs:
+            - app (object), class_name (str), element_label (str), element_name (str), bus_names (tuple),
+              grid_name (str): PowerFactory application, class, label for messages, name, busbars and grid.
+            - attributes (dict), structural_attributes (dict): Fields of the element. The structural ones come first.
+            - connection_attributes (tuple): Connection field for each busbar.
+            - start_out_of_service (bool): Take the element out of service first and commit it at the end.
+            - switch_on (bool): Switch the finished element into service. It needs start_out_of_service and
+              outserv=1 in the attributes.
+
+        Outputs:
+            - tuple: Grid, busbars, element and the read attributes.
+
+        Raises:
+            RuntimeError: If a step fails. The element and its cubicles are deleted before.
+        """
         grid = cls._select_grid(app, grid_name)
 
         if cls._find_named_contents(grid, element_name, class_name):
@@ -2026,6 +2045,14 @@ class DIgSILENTAgent(EvEMTBenchMixin):
                     "PowerFactory did not retain the "
                     f"{element_label.lower()} name"
                 )
+            if switch_on:
+                # Last write, so that an incomplete element never takes part in a calculation.
+                cls._set_and_verify_attributes(element, {"outserv": 0}, element_label)
+                code = element.WriteChangesToDb()
+                if code not in (0, None):
+                    raise RuntimeError(f"{element_label} could not be switched on: {code}")
+                actual.update(cls._verify_attributes(
+                    element, {"outserv": 0}, element_label, "after switching on"))
 
             return grid, buses, element, actual
 

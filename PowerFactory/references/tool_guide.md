@@ -395,8 +395,9 @@ The restricted opt-ins are exceptions. They are the zero-sequence equivalents
 `table10_midpoint` and `table10_sampled`), the bounded `native_polynomial`,
 `table12_polynomial` and `table12_author_table` saturation modes and the bounded
 `voltage_class="Block"` option. Every restricted opt-in
-except the older `ynd11_equivalent` requires out-of-service creation into a grid
-at the planned frequency. See
+except the older `ynd11_equivalent` requires a grid at the planned frequency. All
+of them except the two Table 10 modes, `table10_midpoint` and `table10_sampled`,
+also require out-of-service creation. See
 [restricted block voltage selection](evemtbench.md#restricted-block-voltage-selection).
 The caller must explicitly choose a clock
 number because Table 11 specifies vector-group families rather than one clock
@@ -1060,8 +1061,8 @@ plans: obtain fresh previews/confirmation tokens for any future creation.
 
 ### Table 10 midpoint creator test
 
-Pass `zero_sequence_model="table10_midpoint"` without manual ratios. Seed 42,
-50/60 Hz and `out_of_service=True` are required. Set
+Pass `zero_sequence_model="table10_midpoint"` without manual ratios. Seed 42
+and 50/60 Hz are required. Set
 `limb_count` to 3 or 5 for 110/20, 110/11 and 380/110 kV, and add
 `delta_sampling_branch` for 380/110 kV YNyn0. FT-64 passed 112 readbacks and
 224 loaded faults for this mode with Dyn5, YNd11 and YNyn0. See
@@ -1074,6 +1075,8 @@ ratios from Table 10 and, for Block, the nameplate from Table 11. Add
 `saturation_model="table12_polynomial"` to this mode or to `table10_midpoint`
 for native EMT saturation. Omit both saturation inputs for seeded values or
 supply both. YNd5 and Yzn5 use `clock_number=5` with either Table 10 mode.
+Both modes switch the transformer on after its readback unless you pass
+`out_of_service=True`. Read the preview `warnings` before confirming.
 FT-65 validates selected ratings and seeds of these options, with saturation
 at no load. Use `saturation_model="table12_author_table"` for the table of
 the author script instead of the polynomial. FT-67 validates it for eight sampled

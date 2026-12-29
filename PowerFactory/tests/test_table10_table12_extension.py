@@ -263,8 +263,6 @@ class Table10Table12ExtensionTest(unittest.TestCase):
         d_block = dict(voltage_class="Block", rated_power_mva=50., generator_rated_power_mva=100.,
                        high_voltage_kv=110., limb_count=None)
         t_cases = (
-            (dict(out_of_service=False), "out_of_service=True"),
-            (dict(out_of_service=False, saturation_model="unchanged"), "out_of_service=True"),
             (dict(zero_sequence_model="unchanged", limb_count=None), "requires zero_sequence_model"),
             (dict(zero_sequence_model="ynd11_equivalent", limb_count=None, r0_r1_ratio=2.15, x0_x1_ratio=.925),
              "requires zero_sequence_model"),

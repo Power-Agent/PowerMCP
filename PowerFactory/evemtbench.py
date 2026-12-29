@@ -2724,15 +2724,24 @@ class EvEMTBenchMixin:
         except Exception as exc:
             return failure(str(exc))
 
-        if saturation_model != "unchanged" and not out_of_service:
-            return failure(f"{saturation_model} integrated testing requires out_of_service=True")
-        if voltage_class == "Block" and not out_of_service:
-            return failure("Block integrated testing requires out_of_service=True")
-        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent", "yzn_ft60", "table10_midpoint", "table10_sampled") and not out_of_service:
-            return failure("New zero-sequence integrated testing requires out_of_service=True")
+        # The Table 10 modes, also with Table 12 saturation or for Block, may be created in service.
+        b_switch_on = zero_sequence_model in ("table10_midpoint", "table10_sampled") and not out_of_service
+        if not b_switch_on and not out_of_service:
+            if saturation_model != "unchanged":
+                return failure(f"{saturation_model} integrated testing requires out_of_service=True")
+            if voltage_class == "Block":
+                return failure("Block integrated testing requires out_of_service=True")
+            if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent",
+                                       "ynyn_physical_delta_equivalent", "yzn_ft60"):
+                return failure("New zero-sequence integrated testing requires out_of_service=True")
+        if b_switch_on:
+            for s_part in ("zero_sequence", "saturation"):
+                if s_part in item:
+                    item[s_part]["limitations"] = [
+                        s.removeprefix("Out-of-service creation only. ") for s in item[s_part]["limitations"]]
 
         yzn = zero_sequence_model == "yzn_ft60"
-        # Opt-in restricted modes promise out-of-service creation into a grid at the planned frequency.
+        # Opt-in restricted modes are built out of service in a grid at the planned frequency.
         restricted_opt_in = (
             saturation_model != "unchanged"
             or voltage_class == "Block"
@@ -2892,6 +2901,14 @@ class EvEMTBenchMixin:
                     + "Complete paper saturation and full Table 10 core/limb mapping remain unsupported."
                 ),
             }
+            if b_switch_on:
+                result["warnings"] = [
+                    "The transformer is switched into service after its readback. This changes the load flow and the "
+                    "fault currents of the network.",
+                    "The creator does not check the phase shift, the loading or the star point earthing against the "
+                    "existing network.",
+                    "Creation in service has not been validated in PowerFactory yet.",
+                ]
             if not confirmation:
                 return result
             if confirmation != required_confirmation:
@@ -3079,7 +3096,7 @@ class EvEMTBenchMixin:
 
             element_attributes = {
                 "typ_id": created_type,
-                "outserv": int(bool(out_of_service)),
+                "outserv": int(out_of_service or b_switch_on),
             }
             if "zero_sequence" in item:
                 element_attributes.update(item["zero_sequence"]["element_attributes"])
@@ -3095,6 +3112,7 @@ class EvEMTBenchMixin:
                 attributes=element_attributes,
                 connection_attributes=("bushv", "buslv"),
                 start_out_of_service=restricted_opt_in,
+                switch_on=b_switch_on,
             )
 
             result.update({

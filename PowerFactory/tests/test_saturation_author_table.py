@@ -214,7 +214,6 @@ class SaturationAuthorTableTest(unittest.TestCase):
                         zero_sequence_model="table10_sampled", saturation_model=S_MODEL)
         with patch.object(DIgSILENTAgent, "_get_application") as o_connect:
             for d_changes, s_text in (
-                (dict(out_of_service=False), "out_of_service=True"),
                 (dict(zero_sequence_model="unchanged", limb_count=None), S_MODEL + " requires zero_sequence_model"),
                 (dict(saturation_psi0_pu=1.2), "both saturation inputs or neither"),
                 (dict(saturation_psi0_pu=1.26, saturation_xmair_factor_of_uk=1), "saturation_psi0_pu"),

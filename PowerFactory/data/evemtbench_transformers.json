@@ -164,7 +164,7 @@
       "model": "table10_midpoint",
       "nominal_frequencies_hz": [50, 60],
       "seed": 42,
-      "out_of_service_required": true,
+      "out_of_service_required": false,
       "manual_ratios_allowed": false,
       "classes": {
         "20/0.4": {"vector_group": "Dyn", "clock_number": 5, "existing_mode_at_0.4_mva": "dyn5_equivalent"},
@@ -179,7 +179,8 @@
       "zero_sequence_models": ["table10_midpoint", "table10_sampled"],
       "saturation_model": "table12_polynomial",
       "nominal_frequencies_hz": [50, 60],
-      "out_of_service_required": true,
+      "out_of_service_required": false,
+      "service_state": "out_of_service defaults to false. The transformer is built out of service and switched on after its readback. Creation in service has not been validated in PowerFactory yet.",
       "seed": "42 for table10_midpoint, any integer for table10_sampled",
       "connections": {
         "20/0.4": {"Dyn": [5], "Yzn": [5]},
@@ -257,7 +258,7 @@
       "interpolation_code": 1,
       "interpolation": "piecewise linear",
       "smoothing_factor_pct": 10.0,
-      "requirements": "table10_midpoint or table10_sampled with out_of_service=true. Omit both saturation inputs or supply both.",
+      "requirements": "table10_midpoint or table10_sampled. Omit both saturation inputs or supply both.",
       "validation": "FT-67 passed eight out-of-service readbacks and 28 EMT runs without load for eight sampled types. FT-68 passed EMT runs of four of these types under load and during one cleared earth fault. They cover selected ratings and seeds.",
       "limitations": "A straight line connects 1.11 and 1.2 pu flux, where Equation 4 of the paper uses the polynomial. The smoothing factor of 10 % rounds each corner over 5 % of the shorter neighbouring segment on each side, as measured in FT-67. Saturation under load was tested with a resistive load and one cleared earth fault only. Other faults, RMS saturation, remanence and hysteresis are outside scope."
     },

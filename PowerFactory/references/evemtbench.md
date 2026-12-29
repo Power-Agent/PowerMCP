@@ -418,15 +418,15 @@ FT-43/48/49 engineering probes are not reclassified as author mappings. Yzn and 
 internal delta are available only through their restricted opt-ins, `yzn_ft60` and
 `ynyn_physical_delta_equivalent`. Additional Table 10 coverage, lossy Yzn5 and saturation for all
 classes are documented below. Physical core behaviour remains outside scope.
-Every restricted opt-in except the older `ynd11_equivalent` requires out-of-service
-creation into a grid at the planned frequency.
+Every restricted opt-in except the older `ynd11_equivalent` requires a grid at the
+planned frequency. All of them except the two Table 10 modes, `table10_midpoint` and
+`table10_sampled`, also require out-of-service creation.
 Updated plans require fresh preview/confirmation tokens; do not reuse old ones.
 
 ## Table 10 midpoint coverage
 
-`zero_sequence_model="table10_midpoint"` is an out-of-service, seed-42
-opt-in at 50/60 Hz. It retains the sampled Table 11 nameplate, including
-iron losses and no-load current, and resolves both zero-sequence ratios
+`zero_sequence_model="table10_midpoint"` is a seed-42 opt-in at 50/60 Hz. It
+retains the sampled Table 11 nameplate, including iron losses and no-load current, and resolves both zero-sequence ratios
 from the chosen Table 10 row. Manual ratios are rejected. The
 [extension below](#ynd5-yzn5-seeded-sampling-and-saturation) adds YNd5, Yzn5
 and saturation to this mode. Without saturation, use the existing `dyn5_equivalent` for 0.4 MVA Dyn5 and
@@ -477,9 +477,16 @@ and the [FT-68 validation](local_transformer_validation.md#ft-68-saturation-unde
 | Saturation for every class | `saturation_model="table12_polynomial"` with either Table 10 mode |
 | Saturation table of the author script | `saturation_model="table12_author_table"` with either Table 10 mode |
 
-All requests need `out_of_service=True` and a 50 or 60 Hz grid at the planned
-frequency. `limb_count` and `delta_sampling_branch` follow the midpoint rules
-above. Block takes no limb input.
+All requests need a 50 or 60 Hz grid at the planned frequency. `limb_count` and
+`delta_sampling_branch` follow the midpoint rules above. Block takes no limb input.
+
+The transformer is built out of service and read back. With `out_of_service=False`,
+the default, the creator then switches it on as the last step and deletes everything
+if this fails. Switching on changes the load flow and the fault currents of the
+network, and the creator does not check the phase shift, the loading or the star point
+earthing against it. The preview lists these points as `warnings`. Use
+`out_of_service=True` to switch the transformer on yourself.
+Creation in service has not been validated in PowerFactory yet.
 
 `table10_sampled` draws R0/R1 and X0/X1 uniformly from the applicable Table 10
 row. For Block it also draws the nameplate from the Table 11 intervals, while
