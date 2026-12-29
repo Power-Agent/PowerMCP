@@ -136,7 +136,7 @@ for label in component_types:
             raise SystemExit("installed-wheel listing omitted the Table 10 to 12 extension status")
         author_table = result["saturation"].get("author_table", {})
         if (author_table.get("saturation_model") != "table12_author_table"
-                or "FT-67" not in author_table.get("validation", "")):
+                or any(s not in author_table.get("validation", "") for s in ("FT-67", "FT-68"))):
             raise SystemExit("installed-wheel listing omitted the saturation table of the author script")
         star_point = result.get("star_point_resistance", {})
         if star_point.get("option") not in inputs or "FT-66" not in star_point.get("validation", ""):

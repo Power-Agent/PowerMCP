@@ -129,8 +129,9 @@ select equipment. See the [equipment examples](references/tool_guide.md#evemtben
   Supply a suitable engineering current rating.
 - Transformer zero sequence and saturation are opt-in. The Table 10 modes are
   impedance equivalents, and the Table 12 mode is the native EMT polynomial,
-  tested at no load only. Physical core and limb response and the complete paper
-  saturation model remain unsupported.
+  tested at no load, under load and during one cleared earth fault. Physical
+  core and limb response and the complete paper saturation model remain
+  unsupported.
   Loads default to constant power; opt-in `load_model="zip"` creates a new
   type for voltage-dependent load flow. Separate `load_model="zip_rms"` adds
   explicit zero-time-constant settings for restricted balanced 50 Hz RMS
@@ -253,10 +254,12 @@ YNd5, lossy Yzn5, seeded values from Tables 10 to 12 (`table10_sampled`) and
 saturation for every class (`table12_polynomial`) are available as
 out-of-service options. FT-65 passed 56 readbacks, load flows and voltage
 angles, 112 loaded faults and 24 no-load EMT runs at selected ratings and
-seeds. Saturation under load has not been tested. The native saturation curve
+seeds. The native saturation curve
 gives a higher no-load current at rated voltage than Table 11.
 `table12_author_table` writes the author script's table instead and keeps the
 Table 11 value. FT-67 passed eight readbacks and 28 EMT runs without load.
+FT-68 passed eight EMT runs of both curves under load and during one cleared
+earth fault.
 See [options and limits](references/evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 YNyn has a restricted diagnostic opt-in, `zero_sequence_model="ynyn_author_equivalent"`:

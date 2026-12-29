@@ -379,6 +379,7 @@ class Table10Table12ExtensionTest(unittest.TestCase):
         self.assertEqual(d_extension["zero_sequence_models"], ["table10_midpoint", "table10_sampled"])
         self.assertEqual(d_extension["saturation_model"], "table12_polynomial")
         self.assertIn("FT-65", d_extension["validation"])
+        self.assertIn("FT-68", d_extension["validation"])
         self.assertIn("under load", d_extension["limitations"])
         t_advertised = {(s_class, s_group, i_clock) for s_class, d_groups in d_extension["connections"].items()
                         for s_group, l_clocks in d_groups.items() for i_clock in l_clocks}

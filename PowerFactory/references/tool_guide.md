@@ -1075,9 +1075,10 @@ ratios from Table 10 and, for Block, the nameplate from Table 11. Add
 for native EMT saturation. Omit both saturation inputs for seeded values or
 supply both. YNd5 and Yzn5 use `clock_number=5` with either Table 10 mode.
 FT-65 validates selected ratings and seeds of these options, with saturation
-at no load only. Use `saturation_model="table12_author_table"` for the table of
+at no load. Use `saturation_model="table12_author_table"` for the table of
 the author script instead of the polynomial. FT-67 validates it for eight sampled
-types at no load. See
+types at no load. FT-68 tests both curves for four types under load and during
+one cleared earth fault. See
 [options and limits](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 ### Restricted block creator test

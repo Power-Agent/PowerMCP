@@ -244,8 +244,9 @@ class SaturationAuthorTableTest(unittest.TestCase):
                                     zero_sequence_model="table10_midpoint")["saturation"]["limitations"])
         for s_text in (d_table["validation"], s_item):
             self.assertIn("FT-67", s_text)
+            self.assertIn("FT-68", s_text)
             self.assertNotIn("No EMT run", s_text)
-        self.assertIn("under load or during faults has not been tested", s_item)
+        self.assertIn("Other faults have not been tested", s_item)
         self.assertNotIn("FT-65", s_item)
 
 

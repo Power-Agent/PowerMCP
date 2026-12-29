@@ -200,8 +200,8 @@
       "saturation_inputs": "Omit saturation_psi0_pu and saturation_xmair_factor_of_uk for seeded values, or supply both inside the Table 12 intervals.",
       "random_streams": "Nameplate, Table 10 and Table 12 values come from separate streams of the same seed.",
       "existing_modes": "table10_midpoint without saturation still refers YNd11 Block, 0.4 MVA Dyn5 and three-limb 20 or 25 MVA 110/20 kV YNd11 to their earlier modes.",
-      "validation": "FT-65 passed 56 out-of-service readbacks, loaded load flows and voltage angles and 112 loaded faults for YNd5, Yzn5 and table10_sampled, eight table12_polynomial readbacks and 24 no-load EMT runs of eight saturated types. It covers selected ratings and seeds. FT-64 covers table10_midpoint without saturation for Dyn5, YNd11 and YNyn0.",
-      "limitations": "Impedance equivalent with native EMT polynomial saturation. The native curve already bends below 1.11 pu flux, where Equation 4 of the paper is linear, so the EMT no-load current at rated voltage is higher than the Table 11 value. Saturation under load or during faults, physical core and limb response, native internal delta, RMS saturation, remanence and hysteresis are outside scope."
+      "validation": "FT-65 passed 56 out-of-service readbacks, loaded load flows and voltage angles and 112 loaded faults for YNd5, Yzn5 and table10_sampled, eight table12_polynomial readbacks and 24 no-load EMT runs of eight saturated types. FT-68 passed EMT runs of four of these types under load and during one cleared earth fault. They cover selected ratings and seeds. FT-64 covers table10_midpoint without saturation for Dyn5, YNd11 and YNyn0.",
+      "limitations": "Impedance equivalent with native EMT polynomial saturation. The native curve already bends below 1.11 pu flux, where Equation 4 of the paper is linear, so the EMT no-load current at rated voltage is higher than the Table 11 value. Saturation under load was tested with a resistive load and one cleared earth fault only. Other faults, physical core and limb response, native internal delta, RMS saturation, remanence and hysteresis are outside scope."
     },
     "partial_table_10_mapping": {
       "option": "zero_sequence_model=ynd11_equivalent",
@@ -258,8 +258,8 @@
       "interpolation": "piecewise linear",
       "smoothing_factor_pct": 10.0,
       "requirements": "table10_midpoint or table10_sampled with out_of_service=true. Omit both saturation inputs or supply both.",
-      "validation": "FT-67 passed eight out-of-service readbacks and 28 EMT runs without load for eight sampled types. It covers selected ratings and seeds.",
-      "limitations": "A straight line connects 1.11 and 1.2 pu flux, where Equation 4 of the paper uses the polynomial. The smoothing factor of 10 % rounds each corner over 5 % of the shorter neighbouring segment on each side, as measured in FT-67. Saturation under load or during faults, RMS saturation, remanence and hysteresis are outside scope."
+      "validation": "FT-67 passed eight out-of-service readbacks and 28 EMT runs without load for eight sampled types. FT-68 passed EMT runs of four of these types under load and during one cleared earth fault. They cover selected ratings and seeds.",
+      "limitations": "A straight line connects 1.11 and 1.2 pu flux, where Equation 4 of the paper uses the polynomial. The smoothing factor of 10 % rounds each corner over 5 % of the shorter neighbouring segment on each side, as measured in FT-67. Saturation under load was tested with a resistive load and one cleared earth fault only. Other faults, RMS saturation, remanence and hysteresis are outside scope."
     },
     "powerfactory_mapping_status": "Partial native_polynomial equivalent with a fixed point and eight explicit lossy corners. FT-63 passed all eight out-of-service creator readbacks with zero calculations. A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT."
   },

@@ -296,7 +296,8 @@ The `table12_polynomial` mode applies these ranges to every transformer class.
 FT-65 validates eight sampled types at no load in EMT. The native polynomial
 differs from the paper's Equation 4 below 1.11 pu flux. The
 `table12_author_table` mode uses the same ranges and writes the table of the
-author script. FT-67 validates it for the same eight types at no load. See
+author script. FT-67 validates it for the same eight types at no load. FT-68 tests
+four of them with both curves under load and during one cleared earth fault. See
 [options and limits](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 ## Synchronous machines - Table 13
@@ -430,7 +431,7 @@ creator and must not be represented as a complete motor database.
 | Loads | yes | power mapped; opt-in `zip` for load flow; `zip_rms` restricted to balanced settled 20 kV / 50 Hz response with zero time constants | constant power default; FT-37 six sampled ZIP cases with both Q signs plus six controls passed; FT-38 two actual unified-creator loads passed RMS response; full sampled domain, transient dynamics, other operating modes and EMT unvalidated |
 | Underground cables | yes | sequence equivalent validated on SP1 | implemented |
 | Overhead lines/conductors | yes | sequence equivalent validated on SP1 | implemented |
-| Transformers | yes, Tables 10-12 | Table 11 ratings including Block, Table 10 midpoint and sampled zero-sequence equivalents, Table 12 native EMT polynomial, plus the earlier restricted modes | Out-of-service creation only for the Table 10 and Table 12 modes. FT-64 and FT-65 cover readback, load flow and SLG and LLG faults, and FT-65 covers saturation at no load in EMT, all at selected ratings and seeds. Saturation under load, physical core and limb response and the complete paper saturation model remain unsupported, and native internal delta is a restricted diagnostic mode. See [FT-65 validation](local_transformer_validation.md#ft-65-table-10-to-12-extension) and [YNyn limits](ynyn_restricted_creation.md) |
+| Transformers | yes, Tables 10-12 | Table 11 ratings including Block, Table 10 midpoint and sampled zero-sequence equivalents, Table 12 native EMT polynomial, plus the earlier restricted modes | Out-of-service creation only for the Table 10 and Table 12 modes. FT-64 and FT-65 cover readback, load flow and SLG and LLG faults, FT-65 covers saturation at no load in EMT and FT-68 covers it under load and during one cleared earth fault, all at selected ratings and seeds. Saturation during other faults, physical core and limb response and the complete paper saturation model remain unsupported, and native internal delta is a restricted diagnostic mode. See [FT-65 validation](local_transformer_validation.md#ft-65-table-10-to-12-extension) and [YNyn limits](ynyn_restricted_creation.md) |
 | Synchronous machines | yes | corrected round-rotor writable/derived time-constant creation/readback passed in FT-39 for 100 MVA / 10.5 kV, seed 42, grid 50 Hz | one out-of-service creation case; no dynamic/general-domain validation; salient profile catalog-only |
 | Physical-delta YNyn diagnostic | engineering controls, not author Table 10 | four explicit FT-53 controls, 50/60 Hz, OOS only | FT-54 eight fresh OOS creations/readbacks only, not electrical response; see [limits](physical_delta_restricted_creation.md) |
 | AC1A exciters | yes | pending | pending |

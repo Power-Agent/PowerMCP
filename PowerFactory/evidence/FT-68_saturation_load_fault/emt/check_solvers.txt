@@ -1,0 +1,8 @@
+Dyn5 | Dyn5 |  polynomial   peak im 1.284 | 50 us: flux 4.4e-05 im 2.3e-04 line 3.2e-04 fault 3.5e-04 end +0.01 us | 25 us: flux 1.5e-05 im 2.0e-04 line 1.0e-04 fault 8.8e-05 end +0.00 us | 19 s
+Dyn5 | Dyn5 |  author table peak im 1.305 | 50 us: flux 6.4e-05 im 3.6e-04 line 3.3e-04 fault 3.5e-04 end +0.01 us | 25 us: flux 2.0e-05 im 1.9e-04 line 1.0e-04 fault 8.8e-05 end +0.00 us | 58 s
+110/20 3 limbs polynomial   peak im 1.000 | 50 us: flux 4.4e-05 im 1.3e-04 line 1.9e-04 fault 3.9e-04 end +0.01 us | 25 us: flux 1.2e-05 im 1.3e-04 line 6.3e-05 fault 9.8e-05 end +0.00 us | 5 s
+110/20 3 limbs author table peak im 1.002 | 50 us: flux 4.5e-05 im 1.2e-04 line 1.9e-04 fault 3.9e-04 end +0.01 us | 25 us: flux 1.2e-05 im 1.3e-04 line 6.4e-05 fault 9.8e-05 end +0.00 us | 20 s
+380/110 3 limb polynomial   peak im 0.155 | 50 us: flux 7.0e-05 im 7.0e-05 line 9.1e-05 fault 3.1e-04 end +0.01 us | 25 us: flux 2.0e-05 im 4.1e-05 line 9.3e-05 fault 8.1e-05 end +0.00 us | 10 s
+380/110 3 limb author table peak im 0.157 | 50 us: flux 7.0e-05 im 7.5e-05 line 8.6e-05 fault 3.1e-04 end +0.01 us | 25 us: flux 1.6e-05 im 5.3e-05 line 1.7e-05 fault 8.1e-05 end +0.01 us | 31 s
+380/110 5 limb polynomial   peak im 0.253 | 50 us: flux 6.0e-04 im 1.6e-04 line 1.3e-04 fault 2.2e-04 end +0.01 us | 25 us: flux 6.0e-05 im 7.1e-05 line 3.0e-05 fault 5.6e-05 end +0.00 us | 10 s
+380/110 5 limb author table peak im 0.253 | 50 us: flux 6.9e-04 im 2.0e-04 line 1.6e-04 fault 3.1e-04 end +0.01 us | 25 us: flux 1.8e-04 im 1.0e-04 line 7.3e-05 fault 1.1e-04 end +0.00 us | 31 s

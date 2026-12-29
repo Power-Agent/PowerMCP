@@ -27,8 +27,9 @@ D_NATIVE = {
     "ElmVac": {"bus1": None, "Unom": 1.0, "nphase": 3, "usetp": 1.0, "itype": 0, "R1": 0.0, "X1": 0.0,
                "outserv": 0},
 }
-# Previews of the Table 10 modes, created with the creator and catalogue at 0ee0b65.
-T_TABLE10_BASELINE = (632, "6c4c51e997ab6de4c07442d3a033a15d2fb1d3d640ee2296436dc2b0d7bf6430")
+# Previews of the Table 10 modes, created with the creator and catalogue at 0ee0b65. FT-68 changed only one
+# limitation text of the polynomial, so the hash was renewed.
+T_TABLE10_BASELINE = (632, "0e3feed3ece480ba83cb33d85aec0cdc53c8f2eb2f5b06b3d1d8350fa45a93ab")
 
 
 class NativeObject(fixtures.FakeObject):

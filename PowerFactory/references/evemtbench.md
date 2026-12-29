@@ -464,8 +464,10 @@ FT-65 validates selected ratings and seeds of every option in this section.
 It passed 56 readbacks, load flows and voltage angles and 112 loaded faults
 without saturation, and 24 EMT runs with saturation at no load. Other ratings
 and seeds rest on the offline tests of the resolved values and writes.
-Saturation under load or during faults has not been tested. See the
-[FT-65 validation](local_transformer_validation.md#ft-65-table-10-to-12-extension).
+FT-68 tests four of the saturated types under load and during one cleared earth fault.
+Other faults have not been tested. See the
+[FT-65 validation](local_transformer_validation.md#ft-65-table-10-to-12-extension)
+and the [FT-68 validation](local_transformer_validation.md#ft-68-saturation-under-load-and-during-an-earth-fault).
 
 | Request | Options |
 |---|---|
@@ -536,7 +538,9 @@ For Dyn5, PowerFactory reports `s:psim` and `s:im` per limb of the delta
 winding, for example `(psi_a - psi_b)/sqrt(3)`, and not per phase. The rules
 follow the PowerFactory 2026 technical reference for the two-winding
 transformer, sections 6.2.2 and 6.3. FT-65 confirmed them in EMT for the
-polynomial and FT-67 for the table. They describe the PowerFactory model and not measurements of a real core.
+polynomial and FT-67 for the table. In FT-68 they also hold for both curves under load
+and during one cleared earth fault. They describe the PowerFactory model and not
+measurements of a real core.
 
 One seed feeds three separate random streams for the nameplate, Table 10 and
 Table 12. Enabling a Table 10 mode or saturation therefore does not change the

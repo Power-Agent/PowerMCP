@@ -1,0 +1,176 @@
+{
+ "stage": "FT-68",
+ "tested_creator_commit": "b4d5d9dffa134cb427a2c2d3a186acbf04ae503d",
+ "classification": "Saturation under load and during a cleared earth fault for four sampled transformers with table12_polynomial and table12_author_table",
+ "native_dates": [
+  "2026-12-29"
+ ],
+ "environment": {
+  "check": "PowerFactory 2026 SP4",
+  "emt": "PowerFactory 2026 SP1 with EMT licence"
+ },
+ "check_without_calculation": {
+  "rows": 8,
+  "success": true
+ },
+ "emt_launch": {
+  "started_utc": "20261229T174305Z",
+  "runs": 8,
+  "runs_passed": 8,
+  "matrix_sha256": "af7148dcc743033255d5c81cbb221998af6e4e2330d666be1aec0a4ee252c15a",
+  "runner_sha256": "ffe61b24c096f672c37f24f2d41ced97bd71b933b313d9932ee28d343d25e702",
+  "rows_sha256": "0e7ddc1cf772933b09df88a1eb40e15d6051809d44ade9d427b5ffec152c69f6",
+  "project_objects": 4933,
+  "context_restored": true,
+  "project_unchanged": true,
+  "native_errors": 0,
+  "largest_error_over_limit": {
+   "flux": 0.1513875641077209,
+   "magnetising current": 0.6773636257591366,
+   "fault current": 0.020320778951248085,
+   "voltage before": 0.3911027161431371,
+   "line current before": 0.5666757774114357,
+   "voltage during": 0.28276942078869066,
+   "line current during": 0.08779146579219754,
+   "voltage after": 0.7131616226411019,
+   "line current after": 0.197897629176498,
+   "curve": 0.803166156016719
+  }
+ },
+ "clearing": "The fault current ended at its next zero after the clearing command with i_clearShc 0, within 1 us of the calculated time.",
+ "planted_errors": {
+  "scope": "Calculated before the launch without PowerFactory. The figures are errors over limit, and a value above 1 is a miss.",
+  "smallest_and_largest": {
+   "other curve": [
+    12.087125476310986,
+    112.35325523984808
+   ],
+   "wrong limb rule": [
+    75.95991950651151,
+    3925.3005579173864
+   ],
+   "current with a factor of root 2": [
+    41.13694647767338,
+    41.382624489532105
+   ],
+   "no iron loss": [
+    0.4157666623787319,
+    16.783553861754726
+   ],
+   "no load": [
+    99.41729845813678,
+    99.90216368627418
+   ],
+   "load 10 % too high": [
+    9.624343299890523,
+    10.161712589633396
+   ],
+   "fault 1 ms late": [
+    23.8303155166931,
+    30.9654348783376
+   ],
+   "cleared immediately": [
+    2843.350580205495,
+    3643.953915100888
+   ],
+   "fault not cleared": [
+    97.62521531160169,
+    338.06449223927444
+   ],
+   "wrong phase": [
+    173.20529216219637,
+    193.07745153255038
+   ],
+   "line X0 equal to X1 or 3 times X1": [
+    23.377456809141844,
+    278.8661215934841
+   ],
+   "flux not frozen, fault 90 degrees later": [
+    96.92918420738215,
+    102.24316343507492
+   ],
+   "no linear zero-sequence branch": [
+    14.162519611777682,
+    14.16368879605759
+   ]
+  },
+  "weak_control": "A missing iron loss stays below the limit in four of the eight runs. FT-67 tests the iron loss without load."
+ },
+ "examined_after_the_launch": {
+  "interpolation": "After an event PowerFactory shifts its time steps. The scoring interpolates them to the original steps, which cuts the corner of the table at 1.11 pu flux. This causes the largest curve error. On the recorded steps the curve error is at most 0.056 of the limit. The scoring was not changed.",
+  "start_value": "The reference starts with the magnetising current of the curve. With the current of a linear core at time zero, the line current error before the fault falls by a factor of 6 or more in all four polynomial runs. The busbar voltage error falls in three of them and rises for the type with five limbs, so this explains the difference only in part."
+ },
+ "archived_files": [
+  {
+   "path": "FT-68_saturation_load_fault/emt/loaded_reference.py",
+   "sha256": "f9b39ea963f83408a8276d9b897c16f9564897a2ee0ee6cddc32d26d05be1983"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/load_fault_matrix.py",
+   "sha256": "46ade4856889418ca80fca8413a0c6fe9db03c76f4b0ae60d4bbfc21cff151f3"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/load_fault_score.py",
+   "sha256": "cc1003147aaa2a04fb347d9bc15c75632e17ab3efa4f417cdfb7253bf1684c28"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/load_fault_score.json",
+   "sha256": "ab4541c827df28ac1dac420961d0bd56a3530765276baa5299c5c7d6d621dd08"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/winding_solver.py",
+   "sha256": "810898306bc9063edc2a94edecdd5a56789913e4e5f92810af145845185a54a3"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/check_solvers.py",
+   "sha256": "162f9ff22e05ce8bb4e573d54b8687b188cab68c9ea17a88ec2430c90417e2f1"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/check_solvers.txt",
+   "sha256": "7cbef60e89c4cb022f0f1f0783d35082ee445948a0935ce2f7477dbd425ca030"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/sealed/emt_runner.py",
+   "sha256": "ffe61b24c096f672c37f24f2d41ced97bd71b933b313d9932ee28d343d25e702"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/sealed/load_fault_sealed.json",
+   "sha256": "af7148dcc743033255d5c81cbb221998af6e4e2330d666be1aec0a4ee252c15a"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/lab_results/main/main_20261229T174305Z_rows.ndjson",
+   "sha256": "0e7ddc1cf772933b09df88a1eb40e15d6051809d44ade9d427b5ffec152c69f6",
+   "stored_at": "FT-68_saturation_load_fault/emt/lab_results/main/main_20261229T174305Z_rows.ndjson.gz"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/lab_results/main/main_20261229T174305Z_summary.json",
+   "sha256": "0bec006835e76d7a506c215a43c9ae2ecadbc6140b763d7b70d0085961524d7a"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/creation/launch_1_sealed.json",
+   "sha256": "0b3071fac4645f724ca3f0c4d283819596654d1096850c245cc6dfdcdb0f369f",
+   "stored_at": "FT-67_table12_author_table/creation/launch_1_sealed.json"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/table_reference.py",
+   "sha256": "43f9e9139ed7d03b9925e8476482d30419ccd5398cc2614bf0855d1b76b2095b",
+   "stored_at": "FT-67_table12_author_table/emt/table_reference.py"
+  },
+  {
+   "path": "FT-68_saturation_load_fault/emt/emt_reference.py",
+   "sha256": "707200cb3a4887819a62751814ff90d1253b1e63e90e73de13ec94679ce0690b",
+   "stored_at": "FT-65_table10_12_extension/emt/emt_reference.py"
+  }
+ ],
+ "sanitisation": "The runner removed user, host and personal path names before it wrote the results",
+ "private_artifact_sha256": {
+  "approval_check": "622cc72409b7c86ced17a68a04acafbbf66bd10a6a675fb81e77599c52bd6dc4",
+  "approval_main": "861ab193c0c638c08d6f93783be77386341aa47519fa0bc0f47d472c41e39a2c",
+  "start_script_check": "3f17ae98b78ae9d0f321d43b2e7d102a72bcd433100dc3d1c9e3767bd18fc06a",
+  "start_script_main": "51776e42a2262a00c059672bae5b55e4a18e86a0d2dd00c76e93b780e83c1144",
+  "check_rows": "7d1a9566718a4dde79a0ba5745ee5ff4065abcc61afe569d9f08da749f074ab3",
+  "check_summary": "14b98056b9bee04d46c054105d1fdfb96a69ff767cdb8ba50176850ff3f8be66",
+  "approved_draft": "6a776d73324e003cad1c080c923f048da965835f8c18b94eb8b8fd25ee8afece"
+ },
+ "scope": "Eight EMT runs on SP1 with a resistive load of 0.8 pu and one phase-to-earth fault without resistance at the high-voltage busbar, started at the voltage zero and cleared after three cycles. The runner wrote the values and the order of the creator, not the creator itself. The low-voltage side was not recorded. Other faults, fault instants and loads, remanence, hysteresis, RMS saturation, native internal delta and the response of a real core are outside scope."
+}

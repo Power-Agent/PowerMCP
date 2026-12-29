@@ -1,0 +1,2440 @@
+{
+ "status": "sealed",
+ "step_s": 5e-05,
+ "stop_s": 0.16,
+ "channels": [
+  "time_s",
+  "flux_a",
+  "magnetising_a",
+  "flux_b",
+  "magnetising_b",
+  "flux_c",
+  "magnetising_c",
+  "hv_voltage_a",
+  "hv_voltage_b",
+  "hv_voltage_c",
+  "hv_current_a",
+  "hv_current_b",
+  "hv_current_c",
+  "fault"
+ ],
+ "acceptance": {
+  "relative": 0.01,
+  "current_absolute_pu": 1e-05,
+  "clearing_steps": 1,
+  "control_error_over_limit": 3.0,
+  "samples_above_1_2": 10
+ },
+ "rows": [
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | polynomial",
+   "stage2_id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | author table",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 2,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "D",
+    "tr2cn_l": "YN",
+    "nt2ag": 5.0,
+    "strn": 0.16,
+    "utrn_h": 20.0,
+    "utrn_l": 0.4,
+    "r1pu": 0.01531733125,
+    "x1pu": 0.03695104008519616,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.00279395,
+    "xmlin": 65.23102743581204,
+    "r0pu": 0.02123479924515625,
+    "x0pu": 0.036539775009047926,
+    "ur0tr": 2.123479924515625,
+    "uk0tr": 4.226194336153902,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 4.0,
+    "pcutr": 2.450773,
+    "pfe": 0.447032,
+    "curmg": 1.558265,
+    "psi0": 1.22959,
+    "ksat": 15.0,
+    "xmair": 0.06030223999999999
+   },
+   "curve_parameters": {
+    "psi0": 1.22959,
+    "ksat": 15.0,
+    "xmair": 0.06030223999999999
+   },
+   "line": {
+    "r1_pu": 0.010000000000000002,
+    "x1_pu": 0.1,
+    "r0_pu": 0.010000000000000002,
+    "x0_pu": 0.1,
+    "r1_ohm": 25.000000000000004,
+    "x1_ohm": 250.0,
+    "r0_ohm": 25.000000000000004,
+    "x0_ohm": 250.0
+   },
+   "source": {
+    "voltage_pu": 1.0,
+    "ratio": 5000.0,
+    "r_x": 0.1
+   },
+   "load_pu": 0.8,
+   "fault_s": 0.02525,
+   "clear_s": 0.08525,
+   "prediction": {
+    "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | polynomial",
+    "clearing_s": 0.08932848179055135,
+    "flux_peak_pu": 1.305678370719738,
+    "magnetising_peak_pu": 1.2838637785088505,
+    "fault_peak_pu": 17.143494613341208,
+    "voltage_a_during_pu": 2.3918367286768216e-14,
+    "samples_above_1_2": 213,
+    "next_step": 0.37863091413077976,
+    "curve_controls": {
+     "other curve": 77.37649627413727,
+     "wrong limb rule": 99.16761189026941
+    },
+    "controls": {
+     "other curve": {
+      "largest": 44.42554342157436,
+      "mark": "curve"
+     },
+     "wrong limb rule": {
+      "largest": 1168.703285818527,
+      "mark": "curve"
+     },
+     "current with a factor of root 2": {
+      "largest": 41.38173625864554,
+      "mark": "curve"
+     },
+     "no iron loss": {
+      "largest": 9.557931892417887,
+      "mark": "curve"
+     },
+     "no load": {
+      "largest": 99.41729845813678,
+      "mark": "line current before"
+     },
+     "load 10 % too high": {
+      "largest": 9.697514922342238,
+      "mark": "line current during"
+     },
+     "fault 1 ms late": {
+      "largest": 29.61415044810308,
+      "mark": "voltage during"
+     },
+     "cleared immediately": {
+      "largest": 2843.350580205495,
+      "mark": "voltage during"
+     },
+     "fault not cleared": {
+      "largest": 99.91398991561799,
+      "mark": "voltage after"
+     },
+     "wrong phase": {
+      "largest": 193.07745153255038,
+      "mark": "line current during"
+     },
+     "line X0 equal to X1 or 3 times X1": {
+      "largest": 70.5350460026269,
+      "mark": "magnetising current"
+     },
+     "flux not frozen, fault 90 degrees later": {
+      "largest": 98.45437098671223,
+      "mark": "magnetising current"
+     }
+    }
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "D",
+     "tr2cn_l": "YN",
+     "nt2ag": 5
+    },
+    {
+     "strn": 0.16,
+     "utrn_h": 20.0,
+     "utrn_l": 0.4
+    },
+    {
+     "r1pu": 0.01531733125,
+     "x1pu": 0.03695104008519616,
+     "pfe": 0.447032,
+     "curmg": 1.558265
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.02123479924515625,
+     "x0pu": 0.036539775009047926,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    },
+    {
+     "itrmt": 2,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "psi0": 1.22959,
+     "ksat": 15,
+     "xmair": 0.06030223999999999
+    }
+   ],
+   "fields": {
+    "line_type": {
+     "uline": 20.0,
+     "sline": 1.0,
+     "frnom": 50.0,
+     "rline": 25.000000000000004,
+     "xline": 250.0,
+     "cline": 0.0,
+     "rline0": 25.000000000000004,
+     "xline0": 250.0,
+     "cline0": 0.0
+    },
+    "line": {
+     "dline": 1.0,
+     "outserv": 0,
+     "i_dist": 0
+    },
+    "supply": {
+     "bustp": "SL",
+     "usetp": 1.0,
+     "phiini": 0.0,
+     "outserv": 0,
+     "snss": 800.0,
+     "rntxn": 0.1,
+     "x0tx1": 1.0,
+     "r0tx0": 0.1
+    },
+    "load_type": {
+     "phtech": 0,
+     "loddy": 0,
+     "aP": 0.0,
+     "bP": 0.0,
+     "aQ": 0.0,
+     "bQ": 0.0,
+     "kpu": 2.0,
+     "kqu": 2.0
+    },
+    "load": {
+     "mode_inp": "PQ",
+     "plini": 0.128,
+     "qlini": 0.0,
+     "scale0": 1.0,
+     "i_sym": 0,
+     "outserv": 0
+    },
+    "fault": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.02525,
+     "i_shc": 2
+    },
+    "clearing": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.08525,
+     "i_shc": 4
+    },
+    "load_flow": {
+     "iopt_net": 1,
+     "iopt_at": 0,
+     "iopt_pq": 1,
+     "errlf": 0.0001,
+     "allowedBusErrMv": 0.0001,
+     "allowedBusErrLv": 0.0001
+    },
+    "element": {
+     "outserv": 0,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_l": 0,
+     "re0tr_l": 0.0,
+     "xe0tr_l": 0.0
+    }
+   }
+  },
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | author table",
+   "stage2_id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | author table",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 3,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "D",
+    "tr2cn_l": "YN",
+    "nt2ag": 5.0,
+    "strn": 0.16,
+    "utrn_h": 20.0,
+    "utrn_l": 0.4,
+    "r1pu": 0.01531733125,
+    "x1pu": 0.03695104008519616,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.00279395,
+    "xmlin": 65.23102743581204,
+    "r0pu": 0.02123479924515625,
+    "x0pu": 0.036539775009047926,
+    "ur0tr": 2.123479924515625,
+    "uk0tr": 4.226194336153902,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 4.0,
+    "pcutr": 2.450773,
+    "pfe": 0.447032,
+    "curmg": 1.558265,
+    "satcur": [
+     0.0,
+     0.017016442077234652,
+     0.34589453109631524,
+     0.4742775754201514,
+     0.6484796026508862,
+     0.8834632160435626,
+     1.1986279976060787,
+     1.601046387002907,
+     2.015624684591851,
+     2.4302029821807984,
+     2.8447812797697423,
+     3.259359577358686,
+     3.673937874947634,
+     4.088516172536577,
+     4.503094470125525
+    ],
+    "satflux": [
+     0.0,
+     1.11,
+     1.2,
+     1.2249999999999999,
+     1.25,
+     1.275,
+     1.3,
+     1.325,
+     1.3499999999999999,
+     1.375,
+     1.4,
+     1.4249999999999998,
+     1.45,
+     1.4749999999999999,
+     1.5
+    ],
+    "iInterPol": 1,
+    "smoothfac": 10.0
+   },
+   "curve_parameters": {
+    "psi0": 1.22959,
+    "ksat": 15.0,
+    "xmair": 0.06030223999999999
+   },
+   "line": {
+    "r1_pu": 0.010000000000000002,
+    "x1_pu": 0.1,
+    "r0_pu": 0.010000000000000002,
+    "x0_pu": 0.1,
+    "r1_ohm": 25.000000000000004,
+    "x1_ohm": 250.0,
+    "r0_ohm": 25.000000000000004,
+    "x0_ohm": 250.0
+   },
+   "source": {
+    "voltage_pu": 1.0,
+    "ratio": 5000.0,
+    "r_x": 0.1
+   },
+   "load_pu": 0.8,
+   "fault_s": 0.02525,
+   "clear_s": 0.08525,
+   "prediction": {
+    "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | author table",
+    "clearing_s": 0.08934268322184281,
+    "flux_peak_pu": 1.3065883589158416,
+    "magnetising_peak_pu": 1.3047128223045876,
+    "fault_peak_pu": 17.145146905428234,
+    "voltage_a_during_pu": 2.708944180085382e-14,
+    "samples_above_1_2": 214,
+    "next_step": 0.1634272325645933,
+    "curve_controls": {
+     "other curve": 44.42554342157436,
+     "wrong limb rule": 99.18517917031625
+    },
+    "controls": {
+     "other curve": {
+      "largest": 77.37649627413727,
+      "mark": "curve"
+     },
+     "wrong limb rule": {
+      "largest": 2072.751654011934,
+      "mark": "curve"
+     },
+     "current with a factor of root 2": {
+      "largest": 41.382624489532105,
+      "mark": "curve"
+     },
+     "no iron loss": {
+      "largest": 16.783553861754726,
+      "mark": "curve"
+     },
+     "no load": {
+      "largest": 99.41819782386726,
+      "mark": "line current before"
+     },
+     "load 10 % too high": {
+      "largest": 9.707701047757645,
+      "mark": "line current during"
+     },
+     "fault 1 ms late": {
+      "largest": 29.492890199670907,
+      "mark": "voltage during"
+     },
+     "cleared immediately": {
+      "largest": 2845.7871383119414,
+      "mark": "voltage during"
+     },
+     "fault not cleared": {
+      "largest": 99.9821873725437,
+      "mark": "voltage after"
+     },
+     "wrong phase": {
+      "largest": 193.07593617659447,
+      "mark": "line current during"
+     },
+     "line X0 equal to X1 or 3 times X1": {
+      "largest": 70.44534972125783,
+      "mark": "magnetising current"
+     },
+     "flux not frozen, fault 90 degrees later": {
+      "largest": 98.89358436729079,
+      "mark": "magnetising current"
+     }
+    }
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "D",
+     "tr2cn_l": "YN",
+     "nt2ag": 5
+    },
+    {
+     "strn": 0.16,
+     "utrn_h": 20.0,
+     "utrn_l": 0.4
+    },
+    {
+     "r1pu": 0.01531733125,
+     "x1pu": 0.03695104008519616,
+     "pfe": 0.447032,
+     "curmg": 1.558265
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.02123479924515625,
+     "x0pu": 0.036539775009047926,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    },
+    {
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "satcur": [
+      0.0,
+      0.017016442077234652,
+      0.345894531096315,
+      0.4742775754201525,
+      0.6484796026508864,
+      0.8834632160435619,
+      1.1986279976060799,
+      1.6010463870029072,
+      2.015624684591855,
+      2.4302029821807984,
+      2.8447812797697427,
+      3.25935957735869,
+      3.673937874947634,
+      4.088516172536581,
+      4.503094470125525
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    },
+    {
+     "itrmt": 3
+    }
+   ],
+   "fields": {
+    "line_type": {
+     "uline": 20.0,
+     "sline": 1.0,
+     "frnom": 50.0,
+     "rline": 25.000000000000004,
+     "xline": 250.0,
+     "cline": 0.0,
+     "rline0": 25.000000000000004,
+     "xline0": 250.0,
+     "cline0": 0.0
+    },
+    "line": {
+     "dline": 1.0,
+     "outserv": 0,
+     "i_dist": 0
+    },
+    "supply": {
+     "bustp": "SL",
+     "usetp": 1.0,
+     "phiini": 0.0,
+     "outserv": 0,
+     "snss": 800.0,
+     "rntxn": 0.1,
+     "x0tx1": 1.0,
+     "r0tx0": 0.1
+    },
+    "load_type": {
+     "phtech": 0,
+     "loddy": 0,
+     "aP": 0.0,
+     "bP": 0.0,
+     "aQ": 0.0,
+     "bQ": 0.0,
+     "kpu": 2.0,
+     "kqu": 2.0
+    },
+    "load": {
+     "mode_inp": "PQ",
+     "plini": 0.128,
+     "qlini": 0.0,
+     "scale0": 1.0,
+     "i_sym": 0,
+     "outserv": 0
+    },
+    "fault": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.02525,
+     "i_shc": 2
+    },
+    "clearing": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.08525,
+     "i_shc": 4
+    },
+    "load_flow": {
+     "iopt_net": 1,
+     "iopt_at": 0,
+     "iopt_pq": 1,
+     "errlf": 0.0001,
+     "allowedBusErrMv": 0.0001,
+     "allowedBusErrLv": 0.0001
+    },
+    "element": {
+     "outserv": 0,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_l": 0,
+     "re0tr_l": 0.0,
+     "xe0tr_l": 0.0
+    }
+   }
+  },
+  {
+   "id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | polynomial",
+   "stage2_id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | author table",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 2,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 20.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.004886057300000001,
+    "x1pu": 0.10464528314914733,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0007369955,
+    "xmlin": 220.0438830217174,
+    "r0pu": 0.0115030736893845,
+    "x0pu": 0.0974209913816628,
+    "ur0tr": 1.15030736893845,
+    "uk0tr": 9.809775872103005,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 10.475929,
+    "pcutr": 97.721146,
+    "pfe": 14.73991,
+    "curmg": 0.460392,
+    "psi0": 1.214561,
+    "ksat": 15.0,
+    "xmair": 0.19796530646164
+   },
+   "curve_parameters": {
+    "psi0": 1.214561,
+    "ksat": 15.0,
+    "xmair": 0.19796530646164
+   },
+   "line": {
+    "r1_pu": 0.010000000000000002,
+    "x1_pu": 0.1,
+    "r0_pu": 0.030000000000000006,
+    "x0_pu": 0.30000000000000004,
+    "r1_ohm": 6.050000000000002,
+    "x1_ohm": 60.5,
+    "r0_ohm": 18.150000000000002,
+    "x0_ohm": 181.50000000000003
+   },
+   "source": {
+    "voltage_pu": 1.0,
+    "ratio": 5000.0,
+    "r_x": 0.1
+   },
+   "load_pu": 0.8,
+   "fault_s": 0.02525,
+   "clear_s": 0.08525,
+   "prediction": {
+    "id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | polynomial",
+    "clearing_s": 0.0893429799939469,
+    "flux_peak_pu": 1.411352324462553,
+    "magnetising_peak_pu": 0.9995737602384327,
+    "fault_peak_pu": 18.685455935288967,
+    "voltage_a_during_pu": 3.8288816561760086e-14,
+    "samples_above_1_2": 294,
+    "next_step": 0.12591818445979397,
+    "curve_controls": {
+     "other curve": 19.35102419572269,
+     "wrong limb rule": 333.2601041584402
+    },
+    "controls": {
+     "other curve": {
+      "largest": 19.255370404236306,
+      "mark": "curve"
+     },
+     "wrong limb rule": {
+      "largest": 75.95991950651151,
+      "mark": "curve"
+     },
+     "current with a factor of root 2": {
+      "largest": 41.37388843988502,
+      "mark": "curve"
+     },
+     "no iron loss": {
+      "largest": 0.4284552455185853,
+      "mark": "curve"
+     },
+     "no load": {
+      "largest": 99.73177409922855,
+      "mark": "line current before"
+     },
+     "load 10 % too high": {
+      "largest": 9.69130808534905,
+      "mark": "line current before"
+     },
+     "fault 1 ms late": {
+      "largest": 30.90653807200594,
+      "mark": "voltage during"
+     },
+     "cleared immediately": {
+      "largest": 3640.764570850933,
+      "mark": "voltage during"
+     },
+     "fault not cleared": {
+      "largest": 338.06449223927444,
+      "mark": "line current after"
+     },
+     "wrong phase": {
+      "largest": 177.69462591896269,
+      "mark": "line current after"
+     },
+     "line X0 equal to X1 or 3 times X1": {
+      "largest": 23.37814862868372,
+      "mark": "line current during"
+     },
+     "flux not frozen, fault 90 degrees later": {
+      "largest": 102.23209958912366,
+      "mark": "voltage during"
+     }
+    }
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5
+    },
+    {
+     "strn": 20.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0
+    },
+    {
+     "r1pu": 0.004886057300000001,
+     "x1pu": 0.10464528314914733,
+     "pfe": 14.73991,
+     "curmg": 0.460392
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.0115030736893845,
+     "x0pu": 0.0974209913816628,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    },
+    {
+     "itrmt": 2,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "psi0": 1.214561,
+     "ksat": 15,
+     "xmair": 0.19796530646164
+    }
+   ],
+   "fields": {
+    "line_type": {
+     "uline": 110.0,
+     "sline": 1.0,
+     "frnom": 50.0,
+     "rline": 6.050000000000002,
+     "xline": 60.5,
+     "cline": 0.0,
+     "rline0": 18.150000000000002,
+     "xline0": 181.50000000000003,
+     "cline0": 0.0
+    },
+    "line": {
+     "dline": 1.0,
+     "outserv": 0,
+     "i_dist": 0
+    },
+    "supply": {
+     "bustp": "SL",
+     "usetp": 1.0,
+     "phiini": 0.0,
+     "outserv": 0,
+     "snss": 100000.0,
+     "rntxn": 0.1,
+     "x0tx1": 1.0,
+     "r0tx0": 0.1
+    },
+    "load_type": {
+     "phtech": 0,
+     "loddy": 0,
+     "aP": 0.0,
+     "bP": 0.0,
+     "aQ": 0.0,
+     "bQ": 0.0,
+     "kpu": 2.0,
+     "kqu": 2.0
+    },
+    "load": {
+     "mode_inp": "PQ",
+     "plini": 16.0,
+     "qlini": 0.0,
+     "scale0": 1.0,
+     "i_sym": 0,
+     "outserv": 0
+    },
+    "fault": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.02525,
+     "i_shc": 2
+    },
+    "clearing": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.08525,
+     "i_shc": 4
+    },
+    "load_flow": {
+     "iopt_net": 1,
+     "iopt_at": 0,
+     "iopt_pq": 1,
+     "errlf": 0.0001,
+     "allowedBusErrMv": 0.0001,
+     "allowedBusErrLv": 0.0001
+    },
+    "element": {
+     "outserv": 0,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0
+    }
+   }
+  },
+  {
+   "id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | author table",
+   "stage2_id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | author table",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 3,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 20.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.004886057300000001,
+    "x1pu": 0.10464528314914733,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0007369955,
+    "xmlin": 220.0438830217174,
+    "r0pu": 0.0115030736893845,
+    "x0pu": 0.0974209913816628,
+    "ur0tr": 1.15030736893845,
+    "uk0tr": 9.809775872103005,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 10.475929,
+    "pcutr": 97.721146,
+    "pfe": 14.73991,
+    "curmg": 0.460392,
+    "satcur": [
+     0.0,
+     0.005044448338018321,
+     0.12542524920702802,
+     0.17242875706808108,
+     0.23621703653030102,
+     0.3222713065614917,
+     0.4371053542403001,
+     0.5633901081036958,
+     0.6896748619670916,
+     0.8159596158304884,
+     0.942244369693884,
+     1.0685291235572798,
+     1.1948138774206767,
+     1.3210986312840725,
+     1.4473833851474693
+    ],
+    "satflux": [
+     0.0,
+     1.11,
+     1.2,
+     1.2249999999999999,
+     1.25,
+     1.275,
+     1.3,
+     1.325,
+     1.3499999999999999,
+     1.375,
+     1.4,
+     1.4249999999999998,
+     1.45,
+     1.4749999999999999,
+     1.5
+    ],
+    "iInterPol": 1,
+    "smoothfac": 10.0
+   },
+   "curve_parameters": {
+    "psi0": 1.214561,
+    "ksat": 15.0,
+    "xmair": 0.19796530646164
+   },
+   "line": {
+    "r1_pu": 0.010000000000000002,
+    "x1_pu": 0.1,
+    "r0_pu": 0.030000000000000006,
+    "x0_pu": 0.30000000000000004,
+    "r1_ohm": 6.050000000000002,
+    "x1_ohm": 60.5,
+    "r0_ohm": 18.150000000000002,
+    "x0_ohm": 181.50000000000003
+   },
+   "source": {
+    "voltage_pu": 1.0,
+    "ratio": 5000.0,
+    "r_x": 0.1
+   },
+   "load_pu": 0.8,
+   "fault_s": 0.02525,
+   "clear_s": 0.08525,
+   "prediction": {
+    "id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | author table",
+    "clearing_s": 0.08934318794256862,
+    "flux_peak_pu": 1.4117829790346599,
+    "magnetising_peak_pu": 1.0017534106267056,
+    "fault_peak_pu": 18.687840476978728,
+    "voltage_a_during_pu": 3.985700658404312e-14,
+    "samples_above_1_2": 294,
+    "next_step": 0.12235108355107227,
+    "curve_controls": {
+     "other curve": 19.255370404236306,
+     "wrong limb rule": 2447.872538561789
+    },
+    "controls": {
+     "other curve": {
+      "largest": 19.35102419572269,
+      "mark": "curve"
+     },
+     "wrong limb rule": {
+      "largest": 88.80717505580462,
+      "mark": "curve"
+     },
+     "current with a factor of root 2": {
+      "largest": 41.37404203621981,
+      "mark": "curve"
+     },
+     "no iron loss": {
+      "largest": 0.4230364759995461,
+      "mark": "curve"
+     },
+     "no load": {
+      "largest": 99.81244511663267,
+      "mark": "line current before"
+     },
+     "load 10 % too high": {
+      "largest": 9.700273230641114,
+      "mark": "line current before"
+     },
+     "fault 1 ms late": {
+      "largest": 30.9654348783376,
+      "mark": "voltage during"
+     },
+     "cleared immediately": {
+      "largest": 3643.953915100888,
+      "mark": "voltage during"
+     },
+     "fault not cleared": {
+      "largest": 337.7838905071667,
+      "mark": "line current after"
+     },
+     "wrong phase": {
+      "largest": 177.66039240090944,
+      "mark": "line current after"
+     },
+     "line X0 equal to X1 or 3 times X1": {
+      "largest": 23.377456809141844,
+      "mark": "line current during"
+     },
+     "flux not frozen, fault 90 degrees later": {
+      "largest": 102.24316343507492,
+      "mark": "voltage during"
+     }
+    }
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5
+    },
+    {
+     "strn": 20.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0
+    },
+    {
+     "r1pu": 0.004886057300000001,
+     "x1pu": 0.10464528314914733,
+     "pfe": 14.73991,
+     "curmg": 0.460392
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.0115030736893845,
+     "x0pu": 0.0974209913816628,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    },
+    {
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "satcur": [
+      0.0,
+      0.005044448338018321,
+      0.12542524920702827,
+      0.17242875706808164,
+      0.23621703653030102,
+      0.32227130656149156,
+      0.43710535424029984,
+      0.5633901081036955,
+      0.6896748619670924,
+      0.815959615830488,
+      0.9422443696938838,
+      1.0685291235572807,
+      1.1948138774206765,
+      1.3210986312840731,
+      1.447383385147469
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    },
+    {
+     "itrmt": 3
+    }
+   ],
+   "fields": {
+    "line_type": {
+     "uline": 110.0,
+     "sline": 1.0,
+     "frnom": 50.0,
+     "rline": 6.050000000000002,
+     "xline": 60.5,
+     "cline": 0.0,
+     "rline0": 18.150000000000002,
+     "xline0": 181.50000000000003,
+     "cline0": 0.0
+    },
+    "line": {
+     "dline": 1.0,
+     "outserv": 0,
+     "i_dist": 0
+    },
+    "supply": {
+     "bustp": "SL",
+     "usetp": 1.0,
+     "phiini": 0.0,
+     "outserv": 0,
+     "snss": 100000.0,
+     "rntxn": 0.1,
+     "x0tx1": 1.0,
+     "r0tx0": 0.1
+    },
+    "load_type": {
+     "phtech": 0,
+     "loddy": 0,
+     "aP": 0.0,
+     "bP": 0.0,
+     "aQ": 0.0,
+     "bQ": 0.0,
+     "kpu": 2.0,
+     "kqu": 2.0
+    },
+    "load": {
+     "mode_inp": "PQ",
+     "plini": 16.0,
+     "qlini": 0.0,
+     "scale0": 1.0,
+     "i_sym": 0,
+     "outserv": 0
+    },
+    "fault": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.02525,
+     "i_shc": 2
+    },
+    "clearing": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.08525,
+     "i_shc": 4
+    },
+    "load_flow": {
+     "iopt_net": 1,
+     "iopt_at": 0,
+     "iopt_pq": 1,
+     "errlf": 0.0001,
+     "allowedBusErrMv": 0.0001,
+     "allowedBusErrLv": 0.0001
+    },
+    "element": {
+     "outserv": 0,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0
+    }
+   }
+  },
+  {
+   "id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | polynomial",
+   "stage2_id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | author table",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 2,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "YN",
+    "nt2ag": 0.0,
+    "strn": 100.0,
+    "utrn_h": 380.0,
+    "utrn_l": 110.0,
+    "r1pu": 0.0044041494499999995,
+    "x1pu": 0.15580456607513807,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 0,
+    "nntap0": 0,
+    "gm1": 0.00049700693,
+    "xmlin": 266.3093517245167,
+    "r0pu": 0.004343887473075649,
+    "x0pu": 0.9469337228439988,
+    "ur0tr": 0.43438874730756494,
+    "uk0tr": 94.69436861913034,
+    "itrdr0": 0.9,
+    "itrdl0": 0.9,
+    "itrdr0_lv": 0.09999999999999998,
+    "itrdl0_lv": 0.09999999999999998,
+    "zx0hl_n": 9.981528,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.58668,
+    "pcutr": 440.414945,
+    "pfe": 49.700693,
+    "curmg": 0.378778,
+    "psi0": 1.233031,
+    "ksat": 15.0,
+    "xmair": 0.3045322421064
+   },
+   "curve_parameters": {
+    "psi0": 1.233031,
+    "ksat": 15.0,
+    "xmair": 0.3045322421064
+   },
+   "line": {
+    "r1_pu": 0.010000000000000002,
+    "x1_pu": 0.1,
+    "r0_pu": 0.030000000000000006,
+    "x0_pu": 0.30000000000000004,
+    "r1_ohm": 14.440000000000003,
+    "x1_ohm": 144.4,
+    "r0_ohm": 43.32000000000001,
+    "x0_ohm": 433.20000000000005
+   },
+   "source": {
+    "voltage_pu": 1.0,
+    "ratio": 5000.0,
+    "r_x": 0.1
+   },
+   "load_pu": 0.8,
+   "fault_s": 0.02105,
+   "clear_s": 0.07105,
+   "prediction": {
+    "id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | polynomial",
+    "clearing_s": 0.07447418911330682,
+    "flux_peak_pu": 1.2679505325175895,
+    "magnetising_peak_pu": 0.15484252820648814,
+    "fault_peak_pu": 10.412615396573965,
+    "voltage_a_during_pu": 0.0032327574580143805,
+    "samples_above_1_2": 208,
+    "next_step": 0.5478914658072316,
+    "curve_controls": {
+     "other curve": 112.35325523984808,
+     "wrong limb rule": 99.70225893025683
+    },
+    "controls": {
+     "other curve": {
+      "largest": 61.84719988269496,
+      "mark": "curve"
+     },
+     "wrong limb rule": {
+      "largest": 1827.3372749666603,
+      "mark": "curve"
+     },
+     "current with a factor of root 2": {
+      "largest": 41.13694647767338,
+      "mark": "curve"
+     },
+     "no iron loss": {
+      "largest": 1.773223719167041,
+      "mark": "curve"
+     },
+     "no load": {
+      "largest": 99.8357089408928,
+      "mark": "line current before"
+     },
+     "load 10 % too high": {
+      "largest": 9.625417796368579,
+      "mark": "line current before"
+     },
+     "fault 1 ms late": {
+      "largest": 28.71115991591631,
+      "mark": "voltage during"
+     },
+     "cleared immediately": {
+      "largest": 2932.3026546843957,
+      "mark": "voltage during"
+     },
+     "fault not cleared": {
+      "largest": 98.76972164324401,
+      "mark": "voltage after"
+     },
+     "wrong phase": {
+      "largest": 173.2249629097207,
+      "mark": "line current before"
+     },
+     "line X0 equal to X1 or 3 times X1": {
+      "largest": 278.8661215934841,
+      "mark": "magnetising current"
+     },
+     "flux not frozen, fault 90 degrees later": {
+      "largest": 96.92918420738215,
+      "mark": "magnetising current"
+     },
+     "no linear zero-sequence branch": {
+      "largest": 14.16368879605759,
+      "mark": "line current during"
+     }
+    }
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 60.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "YN",
+     "nt2ag": 0
+    },
+    {
+     "strn": 100.0,
+     "utrn_h": 380.0,
+     "utrn_l": 110.0
+    },
+    {
+     "r1pu": 0.0044041494499999995,
+     "x1pu": 0.15580456607513807,
+     "pfe": 49.700693,
+     "curmg": 0.378778
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.004343887473075649,
+     "x0pu": 0.9469337228439988,
+     "itrdr0": 0.9,
+     "itrdl0": 0.9,
+     "zx0hl_n": 9.981528,
+     "rtox0_n": 0.0,
+     "itapch": 0
+    },
+    {
+     "itrmt": 2,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "psi0": 1.233031,
+     "ksat": 15,
+     "xmair": 0.3045322421064
+    }
+   ],
+   "fields": {
+    "line_type": {
+     "uline": 380.0,
+     "sline": 1.0,
+     "frnom": 60.0,
+     "rline": 14.440000000000003,
+     "xline": 144.4,
+     "cline": 0.0,
+     "rline0": 43.32000000000001,
+     "xline0": 433.20000000000005,
+     "cline0": 0.0
+    },
+    "line": {
+     "dline": 1.0,
+     "outserv": 0,
+     "i_dist": 0
+    },
+    "supply": {
+     "bustp": "SL",
+     "usetp": 1.0,
+     "phiini": 0.0,
+     "outserv": 0,
+     "snss": 500000.0,
+     "rntxn": 0.1,
+     "x0tx1": 1.0,
+     "r0tx0": 0.1
+    },
+    "load_type": {
+     "phtech": 0,
+     "loddy": 0,
+     "aP": 0.0,
+     "bP": 0.0,
+     "aQ": 0.0,
+     "bQ": 0.0,
+     "kpu": 2.0,
+     "kqu": 2.0
+    },
+    "load": {
+     "mode_inp": "PQ",
+     "plini": 80.0,
+     "qlini": 0.0,
+     "scale0": 1.0,
+     "i_sym": 0,
+     "outserv": 0
+    },
+    "fault": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.02105,
+     "i_shc": 2
+    },
+    "clearing": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.07105,
+     "i_shc": 4
+    },
+    "load_flow": {
+     "iopt_net": 1,
+     "iopt_at": 0,
+     "iopt_pq": 1,
+     "errlf": 0.0001,
+     "allowedBusErrMv": 0.0001,
+     "allowedBusErrLv": 0.0001
+    },
+    "element": {
+     "outserv": 0,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0,
+     "cgnd_l": 0,
+     "re0tr_l": 0.0,
+     "xe0tr_l": 0.0
+    }
+   }
+  },
+  {
+   "id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | author table",
+   "stage2_id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | author table",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 3,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "YN",
+    "nt2ag": 0.0,
+    "strn": 100.0,
+    "utrn_h": 380.0,
+    "utrn_l": 110.0,
+    "r1pu": 0.0044041494499999995,
+    "x1pu": 0.15580456607513807,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 0,
+    "nntap0": 0,
+    "gm1": 0.00049700693,
+    "xmlin": 266.3093517245167,
+    "r0pu": 0.004343887473075649,
+    "x0pu": 0.9469337228439988,
+    "ur0tr": 0.43438874730756494,
+    "uk0tr": 94.69436861913034,
+    "itrdr0": 0.9,
+    "itrdl0": 0.9,
+    "itrdr0_lv": 0.09999999999999998,
+    "itrdl0_lv": 0.09999999999999998,
+    "zx0hl_n": 9.981528,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.58668,
+    "pcutr": 440.414945,
+    "pfe": 49.700693,
+    "curmg": 0.378778,
+    "satcur": [
+     0.0,
+     0.004168084946368079,
+     0.06668006172042962,
+     0.09107409477391487,
+     0.12416664585346959,
+     0.16879829468988697,
+     0.22865196052510733,
+     0.30663093346298737,
+     0.3887240472399687,
+     0.4708171610169507,
+     0.552910274793932,
+     0.6350033885709132,
+     0.7170965023478952,
+     0.7991896161248766,
+     0.8812827299018586
+    ],
+    "satflux": [
+     0.0,
+     1.11,
+     1.2,
+     1.2249999999999999,
+     1.25,
+     1.275,
+     1.3,
+     1.325,
+     1.3499999999999999,
+     1.375,
+     1.4,
+     1.4249999999999998,
+     1.45,
+     1.4749999999999999,
+     1.5
+    ],
+    "iInterPol": 1,
+    "smoothfac": 10.0
+   },
+   "curve_parameters": {
+    "psi0": 1.233031,
+    "ksat": 15.0,
+    "xmair": 0.3045322421064
+   },
+   "line": {
+    "r1_pu": 0.010000000000000002,
+    "x1_pu": 0.1,
+    "r0_pu": 0.030000000000000006,
+    "x0_pu": 0.30000000000000004,
+    "r1_ohm": 14.440000000000003,
+    "x1_ohm": 144.4,
+    "r0_ohm": 43.32000000000001,
+    "x0_ohm": 433.20000000000005
+   },
+   "source": {
+    "voltage_pu": 1.0,
+    "ratio": 5000.0,
+    "r_x": 0.1
+   },
+   "load_pu": 0.8,
+   "fault_s": 0.02105,
+   "clear_s": 0.07105,
+   "prediction": {
+    "id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | author table",
+    "clearing_s": 0.07447193903120254,
+    "flux_peak_pu": 1.2684093511344794,
+    "magnetising_peak_pu": 0.15702056015272128,
+    "fault_peak_pu": 10.413921355715841,
+    "voltage_a_during_pu": 0.0036526712033891776,
+    "samples_above_1_2": 208,
+    "next_step": 0.5951531491718807,
+    "curve_controls": {
+     "other curve": 61.84719988269496,
+     "wrong limb rule": 99.7023602172882
+    },
+    "controls": {
+     "other curve": {
+      "largest": 112.35325523984808,
+      "mark": "curve"
+     },
+     "wrong limb rule": {
+      "largest": 3925.3005579173864,
+      "mark": "curve"
+     },
+     "current with a factor of root 2": {
+      "largest": 41.14221470502036,
+      "mark": "curve"
+     },
+     "no iron loss": {
+      "largest": 2.926924868837127,
+      "mark": "curve"
+     },
+     "no load": {
+      "largest": 99.8402020729109,
+      "mark": "line current before"
+     },
+     "load 10 % too high": {
+      "largest": 9.624343299890523,
+      "mark": "line current before"
+     },
+     "fault 1 ms late": {
+      "largest": 28.765259460259184,
+      "mark": "voltage during"
+     },
+     "cleared immediately": {
+      "largest": 2939.6410590601713,
+      "mark": "voltage during"
+     },
+     "fault not cleared": {
+      "largest": 97.62521531160169,
+      "mark": "magnetising current"
+     },
+     "wrong phase": {
+      "largest": 173.20529216219637,
+      "mark": "voltage before"
+     },
+     "line X0 equal to X1 or 3 times X1": {
+      "largest": 274.160115342496,
+      "mark": "magnetising current"
+     },
+     "flux not frozen, fault 90 degrees later": {
+      "largest": 97.75034221032465,
+      "mark": "magnetising current"
+     },
+     "no linear zero-sequence branch": {
+      "largest": 14.162519611777682,
+      "mark": "line current during"
+     }
+    }
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 60.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "YN",
+     "nt2ag": 0
+    },
+    {
+     "strn": 100.0,
+     "utrn_h": 380.0,
+     "utrn_l": 110.0
+    },
+    {
+     "r1pu": 0.0044041494499999995,
+     "x1pu": 0.15580456607513807,
+     "pfe": 49.700693,
+     "curmg": 0.378778
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.004343887473075649,
+     "x0pu": 0.9469337228439988,
+     "itrdr0": 0.9,
+     "itrdl0": 0.9,
+     "zx0hl_n": 9.981528,
+     "rtox0_n": 0.0,
+     "itapch": 0
+    },
+    {
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "satcur": [
+      0.0,
+      0.004168084946368079,
+      0.06668006172042978,
+      0.09107409477391518,
+      0.12416664585346973,
+      0.1687982946898874,
+      0.2286519605251079,
+      0.3066309334629879,
+      0.38872404723996995,
+      0.47081716101695126,
+      0.5529102747939325,
+      0.6350033885709145,
+      0.7170965023478959,
+      0.7991896161248779,
+      0.8812827299018592
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    },
+    {
+     "itrmt": 3
+    }
+   ],
+   "fields": {
+    "line_type": {
+     "uline": 380.0,
+     "sline": 1.0,
+     "frnom": 60.0,
+     "rline": 14.440000000000003,
+     "xline": 144.4,
+     "cline": 0.0,
+     "rline0": 43.32000000000001,
+     "xline0": 433.20000000000005,
+     "cline0": 0.0
+    },
+    "line": {
+     "dline": 1.0,
+     "outserv": 0,
+     "i_dist": 0
+    },
+    "supply": {
+     "bustp": "SL",
+     "usetp": 1.0,
+     "phiini": 0.0,
+     "outserv": 0,
+     "snss": 500000.0,
+     "rntxn": 0.1,
+     "x0tx1": 1.0,
+     "r0tx0": 0.1
+    },
+    "load_type": {
+     "phtech": 0,
+     "loddy": 0,
+     "aP": 0.0,
+     "bP": 0.0,
+     "aQ": 0.0,
+     "bQ": 0.0,
+     "kpu": 2.0,
+     "kqu": 2.0
+    },
+    "load": {
+     "mode_inp": "PQ",
+     "plini": 80.0,
+     "qlini": 0.0,
+     "scale0": 1.0,
+     "i_sym": 0,
+     "outserv": 0
+    },
+    "fault": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.02105,
+     "i_shc": 2
+    },
+    "clearing": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.07105,
+     "i_shc": 4
+    },
+    "load_flow": {
+     "iopt_net": 1,
+     "iopt_at": 0,
+     "iopt_pq": 1,
+     "errlf": 0.0001,
+     "allowedBusErrMv": 0.0001,
+     "allowedBusErrLv": 0.0001
+    },
+    "element": {
+     "outserv": 0,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0,
+     "cgnd_l": 0,
+     "re0tr_l": 0.0,
+     "xe0tr_l": 0.0
+    }
+   }
+  },
+  {
+   "id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | polynomial",
+   "stage2_id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | author table",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 2,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "YN",
+    "nt2ag": 0.0,
+    "strn": 500.0,
+    "utrn_h": 380.0,
+    "utrn_l": 110.0,
+    "r1pu": 0.0021206793400000003,
+    "x1pu": 0.17294030808083174,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 0,
+    "nntap0": 0,
+    "gm1": 0.0005301868940000001,
+    "xmlin": 502.8962175302215,
+    "r0pu": 0.0020629141554577403,
+    "x0pu": 5.019614059584652,
+    "ur0tr": 0.20629141554577404,
+    "uk0tr": 501.9614483483241,
+    "itrdr0": 0.9,
+    "itrdl0": 0.9,
+    "itrdr0_lv": 0.09999999999999998,
+    "itrdl0_lv": 0.09999999999999998,
+    "zx0hl_n": 67.471437,
+    "rtox0_n": 0.0,
+    "iLimb": 5,
+    "uktr": 17.295331,
+    "pcutr": 1060.33967,
+    "pfe": 265.093447,
+    "curmg": 0.205795,
+    "psi0": 1.216046,
+    "ksat": 15.0,
+    "xmair": 0.28858401265346
+   },
+   "curve_parameters": {
+    "psi0": 1.216046,
+    "ksat": 15.0,
+    "xmair": 0.28858401265346
+   },
+   "line": {
+    "r1_pu": 0.010000000000000002,
+    "x1_pu": 0.1,
+    "r0_pu": 0.030000000000000006,
+    "x0_pu": 0.30000000000000004,
+    "r1_ohm": 2.888000000000001,
+    "x1_ohm": 28.880000000000003,
+    "r0_ohm": 8.664000000000001,
+    "x0_ohm": 86.64000000000001
+   },
+   "source": {
+    "voltage_pu": 1.0,
+    "ratio": 5000.0,
+    "r_x": 0.1
+   },
+   "load_pu": 0.8,
+   "fault_s": 0.02525,
+   "clear_s": 0.08525,
+   "prediction": {
+    "id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | polynomial",
+    "clearing_s": 0.08940492286610985,
+    "flux_peak_pu": 1.2878919788450707,
+    "magnetising_peak_pu": 0.25303268667144535,
+    "fault_peak_pu": 10.253199523899179,
+    "voltage_a_during_pu": 2.2315482794965646e-14,
+    "samples_above_1_2": 344,
+    "next_step": 1.6498481586854752,
+    "curve_controls": {
+     "other curve": 12.087125476310986,
+     "wrong limb rule": 702.4024506938773
+    },
+    "controls": {
+     "other curve": {
+      "largest": 12.318584979434078,
+      "mark": "curve"
+     },
+     "wrong limb rule": {
+      "largest": 99.86472601069033,
+      "mark": "curve"
+     },
+     "current with a factor of root 2": {
+      "largest": 41.20356380010984,
+      "mark": "curve"
+     },
+     "no iron loss": {
+      "largest": 0.4157666623787319,
+      "mark": "curve"
+     },
+     "no load": {
+      "largest": 99.8937359867242,
+      "mark": "line current during"
+     },
+     "load 10 % too high": {
+      "largest": 10.159354572732761,
+      "mark": "line current during"
+     },
+     "fault 1 ms late": {
+      "largest": 23.8303155166931,
+      "mark": "voltage during"
+     },
+     "cleared immediately": {
+      "largest": 3498.592835424927,
+      "mark": "voltage during"
+     },
+     "fault not cleared": {
+      "largest": 98.91559509250304,
+      "mark": "voltage after"
+     },
+     "wrong phase": {
+      "largest": 192.8625451746467,
+      "mark": "line current during"
+     },
+     "line X0 equal to X1 or 3 times X1": {
+      "largest": 86.68369124290773,
+      "mark": "magnetising current"
+     },
+     "flux not frozen, fault 90 degrees later": {
+      "largest": 99.05359798302057,
+      "mark": "magnetising current"
+     }
+    }
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "YN",
+     "nt2ag": 0
+    },
+    {
+     "strn": 500.0,
+     "utrn_h": 380.0,
+     "utrn_l": 110.0
+    },
+    {
+     "r1pu": 0.0021206793400000003,
+     "x1pu": 0.17294030808083174,
+     "pfe": 265.093447,
+     "curmg": 0.205795
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 5,
+     "r0pu": 0.0020629141554577403,
+     "x0pu": 5.019614059584652,
+     "itrdr0": 0.9,
+     "itrdl0": 0.9,
+     "zx0hl_n": 67.471437,
+     "rtox0_n": 0.0,
+     "itapch": 0
+    },
+    {
+     "itrmt": 2,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "psi0": 1.216046,
+     "ksat": 15,
+     "xmair": 0.28858401265346
+    }
+   ],
+   "fields": {
+    "line_type": {
+     "uline": 380.0,
+     "sline": 1.0,
+     "frnom": 50.0,
+     "rline": 2.888000000000001,
+     "xline": 28.880000000000003,
+     "cline": 0.0,
+     "rline0": 8.664000000000001,
+     "xline0": 86.64000000000001,
+     "cline0": 0.0
+    },
+    "line": {
+     "dline": 1.0,
+     "outserv": 0,
+     "i_dist": 0
+    },
+    "supply": {
+     "bustp": "SL",
+     "usetp": 1.0,
+     "phiini": 0.0,
+     "outserv": 0,
+     "snss": 2500000.0,
+     "rntxn": 0.1,
+     "x0tx1": 1.0,
+     "r0tx0": 0.1
+    },
+    "load_type": {
+     "phtech": 0,
+     "loddy": 0,
+     "aP": 0.0,
+     "bP": 0.0,
+     "aQ": 0.0,
+     "bQ": 0.0,
+     "kpu": 2.0,
+     "kqu": 2.0
+    },
+    "load": {
+     "mode_inp": "PQ",
+     "plini": 400.0,
+     "qlini": 0.0,
+     "scale0": 1.0,
+     "i_sym": 0,
+     "outserv": 0
+    },
+    "fault": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.02525,
+     "i_shc": 2
+    },
+    "clearing": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.08525,
+     "i_shc": 4
+    },
+    "load_flow": {
+     "iopt_net": 1,
+     "iopt_at": 0,
+     "iopt_pq": 1,
+     "errlf": 0.0001,
+     "allowedBusErrMv": 0.0001,
+     "allowedBusErrLv": 0.0001
+    },
+    "element": {
+     "outserv": 0,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0,
+     "cgnd_l": 0,
+     "re0tr_l": 0.0,
+     "xe0tr_l": 0.0
+    }
+   }
+  },
+  {
+   "id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | author table",
+   "stage2_id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | author table",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 3,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "YN",
+    "nt2ag": 0.0,
+    "strn": 500.0,
+    "utrn_h": 380.0,
+    "utrn_l": 110.0,
+    "r1pu": 0.0021206793400000003,
+    "x1pu": 0.17294030808083174,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 0,
+    "nntap0": 0,
+    "gm1": 0.0005301868940000001,
+    "xmlin": 502.8962175302215,
+    "r0pu": 0.0020629141554577403,
+    "x0pu": 5.019614059584652,
+    "ur0tr": 0.20629141554577404,
+    "uk0tr": 501.9614483483241,
+    "itrdr0": 0.9,
+    "itrdl0": 0.9,
+    "itrdr0_lv": 0.09999999999999998,
+    "itrdl0_lv": 0.09999999999999998,
+    "zx0hl_n": 67.471437,
+    "rtox0_n": 0.0,
+    "iLimb": 5,
+    "uktr": 17.295331,
+    "pcutr": 1060.33967,
+    "pfe": 265.093447,
+    "curmg": 0.205795,
+    "satcur": [
+     0.0,
+     0.0022072148513093454,
+     0.08321709237811163,
+     0.11485883919375837,
+     0.1578093146283,
+     0.21576148628835695,
+     0.2933351019987474,
+     0.3799649875912685,
+     0.46659487318378967,
+     0.5532247587763115,
+     0.6398546443688327,
+     0.7264845299613538,
+     0.8131144155538756,
+     0.8997443011463968,
+     0.9863741867389189
+    ],
+    "satflux": [
+     0.0,
+     1.11,
+     1.2,
+     1.2249999999999999,
+     1.25,
+     1.275,
+     1.3,
+     1.325,
+     1.3499999999999999,
+     1.375,
+     1.4,
+     1.4249999999999998,
+     1.45,
+     1.4749999999999999,
+     1.5
+    ],
+    "iInterPol": 1,
+    "smoothfac": 10.0
+   },
+   "curve_parameters": {
+    "psi0": 1.216046,
+    "ksat": 15.0,
+    "xmair": 0.28858401265346
+   },
+   "line": {
+    "r1_pu": 0.010000000000000002,
+    "x1_pu": 0.1,
+    "r0_pu": 0.030000000000000006,
+    "x0_pu": 0.30000000000000004,
+    "r1_ohm": 2.888000000000001,
+    "x1_ohm": 28.880000000000003,
+    "r0_ohm": 8.664000000000001,
+    "x0_ohm": 86.64000000000001
+   },
+   "source": {
+    "voltage_pu": 1.0,
+    "ratio": 5000.0,
+    "r_x": 0.1
+   },
+   "load_pu": 0.8,
+   "fault_s": 0.02525,
+   "clear_s": 0.08525,
+   "prediction": {
+    "id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | author table",
+    "clearing_s": 0.08940769291488351,
+    "flux_peak_pu": 1.2870475487687671,
+    "magnetising_peak_pu": 0.2531491119642999,
+    "fault_peak_pu": 10.254778647183542,
+    "voltage_a_during_pu": 2.503552920529728e-14,
+    "samples_above_1_2": 344,
+    "next_step": 1.906607092435903,
+    "curve_controls": {
+     "other curve": 12.318584979434078,
+     "wrong limb rule": 1728.4947102250053
+    },
+    "controls": {
+     "other curve": {
+      "largest": 12.087125476310986,
+      "mark": "curve"
+     },
+     "wrong limb rule": {
+      "largest": 99.86449991082188,
+      "mark": "curve"
+     },
+     "current with a factor of root 2": {
+      "largest": 41.203565669294285,
+      "mark": "curve"
+     },
+     "no iron loss": {
+      "largest": 0.46958346766131787,
+      "mark": "voltage after"
+     },
+     "no load": {
+      "largest": 99.90216368627418,
+      "mark": "line current after"
+     },
+     "load 10 % too high": {
+      "largest": 10.161712589633396,
+      "mark": "line current during"
+     },
+     "fault 1 ms late": {
+      "largest": 23.895540819829613,
+      "mark": "voltage during"
+     },
+     "cleared immediately": {
+      "largest": 3498.718634639988,
+      "mark": "voltage during"
+     },
+     "fault not cleared": {
+      "largest": 99.35870518753084,
+      "mark": "voltage after"
+     },
+     "wrong phase": {
+      "largest": 193.05377420505474,
+      "mark": "line current during"
+     },
+     "line X0 equal to X1 or 3 times X1": {
+      "largest": 87.59257579706413,
+      "mark": "magnetising current"
+     },
+     "flux not frozen, fault 90 degrees later": {
+      "largest": 99.30273999091577,
+      "mark": "magnetising current"
+     }
+    }
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "YN",
+     "nt2ag": 0
+    },
+    {
+     "strn": 500.0,
+     "utrn_h": 380.0,
+     "utrn_l": 110.0
+    },
+    {
+     "r1pu": 0.0021206793400000003,
+     "x1pu": 0.17294030808083174,
+     "pfe": 265.093447,
+     "curmg": 0.205795
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 5,
+     "r0pu": 0.0020629141554577403,
+     "x0pu": 5.019614059584652,
+     "itrdr0": 0.9,
+     "itrdl0": 0.9,
+     "zx0hl_n": 67.471437,
+     "rtox0_n": 0.0,
+     "itapch": 0
+    },
+    {
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "satcur": [
+      0.0,
+      0.0022072148513093454,
+      0.08321709237811162,
+      0.11485883919375886,
+      0.15780931462830006,
+      0.21576148628835712,
+      0.2933351019987476,
+      0.37996498759126873,
+      0.46659487318379067,
+      0.5532247587763117,
+      0.6398546443688329,
+      0.7264845299613548,
+      0.8131144155538759,
+      0.8997443011463979,
+      0.9863741867389191
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    },
+    {
+     "itrmt": 3
+    }
+   ],
+   "fields": {
+    "line_type": {
+     "uline": 380.0,
+     "sline": 1.0,
+     "frnom": 50.0,
+     "rline": 2.888000000000001,
+     "xline": 28.880000000000003,
+     "cline": 0.0,
+     "rline0": 8.664000000000001,
+     "xline0": 86.64000000000001,
+     "cline0": 0.0
+    },
+    "line": {
+     "dline": 1.0,
+     "outserv": 0,
+     "i_dist": 0
+    },
+    "supply": {
+     "bustp": "SL",
+     "usetp": 1.0,
+     "phiini": 0.0,
+     "outserv": 0,
+     "snss": 2500000.0,
+     "rntxn": 0.1,
+     "x0tx1": 1.0,
+     "r0tx0": 0.1
+    },
+    "load_type": {
+     "phtech": 0,
+     "loddy": 0,
+     "aP": 0.0,
+     "bP": 0.0,
+     "aQ": 0.0,
+     "bQ": 0.0,
+     "kpu": 2.0,
+     "kqu": 2.0
+    },
+    "load": {
+     "mode_inp": "PQ",
+     "plini": 400.0,
+     "qlini": 0.0,
+     "scale0": 1.0,
+     "i_sym": 0,
+     "outserv": 0
+    },
+    "fault": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.02525,
+     "i_shc": 2
+    },
+    "clearing": {
+     "R_f": 0.0,
+     "X_f": 0.0,
+     "ZfaultInp": 0,
+     "i_pspgf": 0,
+     "i_clearShc": 0,
+     "hrtime": 0,
+     "mtime": 0,
+     "outserv": 0,
+     "time": 0.08525,
+     "i_shc": 4
+    },
+    "load_flow": {
+     "iopt_net": 1,
+     "iopt_at": 0,
+     "iopt_pq": 1,
+     "errlf": 0.0001,
+     "allowedBusErrMv": 0.0001,
+     "allowedBusErrLv": 0.0001
+    },
+    "element": {
+     "outserv": 0,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0,
+     "cgnd_l": 0,
+     "re0tr_l": 0.0,
+     "xe0tr_l": 0.0
+    }
+   }
+  }
+ ],
+ "creator_commit": "b4d5d9dffa134cb427a2c2d3a186acbf04ae503d",
+ "approved_draft_sha256": "6a776d73324e003cad1c080c923f048da965835f8c18b94eb8b8fd25ee8afece"
+}

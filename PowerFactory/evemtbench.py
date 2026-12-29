@@ -2458,7 +2458,8 @@ class EvEMTBenchMixin:
                     "Native PowerFactory polynomial for EMT. RMS saturation stays disabled.",
                     "Out-of-service creation only. FT-65 passed eight saturation readbacks and 24 no-load EMT runs of "
                     "eight types with the creator's field values.",
-                    "Saturation under load or during faults has not been tested.",
+                    "FT-68 passed EMT runs of four of these types under load and during one cleared earth fault. "
+                    "Other faults have not been tested.",
                     "Sampled iron losses and no-load current are retained as type data.",
                     "The native curve already bends below 1.11 pu flux, where Equation 4 of the paper is linear. The "
                     "EMT no-load current at rated voltage is therefore higher than the Table 11 value.",
@@ -2479,7 +2480,8 @@ class EvEMTBenchMixin:
             d_saturation["limitations"] = [
                 "Table of peak current and peak flux from the author script for EMT. RMS saturation stays disabled.",
                 "Out-of-service creation only. FT-67 passed readback and EMT runs without load for eight sampled "
-                "types. Saturation under load or during faults has not been tested.",
+                "types. FT-68 passed EMT runs of four of them under load and during one cleared earth fault. Other "
+                "faults have not been tested.",
                 "The table is linear up to 1.11 pu flux, as in Equation 4 of the paper. A straight line connects "
                 "1.11 and 1.2 pu, where Equation 4 uses the polynomial.",
                 "The smoothing factor rounds the corners of the table slightly. FT-67 measured the effect, which the "

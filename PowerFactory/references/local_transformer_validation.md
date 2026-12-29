@@ -614,3 +614,65 @@ from the `emt` folder of FT-65 and run `python table_score.py main lab_results/m
 Saturation under load or during faults, remanence, hysteresis, RMS saturation,
 native internal delta and the response of a real core are outside the tested scope.
 [FT-67 evidence](../evidence/FT-67_table12_author_table/provenance.json)
+
+## FT-68 saturation under load and during an earth fault
+
+FT-68 ran on 29 December 2026 with creator commit `b4d5d9d`. It tests
+`table12_polynomial` and `table12_author_table` in a loaded network with an earth
+fault that is cleared. The matrix, limits and reference were fixed before the launch.
+All 8 EMT runs passed on PowerFactory 2026 SP1. The project was unchanged and there
+were no error messages.
+
+| Transformer | Flux that saturates the core | Peak flux | Peak magnetising current |
+|---|---|---:|---:|
+| Dyn5, 0.16 MVA, 20/0.4 kV, 50 Hz | Per limb of the delta winding | 1.31 pu | 1.31 pu |
+| YNd5, 20 MVA, 110/20 kV, 50 Hz, three limbs | Without zero sequence | 1.41 pu | 1.00 pu |
+| YNyn0, 100 MVA, 380/110 kV, 60 Hz, three limbs | Without zero sequence | 1.27 pu | 0.16 pu |
+| YNyn0, 500 MVA, 380/110 kV, 50 Hz, five limbs | With zero sequence | 1.29 pu | 0.25 pu |
+
+Each type ran once with each curve. A stiff supply feeds the transformer through a
+line with X1 of 0.1 pu, and the low-voltage side has a resistive load of 0.8 pu.
+Phase A has an earth fault without resistance at the high-voltage busbar. It starts
+at the voltage zero after one cycle, and the clearing command follows three cycles
+later. The core saturates after the clearing, because the flux keeps an offset when
+the voltage returns.
+
+| Compared value | Largest difference | Limit |
+|---|---:|---:|
+| Magnetising current against the selected curve | 80 % of the limit | 1 % of the peak plus 0.00001 pu |
+| Magnetising current over time | 0.68 % of the peak | 1 % |
+| Flux | 0.15 % of the peak | 1 % |
+| Fault current | 0.02 % of the peak | 1 % |
+| Busbar voltage before, during and after the fault | 0.71 % of the peak | 1 % |
+| Line current before, during and after the fault | 0.57 % of the peak | 1 % |
+
+Except for the first row, the comparison uses a separate time-domain calculation
+without PowerFactory. A second solver with a variable time step agrees with it within
+0.0007 pu, but uses the same curve and start values.
+
+- The other curve misses the limit by a factor of 12 or more in every run, and a wrong
+  core rule by 98 or more.
+- With `i_clearShc=0`, the fault current ends at its next zero after the clearing
+  command, within 1 µs of the calculated time.
+- Of 13 planted errors in the calculation, 12 are found in every run they apply to. A
+  missing iron loss is found in only four of the eight runs. FT-67 tests it without load.
+
+The value of 80 % comes from the scoring. After an event PowerFactory shifts its time
+steps, and the scoring interpolates them to the original steps, which cuts the corner
+of the table at 1.11 pu. On the recorded steps the largest curve error is 5.6 % of
+the limit. This was found after the launch, so the scoring was not changed.
+
+With the polynomial, the line current differs more before the fault. If the reference
+starts with the magnetising current of a linear core, this difference falls by a factor
+of 6 or more in all four runs. The voltage difference of the type with five limbs rises,
+so the start value explains the difference only in part.
+
+To repeat the scoring, decompress a copy of the `emt` folder, add `emt_reference.py`
+from FT-65 and `table_reference.py` from FT-67, both from their `emt` folders, and run
+`python load_fault_score.py lab_results/main`.
+
+The runner wrote the values and the order of the creator. The creator itself did not
+run on the EMT computer, and the low-voltage side was not recorded. Other faults, fault
+instants and loads, remanence, hysteresis, RMS saturation, native internal delta and
+the response of a real core are outside the tested scope.
+[FT-68 evidence](../evidence/FT-68_saturation_load_fault/provenance.json)
