@@ -1776,7 +1776,7 @@ class EvEMTBenchMixin:
 
     @staticmethod
     def _table10_rule(rules, voltage_class, rated_power_mva, vector_group, clock_number,
-                      limb_count, delta_sampling_branch, high_voltage_kv=None, b_redirect=True):
+                      limb_count, delta_sampling_branch, high_voltage_kv=None):
         """
         Resolve one published Table 10 row for the table10_midpoint and table10_sampled modes.
 
@@ -1786,13 +1786,12 @@ class EvEMTBenchMixin:
             - vector_group (str), clock_number (int): Winding connection and clock.
             - limb_count (int or None), delta_sampling_branch (bool or None): Explicit row selectors.
             - high_voltage_kv (float or None): Block HV level, used by the Block rating bands.
-            - b_redirect (bool): Send a point that an earlier validated mode covers to that mode.
 
         Outputs:
             - dict: The unique applicable catalogue rule.
 
         Raises:
-            RuntimeError: If the selections are unsupported, missing or already covered.
+            RuntimeError: If the selections are unsupported or missing.
         """
         t_connection = (vector_group, clock_number)
         if voltage_class != "380/110" and delta_sampling_branch is not None:
@@ -1800,12 +1799,8 @@ class EvEMTBenchMixin:
         if voltage_class in ("20/0.4", "345/25", "Block") and limb_count is not None:
             raise RuntimeError("Do not supply limb_count for 20/0.4, 345/25 kV or Block")
         if voltage_class == "20/0.4" and t_connection in (("Dyn", 5), ("Yzn", 5)):
-            if b_redirect and vector_group == "Dyn" and rated_power_mva == 0.4:
-                raise RuntimeError("Use dyn5_equivalent for 0.4 MVA Dyn5")
             d_when = {"vector_group": vector_group}
         elif voltage_class in ("345/25", "Block") and t_connection in (("YNd", 5), ("YNd", 11)):
-            if b_redirect and voltage_class == "Block" and clock_number == 11:
-                raise RuntimeError("Use block_ynd11_equivalent for YNd11 Block")
             # These classes take the limb count from the rating band, and Block also from the HV level.
             l_matches = []
             for d_rule in rules:
@@ -1822,10 +1817,6 @@ class EvEMTBenchMixin:
         elif voltage_class in ("110/20", "110/11") and t_connection in (("YNd", 5), ("YNd", 11)):
             if type(limb_count) is not int or limb_count not in (3, 5):
                 raise RuntimeError("Specify limb_count=3 or 5 for 110/20 and 110/11 kV")
-            if b_redirect and voltage_class == "110/20" and limb_count == 3 and clock_number == 11:
-                s_existing = {20.: "ynd11_equivalent", 25.: "ynd11_25_equivalent"}.get(rated_power_mva)
-                if s_existing:
-                    raise RuntimeError(f"Use {s_existing} for this three-limb 110/20 kV rating")
             d_when = {"limb_count": limb_count}
         elif voltage_class == "380/110" and t_connection == ("YNyn", 0):
             if type(limb_count) is not int or limb_count not in (3, 5):
@@ -2127,7 +2118,6 @@ class EvEMTBenchMixin:
             d_table10_rule = cls._table10_rule(
                 source["zero_sequence_rules"], voltage_class, rated_power_mva, vector_group, clock_number,
                 limb_count, delta_sampling_branch, high_voltage_kv,
-                b_redirect=not (b_table10_sampled or b_table12),
             )
             i_table10_limbs = d_table10_rule["when"].get("limb_count", 3)
             # Only YNyn and Yzn have a published range for the magnetising ratio, in the author script.
@@ -2359,6 +2349,18 @@ class EvEMTBenchMixin:
                         "loaded faults at selected ratings and seeds of the Table 10 modes, all without saturation.",
                         "Physical core and limb response are outside scope.",
                     ]
+                elif voltage_class == "Block":
+                    d_zero["limitations"][0] = "Table 10 midpoint impedance equivalent with a fixed Table 11 nameplate."
+                    d_zero["limitations"][2] = (
+                        "FT-62 and FT-64 passed 72 readbacks and 144 loaded faults of the same values, created with "
+                        "block_ynd11_equivalent."
+                    )
+                elif (voltage_class, rated_power_mva, i_table10_limbs) in (
+                        ("20/0.4", .4, 3), ("110/20", 20., 3), ("110/20", 25., 3)):
+                    d_zero["limitations"][2] = (
+                        "FT-60 passed a loaded load flow and fault of the same impedances at 50 and 60 Hz, created with "
+                        "an earlier mode."
+                    )
                 if b_table10_sampled:
                     d_zero["sampling"] = "Seeded uniform draws from a separate Table 10 stream"
                 if star_point_resistance_ohm is not None:

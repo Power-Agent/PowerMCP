@@ -285,8 +285,6 @@ class Table10Table12ExtensionTest(unittest.TestCase):
             (dict(voltage_class="20/0.4", rated_power_mva=.16, vector_group="Yzn"), "Do not supply limb_count"),
             (d_block | dict(limb_count=3), "Do not supply limb_count"),
             (d_block | dict(generator_rated_power_mva=40.), "same generator voltage band"),
-            (d_block | dict(zero_sequence_model="table10_midpoint", clock_number=11, saturation_model="unchanged"),
-             "Use block_ynd11_equivalent"),
             (d_block | dict(zero_sequence_model="unchanged", saturation_model="unchanged"), "YNd11"),
         )
         with patch.object(DIgSILENTAgent, "_get_application") as o_connect:

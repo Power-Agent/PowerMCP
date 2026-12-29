@@ -167,8 +167,8 @@
       "out_of_service_required": false,
       "manual_ratios_allowed": false,
       "classes": {
-        "20/0.4": {"vector_group": "Dyn", "clock_number": 5, "existing_mode_at_0.4_mva": "dyn5_equivalent"},
-        "110/20": {"vector_group": "YNd", "clock_number": 11, "limb_count": [3, 5], "existing_three_limb_mva": [20, 25]},
+        "20/0.4": {"vector_group": "Dyn", "clock_number": 5},
+        "110/20": {"vector_group": "YNd", "clock_number": 11, "limb_count": [3, 5]},
         "110/11": {"vector_group": "YNd", "clock_number": 11, "limb_count": [3, 5]},
         "345/25": {"vector_group": "YNd", "clock_number": 11, "limb_count": "inferred from transformer MVA"},
         "380/110": {"vector_group": "YNyn", "clock_number": 0, "limb_count": [3, 5], "delta_sampling_branch": [false, true]}
@@ -200,7 +200,7 @@
       "block_nameplate": "table10_midpoint uses the fixed Block midpoints. table10_sampled draws the nameplate from sampled_ratings.",
       "saturation_inputs": "Omit saturation_psi0_pu and saturation_xmair_factor_of_uk for seeded values, or supply both inside the Table 12 intervals.",
       "random_streams": "Nameplate, Table 10 and Table 12 values come from separate streams of the same seed.",
-      "existing_modes": "table10_midpoint without saturation still refers YNd11 Block, 0.4 MVA Dyn5 and three-limb 20 or 25 MVA 110/20 kV YNd11 to their earlier modes.",
+      "existing_modes": "table10_midpoint also covers the transformers of dyn5_equivalent, ynd11_equivalent, ynd11_25_equivalent and block_ynd11_equivalent with the same impedances. The earlier modes stay available.",
       "validation": "FT-65 passed 56 out-of-service readbacks, loaded load flows and voltage angles and 112 loaded faults for YNd5, Yzn5 and table10_sampled, eight table12_polynomial readbacks and 24 no-load EMT runs of eight saturated types. FT-68 passed EMT runs of four of these types under load and during one cleared earth fault. They cover selected ratings and seeds. FT-64 covers table10_midpoint without saturation for Dyn5, YNd11 and YNyn0.",
       "limitations": "Impedance equivalent with native EMT polynomial saturation. The native curve already bends below 1.11 pu flux, where Equation 4 of the paper is linear, so the EMT no-load current at rated voltage is higher than the Table 11 value. Saturation under load was tested with a resistive load and one cleared earth fault only. Other faults, physical core and limb response, native internal delta, RMS saturation, remanence and hysteresis are outside scope."
     },

@@ -429,9 +429,10 @@ Updated plans require fresh preview/confirmation tokens; do not reuse old ones.
 retains the sampled Table 11 nameplate, including iron losses and no-load current, and resolves both zero-sequence ratios
 from the chosen Table 10 row. Manual ratios are rejected. The
 [extension below](#ynd5-yzn5-seeded-sampling-and-saturation) adds YNd5, Yzn5
-and saturation to this mode. Without saturation, use the existing `dyn5_equivalent` for 0.4 MVA Dyn5 and
-`ynd11_equivalent` or `ynd11_25_equivalent` for three-limb 110/20 kV
-YNd11 at 20 or 25 MVA, respectively. The creator rejects these points here.
+and saturation to this mode. It also covers the transformers of the earlier modes
+`dyn5_equivalent`, `ynd11_equivalent`, `ynd11_25_equivalent` and
+`block_ynd11_equivalent` with the same impedances. FT-60, FT-62 and FT-64 passed load
+flows and faults with these impedances through the earlier modes, which stay available.
 
 Set `limb_count` to 3 or 5 for 110/20, 110/11 and 380/110 kV. The
 345/25 kV limb count is selected by transformer rating. Dyn5 requires

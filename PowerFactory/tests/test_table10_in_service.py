@@ -12,7 +12,7 @@ import test_transformer_yzn_creator as yzn_fixtures
 T_SATURATION = ("unchanged", "table12_polynomial", "table12_author_table")
 D_BLOCK = dict(voltage_class="Block", rated_power_mva=50., vector_group="YNd", generator_rated_power_mva=100.,
                high_voltage_kv=345.)
-# HV and LV busbar in kV and the request of one transformer per connection type.
+# HV and LV busbar in kV and the request of one transformer.
 T_CONNECTIONS = (
     (20., .4, dict(voltage_class="20/0.4", rated_power_mva=.25, vector_group="Dyn", clock_number=5)),
     (20., .4, dict(voltage_class="20/0.4", rated_power_mva=.25, vector_group="Yzn", clock_number=5)),
@@ -20,6 +20,11 @@ T_CONNECTIONS = (
     (110., 20., dict(voltage_class="110/20", rated_power_mva=40., vector_group="YNd", clock_number=11, limb_count=5,
                      star_point_resistance_ohm=.5)),
     (345., 10.5, D_BLOCK | dict(clock_number=5)),
+    # Transformers that earlier modes also cover.
+    (20., .4, dict(voltage_class="20/0.4", rated_power_mva=.4, vector_group="Dyn", clock_number=5)),
+    (110., 20., dict(voltage_class="110/20", rated_power_mva=20., vector_group="YNd", clock_number=11, limb_count=3)),
+    (110., 20., dict(voltage_class="110/20", rated_power_mva=25., vector_group="YNd", clock_number=11, limb_count=3)),
+    (345., 10.5, D_BLOCK | dict(clock_number=11)),
     (380., 110., dict(voltage_class="380/110", rated_power_mva=100., vector_group="YNyn", clock_number=0,
                       limb_count=5, delta_sampling_branch=False)),
 )

@@ -26,10 +26,9 @@ class Table10MidpointTest(unittest.TestCase):
     def test_all_main_class_ratios_and_samples(self):
         points = []
         points.extend(("20/0.4", sn, "Dyn", 5, None, None, 1.5, .975, 3, 100.)
-                      for sn in (.16, .25, .63, 1., 1.6))
+                      for sn in (.16, .25, .4, .63, 1., 1.6))
         for cls, sn in [("110/20", sn) for sn in (20., 25., 31.5, 40., 50., 63., 80.)] + [("110/11", 20.)]:
-            if (cls, sn) not in (("110/20", 20.), ("110/20", 25.)):
-                points.append((cls, sn, "YNd", 11, 3, None, 2.15, .925, 3, 100.))
+            points.append((cls, sn, "YNd", 11, 3, None, 2.15, .925, 3, 100.))
             points.append((cls, sn, "YNd", 11, 5, None, 1.075, 1., 5, 100.))
         for sn in (100., 160., 200., 250., 300., 400., 500., 600., 800.):
             rr, xr, limbs = (1.9, .9, 3) if sn <= 350 else (1.05, 1., 5)
@@ -38,7 +37,7 @@ class Table10MidpointTest(unittest.TestCase):
             for limbs, branch, xr, mag in ((3, True, 2.4, 1.7), (3, False, 7.5, 6.5),
                                             (5, True, 3.5, 1.7), (5, False, 55., 55.)):
                 points.append(("380/110", sn, "YNyn", 0, limbs, branch, 1., xr, limbs, mag))
-        self.assertEqual(len(points) * 2, 112)
+        self.assertEqual(len(points) * 2, 118)
         for point, hz in itertools.product(points, (50., 60.)):
             cls, sn, group, clock, limbs, branch, rr, xr, resolved_limbs, mag = point
             with self.subTest(cls=cls, sn=sn, hz=hz, limbs=limbs, branch=branch):
@@ -121,6 +120,38 @@ class Table10MidpointTest(unittest.TestCase):
                     plan(*args, **(kwargs | dict(generator_rated_power_mva=lower)))
                 plan(*args, **(kwargs | dict(generator_rated_power_mva=lower + .001)))
 
+    def test_midpoint_mode_writes_the_values_of_the_earlier_modes(self):
+        l_points = [(("20/0.4", .4, "Dyn", 5), {}, "dyn5_equivalent", 1.5, .975),
+                    (("110/20", 20., "YNd", 11), dict(limb_count=3), "ynd11_equivalent", 2.15, .925),
+                    (("110/20", 25., "YNd", 11), dict(limb_count=3), "ynd11_25_equivalent", 2.15, .925)]
+        d_block = DIgSILENTAgent._load_evemtbench_database()["restricted_block_creation"]
+        for d_rating, f_hv in itertools.product(d_block["ratings"], (110., 345.)):
+            f_mva = float(d_rating["rated_power_mva"])
+            t_ratios = ((2., .925) if f_mva < 40 else (1.05, 1.) if f_mva > 200
+                        else (2.15, .925) if f_hv == 110. else (1.9, .9))
+            l_points.append((("Block", f_mva, "YNd", 11), dict(generator_rated_power_mva=f_mva, high_voltage_kv=f_hv),
+                             "block_ynd11_equivalent", *t_ratios))
+        self.assertEqual(len(l_points), 39)
+        for (t_point, d_options, s_mode, f_r0, f_x0), f_hz in itertools.product(l_points, (50., 60.)):
+            with self.subTest(point=t_point, options=d_options, hz=f_hz):
+                t_args = (*t_point[:2], f_hz, *t_point[2:], "Type", 42)
+                d_new = DIgSILENTAgent._evemtbench_transformer_plan(
+                    *t_args, zero_sequence_model="table10_midpoint", **d_options)
+                d_old = DIgSILENTAgent._evemtbench_transformer_plan(
+                    *t_args, zero_sequence_model=s_mode, r0_r1_ratio=f_r0, x0_x1_ratio=f_x0,
+                    **{s: v for s, v in d_options.items() if s != "limb_count"})
+                for s_part in ("parameters", "powerfactory_attributes"):
+                    self.assertEqual(d_new[s_part], d_old[s_part])
+                d_new, d_old = d_new["zero_sequence"], d_old["zero_sequence"]
+                self.assertEqual(d_new["element_attributes"], d_old["element_attributes"])
+                for s_part in ("type_attributes", "derived_type_attributes"):
+                    if s_mode == "ynd11_equivalent":
+                        # The oldest mode leaves the limb count, leakage split and magnetising settings unchecked.
+                        self.assertEqual(d_new[s_part] | d_old[s_part], d_new[s_part])
+                    else:
+                        self.assertEqual(d_new[s_part], d_old[s_part])
+                self.assertIn("FT-62" if t_point[0] == "Block" else "FT-60", d_new["limitations"][2])
+
     def test_rejections_before_connection_and_discovery(self):
         common = dict(zero_sequence_model="table10_midpoint", rated_power_mva=31.5, out_of_service=True, limb_count=3)
         cases = (
@@ -128,10 +159,6 @@ class Table10MidpointTest(unittest.TestCase):
             (dict(limb_count=None), "limb_count"),
             (dict(voltage_class="380/110", rated_power_mva=100., vector_group="YNyn", clock_number=0),
              "delta_sampling_branch"),
-            (dict(voltage_class="20/0.4", rated_power_mva=.4, vector_group="Dyn", clock_number=5,
-                  limb_count=None), "dyn5_equivalent"),
-            (dict(rated_power_mva=20.), "ynd11_equivalent"),
-            (dict(rated_power_mva=25.), "ynd11_25_equivalent"),
             (dict(clock_number=1), "advertised"),
             (dict(voltage_class="Block", rated_power_mva=50., generator_rated_power_mva=40.,
                   high_voltage_kv=110., limb_count=None, zero_sequence_model="unchanged"), "same generator voltage band"),
