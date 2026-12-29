@@ -516,11 +516,15 @@ table while the type is still linear and changes the mode afterwards, because
 FT-58 got conversion errors in the other order.
 
 A straight line connects 1.11 and 1.2 pu flux, where Equation 4 uses the
-polynomial. FT-58 wrote and read back such tables for 162 types. No EMT run has
-tested a table yet. The PowerFactory technical reference does not describe the
-effect of `smoothfac`.
+polynomial. In FT-67 the no-load current at rated voltage agrees with Table 11
+within 0.04 % for eight sampled types. `smoothfac` rounds each corner over 5 % of
+the shorter neighbouring segment on each side, and the last segment continues
+above 1.5 pu. The type keeps the PowerFactory defaults in the fields `psi0`, `ksat`
+and `xmair`, which the table mode does not use. The preview lists the values behind
+the table as `curve_parameters`. See
+[FT-67 validation](local_transformer_validation.md#ft-67-saturation-table-of-the-author-script).
 
-`limb_count` also decides which flux saturates the native polynomial in EMT.
+`limb_count` also decides which flux saturates the polynomial and the table in EMT.
 
 | Transformer | Flux that drives the saturation current |
 |---|---|
@@ -531,8 +535,8 @@ effect of `smoothfac`.
 For Dyn5, PowerFactory reports `s:psim` and `s:im` per limb of the delta
 winding, for example `(psi_a - psi_b)/sqrt(3)`, and not per phase. The rules
 follow the PowerFactory 2026 technical reference for the two-winding
-transformer, sections 6.2.2 and 6.3, and FT-65 confirmed them in EMT. They
-describe the PowerFactory model and not measurements of a real core.
+transformer, sections 6.2.2 and 6.3. FT-65 confirmed them in EMT for the
+polynomial and FT-67 for the table. They describe the PowerFactory model and not measurements of a real core.
 
 One seed feeds three separate random streams for the nameplate, Table 10 and
 Table 12. Enabling a Table 10 mode or saturation therefore does not change the

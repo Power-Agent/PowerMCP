@@ -1,0 +1,266 @@
+{
+ "success": true,
+ "checks": {
+  "launch": true,
+  "matrix": true,
+  "runner": true,
+  "rows": true,
+  "complete": true,
+  "channels": true,
+  "project_unchanged": true
+ },
+ "runs": [
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | 1.15 pu | smoothing 0 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "table": 0.020536479894407704,
+    "rounded": 0.020536479894407704,
+    "polynomial": 52.17889331682414,
+    "equation4": 52.17889331682414,
+    "flux_rms_base": 97.60959313871827,
+    "current_rms_base": 29.164483690097526,
+    "held": 0.020536479894407704,
+    "wrong_limb_rule": 89.95341827288253
+   },
+   "outside_corners": 0.020536479894407704,
+   "inside_corners": 0.0,
+   "largest_deviation_pu": 3.232235265142325e-05,
+   "largest_deviation_flux_pu": 1.105220302,
+   "flux_peak_pu": [
+    1.148112967,
+    1.147923998,
+    1.14813686
+   ],
+   "current_peak_pu": [
+    0.1562601082,
+    0.1555862607,
+    0.1563887612
+   ],
+   "samples_above_1_11": [
+    204,
+    198,
+    204
+   ],
+   "samples_above_last_point": [
+    0,
+    0,
+    0
+   ],
+   "time_domain_curve": "table",
+   "time_domain_relative": 0.004073353337431771
+  },
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | 1.15 pu | smoothing 10 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "table": 1.8913939901693735,
+    "rounded": 1.8868133308654251,
+    "polynomial": 50.803459825384344,
+    "equation4": 50.57148787243828,
+    "flux_rms_base": 97.60950945609342,
+    "current_rms_base": 29.16141110854185,
+    "held": 1.8913939901693735,
+    "wrong_limb_rule": 89.95232333099622
+   },
+   "outside_corners": 0.005255707759879922,
+   "inside_corners": 1.8913939901693735,
+   "largest_deviation_pu": 0.0029768975962289994,
+   "largest_deviation_flux_pu": 1.110002076,
+   "flux_peak_pu": [
+    1.148113244,
+    1.147923884,
+    1.148137349
+   ],
+   "current_peak_pu": [
+    0.1562679431,
+    0.1555916785,
+    0.1563908526
+   ],
+   "samples_above_1_11": [
+    204,
+    198,
+    203
+   ],
+   "samples_above_last_point": [
+    0,
+    0,
+    0
+   ],
+   "smoothing": "corner ranges only, other shape",
+   "time_domain_curve": "rounded",
+   "time_domain_relative": 0.019148656264551756,
+   "time_domain_note": "open, because no curve describes the smoothing yet"
+  },
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | 1.6 pu | smoothing 10 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "table": 0.03506091114645673,
+    "rounded": 0.0557999968894564,
+    "polynomial": 1.7812154135772504,
+    "equation4": 1.737163964777901,
+    "flux_rms_base": 67.39840467444505,
+    "current_rms_base": 29.28605517670659,
+    "held": 15.833208167977235,
+    "wrong_limb_rule": 99.70656002666648
+   },
+   "outside_corners": 0.0034279776471293688,
+   "inside_corners": 0.03506091114645673,
+   "largest_deviation_pu": 0.0018292328493801253,
+   "largest_deviation_flux_pu": 1.110708729,
+   "flux_peak_pu": [
+    1.543009285,
+    1.536191288,
+    1.542847897
+   ],
+   "current_peak_pu": [
+    5.216357107,
+    5.103200459,
+    5.213658281
+   ],
+   "samples_above_1_11": [
+    597,
+    594,
+    594
+   ],
+   "samples_above_last_point": [
+    177,
+    174,
+    176
+   ],
+   "smoothing": "within the limits of the table",
+   "time_domain_curve": "table",
+   "time_domain_relative": 0.0037094121188310254
+  },
+  {
+   "id": "110/20 5 limbs | YNd5 | 80 MVA | 110 kV | 60 Hz | seed 4 | 1.15 pu | smoothing 0 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "table": 0.03207402996438005,
+    "rounded": 0.03207402996438005,
+    "polynomial": 52.3303729620859,
+    "equation4": 52.3303729620859,
+    "flux_rms_base": 97.65424235409019,
+    "current_rms_base": 28.763108233104937,
+    "held": 0.03207402996438005,
+    "wrong_limb_rule": 1.0353539124030127
+   },
+   "outside_corners": 0.03207402996438005,
+   "inside_corners": 0.0,
+   "largest_deviation_pu": 1.293432146159696e-05,
+   "largest_deviation_flux_pu": 1.104120814,
+   "flux_peak_pu": [
+    1.147645182,
+    1.147561496,
+    1.147616226
+   ],
+   "current_peak_pu": [
+    0.03933287076,
+    0.03925365787,
+    0.03930309201
+   ],
+   "samples_above_1_11": [
+    195,
+    196,
+    216
+   ],
+   "samples_above_last_point": [
+    0,
+    0,
+    0
+   ],
+   "time_domain_curve": "table",
+   "time_domain_relative": 0.003057032506193515
+  },
+  {
+   "id": "110/20 5 limbs | YNd5 | 80 MVA | 110 kV | 60 Hz | seed 4 | 1.15 pu | smoothing 10 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "table": 1.8831984585667738,
+    "rounded": 1.8996568622062087,
+    "polynomial": 50.85660195117624,
+    "equation4": 50.6307060260906,
+    "flux_rms_base": 97.65437283990262,
+    "current_rms_base": 28.76776488000415,
+    "held": 1.8831984585667738,
+    "wrong_limb_rule": 1.86381158478265
+   },
+   "outside_corners": 0.009262661135393714,
+   "inside_corners": 1.8831984585667738,
+   "largest_deviation_pu": 0.0007594313596856741,
+   "largest_deviation_flux_pu": 1.109977526,
+   "flux_peak_pu": [
+    1.14764541,
+    1.147561657,
+    1.147616408
+   ],
+   "current_peak_pu": [
+    0.03932936055,
+    0.03925144204,
+    0.03930063041
+   ],
+   "samples_above_1_11": [
+    194,
+    196,
+    216
+   ],
+   "samples_above_last_point": [
+    0,
+    0,
+    0
+   ],
+   "smoothing": "corner ranges only, other shape",
+   "time_domain_curve": "table",
+   "time_domain_relative": 0.019187789235129316,
+   "time_domain_note": "open, because no curve describes the smoothing yet"
+  },
+  {
+   "id": "110/20 5 limbs | YNd5 | 80 MVA | 110 kV | 60 Hz | seed 4 | 1.6 pu | smoothing 10 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "table": 0.047208759335561006,
+    "rounded": 0.05826883357232242,
+    "polynomial": 1.8400619989939346,
+    "equation4": 1.83240937761175,
+    "flux_rms_base": 68.29631241398027,
+    "current_rms_base": 29.27299278527642,
+    "held": 8.590660391784699,
+    "wrong_limb_rule": 5.186623168467886
+   },
+   "outside_corners": 0.002428124660974245,
+   "inside_corners": 0.047208759335561006,
+   "largest_deviation_pu": 0.000603845842977682,
+   "largest_deviation_flux_pu": 1.110412739,
+   "flux_peak_pu": [
+    1.523190924,
+    1.52287439,
+    1.522919399
+   ],
+   "current_peak_pu": [
+    1.279485326,
+    1.278102856,
+    1.278296974
+   ],
+   "samples_above_1_11": [
+    589,
+    604,
+    621
+   ],
+   "samples_above_last_point": [
+    140,
+    141,
+    154
+   ],
+   "smoothing": "within the limits of the table",
+   "time_domain_curve": "table",
+   "time_domain_relative": 0.001305272227485599
+  }
+ ]
+}

@@ -237,14 +237,15 @@ class SaturationAuthorTableTest(unittest.TestCase):
         self.assertIn("confirmation must exactly match", d_result["message"])
         self.assertEqual(self.transformer_types(o_folder), [])
 
-    def test_discovery_and_limitations_state_the_missing_emt_run(self):
+    def test_discovery_and_limitations_state_the_validation(self):
         d_table = DIgSILENTAgent.list_evemtbench_components("transformer")["saturation"]["author_table"]
         self.assertEqual(d_table["saturation_model"], S_MODEL)
         s_item = str(extension.plan(("110/20", 40., "YNd", 11), limb_count=3, saturation_model=S_MODEL,
                                     zero_sequence_model="table10_midpoint")["saturation"]["limitations"])
         for s_text in (d_table["validation"], s_item):
-            self.assertIn("FT-58", s_text)
-            self.assertIn("No EMT run has tested a table", " ".join(s_text.split()))
+            self.assertIn("FT-67", s_text)
+            self.assertNotIn("No EMT run", s_text)
+        self.assertIn("under load or during faults has not been tested", s_item)
         self.assertNotIn("FT-65", s_item)
 
 

@@ -2478,11 +2478,12 @@ class EvEMTBenchMixin:
             }
             d_saturation["limitations"] = [
                 "Table of peak current and peak flux from the author script for EMT. RMS saturation stays disabled.",
-                "Out-of-service creation only. FT-58 wrote and read back such tables for 162 types. No EMT run has "
-                "tested a table.",
+                "Out-of-service creation only. FT-67 passed readback and EMT runs without load for eight sampled "
+                "types. Saturation under load or during faults has not been tested.",
                 "The table is linear up to 1.11 pu flux, as in Equation 4 of the paper. A straight line connects "
                 "1.11 and 1.2 pu, where Equation 4 uses the polynomial.",
-                "The PowerFactory technical reference does not describe the effect of the smoothing factor.",
+                "The smoothing factor rounds the corners of the table slightly. FT-67 measured the effect, which the "
+                "PowerFactory technical reference does not describe for this table.",
                 "Sampled iron losses and no-load current are retained as type data.",
                 "Remanence and hysteresis are outside scope.",
             ]

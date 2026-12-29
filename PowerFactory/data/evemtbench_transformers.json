@@ -258,8 +258,8 @@
       "interpolation": "piecewise linear",
       "smoothing_factor_pct": 10.0,
       "requirements": "table10_midpoint or table10_sampled with out_of_service=true. Omit both saturation inputs or supply both.",
-      "validation": "FT-58 wrote and read back such tables for 162 types without calculations. No EMT run has tested a table.",
-      "limitations": "A straight line connects 1.11 and 1.2 pu flux, where Equation 4 of the paper uses the polynomial. The effect of the smoothing factor is not documented. RMS saturation, remanence and hysteresis are outside scope."
+      "validation": "FT-67 passed eight out-of-service readbacks and 28 EMT runs without load for eight sampled types. It covers selected ratings and seeds.",
+      "limitations": "A straight line connects 1.11 and 1.2 pu flux, where Equation 4 of the paper uses the polynomial. The smoothing factor of 10 % rounds each corner over 5 % of the shorter neighbouring segment on each side, as measured in FT-67. Saturation under load or during faults, RMS saturation, remanence and hysteresis are outside scope."
     },
     "powerfactory_mapping_status": "Partial native_polynomial equivalent with a fixed point and eight explicit lossy corners. FT-63 passed all eight out-of-service creator readbacks with zero calculations. A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT."
   },

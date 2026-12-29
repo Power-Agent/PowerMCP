@@ -540,3 +540,77 @@ analysis of the first launch.
 EMT with a star point resistance, fault clearing, arc faults, coil saturation,
 automatic coil control and the PowerFactory report on compensated areas are outside the
 tested scope. [FT-66 evidence](../evidence/FT-66_table16_neutral_grounding/provenance.json)
+
+## FT-67 saturation table of the author script
+
+FT-67 ran on 29 December 2026 with creator commit `cb04268`. It tests
+`saturation_model="table12_author_table"` with the eight sampled types of the
+FT-65 saturation runs. The matrices, limits and references were fixed before each launch.
+
+| Launch | PowerFactory | Runs | Result |
+|---|---|---:|---|
+| Creation and readback | 2026 SP4 | 8 | 8 passed |
+| EMT pilot, two types | 2026 SP1 | 6 | 6 passed |
+| EMT main, eight types | 2026 SP1 | 22 | 22 passed |
+
+The creator made all eight transformers out of service. All 15 points, the
+interpolation, the smoothing factor and the other checked fields read back equal,
+without a conversion error. The project was unchanged after each launch. In EMT the
+runner wrote the same values in the same order. The creator itself did not run on the
+EMT computer.
+
+All EMT runs are without load. Each type ran at 1.0 pu, at 1.15 pu and with
+energisation at 1.0 pu. The pilot also covers 1.6 pu and a smoothing factor of 0 %
+for one Dyn5 and one YNd5 type.
+
+| Compared value | Largest difference | Limit |
+|---|---:|---:|
+| Magnetising current against the table with rounded corners | 7.5 % of the limit | 1 % of the peak plus 0.00001 pu |
+| No-load current at 1.0 pu against Table 11 | 0.04 % | 1 % |
+| Waveform against a separate time-domain calculation | 0.41 % of the peak | 1 % |
+
+The runs also show how PowerFactory reads the table.
+
+- Current and flux are peak values. A factor of sqrt(2) in either one misses the
+  limit by a factor of 21 or more.
+- The last segment continues above the last point at 1.5 pu.
+- The core rules of FT-65 also hold with the table.
+- The native polynomial misses the limit by a factor of 41 or more at 1.0 pu, where
+  the table keeps the no-load current of Table 11.
+
+### Smoothing factor
+
+The PowerFactory technical reference for the two-winding transformer does not
+describe how `smoothfac` changes this table. In the recorded runs, a smoothing factor
+of 10 % rounds each corner over 5 % of the shorter neighbouring segment on each side.
+The slope changes along a sine from one segment to the next. At the corner at 1.11 pu
+this raises the current by at most 0.003 pu for the Dyn5 type and 0.0008 pu for the
+YNd5 type of the pilot. At 1.0 pu it has no effect, because the rounding starts at
+1.1055 pu.
+
+This rule came from the pilot data of these two types. The main launch then tested it
+on the other six at 1.15 pu. It fits them at least 12 times better than a table without
+smoothing or with twice the range. In this table the segment to the right of a corner
+is never longer than the one to the left, so the runs do not separate "shorter" from
+"right".
+
+The first scoring version, fixed before the pilot, measured the smoothing without a
+verdict and assumed twice the range. The second version, fixed before the main launch,
+uses the rule above. It also compares the mean of two time steps, which removes the
+ripple of the trapezoidal rule. Both versions are in the archive.
+
+### Iron losses with three limbs
+
+With three limbs, PowerFactory leaves the zero-sequence voltage out of the iron loss
+current. The references of FT-65 and FT-67 include it. This was found after the main
+launch, so the scoring was not changed. The difference is at most 0.00039 pu during
+energisation and 0.000024 pu at 1.15 pu, which is below 0.08 % of the peak. No verdict
+changes. The corrected rule agrees with the six saturated three-limb runs within
+0.000004 pu.
+
+To repeat the scoring, decompress a copy of the `emt` folder, add `emt_reference.py`
+from the `emt` folder of FT-65 and run `python table_score.py main lab_results/main`.
+
+Saturation under load or during faults, remanence, hysteresis, RMS saturation,
+native internal delta and the response of a real core are outside the tested scope.
+[FT-67 evidence](../evidence/FT-67_table12_author_table/provenance.json)

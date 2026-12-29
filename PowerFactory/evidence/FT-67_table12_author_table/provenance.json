@@ -1,0 +1,212 @@
+{
+ "stage": "FT-67",
+ "tested_creator_commit": "cb04268b850485259370dbdf8b87783d6e1a793b",
+ "classification": "Saturation table of the author script (table12_author_table) for eight sampled transformers",
+ "native_dates": [
+  "2026-12-29"
+ ],
+ "environment": {
+  "creation": "PowerFactory 2026 SP4",
+  "emt": "PowerFactory 2026 SP1 with EMT licence"
+ },
+ "creation_launch": {
+  "scope": "Out-of-service creation, readback and deletion without a calculation",
+  "matrix_sha256": "0b3071fac4645f724ca3f0c4d283819596654d1096850c245cc6dfdcdb0f369f",
+  "runner_sha256": "7510c18677221f60dc379c8a9ba41a85f0bd27acd0603f7925050e3d7398c467",
+  "cases": 8,
+  "success": true,
+  "inventory_objects": 5276,
+  "gated_inventory_unchanged": true,
+  "context_restored": true,
+  "new_native_errors": 0,
+  "additional_incomplete_scenario_warnings": 8
+ },
+ "emt_launches": {
+  "pilot": {
+   "started_utc": "20261229T161720Z",
+   "runs": 6,
+   "runs_passed": 6,
+   "matrix_sha256": "50ff9b90ecb2c870663cd94c98d205012966c9fadc4a7bdf6bb00d5b02131729",
+   "runner_sha256": "09be2a6224d21e24be6de476f52aaaa89cca3e4ca64a8cfffd37672be7dce14e",
+   "rows_sha256": "6e6e7c62498b24b0635a6f7f154f517b28107b788fc9c8351a51b89bf603769e",
+   "project_objects": 4931,
+   "context_restored": true,
+   "project_unchanged": true,
+   "native_errors": 0,
+   "largest_error_over_limit": 0.0004724869217931003,
+   "largest_waveform_difference": 0.004073353337431771
+  },
+  "main": {
+   "started_utc": "20261229T164350Z",
+   "runs": 22,
+   "runs_passed": 22,
+   "matrix_sha256": "af233d720092c5e44eb57de735b9d8f956b0052c61949d4fe870e295eed5c193",
+   "runner_sha256": "09be2a6224d21e24be6de476f52aaaa89cca3e4ca64a8cfffd37672be7dce14e",
+   "rows_sha256": "78d5f1c47eab129b5aec8b4888b4e99d507c6ff7b7670f8db2b7f00e71e415e0",
+   "project_objects": 4932,
+   "context_restored": true,
+   "project_unchanged": true,
+   "native_errors": 0,
+   "largest_error_over_limit": 0.0751502224034899,
+   "largest_waveform_difference": 0.0038738235921539402,
+   "no_load_current_over_table_11": [
+    0.9996479919422278,
+    0.9998292398068402
+   ]
+  }
+ },
+ "smoothing": {
+  "description": "Each corner is rounded over 5 % of the shorter neighbouring segment on each side with a smoothing factor of 10 %. The slope changes along a sine from one segment to the next.",
+  "origin": "Found with the pilot runs of two transformers. The main launch tested it on the other six.",
+  "open_point": "In this table the segment to the right of a corner is never longer than the one to the left. The runs therefore do not separate the shorter segment from the segment to the right."
+ },
+ "scoring_versions": {
+  "version_1": "Fixed before the pilot. It measured the smoothing without a verdict and used 10 % of the shorter segment on each side as a hypothesis, which the pilot disproved.",
+  "version_2": "Fixed before the main launch. It judges the smoothing with the rule from the pilot and compares the mean of two time steps, which removes the ripple of the trapezoidal rule.",
+  "unchanged": "The pilot limits for current, waveform and wrong curves"
+ },
+ "reference_deviation": {
+  "finding": "With three limbs PowerFactory leaves the zero-sequence voltage out of the iron loss current. The reference of FT-65 and FT-67 includes it.",
+  "found": "After the main launch. The scoring fixed before the launch was not changed.",
+  "largest_current_difference_pu": {
+   "1.15 pu": 2.4e-05,
+   "energisation": 0.00039
+  }
+ },
+ "emt_checks_without_calculation": {
+  "pilot": {
+   "rows": 6,
+   "success": true
+  },
+  "main": {
+   "rows": 22,
+   "success": true
+  }
+ },
+ "archived_files": [
+  {
+   "path": "FT-67_table12_author_table/creation/launch_1_sealed.json",
+   "sha256": "0b3071fac4645f724ca3f0c4d283819596654d1096850c245cc6dfdcdb0f369f"
+  },
+  {
+   "path": "FT-67_table12_author_table/creation/native_result.json",
+   "sha256": "e7ff77d6e426fe657d08e046e65874d8634db336b0f2f300c9f30304f9e39d3c"
+  },
+  {
+   "path": "FT-67_table12_author_table/creation/native_runner.py",
+   "sha256": "7510c18677221f60dc379c8a9ba41a85f0bd27acd0603f7925050e3d7398c467"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/table_reference.py",
+   "sha256": "43f9e9139ed7d03b9925e8476482d30419ccd5398cc2614bf0855d1b76b2095b"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/table_score.py",
+   "sha256": "310e91be61c7a6507fc323e2bfd203fee196807f7886c62d598e3261607d8af1"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/table_matrix.py",
+   "sha256": "2ac652e7c32caf33190c5c819f8e2ee1cfe5405991fa37b89829e717c568798d"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/smoothing_fit.py",
+   "sha256": "fb9fcc03b03e2907eb315aaa83ca1ef90944192c30dee752a308f56d1528a055"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/score_v2_pilot.json",
+   "sha256": "e40c74b1c72a2ef87c0b7e69e40bd1e3b1967894c9e3af9ca88ea276642d2d4d"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/score_v2_main.json",
+   "sha256": "66d72289af650c3cfd54342c50a1189f67e02c2c713ec28791833391400911ae"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/scoring_v1/table_reference.py",
+   "sha256": "af905fd9770e345902d16a57bddbee10bca0fdb03aca4f63b5f6136473f908e0"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/scoring_v1/table_score.py",
+   "sha256": "fc12171c9f580a0c8d93a3d102e29fa8050ac4d8cb6db223d346b6c427c7ded1"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/scoring_v1/score_pilot.json",
+   "sha256": "dbea48b4086fb24a1ab2ca570a073ebb6f61fc228ccc75b8e79e5be6a4b75f31"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/sealed/emt_runner.py",
+   "sha256": "09be2a6224d21e24be6de476f52aaaa89cca3e4ca64a8cfffd37672be7dce14e"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/sealed/pilot_sealed.json",
+   "sha256": "50ff9b90ecb2c870663cd94c98d205012966c9fadc4a7bdf6bb00d5b02131729"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/sealed/main_sealed.json",
+   "sha256": "af233d720092c5e44eb57de735b9d8f956b0052c61949d4fe870e295eed5c193"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/lab_results/pilot/pilot_20261229T161720Z_rows.ndjson",
+   "sha256": "6e6e7c62498b24b0635a6f7f154f517b28107b788fc9c8351a51b89bf603769e",
+   "stored_at": "FT-67_table12_author_table/emt/lab_results/pilot/pilot_20261229T161720Z_rows.ndjson.gz"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/lab_results/pilot/pilot_20261229T161720Z_summary.json",
+   "sha256": "662db2ff729a47b8831493660515915cadb3d1ff7094a710c492a5f35606b913"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/lab_results/main/main_20261229T164350Z_rows.ndjson",
+   "sha256": "78d5f1c47eab129b5aec8b4888b4e99d507c6ff7b7670f8db2b7f00e71e415e0",
+   "stored_at": "FT-67_table12_author_table/emt/lab_results/main/main_20261229T164350Z_rows.ndjson.gz"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/lab_results/main/main_20261229T164350Z_summary.json",
+   "sha256": "e7ec64a83e7e4d3a02a5bc1f999fccb5671d10c6f1e5da9425d516724feada11"
+  },
+  {
+   "path": "FT-67_table12_author_table/creation/yzn_loaded_fault_250_lossy_reference.py",
+   "sha256": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726",
+   "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_reference.py"
+  },
+  {
+   "path": "FT-67_table12_author_table/creation/yzn_loaded_fault_250_lossy_validation.py",
+   "sha256": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+   "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_validation.py"
+  },
+  {
+   "path": "FT-67_table12_author_table/emt/emt_reference.py",
+   "sha256": "707200cb3a4887819a62751814ff90d1253b1e63e90e73de13ec94679ce0690b",
+   "stored_at": "FT-65_table10_12_extension/emt/emt_reference.py"
+  }
+ ],
+ "sanitisation": {
+  "rule": "PowerFactory user segment replaced with <user>",
+  "replacements": 2,
+  "raw_result_sha256": "de095574eee16a444e45b862c19b3f3c4df5ffec276cf5830a1595ce03c9723e",
+  "emt": "The runner removed user, host and personal path names before it wrote the results"
+ },
+ "private_artifact_sha256": {
+  "creation": {
+   "before_inventory": "055d0f41ec8aaf37115959aac9b9c264b741ff73bfec88c573c651821cf7a102",
+   "after_inventory": "055d0f41ec8aaf37115959aac9b9c264b741ff73bfec88c573c651821cf7a102",
+   "journal": "f704467d91120b7e5ae3d4a8c77e51cb31da079e4bef3efe4f355eae150f0ba3",
+   "launch_marker": "807ed2f0522cd324c4602c9e5586f2432534fdf17e7c6310b80eb2328e79ceda",
+   "approval": "54a86a339c593810e20a3085088c9d2013c5f0dd3bbfc164b659af2a64d2c8ff",
+   "start_script": "142decb0eabd68990e269dd217ae4f929e41ef5d9414a6525cf352b2f1148618"
+  },
+  "emt": {
+   "approval_pilot_check": "e6a2b62af57b648d61ec61678d289e00aaf12cc8925b30abb34f757ae3af7a37",
+   "approval_pilot": "f8eab253421c33ac4686c4328857520436ae6676d05708d3a2caeb346fdb837c",
+   "approval_main_check": "397fe54dea42d2a965bbe4597b9d5312c37474f0f6497e8c9486ff86e0b6b77f",
+   "approval_main": "32bbf407e08df760568cf2b09de0b354aa1d216c95fb2cc2555315af7c624604",
+   "start_script_pilot_check": "8e1699780e7e8d156cd51323b29564f543777ba9b1e69f30ff6cf2e6aa5fd8d9",
+   "start_script_pilot": "497d5a5861dc988f3677f7daf063f0a409e6a5f43c5668dfa44307ffbff688b9",
+   "start_script_main_check": "0cb7b66a772e5e3dd08c4e911035b1525002739e2b0fd016e99ac8d0dd56730b",
+   "start_script_main": "76ed57b8fb56b9b96738ee8b3e41f4b3fb59902ecda1d24be44e58e00d4ebd2e",
+   "pilot_check_rows": "6844fffa3e3e7cc337620e77c2eeca71b3e8e6b08a4a4899cca3289e646ca8ff",
+   "pilot_check_summary": "22a20aaa7e9a53f0b9e93a77048392b9a3eec2b728213ac3f4b2deadc9b0e5cb",
+   "main_check_rows": "7302d99bffe5d84ae9326d640ecec59b43c3319f2d86374a8b3862304949c1dd",
+   "main_check_summary": "03baf5ece21fca2dd43d968be2138578eabf5d2cec0ddb0952bf561d28281921"
+  }
+ },
+ "scope": "Out-of-service creation and readback of eight transformers on SP4 and 28 EMT runs without load on SP1. In EMT the runner wrote the values and the order of the creator, not the creator itself. Saturation under load or during faults, remanence, hysteresis, RMS saturation, native internal delta and the response of a real core are outside scope."
+}

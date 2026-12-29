@@ -1226,7 +1226,8 @@ def create_evemtbench_component(
     saturation from Table 12. FT-65 validates selected ratings and seeds of
     these additions, with saturation at no load only. The catalogue lists
     them as table10_table12_extension. The alternative table12_author_table
-    writes the saturation table of the author script. No EMT run has tested it.
+    writes the saturation table of the author script. FT-67 validates it for
+    eight sampled types at no load.
     With either Table 10 mode, star_point_resistance_ohm (0.1 to 2) sets the
     Table 16 resistance of the 110 or 345 kV star point. Omit it for 0 ohm.
     ``grounding`` creates a solid, resistive or resonant Table 16 neutral

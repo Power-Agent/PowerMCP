@@ -255,8 +255,8 @@ out-of-service options. FT-65 passed 56 readbacks, load flows and voltage
 angles, 112 loaded faults and 24 no-load EMT runs at selected ratings and
 seeds. Saturation under load has not been tested. The native saturation curve
 gives a higher no-load current at rated voltage than Table 11.
-`table12_author_table` writes the author script's table instead. No EMT run has
-tested it yet.
+`table12_author_table` writes the author script's table instead and keeps the
+Table 11 value. FT-67 passed eight readbacks and 28 EMT runs without load.
 See [options and limits](references/evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 YNyn has a restricted diagnostic opt-in, `zero_sequence_model="ynyn_author_equivalent"`:
