@@ -2345,7 +2345,7 @@ class EvEMTBenchMixin:
                 d_zero["limitations"] = [
                     "Table 10 midpoint impedance equivalent with sampled Table 11 nameplate and no-load losses.",
                     "Leakage and magnetising settings are engineering choices. Native internal delta is disabled.",
-                    "Out-of-service creation only. FT-64 passed all 112 main-class readbacks and 224 loaded faults.",
+                    "FT-64 passed all 112 main-class readbacks and 224 loaded faults.",
                     "Current response supports the impedance equivalent. Physical core and limb response are outside scope.",
                 ]
                 if b_table10_sampled or b_table12 or b_yzn or clock_number == 5 and vector_group == "YNd":
@@ -2355,7 +2355,7 @@ class EvEMTBenchMixin:
                         if b_table10_sampled else "Table 10 midpoint impedance equivalent with a Table 11 nameplate."
                     )
                     d_zero["limitations"][2:] = [
-                        "Out-of-service creation only. FT-65 passed 56 readbacks, load flows and voltage angles and 112 "
+                        "FT-65 passed 56 readbacks, load flows and voltage angles and 112 "
                         "loaded faults at selected ratings and seeds of the Table 10 modes, all without saturation.",
                         "Physical core and limb response are outside scope.",
                     ]
@@ -2456,7 +2456,7 @@ class EvEMTBenchMixin:
                 "element_attributes": {},
                 "limitations": [
                     "Native PowerFactory polynomial for EMT. RMS saturation stays disabled.",
-                    "Out-of-service creation only. FT-65 passed eight saturation readbacks and 24 no-load EMT runs of "
+                    "FT-65 passed eight saturation readbacks and 24 no-load EMT runs of "
                     "eight types with the creator's field values.",
                     "FT-68 passed EMT runs of four of these types under load and during one cleared earth fault. "
                     "Other faults have not been tested.",
@@ -2479,7 +2479,7 @@ class EvEMTBenchMixin:
             }
             d_saturation["limitations"] = [
                 "Table of peak current and peak flux from the author script for EMT. RMS saturation stays disabled.",
-                "Out-of-service creation only. FT-67 passed readback and EMT runs without load for eight sampled "
+                "FT-67 passed readback and EMT runs without load for eight sampled "
                 "types. FT-68 passed EMT runs of four of them under load and during one cleared earth fault. Other "
                 "faults have not been tested.",
                 "The table is linear up to 1.11 pu flux, as in Equation 4 of the paper. A straight line connects "
@@ -2734,11 +2734,6 @@ class EvEMTBenchMixin:
             if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent",
                                        "ynyn_physical_delta_equivalent", "yzn_ft60"):
                 return failure("New zero-sequence integrated testing requires out_of_service=True")
-        if b_switch_on:
-            for s_part in ("zero_sequence", "saturation"):
-                if s_part in item:
-                    item[s_part]["limitations"] = [
-                        s.removeprefix("Out-of-service creation only. ") for s in item[s_part]["limitations"]]
 
         yzn = zero_sequence_model == "yzn_ft60"
         # Opt-in restricted modes are built out of service in a grid at the planned frequency.
@@ -2907,7 +2902,8 @@ class EvEMTBenchMixin:
                     "fault currents of the network.",
                     "The creator does not check the phase shift, the loading or the star point earthing against the "
                     "existing network.",
-                    "Creation in service has not been validated in PowerFactory yet.",
+                    "FT-69 tested this for 12 sampled types as the only connection between a supply and a load. "
+                    "Switching on in parallel to another transformer has not been tested.",
                 ]
             if not confirmation:
                 return result

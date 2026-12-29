@@ -134,6 +134,8 @@ for label in component_types:
         extension = result.get("table10_table12_extension", {})
         if extension.get("saturation_model") != "table12_polynomial" or "FT-65" not in extension.get("validation", ""):
             raise SystemExit("installed-wheel listing omitted the Table 10 to 12 extension status")
+        if "FT-69" not in extension.get("service_state", ""):
+            raise SystemExit("installed-wheel listing omitted the status of creation in service")
         author_table = result["saturation"].get("author_table", {})
         if (author_table.get("saturation_model") != "table12_author_table"
                 or any(s not in author_table.get("validation", "") for s in ("FT-67", "FT-68"))):

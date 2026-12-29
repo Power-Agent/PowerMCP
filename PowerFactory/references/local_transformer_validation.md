@@ -676,3 +676,42 @@ run on the EMT computer, and the low-voltage side was not recorded. Other faults
 instants and loads, remanence, hysteresis, RMS saturation, native internal delta and
 the response of a real core are outside the tested scope.
 [FT-68 evidence](../evidence/FT-68_saturation_load_fault/provenance.json)
+
+## FT-69 creation in service
+
+FT-69 ran on 29 December 2026 with creator commit `5c1d154`. It tests
+`out_of_service=False`, the default, with `table10_midpoint` and `table10_sampled`.
+The matrix and limits were fixed before the launch. All 12 cases passed on
+PowerFactory 2026 SP4. The project was unchanged and there were no error messages.
+
+The cases cover Dyn5, Yzn5, YNd5, YNd11, YNyn0 and Block at 50 and 60 Hz. Five use
+`table10_midpoint` and seven use `table10_sampled`. Four have no saturation, four use
+`table12_polynomial` and four use `table12_author_table`. Two have a star point
+resistance, and one leaves `out_of_service` out.
+
+Each case builds a network with a supply on one side and a load on the other, both in
+service. It does this twice. First the creator makes the transformer in service. Then it
+makes the same transformer out of service and the test script switches it on.
+
+| Check | Largest difference | Limit |
+|---|---:|---:|
+| Fields of transformer and type against the prediction, relative | 0.0000003 | 0.000001 |
+| Voltage against the prediction | 0.000000003 pu | 0.00001 pu |
+| Voltage angle against the prediction | 0.0000003 degrees | 0.01 degrees |
+| Active and reactive power against the prediction | 0.00003 % | 0.5 % |
+| Fields and grid objects of both ways | none | equal |
+| Voltage of both ways | none | 0.000001 pu |
+| Power of both ways, relative to the rating | none | 0.000001 |
+| Voltage angle of both ways | none | 0.00001 degrees |
+
+The prediction uses the reference of FT-65 and not the creator.
+
+Before case 5 the test script raised an error right after the creator had switched the
+transformer on. The creator removed the transformer, its cubicles and its type, and the
+project was the same as before.
+
+In every case the transformer is the only connection between supply and load. Switching
+on in parallel to another transformer was not tested. The balanced load flow does not
+depend on the zero-sequence fields or the star point resistance, so FT-69 only reads
+them back. FT-64 to FT-66 test them with faults. FT-69 has no EMT run.
+[FT-69 evidence](../evidence/FT-69_creation_in_service/provenance.json)

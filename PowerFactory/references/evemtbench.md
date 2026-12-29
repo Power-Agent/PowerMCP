@@ -486,7 +486,8 @@ if this fails. Switching on changes the load flow and the fault currents of the
 network, and the creator does not check the phase shift, the loading or the star point
 earthing against it. The preview lists these points as `warnings`. Use
 `out_of_service=True` to switch the transformer on yourself.
-Creation in service has not been validated in PowerFactory yet.
+FT-69 tests creation in service for 12 sampled types, but not in parallel to another
+transformer. See the [FT-69 validation](local_transformer_validation.md#ft-69-creation-in-service).
 
 `table10_sampled` draws R0/R1 and X0/X1 uniformly from the applicable Table 10
 row. For Block it also draws the nameplate from the Table 11 intervals, while

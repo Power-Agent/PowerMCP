@@ -91,8 +91,10 @@ class Table10InServiceTest(unittest.TestCase):
                 self.assertNotIn(("outserv", 0), l_off)
                 for d_reply in (d_preview, d_result):
                     self.assertIn("switched into service", d_reply["warnings"][0])
+                    self.assertIn("FT-69", d_reply["warnings"][-1])
                     self.assertFalse(d_reply["target"]["out_of_service"])
                 self.assertNotIn("warnings", d_off_preview)
+                self.assertEqual(d_preview["item"], d_off_preview["item"])
                 self.assertNotIn("Out-of-service creation only", str(d_preview["item"]))
                 self.assertIn("out_of_service=0", d_preview["confirmation_required"])
 

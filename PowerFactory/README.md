@@ -252,11 +252,11 @@ See [midpoint coverage](references/evemtbench.md#table-10-midpoint-coverage).
 YNd5, lossy Yzn5, seeded values from Tables 10 to 12 (`table10_sampled`) and
 saturation for every class (`table12_polynomial`) are available as options.
 With both Table 10 modes the transformer is built out of service and switched on
-after its readback, unless you pass `out_of_service=True`. Creation in service
-has not been validated in PowerFactory yet. FT-65 passed 56 readbacks, load
-flows and voltage angles, 112 loaded faults and 24 no-load EMT runs at selected
-ratings and seeds. The native saturation curve gives a higher no-load current
-at rated voltage than Table 11.
+after its readback, unless you pass `out_of_service=True`. FT-69 passed creation
+in service for 12 sampled types. FT-65 passed 56 readbacks, load flows and
+voltage angles, 112 loaded faults and 24 no-load EMT runs at selected ratings
+and seeds. The native saturation curve gives a higher no-load current at rated
+voltage than Table 11.
 `table12_author_table` writes the author script's table instead and keeps the
 Table 11 value. FT-67 passed eight readbacks and 28 EMT runs without load.
 FT-68 passed eight EMT runs of both curves under load and during one cleared

@@ -1,0 +1,70 @@
+{
+ "stage": "FT-69",
+ "tested_creator_commit": "5c1d154ef50dfee6f54daae7d3eae5bfa1360d8d",
+ "classification": "Creation in service with table10_midpoint and table10_sampled for 12 sampled transformers",
+ "native_dates": [
+  "2026-12-29"
+ ],
+ "environment": "PowerFactory 2026 SP4",
+ "launch": {
+  "scope": "Each network was built twice. The creator first made the transformer in service. Then it made the same transformer out of service and the runner switched it on.",
+  "matrix_sha256": "d7afdc2ece9294282768a7fc5742a7c7cfccfecaa9f00c284404821c5fadc526",
+  "runner_sha256": "1592b8e953cd25324cb6465e6ce79cee8b625f4280ef5eb9903cd82d94945aa0",
+  "started_utc": "2026-12-29T19:43:53.964927+00:00",
+  "finished_utc": "2026-12-29T19:44:30.934389+00:00",
+  "cases": 12,
+  "success": true,
+  "load_flows": 48,
+  "inventory_objects": 5281,
+  "gated_inventory_unchanged": true,
+  "context_restored": true,
+  "new_native_errors": 0,
+  "additional_incomplete_scenario_warnings": 24
+ },
+ "planted_error": {
+  "description": "Before case 5 the runner raised an error right after the creator had switched the transformer on",
+  "objects_before": 5294,
+  "objects_after": 5294,
+  "project_unchanged": true
+ },
+ "predictions": "FT-65_table10_12_extension/faults/stage2_reference.py with the network equations of FT-64_table10_midpoint_coverage. The saturation fields follow the formula of the author script tested in FT-67. The creator code is not used.",
+ "archived_files": [
+  {
+   "path": "FT-69_creation_in_service/launch_1_sealed.json",
+   "sha256": "d7afdc2ece9294282768a7fc5742a7c7cfccfecaa9f00c284404821c5fadc526"
+  },
+  {
+   "path": "FT-69_creation_in_service/native_result.json",
+   "sha256": "1c4048e34da6c04f93f5a1a6a9513f1f8f475359b3f3e86631e04b85377298d3"
+  },
+  {
+   "path": "FT-69_creation_in_service/native_runner.py",
+   "sha256": "1592b8e953cd25324cb6465e6ce79cee8b625f4280ef5eb9903cd82d94945aa0"
+  },
+  {
+   "path": "FT-69_creation_in_service/yzn_loaded_fault_250_lossy_reference.py",
+   "sha256": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726",
+   "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_reference.py"
+  },
+  {
+   "path": "FT-69_creation_in_service/yzn_loaded_fault_250_lossy_validation.py",
+   "sha256": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+   "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_validation.py"
+  }
+ ],
+ "sanitisation": {
+  "rule": "PowerFactory user segment replaced with <user>",
+  "replacements": 869,
+  "raw_result_sha256": "5ce6d67b216684a3328f70ee69bc14a140fd10c26341f72778098eba107578af"
+ },
+ "private_artifact_sha256": {
+  "before_inventory": "16b61c5f895ca1e18558a90f6a9efcdba0ab2bed3c69d67862e11897453b7da5",
+  "after_inventory": "994edd5b16bed427895ea0761732acbf9af54eef6da20e953f81be3b5f7cb8f1",
+  "journal": "4a935c2fdea5d94de606312793c2d91780536ff52d4b317ad19b24b14e48d3f6",
+  "launch_marker": "7b4b1dd44d19d1c75826e6a4d3c6d964784e25fe23c15ed831802b31e563135a",
+  "approval": "bbddde8de83d74ae58d75971f6c7eac4e27db21bbbb3297718d122caf0731b69",
+  "start_script": "d58f7b8b90c2a8d2fc23f1b5f7e3f3f5232164b08b2aba191abf9d00dbd7db2b",
+  "matrix_script": "5c64ddec8e3d7c29746eaba436807f70f62c128ecd5b42e9698471d3bf72e12c"
+ },
+ "scope": "Creation in service, readback and load flow of 12 transformers. Each was the only connection between a supply and a load. The balanced load flow does not depend on the zero-sequence fields or the star point resistance, so these are only read back. Switching on in parallel to another transformer, faults and EMT are outside scope."
+}
