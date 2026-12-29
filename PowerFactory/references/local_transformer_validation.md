@@ -715,3 +715,33 @@ on in parallel to another transformer was not tested. The balanced load flow doe
 depend on the zero-sequence fields or the star point resistance, so FT-69 only reads
 them back. FT-64 to FT-66 test them with faults. FT-69 has no EMT run.
 [FT-69 evidence](../evidence/FT-69_creation_in_service/provenance.json)
+
+## FT-70 creation in service for transformers of the earlier modes
+
+FT-70 ran on 29 December 2026 with creator commit `594d958`. Since this commit
+`table10_midpoint` also covers the transformers of `dyn5_equivalent`,
+`ynd11_equivalent`, `ynd11_25_equivalent` and `block_ynd11_equivalent`. FT-70 creates
+12 of them in service with the test script and limits of FT-69. All 12 cases passed on
+PowerFactory 2026 SP4. The project was unchanged and there were no error messages.
+
+Six cases are the 0.4 MVA Dyn5 and the 20 and 25 MVA YNd11 transformers with three
+limbs, each at 50 and 60 Hz. The other six are YNd11 Block transformers of 20 to
+1000 MVA. They cover every rating band of Table 10 at 110 and 345 kV. One case leaves
+`out_of_service` out.
+
+| Check | Largest difference | Limit |
+|---|---:|---:|
+| Fields of transformer and type against the prediction, relative | 0.00000014 | 0.000001 |
+| Voltage against the prediction | 0.0000000015 pu | 0.00001 pu |
+| Voltage angle against the prediction | 0.00000015 degrees | 0.01 degrees |
+| Active and reactive power against the prediction | 0.00001 % | 0.5 % |
+| Fields, grid objects and load flow of both ways | none | see FT-69 |
+
+Before case 10 the test script raised an error right after the creator had switched the
+transformer on. The creator removed everything it had made, and the project was the
+same as before.
+
+The transformer is again the only connection between supply and load. FT-70 has no
+faults and no EMT run. FT-60, FT-62 and FT-64 passed faults with the same impedances
+through the earlier modes.
+[FT-70 evidence](../evidence/FT-70_midpoint_creation_in_service/provenance.json)

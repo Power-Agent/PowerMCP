@@ -2358,8 +2358,8 @@ class EvEMTBenchMixin:
                 elif (voltage_class, rated_power_mva, i_table10_limbs) in (
                         ("20/0.4", .4, 3), ("110/20", 20., 3), ("110/20", 25., 3)):
                     d_zero["limitations"][2] = (
-                        "FT-60 passed a loaded load flow and fault of the same impedances at 50 and 60 Hz, created with "
-                        "an earlier mode."
+                        "FT-60 passed a loaded load flow and fault of the same impedances at 50 and 60 Hz, created "
+                        "with an earlier mode."
                     )
                 if b_table10_sampled:
                     d_zero["sampling"] = "Seeded uniform draws from a separate Table 10 stream"
@@ -2904,8 +2904,8 @@ class EvEMTBenchMixin:
                     "fault currents of the network.",
                     "The creator does not check the phase shift, the loading or the star point earthing against the "
                     "existing network.",
-                    "FT-69 tested this for 12 sampled types as the only connection between a supply and a load. "
-                    "Switching on in parallel to another transformer has not been tested.",
+                    "FT-69 and FT-70 tested this for 24 transformers as the only connection between a supply and a "
+                    "load. Switching on in parallel to another transformer has not been tested.",
                 ]
             if not confirmation:
                 return result

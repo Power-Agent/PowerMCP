@@ -433,6 +433,7 @@ and saturation to this mode. It also covers the transformers of the earlier mode
 `dyn5_equivalent`, `ynd11_equivalent`, `ynd11_25_equivalent` and
 `block_ynd11_equivalent` with the same impedances. FT-60, FT-62 and FT-64 passed load
 flows and faults with these impedances through the earlier modes, which stay available.
+FT-70 creates 12 of these transformers in service with `table10_midpoint`.
 
 Set `limb_count` to 3 or 5 for 110/20, 110/11 and 380/110 kV. The
 345/25 kV limb count is selected by transformer rating. Dyn5 requires
@@ -487,8 +488,9 @@ if this fails. Switching on changes the load flow and the fault currents of the
 network, and the creator does not check the phase shift, the loading or the star point
 earthing against it. The preview lists these points as `warnings`. Use
 `out_of_service=True` to switch the transformer on yourself.
-FT-69 tests creation in service for 12 sampled types, but not in parallel to another
-transformer. See the [FT-69 validation](local_transformer_validation.md#ft-69-creation-in-service).
+FT-69 and FT-70 test creation in service for 24 transformers, but not in parallel to
+another transformer. See the [FT-69 validation](local_transformer_validation.md#ft-69-creation-in-service)
+and the [FT-70 validation](local_transformer_validation.md#ft-70-creation-in-service-for-transformers-of-the-earlier-modes).
 
 `table10_sampled` draws R0/R1 and X0/X1 uniformly from the applicable Table 10
 row. For Block it also draws the nameplate from the Table 11 intervals, while

@@ -180,7 +180,7 @@
       "saturation_model": "table12_polynomial",
       "nominal_frequencies_hz": [50, 60],
       "out_of_service_required": false,
-      "service_state": "out_of_service defaults to false. The transformer is built out of service and switched on after its readback. FT-69 passed creation in service, readback and load flow for 12 sampled types. Switching on in parallel to another transformer has not been tested.",
+      "service_state": "out_of_service defaults to false. The transformer is built out of service and switched on after its readback. FT-69 and FT-70 passed creation in service, readback and load flow for 24 transformers. Switching on in parallel to another transformer has not been tested.",
       "seed": "42 for table10_midpoint, any integer for table10_sampled",
       "connections": {
         "20/0.4": {"Dyn": [5], "Yzn": [5]},

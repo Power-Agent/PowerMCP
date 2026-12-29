@@ -1,6 +1,5 @@
 """Verify the FT-69 archive and compare its raw values with separately calculated predictions."""
 
-from functools import lru_cache
 import hashlib
 import importlib
 import json
@@ -13,24 +12,9 @@ from Agent_DIgSILENT import DIgSILENTAgent
 from evidence_files import EVIDENCE, evidence_bytes
 from evidence_privacy import assert_sanitized_evidence
 
-FOLDER = "FT-69_creation_in_service"
-TESTED_COMMIT = "5c1d154ef50dfee6f54daae7d3eae5bfa1360d8d"
-MATRIX_SHA256 = "d7afdc2ece9294282768a7fc5742a7c7cfccfecaa9f00c284404821c5fadc526"
 # Folders of the archived reference and the network equations it imports.
 T_REFERENCE = ("FT-60_combined_local_batch", "FT-60_block_rf_local_batch", "FT-64_table10_midpoint_coverage",
                "FT-65_table10_12_extension/faults")
-
-
-@lru_cache(maxsize=None)
-def archived(s_name):
-    """Return the bytes of one archived file."""
-    return evidence_bytes(f"{FOLDER}/{s_name}")
-
-
-@lru_cache(maxsize=None)
-def read_json(s_name):
-    """Return one archived JSON file."""
-    return json.loads(archived(s_name))
 
 
 def load_reference():
@@ -51,11 +35,29 @@ def matches(actual, expected):
 
 
 class FT69CreationInServiceTest(unittest.TestCase):
+    """Checks of one launch. FT-70 used the same runner and replaces only these values."""
+
+    FOLDER = "FT-69_creation_in_service"
+    TESTED_COMMIT = "5c1d154ef50dfee6f54daae7d3eae5bfa1360d8d"
+    MATRIX_SHA256 = "d7afdc2ece9294282768a7fc5742a7c7cfccfecaa9f00c284404821c5fadc526"
+    I_LINKED = 2
+    # Number of the case without out_of_service and of the case with the planted error.
+    I_DEFAULT_CASE, I_PLANTED_CASE = 1, 5
+    SET_GROUPS = {("Dyn", 5), ("Yzn", 5), ("YNd", 5), ("YNd", 11), ("YNyn", 0)}
+    # Cases with table10_midpoint and table10_sampled, then without saturation, with polynomial and with author table.
+    L_MODES, L_SATURATION = [5, 7], [4, 4, 4]
+
+    @classmethod
+    def archived_bytes(cls, s_name):
+        """Return the bytes of one archived file."""
+        return evidence_bytes(f"{cls.FOLDER}/{s_name}")
+
     @classmethod
     def setUpClass(cls):
-        cls.provenance = read_json("provenance.json")
-        cls.archived = {d["path"].removeprefix(FOLDER + "/"): d["sha256"] for d in cls.provenance["archived_files"]}
-        cls.plan, cls.result = read_json("launch_1_sealed.json"), read_json("native_result.json")
+        cls.provenance, cls.plan, cls.result = (json.loads(cls.archived_bytes(s)) for s in (
+            "provenance.json", "launch_1_sealed.json", "native_result.json"))
+        cls.archived = {d["path"].removeprefix(cls.FOLDER + "/"): d["sha256"]
+                        for d in cls.provenance["archived_files"]}
         cls.cases = list(zip(cls.plan["rows"], cls.result["rows"], strict=True))
 
     def failed_values(self, d_flow, d_expected, f_share=1.):
@@ -82,22 +84,22 @@ class FT69CreationInServiceTest(unittest.TestCase):
     def test_hashes_and_privacy(self):
         for s_name, s_sha256 in self.archived.items():
             with self.subTest(file=s_name):
-                self.assertEqual(hashlib.sha256(archived(s_name)).hexdigest(), s_sha256)
-                assert_sanitized_evidence(self, archived(s_name).decode("utf-8"))
-        assert_sanitized_evidence(self, archived("provenance.json").decode("utf-8"))
-        self.assertEqual(self.archived["launch_1_sealed.json"], MATRIX_SHA256)
+                self.assertEqual(hashlib.sha256(self.archived_bytes(s_name)).hexdigest(), s_sha256)
+                assert_sanitized_evidence(self, self.archived_bytes(s_name).decode("utf-8"))
+        assert_sanitized_evidence(self, self.archived_bytes("provenance.json").decode("utf-8"))
+        self.assertEqual(self.archived["launch_1_sealed.json"], self.MATRIX_SHA256)
         self.assertEqual({d["creator_commit"] for d in (self.plan, self.result)} | {
-            self.provenance["tested_creator_commit"]}, {TESTED_COMMIT})
+            self.provenance["tested_creator_commit"]}, {self.TESTED_COMMIT})
         # Every stored file of the folder is named in the manifest.
-        set_stored = {p.name for p in (EVIDENCE / FOLDER).iterdir() if p.is_file()}
-        set_linked = {d["path"].removeprefix(FOLDER + "/") for d in self.provenance["archived_files"]
+        set_stored = {p.name for p in (EVIDENCE / self.FOLDER).iterdir() if p.is_file()}
+        set_linked = {d["path"].removeprefix(self.FOLDER + "/") for d in self.provenance["archived_files"]
                       if "stored_at" in d}
         self.assertEqual(set_stored | set_linked, set(self.archived) | {"provenance.json"})
-        self.assertEqual(len(set_linked), 2)
+        self.assertEqual(len(set_linked), self.I_LINKED)
 
     def test_launch_ran_the_sealed_package(self):
         d_launch, d_result = self.provenance["launch"], self.result
-        self.assertEqual((d_result["matrix_sha256"], d_launch["matrix_sha256"]), (MATRIX_SHA256,) * 2)
+        self.assertEqual((d_result["matrix_sha256"], d_launch["matrix_sha256"]), (self.MATRIX_SHA256,) * 2)
         self.assertEqual({d_result["runner_sha256"], d_launch["runner_sha256"]}, {self.archived["native_runner.py"]})
         for s_name, s_sha256 in self.plan["package_sha256"].items():
             self.assertEqual(self.archived[s_name], s_sha256, s_name)
@@ -107,12 +109,11 @@ class FT69CreationInServiceTest(unittest.TestCase):
         self.assertEqual(len({s for s in d_result["warnings_before"] + d_result["warnings_after"]}), 1)
         self.assertEqual((len(self.cases), d_launch["cases"], d_launch["load_flows"]), (12, 12, 48))
         l_options = [d["options"] for d in self.plan["rows"]]
-        self.assertEqual({(d["vector_group"], d["clock_number"]) for d in l_options},
-                         {("Dyn", 5), ("Yzn", 5), ("YNd", 5), ("YNd", 11), ("YNyn", 0)})
+        self.assertEqual({(d["vector_group"], d["clock_number"]) for d in l_options}, self.SET_GROUPS)
         self.assertEqual([sum(d["zero_sequence_model"] == s for d in l_options)
-                          for s in ("table10_midpoint", "table10_sampled")], [5, 7])
+                          for s in ("table10_midpoint", "table10_sampled")], self.L_MODES)
         self.assertEqual([sum(d.get("saturation_model") == s for d in l_options)
-                          for s in (None, "table12_polynomial", "table12_author_table")], [4, 4, 4])
+                          for s in (None, "table12_polynomial", "table12_author_table")], self.L_SATURATION)
 
     def test_both_ways_give_the_predicted_transformer(self):
         for d_row, d_native in self.cases:
@@ -143,12 +144,13 @@ class FT69CreationInServiceTest(unittest.TestCase):
                 self.assertEqual(sum(d["class"] == "ElmTr2" for d in d_ways["creator"]["grid_inventory"].values()), 1)
 
     def test_default_and_planted_error_were_tested(self):
-        self.assertEqual([i for i, (d_row, _) in enumerate(self.cases, 1) if d_row["omit_out_of_service"]], [1])
+        l_default = [i for i, (d_row, _) in enumerate(self.cases, 1) if d_row["omit_out_of_service"]]
+        self.assertEqual(l_default, [self.I_DEFAULT_CASE])
         l_planted = [i for i, (d_row, _) in enumerate(self.cases, 1) if d_row["planted_error"]]
-        self.assertEqual(l_planted, [5])
+        self.assertEqual(l_planted, [self.I_PLANTED_CASE])
         for i, (_, d_native) in enumerate(self.cases, 1):
-            self.assertEqual("planted_error" in d_native["ways"]["creator"], i == 5)
-        d_planted = self.cases[4][1]["ways"]["creator"]["planted_error"]
+            self.assertEqual("planted_error" in d_native["ways"]["creator"], i == self.I_PLANTED_CASE)
+        d_planted = self.cases[self.I_PLANTED_CASE - 1][1]["ways"]["creator"]["planted_error"]
         # The transformer was in service when the error came, and nothing was left afterwards.
         (s_path, i_outserv), = d_planted["state_when_raised"]
         self.assertTrue(s_path.endswith(".ElmTr2"))
@@ -164,11 +166,12 @@ class FT69CreationInServiceTest(unittest.TestCase):
             d_options, d_params = d_row["options"], d_row["parameters"]
             with self.subTest(case=d_row["id"]):
                 t_row = next(t for t in o_reference.T_ROWS if t[0] == d_row["row"])
+                # The reference lists two ratings per row. The rating of the case replaces them.
+                t_row = (*t_row[:4], ((d_params["rated_power_mva"], d_params["high_voltage_kv"]),), *t_row[5:])
                 i_seed = None if d_options["zero_sequence_model"] == "table10_midpoint" else d_options["seed"]
                 d_expected = o_reference.fixture(
-                    d_catalogue, o_network, t_row,
-                    t_row[4].index((d_params["rated_power_mva"], d_params["high_voltage_kv"])),
-                    d_options["clock_number"], d_params["nominal_frequency_hz"], i_seed)
+                    d_catalogue, o_network, t_row, 0, d_options["clock_number"], d_params["nominal_frequency_hz"],
+                    i_seed)
                 self.assertEqual(d_expected["parameters"], d_params)
                 for s_part, s_field in ((s, f) for s in ("load_flow", "angle") for f in d_row[s]):
                     if s_field != "control_model":
@@ -190,7 +193,7 @@ class FT69CreationInServiceTest(unittest.TestCase):
     def test_current_creator_matches_the_tested_fields(self):
         for d_row in self.plan["rows"]:
             with self.subTest(case=d_row["id"]):
-                d_plan = DIgSILENTAgent._evemtbench_transformer_plan(type_name="Offline FT-69", **d_row["options"])
+                d_plan = DIgSILENTAgent._evemtbench_transformer_plan(type_name="Offline check", **d_row["options"])
                 self.assertEqual(d_plan["parameters"], d_row["parameters"])
                 d_zero, d_saturation = d_plan["zero_sequence"], d_plan.get("saturation", {})
                 d_type = (d_plan["powerfactory_attributes"] | d_zero["type_attributes"]
