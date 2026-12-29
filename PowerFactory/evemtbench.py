@@ -1875,10 +1875,48 @@ class EvEMTBenchMixin:
             if (isinstance(f_value, bool) or not isinstance(f_value, (int, float))
                     or not d_range["min"] <= f_value <= d_range["max"]):
                 raise RuntimeError(
-                    f"table12_polynomial requires both saturation inputs or neither, with {s_label} "
+                    f"Table 12 saturation requires both saturation inputs or neither, with {s_label} "
                     f"in [{d_range['min']}, {d_range['max']}]"
                 )
         return float(psi0_pu), float(xmair_factor_of_uk), False
+
+    @staticmethod
+    def _author_saturation_table(source, xmlin_pu, xmair_pu, psi0_pu, ksat):
+        """
+        Build the table of peak current and peak flux that the author script writes.
+
+        Inputs:
+            - source (dict): Table recipe of the transformer catalogue.
+            - xmlin_pu (float): Linear magnetising reactance in per unit.
+            - xmair_pu (float): Air-core reactance in per unit.
+            - psi0_pu (float): Knee flux linkage in per unit.
+            - ksat (int): Saturation exponent.
+
+        Outputs:
+            - tuple: Lists of the magnetising current and the flux, both in per unit.
+
+        Formula:
+            knee = (ksat + 1) / ksat * psi0
+            i = psi / xmlin * (1 + (xmlin / xmair - 1) / (ksat + 1) * (psi / knee)^ksat) up to the knee
+            i = i(knee) + (psi - knee) / xmair above the knee
+
+        Notes:
+            - linear part (text): The first two points are zero and the linear limit of Equation 4. PowerFactory
+              connects the linear limit and the first polynomial point with a straight line.
+        """
+        d_flux = source["polynomial_flux_pu"]
+        f_knee_pu = (ksat + 1) / ksat * psi0_pu
+        f_slope = (xmlin_pu / xmair_pu - 1) / (ksat + 1)
+        l_flux_pu = [0.0, source["linear_limit_flux_pu"]]
+        l_current_pu = [f_flux_pu / xmlin_pu for f_flux_pu in l_flux_pu]
+        for i_point in range(d_flux["points"]):
+            f_flux_pu = round(
+                d_flux["min"] + i_point * (d_flux["max"] - d_flux["min"]) / (d_flux["points"] - 1), 6)
+            f_below_pu = min(f_flux_pu, f_knee_pu)
+            l_flux_pu.append(f_flux_pu)
+            l_current_pu.append(f_below_pu / xmlin_pu * (1 + f_slope * (f_below_pu / f_knee_pu) ** ksat)
+                                + (f_flux_pu - f_below_pu) / xmair_pu)
+        return l_current_pu, l_flux_pu
 
     @classmethod
     def _table16_star_point(cls, d_vector, f_high_kv, f_low_kv, f_resistance_ohm):
@@ -1937,13 +1975,15 @@ class EvEMTBenchMixin:
     ):
         b_table10_sampled = zero_sequence_model == "table10_sampled"
         b_table10 = b_table10_sampled or zero_sequence_model == "table10_midpoint"
-        b_table12 = saturation_model == "table12_polynomial"
+        b_author_table = saturation_model == "table12_author_table"
+        b_table12 = b_author_table or saturation_model == "table12_polynomial"
         if not b_table10 and (limb_count is not None or delta_sampling_branch is not None):
             raise RuntimeError("limb_count and delta_sampling_branch require table10_midpoint or table10_sampled")
         if not b_table10 and star_point_resistance_ohm is not None:
             raise RuntimeError("star_point_resistance_ohm requires table10_midpoint or table10_sampled")
         if b_table12 and not b_table10:
-            raise RuntimeError("table12_polynomial requires zero_sequence_model=table10_midpoint or table10_sampled")
+            raise RuntimeError(
+                f"{saturation_model} requires zero_sequence_model=table10_midpoint or table10_sampled")
         yzn = zero_sequence_model == "yzn_ft60"
         if yzn:
             if ((voltage_class, vector_group, clock_number, seed) != ("20/0.4", "Yzn", 5, 0)
@@ -1971,7 +2011,7 @@ class EvEMTBenchMixin:
                     "Block supports only FT-46 voltage pairs and additional Table 11 ratings in the same generator "
                     "voltage band, explicit HV 110/345, YNd11, 50/60 Hz and seed=42. YNd5 requires table10_midpoint "
                     "or table10_sampled, and other seeds require table10_sampled")
-            if saturation_model not in ("unchanged", "table12_polynomial") or (
+            if not (b_table12 or saturation_model == "unchanged") or (
                     zero_sequence_model != "unchanged" and not (b_block_zero or b_table10)):
                 raise RuntimeError("Block requires unchanged saturation with unchanged or block_ynd11_equivalent "
                                    "zero sequence, or a Table 10 mode")
@@ -1989,11 +2029,14 @@ class EvEMTBenchMixin:
                 )
             if b_table10_sampled:
                 block_selection["sampling"] = "Seeded uniform draws from the Table 11 Block intervals"
-        if saturation_model not in ("unchanged", "native_polynomial", "table12_polynomial"):
-            raise RuntimeError("saturation_model must be unchanged, native_polynomial or table12_polynomial")
+        if not b_table12 and saturation_model not in ("unchanged", "native_polynomial"):
+            raise RuntimeError(
+                "saturation_model must be unchanged, native_polynomial, table12_polynomial or table12_author_table")
         b_saturation_corner = saturation_psi0_pu is not None or saturation_xmair_factor_of_uk is not None
         if b_saturation_corner and saturation_model == "unchanged":
-            raise RuntimeError("Saturation inputs require saturation_model=native_polynomial or table12_polynomial")
+            raise RuntimeError(
+                "Saturation inputs require saturation_model=native_polynomial, table12_polynomial or "
+                "table12_author_table")
         if saturation_model == "native_polynomial":
             if b_saturation_corner:
                 if saturation_psi0_pu is None or saturation_xmair_factor_of_uk is None:
@@ -2422,6 +2465,27 @@ class EvEMTBenchMixin:
                     "Remanence and hysteresis are outside scope.",
                 ],
             }
+        if b_author_table:
+            d_saturation, d_recipe = item["saturation"], database["saturation"]["author_table"]
+            d_polynomial, f_xmlin_pu = d_saturation["type_attributes"], d_saturation["derived_type_attributes"]["xmlin"]
+            l_current_pu, l_flux_pu = cls._author_saturation_table(
+                d_recipe, f_xmlin_pu, d_polynomial["xmair"], d_polynomial["psi0"], d_polynomial["ksat"])
+            d_saturation["curve_parameters"] = {s_name: d_polynomial[s_name] for s_name in ("psi0", "ksat", "xmair")}
+            d_saturation["type_attributes"] = {
+                "itrmt": 3, "itrldf": 0, "iHyster": 0, "iIntDelta": 0,
+                "satcur": l_current_pu, "satflux": l_flux_pu,
+                "iInterPol": d_recipe["interpolation_code"], "smoothfac": d_recipe["smoothing_factor_pct"],
+            }
+            d_saturation["limitations"] = [
+                "Table of peak current and peak flux from the author script for EMT. RMS saturation stays disabled.",
+                "Out-of-service creation only. FT-58 wrote and read back such tables for 162 types. No EMT run has "
+                "tested a table.",
+                "The table is linear up to 1.11 pu flux, as in Equation 4 of the paper. A straight line connects "
+                "1.11 and 1.2 pu, where Equation 4 uses the polynomial.",
+                "The PowerFactory technical reference does not describe the effect of the smoothing factor.",
+                "Sampled iron losses and no-load current are retained as type data.",
+                "Remanence and hysteresis are outside scope.",
+            ]
         if saturation_model == "native_polynomial":
             item["saturation"] = {
                 "model": saturation_model, "source_table": 12,
@@ -2818,8 +2882,10 @@ class EvEMTBenchMixin:
                 "message": (
                     "Preview only; no transformer type, grid element, cubicle, "
                     "or switch was created. "
-                    + ("Restricted native polynomial equivalent selected; RMS saturation remains disabled. "
-                       if "saturation" in item else "Saturation settings remain unchanged. ")
+                    + ("Saturation settings remain unchanged. " if "saturation" not in item
+                       else "Saturation table of the author script selected; RMS saturation remains disabled. "
+                       if saturation_model == "table12_author_table"
+                       else "Restricted native polynomial equivalent selected; RMS saturation remains disabled. ")
                     + "Complete paper saturation and full Table 10 core/limb mapping remain unsupported."
                 ),
             }
@@ -2973,7 +3039,23 @@ class EvEMTBenchMixin:
             retained_saturation = retained_saturation_derived = None
             if "saturation" in item:
                 saturation = item["saturation"]
-                commit_type_attributes(saturation["type_attributes"], "native saturation", direct=True)
+                if "satcur" in saturation["type_attributes"]:
+                    # FT-58 got conversion errors when the mode came first. The complete table is therefore
+                    # committed while the type is still linear, and only then is the mode changed.
+                    d_table = {s_name: value for s_name, value in saturation["type_attributes"].items()
+                               if s_name != "itrmt"}
+                    cls._verify_attributes(created_type, {"itrmt": 0}, "Transformer type", "before the saturation table")
+                    for s_name, value in d_table.items():
+                        created_type.SetAttribute(s_name, value)
+                    i_code = created_type.WriteChangesToDb()
+                    if i_code not in (0, None):
+                        raise RuntimeError(f"Saturation table commit failed: {i_code}")
+                    cls._verify_attributes(created_type, dict(d_table, itrmt=0), "Transformer saturation",
+                                           "after committing the saturation table")
+                    commit_type_attributes({"itrmt": saturation["type_attributes"]["itrmt"]}, "saturation mode",
+                                           direct=True)
+                else:
+                    commit_type_attributes(saturation["type_attributes"], "native saturation", direct=True)
                 retained_saturation = cls._verify_attributes(created_type, saturation["type_attributes"], "Transformer saturation")
                 retained_saturation_derived = cls._verify_attributes(created_type, saturation["derived_type_attributes"], "Transformer saturation derived")
                 cls._verify_attributes(created_type, {n: v for n, v in attributes.items() if n != "itrmt"},

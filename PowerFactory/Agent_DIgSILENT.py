@@ -1778,6 +1778,11 @@ class DIgSILENTAgent(EvEMTBenchMixin):
                         rel_tol=1e-6,
                         abs_tol=1e-6,
                     )
+                elif isinstance(expected_value, list):
+                    matches = len(actual_value) == len(expected_value) and all(
+                        math.isclose(f_actual, f_expected, rel_tol=1e-6, abs_tol=1e-9)
+                        for f_actual, f_expected in zip(actual_value, expected_value)
+                    )
                 elif hasattr(expected_value, "GetFullName"):
                     matches = (
                         actual_value is not None

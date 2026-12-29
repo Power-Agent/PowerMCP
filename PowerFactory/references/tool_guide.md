@@ -392,9 +392,9 @@ Full Table 10 core/limb and Table 12 saturation mappings remain unsupported.
 The restricted opt-ins are exceptions. They are the zero-sequence equivalents
 (`ynd11_equivalent`, `dyn5_equivalent`, `ynd11_25_equivalent`,
 `ynyn_author_equivalent`, `ynyn_physical_delta_equivalent`, `yzn_ft60`,
-`table10_midpoint` and `table10_sampled`), the bounded `native_polynomial` and
-`table12_polynomial` saturation modes and the bounded `voltage_class="Block"`
-option. Every restricted opt-in
+`table10_midpoint` and `table10_sampled`), the bounded `native_polynomial`,
+`table12_polynomial` and `table12_author_table` saturation modes and the bounded
+`voltage_class="Block"` option. Every restricted opt-in
 except the older `ynd11_equivalent` requires out-of-service creation into a grid
 at the planned frequency. See
 [restricted block voltage selection](evemtbench.md#restricted-block-voltage-selection).
@@ -1075,7 +1075,8 @@ ratios from Table 10 and, for Block, the nameplate from Table 11. Add
 for native EMT saturation. Omit both saturation inputs for seeded values or
 supply both. YNd5 and Yzn5 use `clock_number=5` with either Table 10 mode.
 FT-65 validates selected ratings and seeds of these options, with saturation
-at no load only. See
+at no load only. Use `saturation_model="table12_author_table"` for the table of
+the author script instead of the polynomial. No EMT run has tested it yet. See
 [options and limits](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 ### Restricted block creator test

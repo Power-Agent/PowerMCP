@@ -249,6 +249,18 @@
     "flux_linkage_pu": {"min": 1.2, "max": 1.25},
     "air_core_reactance_multiplier_of_uk": {"min": 1.0, "max": 2.0},
     "saturation_sharpness": {"value": 15.0},
+    "author_table": {
+      "saturation_model": "table12_author_table",
+      "source": "EvEMTBench/evemtbench-dataset, parameter_sampling/generate_trafo_lib.py at commit c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad, CC0-1.0",
+      "linear_limit_flux_pu": 1.11,
+      "polynomial_flux_pu": {"min": 1.2, "max": 1.5, "points": 13},
+      "interpolation_code": 1,
+      "interpolation": "piecewise linear",
+      "smoothing_factor_pct": 10.0,
+      "requirements": "table10_midpoint or table10_sampled with out_of_service=true. Omit both saturation inputs or supply both.",
+      "validation": "FT-58 wrote and read back such tables for 162 types without calculations. No EMT run has tested a table.",
+      "limitations": "A straight line connects 1.11 and 1.2 pu flux, where Equation 4 of the paper uses the polynomial. The effect of the smoothing factor is not documented. RMS saturation, remanence and hysteresis are outside scope."
+    },
     "powerfactory_mapping_status": "Partial native_polynomial equivalent with a fixed point and eight explicit lossy corners. FT-63 passed all eight out-of-service creator readbacks with zero calculations. A later lab readback matched the FT-61 source type, including its zero-sequence split, so the lossy FT-61 EMT results apply to the creator's type data at these eight corners. The creator's own types have not been run in EMT."
   },
   "classes": {

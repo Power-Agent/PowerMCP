@@ -294,7 +294,9 @@ usage, but Table 11 itself does not select one clock number for each row.
 The paper additionally states that saturation sharpness `ksat` is set to 15.
 The `table12_polynomial` mode applies these ranges to every transformer class.
 FT-65 validates eight sampled types at no load in EMT. The native polynomial
-differs from the paper's Equation 4 below 1.11 pu flux. See
+differs from the paper's Equation 4 below 1.11 pu flux. The
+`table12_author_table` mode uses the same ranges and writes the table of the
+author script. No EMT run has tested it yet. See
 [options and limits](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 ## Synchronous machines - Table 13

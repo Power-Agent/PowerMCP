@@ -473,6 +473,7 @@ Saturation under load or during faults has not been tested. See the
 | Yzn5 at 0.16 and 0.25 MVA with iron losses | `vector_group="Yzn"`, `clock_number=5` with either Table 10 mode |
 | Seeded values inside Tables 10 and 11 | `zero_sequence_model="table10_sampled"` with any integer seed |
 | Saturation for every class | `saturation_model="table12_polynomial"` with either Table 10 mode |
+| Saturation table of the author script | `saturation_model="table12_author_table"` with either Table 10 mode |
 
 All requests need `out_of_service=True` and a 50 or 60 Hz grid at the planned
 frequency. `limb_count` and `delta_sampling_branch` follow the midpoint rules
@@ -504,6 +505,20 @@ FT-65 records of four five-limb types, the reactive magnetising current at
 to 8.6 times over the limits of Tables 11 and 12. The EMT no-load current at
 rated voltage is therefore higher than the Table 11 value. The author script
 stores the curve as a table of peak values that includes the linear part.
+
+`table12_author_table` writes that table with `itrmt=3`. It has 15 points of
+peak current (`satcur`) and peak flux (`satflux`), at 0 and 1.11 pu flux and at
+13 values from 1.2 to 1.5 pu. The first two points follow the linear reactance,
+the others the polynomial. As in the author script, `iInterPol=1` selects
+piecewise linear interpolation and `smoothfac` is 10 %. One seed gives the same
+`psi0` and `xmair` as `table12_polynomial`. The creator commits the complete
+table while the type is still linear and changes the mode afterwards, because
+FT-58 got conversion errors in the other order.
+
+A straight line connects 1.11 and 1.2 pu flux, where Equation 4 uses the
+polynomial. FT-58 wrote and read back such tables for 162 types. No EMT run has
+tested a table yet. The PowerFactory technical reference does not describe the
+effect of `smoothfac`.
 
 `limb_count` also decides which flux saturates the native polynomial in EMT.
 
