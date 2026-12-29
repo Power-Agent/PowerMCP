@@ -503,7 +503,7 @@ FT-65 records of four five-limb types, the reactive magnetising current at
 1.0 pu flux is 2.3 to 3.35 times the linear value. The native formula gives 1.4
 to 8.6 times over the limits of Tables 11 and 12. The EMT no-load current at
 rated voltage is therefore higher than the Table 11 value. The author script
-stores the curve as an RMS table that includes the linear part.
+stores the curve as a table of peak values that includes the linear part.
 
 `limb_count` also decides which flux saturates the native polynomial in EMT.
 
