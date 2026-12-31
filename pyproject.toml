@@ -86,6 +86,7 @@ pscad      = ["psutil"]                         # mhi-pscad pulled by the `pscad
 pscad-windows = ["psutil", "mhi-pscad; sys_platform == 'win32'", "mhi-psout; sys_platform == 'win32'"]
 psse       = []                                 # vendor `psspy` not on PyPI — path captured in config.toml
 pslf       = ["pandas"]                         # vendor `PSLF_PYTHON` not on PyPI — path captured in config.toml
+tara       = []                                 # vendor `pyPowerGEM` is PowerGEM's wheel, not on PyPI — see TARA/README.md
 powerfactory = ["numpy>=1.26", "matplotlib>=3.8", "pandas>=1.5"]  # vendor `powerfactory` not on PyPI
 # plexosdb: covers only what's actually on PyPI. `plexosdb-mcp` (the MCP tool
 # layer PLEXOSDB/plexosdb_mcp/main.py re-exports) is NOT on PyPI, and its own
@@ -104,8 +105,8 @@ powerfactory = ["numpy>=1.26", "matplotlib>=3.8", "pandas>=1.5"]  # vendor `powe
 plexosdb   = ["r2x-plexos>=0.3.0", "r2x-plexos-to-sienna>=0.1.0", "r2x-sienna>=0.4.0"]
 # --- convenience groups ---
 opensource = ["powermcp[andes]", "powermcp[egret]", "powermcp[opendss]", "powermcp[ltspice]", "powermcp[surge]", "powermcp[hope]", "powermcp[genx]"]
-windows    = ["powermcp[pscad-windows]", "powermcp[powerworld]", "powermcp[powerfactory]", "powermcp[psse]", "powermcp[pslf]"]
-all        = ["powermcp[opensource]", "powermcp[powerworld]", "powermcp[powerfactory]", "powermcp[pscad-windows]", "powermcp[psse]", "powermcp[pslf]", "powermcp[plexosdb]"]
+windows    = ["powermcp[pscad-windows]", "powermcp[powerworld]", "powermcp[powerfactory]", "powermcp[psse]", "powermcp[pslf]", "powermcp[tara]"]
+all        = ["powermcp[opensource]", "powermcp[powerworld]", "powermcp[powerfactory]", "powermcp[pscad-windows]", "powermcp[psse]", "powermcp[pslf]", "powermcp[tara]", "powermcp[plexosdb]"]
 
 [project.urls]
 Homepage = "https://github.com/Power-Agent/PowerMCP"
@@ -134,6 +135,7 @@ packages = ["powermcp"]
 "PSCAD"        = "powermcp/_servers/PSCAD"
 "PSSE"         = "powermcp/_servers/PSSE"
 "PSLF"         = "powermcp/_servers/PSLF"
+"TARA"         = "powermcp/_servers/TARA"
 "PowerWorld"   = "powermcp/_servers/PowerWorld"
 "PowerFactory/Agent_DIgSILENT.py" = "powermcp/_servers/PowerFactory/Agent_DIgSILENT.py"
 "PowerFactory/evemtbench.py" = "powermcp/_servers/PowerFactory/evemtbench.py"
@@ -160,13 +162,13 @@ packages = ["powermcp"]
 include = [
     "powermcp",
     "pandapower", "PyPSA", "ANDES", "Egret", "surge", "OpenDSS", "HOPE",
-    "PSCAD", "PSSE", "PSLF", "PowerWorld", "PowerFactory", "LTSpice", "PLEXOSDB",
+    "PSCAD", "PSSE", "PSLF", "TARA", "PowerWorld", "PowerFactory", "LTSpice", "PLEXOSDB",
     "GenX",
     "README.md", "LICENSE", "pyproject.toml",
 ]
 exclude = [
     "**/__pycache__", "**/*.py[cod]", "**/.pytest_cache",
-    "PSCAD/tests", "HOPE/tests", "PLEXOSDB/tests", "PSSE/tests",
+    "PSCAD/tests", "HOPE/tests", "PLEXOSDB/tests", "PSSE/tests", "TARA/tests",
     "PSCAD/conftest.py", "surge/conftest.py",
     "**/PowerFactory/evidence", "**/PowerFactory/POWERFACTORY_MCP_*_REPORT.md",
     "**/PowerFactory/tests",

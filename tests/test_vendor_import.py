@@ -128,3 +128,33 @@ def test_pslf_import_side_effect_free_then_inits_once(monkeypatch):
     assert hasattr(mod, "CaseParameters")
 
     monkeypatch.delitem(sys.modules, "pslf_mcp_under_test", raising=False)
+
+
+def test_tara_import_side_effect_free_then_inits_once(monkeypatch, isolated_config):
+    constructed = []
+
+    class TaraAPI:
+        def __init__(self, **kwargs):
+            constructed.append(kwargs)
+
+    py_tara = types.ModuleType("pyPowerGEM.pyTARA")
+    py_tara.taraAPI = TaraAPI
+    package = types.ModuleType("pyPowerGEM")
+    package.__path__ = []
+    package.pyTARA = py_tara
+    monkeypatch.setitem(sys.modules, "pyPowerGEM", package)
+    monkeypatch.setitem(sys.modules, "pyPowerGEM.pyTARA", py_tara)
+
+    path = get_tool("tara").resolve_entry_script()
+    mod = _load("tara_mcp_under_test", path)
+
+    # Importing must NOT construct taraAPI: construction runs TARA's license check.
+    assert constructed == []
+    assert mod._session.api is None
+
+    # First use constructs it once; the second use reuses it.
+    mod._engine_call(mod._ensure_tara)
+    mod._engine_call(mod._ensure_tara)
+    assert constructed == [{}]
+
+    monkeypatch.delitem(sys.modules, "tara_mcp_under_test", raising=False)

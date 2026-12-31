@@ -185,6 +185,26 @@ TOOLS: dict[str, "Tool"] = {
             ),
         ),
         Tool(
+            "tara", "TARA", "closed-source", windows_only=_W, extra="tara",
+            server_dir="TARA", run_kind="script", entry_rel="tara_mcp.py",
+            probe=None,  # pyPowerGEM is PowerGEM's wheel; the server reports a missing wheel itself
+            config_keys=(
+                ConfigKey(
+                    "exe", "Path to tara.exe (optional; found in the pyPowerGEM wheel when unset)",
+                    "file", required=False,
+                ),
+                ConfigKey(
+                    "dll", "Path to tara.dll (optional; pyPowerGEM finds its own when unset)",
+                    "file", required=False,
+                ),
+            ),
+            notes=(
+                "pyPowerGEM is not on PyPI: install PowerGEM's wheel "
+                "(pypowergem-<version>-py3-none-any.whl) into the Python that runs PowerMCP. "
+                "The report tools and batch dry runs work without it."
+            ),
+        ),
+        Tool(
             "powerfactory", "PowerFactory", "closed-source", windows_only=_W, extra="powerfactory",
             server_dir="PowerFactory", run_kind="script", entry_rel="MCP_PowerFactory.py",
             probe=None,

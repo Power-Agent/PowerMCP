@@ -1,0 +1,14 @@
+PowerGEM TARA 2503.2.0.0 64-bit (synthetic log for the PowerMCP tests)
+*** Opened [run.dir]
+read psse 33 ".\Cases\case33.raw" 0 0
+Load flow case read: 5 buses, 2 generators, 2 loads
+solve fdec 0 0
+Fast Dec LF converged in 5 iterations
+*** Created [Results\CaseSum_case33.csv]
+*** Created [Results\WarnList_case33.csv]
+*** Created [Results\ConThermal_case33.csv]
+*** Created [Results\ConVoltage_case33.csv]
+*** Created [Results\ConNonConv_case33.csv]
+*** Created [Results\ConBusMis_case33.csv]
+*** Created [Results\ConList_case33.csv]
+PowerGEM Log Utility. Finished 12/03/2026 10:00:05

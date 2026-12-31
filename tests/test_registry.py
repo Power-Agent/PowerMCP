@@ -50,7 +50,7 @@ def test_closed_source_path_tools_declare_config_keys():
 
 
 def test_windows_only_flags():
-    for name in ("psse", "pslf", "powerfactory", "pscad", "powerworld"):
+    for name in ("psse", "pslf", "powerfactory", "pscad", "powerworld", "tara"):
         assert TOOLS[name].windows_only is True
     for name in ("pandapower", "pypsa", "andes", "egret", "surge", "opendss", "hope", "ltspice"):
         assert TOOLS[name].windows_only is False
@@ -101,3 +101,12 @@ def test_legacy_default_lookup():
 def test_get_tool_unknown_raises():
     with pytest.raises(KeyError):
         registry.get_tool("does-not-exist")
+
+
+def test_tara_paths_are_optional_files():
+    tara = TOOLS["tara"]
+    assert tara.probe is None
+    assert {key.key: (key.validate, key.required) for key in tara.config_keys} == {
+        "exe": ("file", False),
+        "dll": ("file", False),
+    }

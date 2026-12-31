@@ -1,0 +1,5 @@
+# TARA MCP server. pyPowerGEM is not on PyPI: install PowerGEM's wheel into the
+# same Python, for example:
+#   python -m pip install pypowergem-<version>-py3-none-any.whl
+mcp>=2,<3
+powerio[mcp,matrix]>=0.12.1,<0.13
