@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pandapower as pp
 from mcp.server.mcpserver import MCPServer as FastMCP
+from pydantic import StrictFloat, StrictInt
 import logging
 
 # Only the repo root would shadow the real pandapower library, not this dir.
@@ -14,6 +15,7 @@ if _server_dir not in sys.path:
 from audit import audit_network as _audit_network
 from operating_point import validate_operating_point as _validate_operating_point
 from security_assessment import (
+    assess_line_mva_after_outages as _assess_line_mva_after_outages,
     run_security_assessment as _run_security_assessment,
     run_n2_security_assessment as _run_n2_security_assessment,
 )
@@ -252,6 +254,24 @@ def validate_operating_point(
     if verdict == "failed":
         return {"status": "error", **report}
     return {"status": "success", "validation_status": verdict, **report}
+
+@mcp.tool()
+def assess_line_mva_after_outages(
+    outage_line_ids: List[StrictInt], monitor_line_id: StrictInt, limit_mva: StrictFloat,
+) -> Dict[str, Any]:
+    """Compare both terminals of one line with a declared MVA rating after two line outages.
+
+    Use the native integer line IDs in get_network_info().info.line_data. The
+    basic balanced AC profile holds generator voltage setpoints and disables
+    reactive-limit switching. A positive margin is remaining MVA capacity.
+    A result with status unavailable has no overload verdict. The active
+    network and its previous solution are preserved.
+    """
+    try:
+        return _assess_line_mva_after_outages(_get_network(), outage_line_ids, monitor_line_id, limit_mva)
+    except Exception as exc:
+        return {"status": "unavailable", "overload": None, "message": str(exc)}
+
 
 @mcp.tool()
 def run_contingency_analysis(
