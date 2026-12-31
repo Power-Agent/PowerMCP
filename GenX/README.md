@@ -5,7 +5,7 @@ These functionalities are for after a GenX run has been manually configured.
 ## Available Tools
 - [x] `plot_capacity` (with helpers `check_capacity_setting` and `summarize_capacity`)
 <br>
-Takes a capacity.csv file (one of GenX's default output CSV files), aggregates individual generation resources by type across a user-specified list of zones, plots capacity as a bar chart, and saves as a .png to the directory the user specifies to store plots. Resources are classified into Coal, Natural Gas (incl. petroleum/oil), Solar, Wind, Battery, Hydro, Nuclear, and Biomass, and always plotted in that order. Aggregates under 10 MW in magnitude are dropped as solver noise. `check_capacity_setting` detects whether a case is brownfield or greenfield, and `summarize_capacity` returns the aggregated table without plotting.
+Takes a capacity.csv file (one of GenX's default output CSV files), aggregates individual generation resources by type across a user-specified list of zones, plots capacity as a bar chart, and saves as a .png to the directory the user specifies to store plots. The resource groups below apply to both reports. Aggregates under 10 MW in magnitude are dropped as solver noise. `check_capacity_setting` detects whether a case is brownfield or greenfield, and `summarize_capacity` returns the aggregated table without plotting.
 - [x] `submit_genx_case` (with dry-run counterpart `preview_genx_case`)
 <br>
 Scaffolds submission of a user configured GenX case to the high performance cluster they are using to run the optimization model. The cluster must use SLURM.
@@ -66,6 +66,22 @@ Below is the computation calling this skill executes.
     $$
 
     We map GenX results to a $/MW-day price that is comparable to ISO capacity auction convention -- like in the PJM market. This is achieved by normalizing total annual capacity cost by the coincident peak demand of all relevant capacity reserve zones and scaling down to a per-day value. By default every capacity reserve region and zone in the case is included; supply a subset of `capres_regions` / `zones` to restrict the computation.
+
+### Resource groups in capacity and generation reports
+
+Both reports use the name rules in [resources.py](tool_logic/resources.py).
+Capacity summaries return keys such as `natural_gas`. Plots use the matching
+display labels. A `Total` row or column is excluded to avoid double counting.
+
+- Repeated resource names in different zones keep their original group.
+  Numbered utility PV names such as `MA_UtilityPV1` count as solar.
+- Explicit oil, fuel oil (including `FuelOil`) or petroleum names take precedence over turbine names.
+  Otherwise, combined cycles, combustion turbines and the `_cc_new` and
+  `_ct_new` suffixes use the natural gas group.
+- Distributed generation (DG) without a named technology has its own group.
+  For example, `MA_distributed_generation_pv` counts as solar.
+- Demand response (`dr`) and biomass are shown separately. Unrecognized
+  resources remain in the totals as `unclassified` (Other).
 
 ## Setup
 

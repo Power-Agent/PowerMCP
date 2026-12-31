@@ -4,6 +4,8 @@
 RESOURCE_COLORS = {
     "Coal":        "#4A4A4A",
     "Natural Gas": "#7B9DB7",
+    "Petroleum":   "#985F45",
+    "DG":          "#278A80",
     "Nuclear":     "#A8D84E",
     "Hydro":       "#87CEEB",
     "Biomass":     "#5F7243",
