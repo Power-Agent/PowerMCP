@@ -18,6 +18,7 @@ CATALOGS = {
     "evemtbench_external_grids.json": {4},
     "evemtbench_loads.json": {5},
     "evemtbench_synchronous_machines.json": {13},
+    "evemtbench_grounding.json": {16},
 }
 
 

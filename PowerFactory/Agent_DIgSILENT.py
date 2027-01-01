@@ -248,6 +248,11 @@ class DIgSILENTAgent(EvEMTBenchMixin):
         "data",
         "evemtbench_external_grids.json",
     )
+    _evemtbench_grounding_database_file = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "data",
+        "evemtbench_grounding.json",
+    )
     _evemtbench_load_database_file = os.path.join(
         os.path.dirname(os.path.abspath(__file__)),
         "data",
@@ -1773,6 +1778,11 @@ class DIgSILENTAgent(EvEMTBenchMixin):
                         rel_tol=1e-6,
                         abs_tol=1e-6,
                     )
+                elif isinstance(expected_value, list):
+                    matches = len(actual_value) == len(expected_value) and all(
+                        math.isclose(f_actual, f_expected, rel_tol=1e-6, abs_tol=1e-9)
+                        for f_actual, f_expected in zip(actual_value, expected_value)
+                    )
                 elif hasattr(expected_value, "GetFullName"):
                     matches = (
                         actual_value is not None
@@ -1891,7 +1901,27 @@ class DIgSILENTAgent(EvEMTBenchMixin):
         attributes=None,
         connection_attributes=("bus1",),
         start_out_of_service=False,
+        structural_attributes=None,
+        switch_on=False,
     ):
+        """
+        Create an element with its cubicles and circuit-breakers and read it back.
+
+        Inputs:
+            - app (object), class_name (str), element_label (str), element_name (str), bus_names (tuple),
+              grid_name (str): PowerFactory application, class, label for messages, name, busbars and grid.
+            - attributes (dict), structural_attributes (dict): Fields of the element. The structural ones come first.
+            - connection_attributes (tuple): Connection field for each busbar.
+            - start_out_of_service (bool): Take the element out of service first and commit it at the end.
+            - switch_on (bool): Switch the finished element into service. It needs start_out_of_service and
+              outserv=1 in the attributes.
+
+        Outputs:
+            - tuple: Grid, busbars, element and the read attributes.
+
+        Raises:
+            RuntimeError: If a step fails. The element and its cubicles are deleted before.
+        """
         grid = cls._select_grid(app, grid_name)
 
         if cls._find_named_contents(grid, element_name, class_name):
@@ -1977,6 +2007,9 @@ class DIgSILENTAgent(EvEMTBenchMixin):
 
             if start_out_of_service:
                 cls._set_and_verify_attributes(element, {"outserv": 1}, element_label)
+            if structural_attributes:
+                # Some terminals only exist once the phase or star point mode is set.
+                cls._set_and_verify_attributes(element, structural_attributes, element_label)
 
             for attribute, cubicle in zip(
                 connection_attributes,
@@ -2012,6 +2045,14 @@ class DIgSILENTAgent(EvEMTBenchMixin):
                     "PowerFactory did not retain the "
                     f"{element_label.lower()} name"
                 )
+            if switch_on:
+                # Last write, so that an incomplete element never takes part in a calculation.
+                cls._set_and_verify_attributes(element, {"outserv": 0}, element_label)
+                code = element.WriteChangesToDb()
+                if code not in (0, None):
+                    raise RuntimeError(f"{element_label} could not be switched on: {code}")
+                actual.update(cls._verify_attributes(
+                    element, {"outserv": 0}, element_label, "after switching on"))
 
             return grid, buses, element, actual
 

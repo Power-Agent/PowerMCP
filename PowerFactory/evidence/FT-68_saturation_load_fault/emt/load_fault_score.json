@@ -1,0 +1,198 @@
+{
+ "success": true,
+ "checks": {
+  "launch": true,
+  "matrix": true,
+  "runner": true,
+  "rows": true,
+  "complete": true,
+  "channels": true,
+  "project_unchanged": true
+ },
+ "runs": [
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | polynomial",
+   "success": true,
+   "problems": [],
+   "largest": 0.5666757774114357,
+   "clearing": "zero",
+   "errors": {
+    "flux": 0.07591816124552438,
+    "magnetising current": 0.31245215081517996,
+    "fault current": 0.020261714215787933,
+    "voltage before": 0.3911027161431371,
+    "line current before": 0.5666757774114357,
+    "voltage during": 0.037769345529490315,
+    "line current during": 0.08028226644062339,
+    "voltage after": 0.21501502490144336,
+    "line current after": 0.197897629176498,
+    "curve": 0.025574573066528754
+   },
+   "fault_sign": 1,
+   "flux_peak_pu": 1.3054199322068,
+   "samples_above_1_2": 213,
+   "magnetising_peak_pu": 1.2798539016648
+  },
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | author table",
+   "success": true,
+   "problems": [],
+   "largest": 0.16544567512636504,
+   "clearing": "zero",
+   "errors": {
+    "flux": 0.03222116701197451,
+    "magnetising current": 0.12427932786641518,
+    "fault current": 0.020320778951248085,
+    "voltage before": 0.0006150506092238671,
+    "line current before": 0.0008324765853230552,
+    "voltage during": 0.03806162284209803,
+    "line current during": 0.053461116012908316,
+    "voltage after": 0.16544567512636504,
+    "line current after": 0.1265445719278464,
+    "curve": 0.025959389768454633
+   },
+   "fault_sign": 1,
+   "flux_peak_pu": 1.3065312028168001,
+   "samples_above_1_2": 214,
+   "magnetising_peak_pu": 1.3037768710584001
+  },
+  {
+   "id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | polynomial",
+   "success": true,
+   "problems": [],
+   "largest": 0.10386026184244754,
+   "clearing": "zero",
+   "errors": {
+    "flux": 0.020723295945366666,
+    "magnetising current": 0.05529589233136668,
+    "fault current": 0.015651789309518615,
+    "voltage before": 0.0336723193700987,
+    "line current before": 0.10386026184244754,
+    "voltage during": 0.016017809721867046,
+    "line current during": 0.014477569245087668,
+    "voltage after": 0.08384429996505469,
+    "line current after": 0.060262871213164086,
+    "curve": 0.010814027055082562
+   },
+   "fault_sign": 1,
+   "flux_peak_pu": 1.4112687593625466,
+   "samples_above_1_2": 294,
+   "magnetising_peak_pu": 0.99916447212364
+  },
+  {
+   "id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | author table",
+   "success": true,
+   "problems": [],
+   "largest": 0.17588547472904714,
+   "clearing": "zero",
+   "errors": {
+    "flux": 0.02297711368190151,
+    "magnetising current": 0.07195457843621919,
+    "fault current": 0.01568156774407924,
+    "voltage before": 0.000607771501882293,
+    "line current before": 0.0012567294664676163,
+    "voltage during": 0.11222624054233116,
+    "line current during": 0.01338103814773584,
+    "voltage after": 0.09694589461321322,
+    "line current after": 0.05905280922599853,
+    "curve": 0.17588547472904714
+   },
+   "fault_sign": 1,
+   "flux_peak_pu": 1.4116647604831667,
+   "samples_above_1_2": 294,
+   "magnetising_peak_pu": 1.001166010935
+  },
+  {
+   "id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | polynomial",
+   "success": true,
+   "problems": [],
+   "largest": 0.28442425608232014,
+   "clearing": "zero",
+   "errors": {
+    "flux": 0.03745384125579951,
+    "magnetising current": 0.28442425608232014,
+    "fault current": 0.016037177025732777,
+    "voltage before": 0.018644896219703572,
+    "line current before": 0.03508539533044339,
+    "voltage during": 0.010413381238258886,
+    "line current during": 0.019667570678050368,
+    "voltage after": 0.0501404764007228,
+    "line current after": 0.06791833019235247,
+    "curve": 0.035454318868129005
+   },
+   "fault_sign": 1,
+   "flux_peak_pu": 1.2677242849855508,
+   "samples_above_1_2": 207,
+   "magnetising_peak_pu": 0.154424205591004
+  },
+  {
+   "id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | author table",
+   "success": true,
+   "problems": [],
+   "largest": 0.803166156016719,
+   "clearing": "zero",
+   "errors": {
+    "flux": 0.0408025317910616,
+    "magnetising current": 0.6773636257591366,
+    "fault current": 0.01637158977661371,
+    "voltage before": 0.0007179520464892871,
+    "line current before": 0.0018718005283174825,
+    "voltage during": 0.010408130223118702,
+    "line current during": 0.018727875772601453,
+    "voltage after": 0.7131616226411019,
+    "line current after": 0.07066074630147638,
+    "curve": 0.803166156016719
+   },
+   "fault_sign": 1,
+   "flux_peak_pu": 1.2681543743570838,
+   "samples_above_1_2": 208,
+   "magnetising_peak_pu": 0.1565810729845
+  },
+  {
+   "id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | polynomial",
+   "success": true,
+   "problems": [],
+   "largest": 0.26842028861069295,
+   "clearing": "zero",
+   "errors": {
+    "flux": 0.1513875641077209,
+    "magnetising current": 0.26842028861069295,
+    "fault current": 0.01508975979176157,
+    "voltage before": 0.09854978891927776,
+    "line current before": 0.04460664813605439,
+    "voltage during": 0.014968283380669033,
+    "line current during": 0.08779146579219754,
+    "voltage after": 0.2085985271688154,
+    "line current after": 0.08666490664897891,
+    "curve": 0.04361634840111628
+   },
+   "fault_sign": 1,
+   "flux_peak_pu": 1.2876760184128,
+   "samples_above_1_2": 344,
+   "magnetising_peak_pu": 0.25235565567232
+  },
+  {
+   "id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | author table",
+   "success": true,
+   "problems": [],
+   "largest": 0.4970709697334543,
+   "clearing": "zero",
+   "errors": {
+    "flux": 0.08606963223776325,
+    "magnetising current": 0.42069584458080134,
+    "fault current": 0.013377164438762848,
+    "voltage before": 0.0005959159510062122,
+    "line current before": 0.001662209029389205,
+    "voltage during": 0.28276942078869066,
+    "line current during": 0.03406174000367084,
+    "voltage after": 0.4970709697334543,
+    "line current after": 0.041406452439519376,
+    "curve": 0.2498024782003448
+   },
+   "fault_sign": 1,
+   "flux_peak_pu": 1.2870151467392001,
+   "samples_above_1_2": 344,
+   "magnetising_peak_pu": 0.25304370509696
+  }
+ ]
+}

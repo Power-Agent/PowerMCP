@@ -1,0 +1,69 @@
+{
+ "success": true,
+ "launch": "main",
+ "started_utc": "20261229T141600Z",
+ "matrix_sha256": "cc53feaa617a2186b7c826f650dc40358bf398cf7350fe564ff389530e17a598",
+ "runner_sha256": "8687bbb4b22ab546c02c2fd59251991607dca0225c362648337b52b6d9a6352b",
+ "project_objects": 4929,
+ "warnings_before": [
+  "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+ ],
+ "errors_before": [],
+ "rows": [
+  {
+   "id": "20 kV | resonant | -10 A, 2 % | 50 Hz | fault at voltage maximum",
+   "success": true,
+   "seconds": 1.72
+  },
+  {
+   "id": "110 kV | resonant | +10 A, 3 % | 60 Hz | fault at voltage maximum",
+   "success": true,
+   "seconds": 1.63
+  },
+  {
+   "id": "20 kV | resistive | 9.62 ohm | 60 Hz | fault at voltage maximum",
+   "success": true,
+   "seconds": 1.53
+  },
+  {
+   "id": "110 kV | resistive | 6.35 ohm | 50 Hz | fault at voltage maximum",
+   "success": true,
+   "seconds": 1.52
+  },
+  {
+   "id": "20 kV | solid | 0.1 ohm | 50 Hz | fault at voltage maximum",
+   "success": true,
+   "seconds": 1.51
+  },
+  {
+   "id": "110 kV | solid | 2 ohm | 60 Hz | fault at voltage maximum",
+   "success": true,
+   "seconds": 1.51
+  },
+  {
+   "id": "20 kV | resonant | -10 A, 2 % | 50 Hz | fault at voltage zero",
+   "success": true,
+   "seconds": 1.67
+  },
+  {
+   "id": "110 kV | resonant | +10 A, 3 % | 60 Hz | fault at voltage zero",
+   "success": true,
+   "seconds": 1.63
+  }
+ ],
+ "rows_sha256": "58d1bb96bd07937eac438a868cfa8173245cd58390d241530fda3a813dfc225e",
+ "context_restored": true,
+ "project_differences": [],
+ "warnings_after": [
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+ ],
+ "errors_after": []
+}

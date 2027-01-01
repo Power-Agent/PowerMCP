@@ -54,10 +54,11 @@ select a clock number for every generated transformer, so the caller must
 provide that engineering choice explicitly.
 
 The unrestricted `Block` family remains catalog-only; the restricted midpoint
-option below requires explicit generator rating and HV selection. Table 12 has the fixed native equivalent
-described below; the complete paper saturation model remains unsupported.
-Table 10 has only the restricted opt-in impedance equivalent below; full
-core/limb mapping is not implemented. The paper's ranges are a research basis,
+option below requires explicit generator rating and HV selection. Table 12 is
+available through the native polynomial modes described below. The complete
+paper saturation model remains unsupported. Table 10 is available through the
+opt-in impedance equivalents below, and full core/limb mapping is not
+implemented. The paper's ranges are a research basis,
 not a claim that every sampled type is suitable for a specific study.
 
 #### Restricted native polynomial saturation equivalent
@@ -339,6 +340,38 @@ Salient-pole creation is intentionally unavailable because
 Table 13 leaves `x'q` and `T'q` undefined; inventing them would make a generated
 type appear more completely paper-backed than it is.
 
+### Table 16 neutral-grounding mapping
+
+| Published quantity | Unit | PowerFactory attribute |
+|---|---:|---|
+| Solid or resistive grounding resistance | ohm | `R1` of the resistor `ElmVac` |
+| Arc-suppression coil, Equation 6 | ohm | `X1` of the coil `ElmVac` |
+| Resistive share of the coil current | % | `R1` of the resistor `ElmVac`, `X1` of the coil divided by the share |
+| Solid resistance of a 110 or 345 kV transformer star point | ohm | `re0tr_h` or `re0tr_l` of the `ElmTr2` |
+
+The coil reactance is `X = 1000 * Vn / (sqrt(3) * (I_CE + I_tuning))` in ohm,
+with `Vn` in kV and the currents in A. The author script sums the PowerFactory
+line value `Ice` over all lines in service. The creator asks for `I_CE`
+instead, because one project can hold several voltage levels or separate
+networks. The author script raises a sum below 0.1 A to 0.1 A. The creator
+refuses a sum of zero or less.
+
+The elements follow the author script at commit
+`c8e08dd112ab57e5ca9c2b923c666f8b0062a7ad`. An `ElmNec` with `iintgnd=2` leads
+the star point of the busbar to a separate neutral terminal with `phtech=8`. The
+resistor and the coil are `ElmVac` elements with one phase and zero voltage.
+With `iintgnd=2`, PowerFactory sets `cgnd=1` itself, so the internal star point
+does not bypass them. The author script isolates all transformer star points
+for resistive and resonant grounding. The creator leaves them as they are and
+lists them in the preview.
+
+The database is
+[`../data/evemtbench_grounding.json`](../data/evemtbench_grounding.json).
+FT-66 validates the grounding and the transformer star point resistance in load
+flow and earth faults, and the grounding also in EMT, at the ends of the Table 16
+ranges. Coil saturation, automatic coil control and arc faults are outside scope. See
+[FT-66 validation](local_transformer_validation.md#ft-66-table-16-neutral-grounding).
+
 ## Additional restricted Table 10 equivalents
 
 Two additional opt-ins retain the existing Table 11 sampling without adding
@@ -383,11 +416,148 @@ FT-53 covers copied-type/isolated faults. FT-54 verifies eight fresh integrated
 creations/readbacks only, without integrated electrical-response validation. See [limits](physical_delta_restricted_creation.md).
 FT-43/48/49 engineering probes are not reclassified as author mappings. Yzn and physical
 internal delta are available only through their restricted opt-ins, `yzn_ft60` and
-`ynyn_physical_delta_equivalent`. Other rating and core cases remain disabled. The
-separate block option below does not enable any zero-sequence or saturation mapping.
-Every restricted opt-in except the older `ynd11_equivalent` requires out-of-service
-creation into a grid at the planned frequency.
+`ynyn_physical_delta_equivalent`. Additional Table 10 coverage, lossy Yzn5 and saturation for all
+classes are documented below. Physical core behaviour remains outside scope.
+Every restricted opt-in except the older `ynd11_equivalent` requires a grid at the
+planned frequency. All of them except the two Table 10 modes, `table10_midpoint` and
+`table10_sampled`, also require out-of-service creation.
 Updated plans require fresh preview/confirmation tokens; do not reuse old ones.
+
+## Table 10 midpoint coverage
+
+`zero_sequence_model="table10_midpoint"` is a seed-42 opt-in at 50/60 Hz. It
+retains the sampled Table 11 nameplate, including iron losses and no-load current, and resolves both zero-sequence ratios
+from the chosen Table 10 row. Manual ratios are rejected. The
+[extension below](#ynd5-yzn5-seeded-sampling-and-saturation) adds YNd5, Yzn5
+and saturation to this mode. It also covers the transformers of the earlier modes
+`dyn5_equivalent`, `ynd11_equivalent`, `ynd11_25_equivalent` and
+`block_ynd11_equivalent` with the same impedances. FT-60, FT-62 and FT-64 passed load
+flows and faults with these impedances through the earlier modes, which stay available.
+FT-70 creates 12 of these transformers in service with `table10_midpoint`.
+
+Set `limb_count` to 3 or 5 for 110/20, 110/11 and 380/110 kV. The
+345/25 kV limb count is selected by transformer rating. Dyn5 requires
+no limb input. For 380/110 kV YNyn0 also supply a Boolean
+`delta_sampling_branch`. It selects the source ratio row and the native
+internal delta remains disabled. This includes a new lossy 100 MVA
+choice alongside the original lossless diagnostic.
+
+The creator explicitly writes the native HV resistance and reactance
+leakage shares and verifies both LV complements. The split is 0.5/0.5
+for Dyn5 and YNd11, and 0.9/0.1 for YNyn0. The four YNyn0 shunt
+multipliers 1.7, 6.5, 1.7 and 55 are midpoint controls from the author
+script's ranges, recorded in [FT-50](../evidence/FT-50_provenance.json)
+and used in [FT-51](../evidence/FT-51_provenance.json). Neither these
+multipliers nor the clock numbers come from Tables 10 or 11.
+The pinned author script assigns Dyn5 and YNyn0 and chooses YNd5 or
+YNd11. FT-64 covers YNd11 only, and FT-65 covers YNd5.
+
+FT-64 passed all 112 readbacks, 112 loaded load flows and 224 loaded faults
+of this mode at 50 and 60 Hz. The YNyn0 currents agree with the 0.9/0.1 split
+and reject an equal split, but they do not single out 0.9/0.1. Native readback
+establishes the configured split for all three groups.
+Native internal delta, physical core and limb response, saturation, RMS and
+EMT are outside this scope. See the
+[FT-64 validation](local_transformer_validation.md#ft-64-table-10-midpoint-coverage).
+
+## YNd5, Yzn5, seeded sampling and saturation
+
+FT-65 validates selected ratings and seeds of every option in this section.
+It passed 56 readbacks, load flows and voltage angles and 112 loaded faults
+without saturation, and 24 EMT runs with saturation at no load. Other ratings
+and seeds rest on the offline tests of the resolved values and writes.
+FT-68 tests four of the saturated types under load and during one cleared earth fault.
+Other faults have not been tested. See the
+[FT-65 validation](local_transformer_validation.md#ft-65-table-10-to-12-extension)
+and the [FT-68 validation](local_transformer_validation.md#ft-68-saturation-under-load-and-during-an-earth-fault).
+
+| Request | Options |
+|---|---|
+| YNd5 for 110/20, 110/11 and 345/25 kV and Block | `clock_number=5` with `table10_midpoint` or `table10_sampled` |
+| Yzn5 at 0.16 and 0.25 MVA with iron losses | `vector_group="Yzn"`, `clock_number=5` with either Table 10 mode |
+| Seeded values inside Tables 10 and 11 | `zero_sequence_model="table10_sampled"` with any integer seed |
+| Saturation for every class | `saturation_model="table12_polynomial"` with either Table 10 mode |
+| Saturation table of the author script | `saturation_model="table12_author_table"` with either Table 10 mode |
+
+All requests need a 50 or 60 Hz grid at the planned frequency. `limb_count` and
+`delta_sampling_branch` follow the midpoint rules above. Block takes no limb input.
+
+The transformer is built out of service and read back. With `out_of_service=False`,
+the default, the creator then switches it on as the last step and deletes everything
+if this fails. Switching on changes the load flow and the fault currents of the
+network, and the creator does not check the phase shift, the loading or the star point
+earthing against it. The preview lists these points as `warnings`. Use
+`out_of_service=True` to switch the transformer on yourself.
+FT-69 and FT-70 test creation in service for 24 transformers, but not in parallel to
+another transformer. See the [FT-69 validation](local_transformer_validation.md#ft-69-creation-in-service)
+and the [FT-70 validation](local_transformer_validation.md#ft-70-creation-in-service-for-transformers-of-the-earlier-modes).
+
+`table10_sampled` draws R0/R1 and X0/X1 uniformly from the applicable Table 10
+row. For Block it also draws the nameplate from the Table 11 intervals, while
+`table10_midpoint` keeps the fixed Block midpoints. For YNyn0 and Yzn5 it draws
+the magnetising ratio `zx0hl_n` from the ranges of the pinned author script,
+which are 1 to 2.4 with a delta winding, 3 to 10 for three limbs and 10 to 100
+for five limbs. The tables do not list these ranges. Dyn5 and YNd keep
+`zx0hl_n=100`. Yzn5 uses the FT-60 grounding, with an isolated HV star point
+and a solidly grounded LV zigzag, and a 0.9/0.1 leakage split.
+
+`table12_polynomial` writes `itrmt=2`, `ksat=15`, `psi0` and
+`xmair = factor * uktr / 100`. Omit `saturation_psi0_pu` and
+`saturation_xmair_factor_of_uk` to draw both from Table 12, or supply both
+inside [1.20, 1.25] and [1, 2]. The limb count and the zero-sequence values
+come from the Table 10 mode, and the creator reads them again after the
+saturation write. PowerFactory derives the linear magnetising reactance from
+the sampled no-load current and iron losses. RMS saturation, remanence and
+hysteresis are not configured.
+
+The paper describes its saturation model as mostly in line with PowerFactory.
+Above 1.11 pu flux, its Equation 4 and the native polynomial are the same. Up to
+1.11 pu the paper is linear, while the native polynomial already bends. In the
+FT-65 records of four five-limb types, the reactive magnetising current at
+1.0 pu flux is 2.3 to 3.35 times the linear value. The native formula gives 1.4
+to 8.6 times over the limits of Tables 11 and 12. The EMT no-load current at
+rated voltage is therefore higher than the Table 11 value. The author script
+stores the curve as a table of peak values that includes the linear part.
+
+`table12_author_table` writes that table with `itrmt=3`. It has 15 points of
+peak current (`satcur`) and peak flux (`satflux`), at 0 and 1.11 pu flux and at
+13 values from 1.2 to 1.5 pu. The first two points follow the linear reactance,
+the others the polynomial. As in the author script, `iInterPol=1` selects
+piecewise linear interpolation and `smoothfac` is 10 %. One seed gives the same
+`psi0` and `xmair` as `table12_polynomial`. The creator commits the complete
+table while the type is still linear and changes the mode afterwards, because
+FT-58 got conversion errors in the other order.
+
+A straight line connects 1.11 and 1.2 pu flux, where Equation 4 uses the
+polynomial. In FT-67 the no-load current at rated voltage agrees with Table 11
+within 0.04 % for eight sampled types. `smoothfac` rounds each corner over 5 % of
+the shorter neighbouring segment on each side, and the last segment continues
+above 1.5 pu. The type keeps the PowerFactory defaults in the fields `psi0`, `ksat`
+and `xmair`, which the table mode does not use. The preview lists the values behind
+the table as `curve_parameters`. See
+[FT-67 validation](local_transformer_validation.md#ft-67-saturation-table-of-the-author-script).
+
+`limb_count` also decides which flux saturates the polynomial and the table in EMT.
+
+| Transformer | Flux that drives the saturation current |
+|---|---|
+| HV star winding, three limbs (YNd, YNyn0 and Yzn5) | Phase flux without its zero-sequence part |
+| HV star winding, five limbs (YNd and YNyn0) | Phase flux with its zero-sequence part |
+| HV delta winding (Dyn5) | Flux per limb of the delta winding |
+
+For Dyn5, PowerFactory reports `s:psim` and `s:im` per limb of the delta
+winding, for example `(psi_a - psi_b)/sqrt(3)`, and not per phase. The rules
+follow the PowerFactory 2026 technical reference for the two-winding
+transformer, sections 6.2.2 and 6.3. FT-65 confirmed them in EMT for the
+polynomial and FT-67 for the table. In FT-68 they also hold for both curves under load
+and during one cleared earth fault. They describe the PowerFactory model and not
+measurements of a real core.
+
+One seed feeds three separate random streams for the nameplate, Table 10 and
+Table 12. Enabling a Table 10 mode or saturation therefore does not change the
+sampled nameplate of a main class. The streams do not reproduce the author
+script's own random sequence. Discovery lists the options as
+`table10_table12_extension`.
 
 ## Restricted block voltage selection
 
@@ -398,10 +568,13 @@ inclusive upper bounds 40/200/800/1200 -> 6.3/10.5/21/27 kV; non-positive,
 non-finite, boolean or >1200 inputs are rejected. HV must explicitly be 110 or
 345 kV; this is a bounded engineering choice, not automatic project inference.
 
-Only transformer-rating/LV pairs 40 MVA/6.3 kV, 200/10.5, 800/21 and 1200/27
-are enabled. The generator rating must fall in the corresponding LV band;
-this restriction is not a general generator/transformer sizing rule. YNd11,
-seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are required.
+All 18 published Block ratings are available at either explicit HV level.
+The generator rating must be in the same LV band as the transformer rating.
+This is a creator restriction. The paper gives generator voltage bands and
+does not impose this pairing rule. A larger transformer in the next band is
+also rejected. YNd11,
+seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are required,
+except in the [Table 10 modes](#ynd5-yzn5-seeded-sampling-and-saturation).
 Block-only inputs are rejected for other classes. Both bus voltages and grid
 frequency must match the resolved plan.
 
@@ -417,20 +590,24 @@ creation arguments, immediate individual readback envelopes and complete
 pre-creation baselines are unavailable. Subsequent source reads are not
 before-state evidence; exporter-materialized project/case payloads are
 distinguished from original offloads. Selected-active-grid flag was unavailable
-and no physical-grid selection is inferred. No calculation, sizing, response,
-cleanup or rollback validation is claimed. Full block sampling, other
-ratings and voltages, physical core behaviour, saturation and RMS/EMT response
+and no physical-grid selection is inferred. FT-46 and FT-47 claim no
+calculation, sizing, response, cleanup or rollback validation. FT-62 and FT-64
+cover the later calculations described below. Block sampling, YNd5 and
+saturation are available through the Table 10 modes, and FT-65 covers selected
+ratings of them.
+Other ratings and voltages, physical core behaviour and RMS/EMT response
 remain unsupported. Obtain a fresh preview and approval before confirmation.
 The generator rating is confirmation-bound even within the same voltage band.
 
 `zero_sequence_model="block_ynd11_equivalent"` accepts the following explicit
-midpoint ratios for the same 16 configurations.
+midpoint ratios for all 18 ratings at both HV levels and frequencies.
 
 | Transformer MVA | HV kV | Limb selector | `r0_r1_ratio` | `x0_x1_ratio` |
 |---|---|---:|---:|---:|
-| 40, 200 | 110 | 3 | 2.15 | 0.925 |
-| 40, 200 | 345 | 3 | 1.90 | 0.90 |
-| 800, 1200 | 110, 345 | 5 | 1.05 | 1.00 |
+| 20 to 31.5 | 110, 345 | 3 | 2.00 | 0.925 |
+| 40 to 200 | 110 | 3 | 2.15 | 0.925 |
+| 40 to 200 | 345 | 3 | 1.90 | 0.90 |
+| 250 to 1200 | 110, 345 | 5 | 1.05 | 1.00 |
 
 The mode applies the ratios to the fixed Table 11 winding resistance and
 leakage reactance in per unit on the transformer rating. Use
@@ -439,14 +616,17 @@ Solid HV star grounding, zero neutral impedance, equal leakage splits,
 `zx0hl_n=100` and `rtox0_n=0` are PowerFactory engineering settings for this
 linear impedance equivalent. FT-62 passed 16 native readbacks, 16 loaded
 prefault solves and 32 HV faults. The same readings rejected the old-default
-control in all 32 faults. Readback confirms the leakage split. The evidence
+control in all 32 faults. FT-64 added the other 14 ratings with 56 readbacks,
+56 loaded prefault solves and 112 HV faults, and passed 56 more readbacks and
+load flows in the unchanged mode. Readback confirms the leakage split. The evidence
 covers the terminal impedance equivalent and the tested fault conditions.
 Physical core and limb response are outside this scope. See the
-[FT-62 validation and post-run analysis](local_transformer_validation.md#ft-62-block-zero-sequence-creator).
+[FT-62 validation and post-run analysis](local_transformer_validation.md#ft-62-block-zero-sequence-creator)
+and the [FT-64 validation](local_transformer_validation.md#ft-64-table-10-midpoint-coverage).
 
 The legacy five-class list is unchanged. Discovery exposes the additional
 bounded option separately as `restricted_block_creation`, including fixed
-nameplates and bounded FT-46/FT-47 validation status. Historical tokens/status
+nameplates and the bounded FT-46, FT-47, FT-62 and FT-64 validation status. Historical tokens/status
 remain in evidence; future creation requires fresh preview/approval tokens.
 
 ## Affiliation

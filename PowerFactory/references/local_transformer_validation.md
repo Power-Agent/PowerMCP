@@ -332,3 +332,416 @@ cases distinguish nonzero R0 under the tested conditions. Readback confirms
 R0 in every fixture. The frozen verdict still uses the 0.5% current tolerance
 and the 1e-7 kA absolute floor. The result covers a linear impedance
 equivalent. Physical core and limb response are outside the tested scope.
+
+## FT-64 Table 10 midpoint coverage
+
+Three PowerFactory 2026 SP4 launches on creator commit `3aa5c85` ran once each
+on 23 December 2026. The matrices, tolerances and references were sealed first.
+
+| Launch | Configurations | Readbacks | Load flows | SLG | LLG |
+|---|---|---:|---:|---:|---:|
+| 1 | Dyn5 and YNd11 main classes | 56 | 56 | 56 | 56 |
+| 2 | YNyn0 380/110 kV, four limb and delta rows | 56 | 56 | 56 | 56 |
+| 3 | 14 Block ratings, opt-in and unchanged mode | 112 | 112 | 56 | 56 |
+
+All checks passed. SLG faults used `Rf = 0.02 pu` and LLG faults were bolted.
+The unchanged Block mode was checked by readback and load flow only. Every
+fault also rejected a wrong-impedance control, which doubles X0 for the main
+classes and uses the native default of 3 % for Block.
+
+The full inventory held 5,271 objects before and after each launch. The gate
+excludes two tab groups of the Case 1 graphics board, and the remaining 5,269
+objects and the study context matched after every fixture. In launch 1 one
+excluded tab group was removed and another was added. The incomplete operation-scenario warning
+occurred once per fixture. No native errors occurred during the launches. After
+launch 3 had written its result, the start script failed on its closing message. [FT-64 evidence](../evidence/FT-64_table10_midpoint_coverage/provenance.json)
+
+### Independent rescore
+
+Separately written network equations use only the raw recorded values. The
+largest relative differences are `2.8e-7` for the load flows and `1.03e-7` for
+the fault currents.
+
+Two single changes of the model show what the currents reject at the 0.5%
+tolerance with the other inputs fixed. An equal leakage split fails in all 112
+YNyn0 faults, while 0.9/0.1 passes in all of them. This does not single out
+0.9/0.1, because every HV share from 0.8925 to 0.9075, tested in steps of
+0.0005, also passes all 112 faults. For Dyn5, YNd11 and Block the currents do
+not depend on the split. Native readback establishes the configured split in
+every fixture. Under the tested conditions, the zero-R0 alternative is rejected
+in 58 of 112 Dyn5 and YNd11 faults, in 36 of 112 Block faults and in no YNyn0
+fault. Readback confirms R0 in every fixture. The result covers
+linear impedance equivalents. Physical core and limb response are outside the
+tested scope.
+
+## FT-65 Table 10 to 12 extension
+
+FT-65 ran on 28 December 2026 with creator commit `cd1c394`. The matrices,
+tolerances and references were sealed first, and no archived configuration was
+repeated.
+
+| Launch | PowerFactory | Transformers | Checks |
+|---|---|---:|---|
+| Faults 1 | 2026 SP4 | 56 | Readback, load flow, voltage angle, SLG and LLG for each |
+| Faults 2 | 2026 SP4 | 8 | Readback of the saturation fields |
+| EMT pilot | 2026 SP1 | 6 types | 6 no-load EMT runs |
+| EMT main | 2026 SP1 | 8 types | 18 no-load EMT runs |
+
+### Load flows and faults
+
+The 56 transformers cover YNd5 and Yzn5 at the Table 10 midpoints and two seeds
+for each of the 16 Table 10 rows. The tolerances are those of FT-64. The voltage
+angle is new, because YNd5 and YNd11 give the same current magnitudes.
+All checks passed, and all 112 faults rejected a wrong zero-sequence impedance.
+
+Separately written network equations use only the raw values. The largest
+relative differences are `2.8e-7` for the load flows and `9.6e-8` for the fault
+currents, and the largest angle difference is `3.2e-7` degrees.
+
+The gated inventory and the study context matched after every transformer. Each
+one gave the known warning on incomplete operation-scenario data, and there were
+no errors. In launch 1 a graphics-board tab group was replaced, as in FT-64.
+
+### Saturation in EMT
+
+Eight sampled types cover Dyn5, Yzn5, YNd5 and YNyn0 with three and five limbs
+each, YNd11 with five limbs and one YNd5 Block transformer. Each type ran at 0.8 pu, at 1.6 pu
+and with energisation at 1.0 pu, without load. The runner wrote the creator's
+field values in the creator's order, and the readback matched the fields of
+launch 2. The creator itself did not run on the EMT computer.
+
+The pass marks were a deviation of at most 1 % or 0.00001 pu between recorded
+and calculated magnetising current, at least ten samples per phase above the knee at 1.6 pu, a
+next-best core rule at least ten times worse at 1.6 pu, and at most 1 %
+difference from a separate time-domain calculation. All 24 runs passed.
+
+| Result | Value |
+|---|---:|
+| Largest error of the correct core rule | 0.0006 pu |
+| Next-best rule at 1.6 pu and during energisation | at least 1,300 times worse |
+| Largest difference from the time-domain calculation, relative to the peak | 0.42 % |
+
+PowerFactory reported no errors. Its warnings concerned the operation-scenario
+data and the balanced load flow that initialised the unbalanced simulation.
+
+The runs at 0.8 pu check the iron losses and the linear part. The core is not
+saturated there, and most of these runs do not separate the core rules.
+
+The core rules and the time-domain calculation use the native PowerFactory
+polynomial. FT-65 therefore confirms the PowerFactory curve and not Equation 4
+of the paper, which is linear up to 1.11 pu flux. See
+[the difference and its size](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
+
+### Correction after the pilot
+
+The first scoring version passed five of the six pilot runs and failed Dyn5. It
+assumed phase flux, while PowerFactory reports flux and current per limb of the
+delta winding. The pilot data led to this correction, so the pilot run is no
+independent proof. The two Dyn5 runs of the main launch are, with differences of
+0.02 % and 0.03 % from the time-domain calculation.
+
+The separate calculation also switched on half a time step too early during
+energisation. This run had passed with 0.89 %, and the corrected value is 0.03 %.
+The pass marks, the runner and the matrix did not change. Both scoring versions
+are in the archive. To repeat the scoring, decompress a copy of the `emt`
+folder and run `python stage3_score.py main results/main` in it.
+
+Saturation under load or during faults, remanence, hysteresis, RMS saturation,
+native internal delta and physical core response are outside the tested scope.
+[FT-65 evidence](../evidence/FT-65_table10_12_extension/provenance.json)
+
+## FT-66 Table 16 neutral grounding
+
+FT-66 ran on 28 and 29 December 2026 with creator commit `ab1648a`. The matrices,
+limits and references were sealed before each launch.
+
+| Launch | PowerFactory | Runs | Result |
+|---|---|---:|---|
+| Load flow and earth faults | 2026 SP4 | 48 | 48 passed |
+| EMT, first launch | 2026 SP1 | 8 | 4 passed, 4 failed |
+| EMT, repeated launch | 2026 SP1 | 8 | 8 passed |
+
+### Load flow and earth faults
+
+The creator made all 48 cases out of service. The runner read them back, put them
+into a small test network and deleted them after the calculation.
+
+- 32 cases use the `grounding` tool at 20 and 110 kV, 50 and 60 Hz. Solid and
+  resistive grounding use both ends of the Table 16 range. Resonant grounding uses
+  the four corners of coil tuning and resistive share.
+- 16 cases use `star_point_resistance_ohm` with 0.1 and 2 ohm at 50 and 60 Hz.
+  They cover the 110 kV star points of 110/20, 110/11 and 380/110 kV and the 345 kV
+  star point of a Block transformer.
+
+One open-ended line supplies the capacitive earth fault current of 50 A at 50 Hz
+and 60 A at 60 Hz. Its length stands for a whole network and is a test choice, not
+a value of Table 16.
+
+| Compared value | Largest relative difference | Limit |
+|---|---:|---:|
+| Fault current | 1.7e-6 | 0.5 % |
+| Zero-sequence current of the grounding | 3.8e-8 | 0.5 % |
+| R0 at the fault | 7.2e-5 | 0.5 % |
+| X0 at the fault | 3.6e-6 | 0.5 % |
+| Load flow | 7.8e-8 | 0.5 % |
+
+R0 and X0 follow from the raw phase voltages and the fault current. All 96 controls
+were rejected. One counts the neutral impedance once instead of three times, and the
+other leaves out the resistance. The gated inventory of 5,275 objects and the study
+context were unchanged. There were no new errors, and each case gave the known warning on
+incomplete operation-scenario data.
+
+### Earth faults in EMT
+
+Each voltage and grounding type has one bolted single-line-to-earth fault at the
+voltage maximum. The two resonant cases were repeated at the voltage zero, where
+the coil carries a direct current of 56 and 98 A. The step is 10 microseconds and
+each run ends after 0.12 s. The runner wrote the values of the creator in the same
+order. The creator itself did not run on the EMT computer.
+
+| Compared value, repeated launch | Largest difference | Limit |
+|---|---:|---:|
+| Waveforms from 1 ms after the fault, fault current from 20 ms | 0.45 % of the peak | 1 % |
+| 50 or 60 Hz part of the last cycle | 0.03 % | 0.5 % |
+| Healthy network before the fault | 0.0002 % of the peak | 0.1 % |
+
+The reference is an exact solution of the network equations. A second solver, phase
+by phase and step by step, agrees with the recorded waveforms within 0.33 %, except for the
+fault current of the two resonant runs at the voltage maximum. It differs there by
+0.6 and 1.3 %, which is mostly the integration error of that solver. The closest wrong
+model, R and X in series, differs by 6.8 % of the peak.
+
+### Correction after the first EMT launch
+
+The four 20 kV runs passed. The four 110 kV runs exceeded the limit for the healthy
+network with 0.16 to 0.22 %, and one of them also exceeded the limit for the fault
+current with 2.8 %.
+
+The runner had not set `iopt_pq` in the load flow. PowerFactory therefore gave the
+test load its power at the actual voltage, while the reference expects it at the
+nominal voltage. The 110 kV busbar is at 1.011 to 1.014 pu, so the load resistance was 2
+to 3 % too high. With the load that PowerFactory used, the reference agrees with all eight
+runs. The grounding elements are not involved.
+
+The corrected runner sets `iopt_pq=1` and the error limits of the load flow, and reads them
+back. The eight runs, the limits, the reference and the scoring did not change. All
+eight runs were repeated, and only the repeated launch counts as the result. The
+provenance holds the changed lines. To keep the repository small, the archive
+holds every tenth sample of the first launch and the hash of its full record.
+
+An earlier check without calculation on SP4 stopped at the first network, because the
+study case held a second load-flow command. The corrected check created, read back
+and deleted all eight networks.
+
+To repeat the EMT scoring, decompress a copy of the `emt` folder and run
+`python stage3_score.py lab_results/main_v3` in it. `diagnosis_load.py` repeats the
+analysis of the first launch.
+
+EMT with a star point resistance, fault clearing, arc faults, coil saturation,
+automatic coil control and the PowerFactory report on compensated areas are outside the
+tested scope. [FT-66 evidence](../evidence/FT-66_table16_neutral_grounding/provenance.json)
+
+## FT-67 saturation table of the author script
+
+FT-67 ran on 29 December 2026 with creator commit `cb04268`. It tests
+`saturation_model="table12_author_table"` with the eight sampled types of the
+FT-65 saturation runs. The matrices, limits and references were fixed before each launch.
+
+| Launch | PowerFactory | Runs | Result |
+|---|---|---:|---|
+| Creation and readback | 2026 SP4 | 8 | 8 passed |
+| EMT pilot, two types | 2026 SP1 | 6 | 6 passed |
+| EMT main, eight types | 2026 SP1 | 22 | 22 passed |
+
+The creator made all eight transformers out of service. All 15 points, the
+interpolation, the smoothing factor and the other checked fields read back equal,
+without a conversion error. The project was unchanged after each launch. In EMT the
+runner wrote the same values in the same order. The creator itself did not run on the
+EMT computer.
+
+All EMT runs are without load. Each type ran at 1.0 pu, at 1.15 pu and with
+energisation at 1.0 pu. The pilot also covers 1.6 pu and a smoothing factor of 0 %
+for one Dyn5 and one YNd5 type.
+
+| Compared value | Largest difference | Limit |
+|---|---:|---:|
+| Magnetising current against the table with rounded corners | 7.5 % of the limit | 1 % of the peak plus 0.00001 pu |
+| No-load current at 1.0 pu against Table 11 | 0.04 % | 1 % |
+| Waveform against a separate time-domain calculation | 0.41 % of the peak | 1 % |
+
+The runs also show how PowerFactory reads the table.
+
+- Current and flux are peak values. A factor of sqrt(2) in either one misses the
+  limit by a factor of 21 or more.
+- The last segment continues above the last point at 1.5 pu.
+- The core rules of FT-65 also hold with the table.
+- The native polynomial misses the limit by a factor of 41 or more at 1.0 pu, where
+  the table keeps the no-load current of Table 11.
+
+### Smoothing factor
+
+The PowerFactory technical reference for the two-winding transformer does not
+describe how `smoothfac` changes this table. In the recorded runs, a smoothing factor
+of 10 % rounds each corner over 5 % of the shorter neighbouring segment on each side.
+The slope changes along a sine from one segment to the next. At the corner at 1.11 pu
+this raises the current by at most 0.003 pu for the Dyn5 type and 0.0008 pu for the
+YNd5 type of the pilot. At 1.0 pu it has no effect, because the rounding starts at
+1.1055 pu.
+
+This rule came from the pilot data of these two types. The main launch then tested it
+on the other six at 1.15 pu. It fits them at least 12 times better than a table without
+smoothing or with twice the range. In this table the segment to the right of a corner
+is never longer than the one to the left, so the runs do not separate "shorter" from
+"right".
+
+The first scoring version, fixed before the pilot, measured the smoothing without a
+verdict and assumed twice the range. The second version, fixed before the main launch,
+uses the rule above. It also compares the mean of two time steps, which removes the
+ripple of the trapezoidal rule. Both versions are in the archive.
+
+### Iron losses with three limbs
+
+With three limbs, PowerFactory leaves the zero-sequence voltage out of the iron loss
+current. The references of FT-65 and FT-67 include it. This was found after the main
+launch, so the scoring was not changed. The difference is at most 0.00039 pu during
+energisation and 0.000024 pu at 1.15 pu, which is below 0.08 % of the peak. No verdict
+changes. The corrected rule agrees with the six saturated three-limb runs within
+0.000004 pu.
+
+To repeat the scoring, decompress a copy of the `emt` folder, add `emt_reference.py`
+from the `emt` folder of FT-65 and run `python table_score.py main lab_results/main`.
+
+Saturation under load or during faults, remanence, hysteresis, RMS saturation,
+native internal delta and the response of a real core are outside the tested scope.
+[FT-67 evidence](../evidence/FT-67_table12_author_table/provenance.json)
+
+## FT-68 saturation under load and during an earth fault
+
+FT-68 ran on 29 December 2026 with creator commit `b4d5d9d`. It tests
+`table12_polynomial` and `table12_author_table` in a loaded network with an earth
+fault that is cleared. The matrix, limits and reference were fixed before the launch.
+All 8 EMT runs passed on PowerFactory 2026 SP1. The project was unchanged and there
+were no error messages.
+
+| Transformer | Flux that saturates the core | Peak flux | Peak magnetising current |
+|---|---|---:|---:|
+| Dyn5, 0.16 MVA, 20/0.4 kV, 50 Hz | Per limb of the delta winding | 1.31 pu | 1.31 pu |
+| YNd5, 20 MVA, 110/20 kV, 50 Hz, three limbs | Without zero sequence | 1.41 pu | 1.00 pu |
+| YNyn0, 100 MVA, 380/110 kV, 60 Hz, three limbs | Without zero sequence | 1.27 pu | 0.16 pu |
+| YNyn0, 500 MVA, 380/110 kV, 50 Hz, five limbs | With zero sequence | 1.29 pu | 0.25 pu |
+
+Each type ran once with each curve. A stiff supply feeds the transformer through a
+line with X1 of 0.1 pu, and the low-voltage side has a resistive load of 0.8 pu.
+Phase A has an earth fault without resistance at the high-voltage busbar. It starts
+at the voltage zero after one cycle, and the clearing command follows three cycles
+later. The core saturates after the clearing, because the flux keeps an offset when
+the voltage returns.
+
+| Compared value | Largest difference | Limit |
+|---|---:|---:|
+| Magnetising current against the selected curve | 80 % of the limit | 1 % of the peak plus 0.00001 pu |
+| Magnetising current over time | 0.68 % of the peak | 1 % |
+| Flux | 0.15 % of the peak | 1 % |
+| Fault current | 0.02 % of the peak | 1 % |
+| Busbar voltage before, during and after the fault | 0.71 % of the peak | 1 % |
+| Line current before, during and after the fault | 0.57 % of the peak | 1 % |
+
+Except for the first row, the comparison uses a separate time-domain calculation
+without PowerFactory. A second solver with a variable time step agrees with it within
+0.0007 pu, but uses the same curve and start values.
+
+- The other curve misses the limit by a factor of 12 or more in every run, and a wrong
+  core rule by 98 or more.
+- With `i_clearShc=0`, the fault current ends at its next zero after the clearing
+  command, within 1 µs of the calculated time.
+- Of 13 planted errors in the calculation, 12 are found in every run they apply to. A
+  missing iron loss is found in only four of the eight runs. FT-67 tests it without load.
+
+The value of 80 % comes from the scoring. After an event PowerFactory shifts its time
+steps, and the scoring interpolates them to the original steps, which cuts the corner
+of the table at 1.11 pu. On the recorded steps the largest curve error is 5.6 % of
+the limit. This was found after the launch, so the scoring was not changed.
+
+With the polynomial, the line current differs more before the fault. If the reference
+starts with the magnetising current of a linear core, this difference falls by a factor
+of 6 or more in all four runs. The voltage difference of the type with five limbs rises,
+so the start value explains the difference only in part.
+
+To repeat the scoring, decompress a copy of the `emt` folder, add `emt_reference.py`
+from FT-65 and `table_reference.py` from FT-67, both from their `emt` folders, and run
+`python load_fault_score.py lab_results/main`.
+
+The runner wrote the values and the order of the creator. The creator itself did not
+run on the EMT computer, and the low-voltage side was not recorded. Other faults, fault
+instants and loads, remanence, hysteresis, RMS saturation, native internal delta and
+the response of a real core are outside the tested scope.
+[FT-68 evidence](../evidence/FT-68_saturation_load_fault/provenance.json)
+
+## FT-69 creation in service
+
+FT-69 ran on 29 December 2026 with creator commit `5c1d154`. It tests
+`out_of_service=False`, the default, with `table10_midpoint` and `table10_sampled`.
+The matrix and limits were fixed before the launch. All 12 cases passed on
+PowerFactory 2026 SP4. The project was unchanged and there were no error messages.
+
+The cases cover Dyn5, Yzn5, YNd5, YNd11, YNyn0 and Block at 50 and 60 Hz. Five use
+`table10_midpoint` and seven use `table10_sampled`. Four have no saturation, four use
+`table12_polynomial` and four use `table12_author_table`. Two have a star point
+resistance, and one leaves `out_of_service` out.
+
+Each case builds a network with a supply on one side and a load on the other, both in
+service. It does this twice. First the creator makes the transformer in service. Then it
+makes the same transformer out of service and the test script switches it on.
+
+| Check | Largest difference | Limit |
+|---|---:|---:|
+| Fields of transformer and type against the prediction, relative | 0.0000003 | 0.000001 |
+| Voltage against the prediction | 0.000000003 pu | 0.00001 pu |
+| Voltage angle against the prediction | 0.0000003 degrees | 0.01 degrees |
+| Active and reactive power against the prediction | 0.00003 % | 0.5 % |
+| Fields and grid objects of both ways | none | equal |
+| Voltage of both ways | none | 0.000001 pu |
+| Power of both ways, relative to the rating | none | 0.000001 |
+| Voltage angle of both ways | none | 0.00001 degrees |
+
+The prediction uses the reference of FT-65 and not the creator.
+
+Before case 5 the test script raised an error right after the creator had switched the
+transformer on. The creator removed the transformer, its cubicles and its type, and the
+project was the same as before.
+
+In every case the transformer is the only connection between supply and load. Switching
+on in parallel to another transformer was not tested. The balanced load flow does not
+depend on the zero-sequence fields or the star point resistance, so FT-69 only reads
+them back. FT-64 to FT-66 test them with faults. FT-69 has no EMT run.
+[FT-69 evidence](../evidence/FT-69_creation_in_service/provenance.json)
+
+## FT-70 creation in service for transformers of the earlier modes
+
+FT-70 ran on 29 December 2026 with creator commit `594d958`. Since this commit
+`table10_midpoint` also covers the transformers of `dyn5_equivalent`,
+`ynd11_equivalent`, `ynd11_25_equivalent` and `block_ynd11_equivalent`. FT-70 creates
+12 of them in service with the test script and limits of FT-69. All 12 cases passed on
+PowerFactory 2026 SP4. The project was unchanged and there were no error messages.
+
+Six cases are the 0.4 MVA Dyn5 and the 20 and 25 MVA YNd11 transformers with three
+limbs, each at 50 and 60 Hz. The other six are YNd11 Block transformers of 20 to
+1000 MVA. They cover every rating band of Table 10 at 110 and 345 kV. One case leaves
+`out_of_service` out.
+
+| Check | Largest difference | Limit |
+|---|---:|---:|
+| Fields of transformer and type against the prediction, relative | 0.00000014 | 0.000001 |
+| Voltage against the prediction | 0.0000000015 pu | 0.00001 pu |
+| Voltage angle against the prediction | 0.00000015 degrees | 0.01 degrees |
+| Active and reactive power against the prediction | 0.00001 % | 0.5 % |
+| Fields, grid objects and load flow of both ways | none | see FT-69 |
+
+Before case 10 the test script raised an error right after the creator had switched the
+transformer on. The creator removed everything it had made, and the project was the
+same as before.
+
+The transformer is again the only connection between supply and load. FT-70 has no
+faults and no EMT run. FT-60, FT-62 and FT-64 passed faults with the same impedances
+through the earlier modes.
+[FT-70 evidence](../evidence/FT-70_midpoint_creation_in_service/provenance.json)

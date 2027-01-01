@@ -1,0 +1,271 @@
+{
+ "stage": "FT-65",
+ "tested_creator_commit": "cd1c394d5eba57066d2e0b6a339b2dc516fba47f",
+ "classification": "YNd5, Yzn5, seeded Table 10 to 12 values and native EMT saturation of the Table 10 modes",
+ "native_date": "2026-12-28",
+ "environment": {
+  "faults": "PowerFactory 2026 SP4",
+  "emt": "PowerFactory 2026 SP1 with EMT licence"
+ },
+ "launches": [
+  {
+   "launch": 1,
+   "scope": "Readback, load flow, voltage angle, SLG and LLG",
+   "matrix_sha256": "4ff7b0787f808edaec2992d54a5290b8da52e437e1e255b005be3cdfa4107f82",
+   "fixtures": 56,
+   "success": true,
+   "inventory_objects": 5272,
+   "gated_inventory_unchanged": true,
+   "full_inventory_unchanged": false,
+   "context_restored": true,
+   "native_errors": 0,
+   "additional_incomplete_scenario_warnings": 56
+  },
+  {
+   "launch": 2,
+   "scope": "Saturation readback without calculation",
+   "matrix_sha256": "15dc98c27d48a9c4be65a196f87dae96d29dfdb2670afaaaace183f70480de54",
+   "fixtures": 8,
+   "success": true,
+   "inventory_objects": 5272,
+   "gated_inventory_unchanged": true,
+   "full_inventory_unchanged": true,
+   "context_restored": true,
+   "native_errors": 0,
+   "additional_incomplete_scenario_warnings": 8
+  }
+ ],
+ "emt_launches": [
+  {
+   "launch": "pilot",
+   "started_utc": "20261228T183631Z",
+   "runs": 6,
+   "recorded": true,
+   "matrix_sha256": "e72b10ab7b46d29923cee9d97af4ebcadb8a160914f5d5bcd7e68bc42cb80895",
+   "runner_sha256": "23a37e3a776abadece169d5e1d746bb4d31fcdc32a777ac9dd0eaf57d95fdc07",
+   "project_objects": 4927,
+   "project_unchanged": true,
+   "context_restored": true,
+   "native_errors": 0,
+   "runs_passed": 6
+  },
+  {
+   "launch": "main",
+   "started_utc": "20261228T184923Z",
+   "runs": 18,
+   "recorded": true,
+   "matrix_sha256": "e72b10ab7b46d29923cee9d97af4ebcadb8a160914f5d5bcd7e68bc42cb80895",
+   "runner_sha256": "23a37e3a776abadece169d5e1d746bb4d31fcdc32a777ac9dd0eaf57d95fdc07",
+   "project_objects": 4928,
+   "project_unchanged": true,
+   "context_restored": true,
+   "native_errors": 0,
+   "runs_passed": 18
+  }
+ ],
+ "emt_scoring": {
+  "pass_marks": "Fixed in the sealed matrix before the first run and not changed afterwards",
+  "version_1": {
+   "pilot_runs_passed": 5,
+   "pilot_runs": 6,
+   "failed": [
+    "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | steady_1.6"
+   ]
+  },
+  "version_2": {
+   "runs_passed": 24,
+   "runs": 24
+  },
+  "corrections_after_the_pilot": [
+   "Dyn5. PowerFactory reports flux and current per limb of the HV delta winding. Version 1 assumed phase flux. The correction was found with the pilot data, so only the two Dyn5 runs of the main launch test it independently.",
+   "Energisation. The separate time-domain calculation applied the voltage half a time step too early at the switching instant. The pilot run had passed with a waveform difference of 0.89 %. It is 0.03 % with version 2."
+  ],
+  "largest_waveform_difference": 0.004180357229045143,
+  "smallest_next_rule_factor_at_1_6_pu_and_energisation": 1369.0859448216165,
+  "largest_rule_error_pu": 0.0006287150351046988
+ },
+ "emt_check_without_calculation": {
+  "transformers": 24,
+  "passed": true,
+  "project_objects": 5271,
+  "note": "Creation, readback and deletion on SP4 before the pilot. Only the hashes are kept, because the EMT launches read the same fields back."
+ },
+ "archived_files": [
+  {
+   "path": "FT-65_table10_12_extension/faults/launch_1_sealed.json",
+   "sha256": "4ff7b0787f808edaec2992d54a5290b8da52e437e1e255b005be3cdfa4107f82",
+   "stored_at": "FT-65_table10_12_extension/faults/launch_1_sealed.json.gz"
+  },
+  {
+   "path": "FT-65_table10_12_extension/faults/launch_2_sealed.json",
+   "sha256": "15dc98c27d48a9c4be65a196f87dae96d29dfdb2670afaaaace183f70480de54"
+  },
+  {
+   "path": "FT-65_table10_12_extension/faults/native_result_launch_1.json",
+   "sha256": "6bef64a9192c0276d0a8d1f0d2db5c9e4ddf0f147f5e25fbe74638aa4a64462b",
+   "stored_at": "FT-65_table10_12_extension/faults/native_result_launch_1.json.gz"
+  },
+  {
+   "path": "FT-65_table10_12_extension/faults/native_result_launch_2.json",
+   "sha256": "7ebe234603db89780fb0ec9ac912c7c845deb3e049ab9afa67cdb2757779e990"
+  },
+  {
+   "path": "FT-65_table10_12_extension/faults/native_runner.py",
+   "sha256": "c6f85e61feab85fc8c96e1ef7fa75792537705b3dd3ec4308aac02481f81c3fd"
+  },
+  {
+   "path": "FT-65_table10_12_extension/faults/combined_reference.py",
+   "sha256": "4f14a19431ab3cef077de49bb464a1d7f50ada159fd55b63120d6cf479bbbffb",
+   "stored_at": "FT-60_combined_local_batch/combined_reference.py"
+  },
+  {
+   "path": "FT-65_table10_12_extension/faults/yzn_loaded_fault_250_lossy_reference.py",
+   "sha256": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726",
+   "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_reference.py"
+  },
+  {
+   "path": "FT-65_table10_12_extension/faults/yzn_loaded_fault_250_lossy_validation.py",
+   "sha256": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+   "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_validation.py"
+  },
+  {
+   "path": "FT-65_table10_12_extension/faults/stage2_reference.py",
+   "sha256": "c9d9c8de2354137e85d8539473b4a05b40c953146e0396e960bc575d8344ef70"
+  },
+  {
+   "path": "FT-65_table10_12_extension/faults/stage2_rescore.py",
+   "sha256": "4e4e52a983da5a4254802fdf64cb14880f2bd1b559b9ee0e567ca8444b7e7e82"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/emt_reference.py",
+   "sha256": "707200cb3a4887819a62751814ff90d1253b1e63e90e73de13ec94679ce0690b"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/stage3_matrix.py",
+   "sha256": "ce10abe6ac0ad15c46fe3801c463e3be88afefd4b15116c7f95fe6a2edd3ac18"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/stage3_score.py",
+   "sha256": "5caa0c00df37492f069b36f29dccef3a5610903545a283036b6cdb442cf34d21"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/stage3_score_v2_pilot.json",
+   "sha256": "95dde14e0a033cfec0ecf0b6a5eaa65335c7a9b2a197838c0ce4795da29dc03d"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/stage3_score_v2_main.json",
+   "sha256": "1fe5c666166ca375f7016b981890420ac32ebde3888829588e0ee56376354273"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/scoring_v1/emt_reference.py",
+   "sha256": "8c5be39279937fee362d478516de21f3e727bf03c9861f1ff7d58d57af1aeab2"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/scoring_v1/stage3_score.py",
+   "sha256": "55c90b5454044643b354f26560b3ccf0519ca7293f039cccabaf4365bdbfb3cc"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/scoring_v1/stage3_score_pilot.json",
+   "sha256": "3dc76bba40ecd7390496576f428ed7f8d459b23d32f0d1a0f16e592de1910d49"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/sealed/emt_runner.py",
+   "sha256": "23a37e3a776abadece169d5e1d746bb4d31fcdc32a777ac9dd0eaf57d95fdc07"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/sealed/stage3_sealed.json",
+   "sha256": "e72b10ab7b46d29923cee9d97af4ebcadb8a160914f5d5bcd7e68bc42cb80895",
+   "stored_at": "FT-65_table10_12_extension/emt/sealed/stage3_sealed.json.gz"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/results/pilot/pilot_20261228T183631Z_rows.ndjson",
+   "sha256": "2a3740e4169bd0604f6a6cbf80087d84f28be346efa981f6f5e5df7cc56dde6d",
+   "stored_at": "FT-65_table10_12_extension/emt/results/pilot/pilot_20261228T183631Z_rows.ndjson.gz"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/results/pilot/pilot_20261228T183631Z_summary.json",
+   "sha256": "d9e6dd28ca1fdf3b801cd0dc1fc502ca982fa161435a0ac40fbab99eeadbec49"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/results/main/main_20261228T184923Z_rows.ndjson",
+   "sha256": "2cfa8aed00f6610e3deb5b175764907a95e833daca45bdb113dd0e52d2caf35f",
+   "stored_at": "FT-65_table10_12_extension/emt/results/main/main_20261228T184923Z_rows.ndjson.gz"
+  },
+  {
+   "path": "FT-65_table10_12_extension/emt/results/main/main_20261228T184923Z_summary.json",
+   "sha256": "379011a9ed05ad0f67108157f82e01ecc231a45f02627c72d072d6f8b1f9616b"
+  }
+ ],
+ "sanitisation": {
+  "rule": "PowerFactory user segment replaced with <user>",
+  "launch_1": {
+   "raw_result_sha256": "56faddc5d62c224a32136b5833fc4d98abeb5b5eb688226b1b2be4d96a211d34",
+   "archived_result_sha256": "6bef64a9192c0276d0a8d1f0d2db5c9e4ddf0f147f5e25fbe74638aa4a64462b",
+   "replacements": 116
+  },
+  "launch_2": {
+   "raw_result_sha256": "85eb79d749301a5f7a893eff0e024cd2bad45c94552b7a7d33550e867d958630",
+   "archived_result_sha256": "7ebe234603db89780fb0ec9ac912c7c845deb3e049ab9afa67cdb2757779e990",
+   "replacements": 20
+  },
+  "emt": "The runner removed user, host and personal path names before it wrote the results"
+ },
+ "private_artifact_sha256": {
+  "faults_launch_1": {
+   "before_inventory": "de7a858fe83a9ce174000dc0e81d5516d3e8730471be864d5caa2ed1a4ec4633",
+   "after_inventory": "e0006f6030672ab83244563dffdd24bbdd49edbe874672d706941a7130bf74ec",
+   "journal": "b3b3c70e338e6fa08a4e417f1060d820b6cd49f280ecfc6a04680f6737658a5b",
+   "launch_marker": "d2136e6d0aced7729d53ac3dcddcc3f30614e65ca4923b2943272ea3c22e4ea6",
+   "approval": "fa0c9356705bac8fd89a65e4042fbe2e76fc9a4db26a7ece38fca6d04cfef997"
+  },
+  "faults_launch_2": {
+   "before_inventory": "e0006f6030672ab83244563dffdd24bbdd49edbe874672d706941a7130bf74ec",
+   "after_inventory": "e0006f6030672ab83244563dffdd24bbdd49edbe874672d706941a7130bf74ec",
+   "journal": "0c429cdfdd2d430cefdd8aad6cd7039948c97ee024c85779e064cfa4c102d59c",
+   "launch_marker": "7e232ce2d59b8c298e825ca39bc915fd2f8d2bbb052bb91bb26c27453987fcfd",
+   "approval": "84cfcea9fe473d1afeaac46c264fa4ab885932244cba24b05f8e2830f3df8261"
+  },
+  "faults_start_script": "bfcaf1eefaa60f75b65121950b27e100a14449b931af2e0db58b6d5f39e73db6",
+  "emt_check_without_calculation": {
+   "rows": "07d674dde95f35cd80b976b13b4dfc01e1c5e5a28b817ad15a35fd4f2ffaee18",
+   "summary": "1cd3a45227c59166c1b6ea380f415bf22e102acfe6d41a22308b0b9c719cf58c"
+  },
+  "emt_pilot": {
+   "start_script": "896b46a2c7308f53218b78fcc2edcddc316df336cd8cdc1fdbadc04570d908cf",
+   "approval": "55ba81ca6eae479d9b9874998fdff5c87ef38b3258d055d0c4470a4d110ec5ad"
+  },
+  "emt_main": {
+   "start_script": "5563eddc6ac4978e3ec4c11c1de3c483de791229e13d11c37b5161d523ade56b",
+   "approval": "dbc0e177d3655b7214aaa705382fc748603b30c5e3a14fba56b037870bcfddb1"
+  }
+ },
+ "independent_rescore": {
+  "launch_1": {
+   "counts": {
+    "transformers": 56,
+    "fields": 2394,
+    "load flows": 56,
+    "angles": 56,
+    "SLG": 56,
+    "wrong impedances rejected": 112,
+    "LLG": 56
+   },
+   "largest_differences": {
+    "fields": 2.3841857932360716e-07,
+    "load flow": 2.7843216986986834e-07,
+    "angle in degrees": 3.1504626463174645e-07,
+    "faults": 9.54191792481743e-08
+   }
+  },
+  "launch_2": {
+   "counts": {
+    "transformers": 8,
+    "fields": 369
+   },
+   "largest_differences": {
+    "fields": 2.3841857932360716e-07
+   }
+  }
+ },
+ "scope": "Linear impedance equivalents under load flow, voltage angle, SLG and LLG faults at two seeds per Table 10 row, and native EMT saturation of eight types at no load. The EMT types were written by the runner with the creator's field values and write order, not by the creator itself. Saturation under load, faults with saturation, remanence, hysteresis, RMS saturation, native internal delta and physical core response are outside scope."
+}

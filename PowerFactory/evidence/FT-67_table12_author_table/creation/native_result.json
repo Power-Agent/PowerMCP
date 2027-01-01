@@ -1,0 +1,975 @@
+{
+ "success": true,
+ "creator_commit": "cb04268b850485259370dbdf8b87783d6e1a793b",
+ "matrix_sha256": "0b3071fac4645f724ca3f0c4d283819596654d1096850c245cc6dfdcdb0f369f",
+ "runner_sha256": "7510c18677221f60dc379c8a9ba41a85f0bd27acd0603f7925050e3d7398c467",
+ "started_utc": "2026-12-29T15:44:51.962765+00:00",
+ "inventory_before_count": 5276,
+ "inventory_before_sha256": "780a4bc43d717bd72c2eb66c34b7338aceb18c202575e684fdf73fcf64c0719e",
+ "gate_policy": "Pass/fail inventory comparison excludes only SetTabgroup objects whose parent is <original study case>\\Graphics Board.SetDesktop; excluded entries are recorded.",
+ "ignored_tabgroup_entries_before": [
+  "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+ ],
+ "warnings_before": [
+  "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+ ],
+ "errors_before": [],
+ "rows": [
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | author table",
+   "inventory_passed": true,
+   "readback": {
+    "transformer": {
+     "outserv": 1,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_l": 0,
+     "re0tr_l": 0.0,
+     "xe0tr_l": 0.0
+    },
+    "transformer_type": {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 3,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "D",
+     "tr2cn_l": "YN",
+     "nt2ag": 5.0,
+     "strn": 0.1599999964237213,
+     "utrn_h": 20.0,
+     "utrn_l": 0.4000000059604645,
+     "r1pu": 0.015317331068217754,
+     "x1pu": 0.03695103898644447,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "itapch": 1,
+     "nntap0": 0,
+     "gm1": 0.002793950028717518,
+     "xmlin": 65.23102569580078,
+     "r0pu": 0.021234799176454544,
+     "x0pu": 0.036539774388074875,
+     "ur0tr": 2.1234798431396484,
+     "uk0tr": 4.226194381713867,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "itrdr0_lv": 0.5,
+     "itrdl0_lv": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0,
+     "iLimb": 3,
+     "uktr": 4.0,
+     "pcutr": 2.450773000717163,
+     "pfe": 0.44703200459480286,
+     "curmg": 1.558264970779419,
+     "satcur": [
+      0.0,
+      0.017016442077234652,
+      0.345894531096315,
+      0.4742775754201525,
+      0.6484796026508864,
+      0.8834632160435619,
+      1.1986279976060799,
+      1.6010463870029072,
+      2.015624684591855,
+      2.4302029821807984,
+      2.8447812797697427,
+      3.25935957735869,
+      3.673937874947634,
+      4.088516172536581,
+      4.503094470125525
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    }
+   },
+   "labels": {
+    "satcur": [
+     "p.u.",
+     "Magnetising Reactance: Current (peak)"
+    ],
+    "satflux": [
+     "p.u.",
+     "Magnetising Reactance: Flux (peak)"
+    ],
+    "iInterPol": [
+     "",
+     "Magnetising Reactance: Interpolation:spline:piecewise linear"
+    ],
+    "smoothfac": [
+     "%",
+     "Magnetising Reactance: Smoothing Factor"
+    ]
+   },
+   "diagnostics": {
+    "psi0": 1.100000023841858,
+    "ksat": 3,
+    "xmair": 0.0
+   },
+   "readback_passed": true,
+   "cleanup_errors": [],
+   "inventory_after_sha256": "780a4bc43d717bd72c2eb66c34b7338aceb18c202575e684fdf73fcf64c0719e",
+   "context_restored": true,
+   "success": true
+  },
+  {
+   "id": "Yzn5 | Yzn5 | 0.25 MVA | 20 kV | 60 Hz | seed 2 | author table",
+   "inventory_passed": true,
+   "readback": {
+    "transformer": {
+     "outserv": 1,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 1,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0,
+     "cgnd_l": 0,
+     "re0tr_l": 0.0,
+     "xe0tr_l": 0.0
+    },
+    "transformer_type": {
+     "nt2ph": 3,
+     "frnom": 60.0,
+     "itrmt": 3,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "Y",
+     "tr2cn_l": "ZN",
+     "nt2ag": 5.0,
+     "strn": 0.25,
+     "utrn_h": 20.0,
+     "utrn_l": 0.4000000059604645,
+     "r1pu": 0.016497399657964706,
+     "x1pu": 0.056772276759147644,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "itapch": 0,
+     "nntap0": 0,
+     "gm1": 0.0017508959863334894,
+     "xmlin": 87.9100112915039,
+     "r0pu": 0.008444986306130886,
+     "x0pu": 0.004026631359010935,
+     "ur0tr": 0.8444986343383789,
+     "uk0tr": 0.9355829954147339,
+     "itrdr0": 0.8999999761581421,
+     "itrdl0": 0.8999999761581421,
+     "itrdr0_lv": 0.10000002384185791,
+     "itrdl0_lv": 0.10000002384185791,
+     "zx0hl_n": 3.670996904373169,
+     "rtox0_n": 0.0,
+     "iLimb": 3,
+     "uktr": 5.912068843841553,
+     "pcutr": 4.124350070953369,
+     "pfe": 0.4377239942550659,
+     "curmg": 1.1509230136871338,
+     "satcur": [
+      0.0,
+      0.012626548276168846,
+      0.3714499976518462,
+      0.5115771597779359,
+      0.7017626376943367,
+      0.958353427149696,
+      1.292224180579084,
+      1.6411081811369677,
+      1.9899921816948547,
+      2.338876182252739,
+      2.6877601828106226,
+      3.0366441833685096,
+      3.385528183926394,
+      3.734412184484281,
+      4.0832961850421645
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    }
+   },
+   "labels": {
+    "satcur": [
+     "p.u.",
+     "Magnetising Reactance: Current (peak)"
+    ],
+    "satflux": [
+     "p.u.",
+     "Magnetising Reactance: Flux (peak)"
+    ],
+    "iInterPol": [
+     "",
+     "Magnetising Reactance: Interpolation:spline:piecewise linear"
+    ],
+    "smoothfac": [
+     "%",
+     "Magnetising Reactance: Smoothing Factor"
+    ]
+   },
+   "diagnostics": {
+    "psi0": 1.100000023841858,
+    "ksat": 3,
+    "xmair": 0.0
+   },
+   "readback_passed": true,
+   "cleanup_errors": [],
+   "inventory_after_sha256": "780a4bc43d717bd72c2eb66c34b7338aceb18c202575e684fdf73fcf64c0719e",
+   "context_restored": true,
+   "success": true
+  },
+  {
+   "id": "110/20 3 limbs | YNd5 | 20 MVA | 110 kV | 50 Hz | seed 3 | author table",
+   "inventory_passed": true,
+   "readback": {
+    "transformer": {
+     "outserv": 1,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0
+    },
+    "transformer_type": {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 3,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5.0,
+     "strn": 20.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0,
+     "r1pu": 0.00488605722784996,
+     "x1pu": 0.10464528203010559,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "itapch": 1,
+     "nntap0": 0,
+     "gm1": 0.0007369954837486148,
+     "xmlin": 220.04388427734375,
+     "r0pu": 0.011503073386847973,
+     "x0pu": 0.09742099046707153,
+     "ur0tr": 1.150307297706604,
+     "uk0tr": 9.809775352478027,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "itrdr0_lv": 0.5,
+     "itrdl0_lv": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0,
+     "iLimb": 3,
+     "uktr": 10.475929260253906,
+     "pcutr": 97.72114562988281,
+     "pfe": 14.739910125732422,
+     "curmg": 0.4603919982910156,
+     "satcur": [
+      0.0,
+      0.005044448338018321,
+      0.12542524920702827,
+      0.17242875706808164,
+      0.23621703653030102,
+      0.32227130656149156,
+      0.43710535424029984,
+      0.5633901081036955,
+      0.6896748619670924,
+      0.815959615830488,
+      0.9422443696938838,
+      1.0685291235572807,
+      1.1948138774206765,
+      1.3210986312840731,
+      1.447383385147469
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    }
+   },
+   "labels": {
+    "satcur": [
+     "p.u.",
+     "Magnetising Reactance: Current (peak)"
+    ],
+    "satflux": [
+     "p.u.",
+     "Magnetising Reactance: Flux (peak)"
+    ],
+    "iInterPol": [
+     "",
+     "Magnetising Reactance: Interpolation:spline:piecewise linear"
+    ],
+    "smoothfac": [
+     "%",
+     "Magnetising Reactance: Smoothing Factor"
+    ]
+   },
+   "diagnostics": {
+    "psi0": 1.100000023841858,
+    "ksat": 3,
+    "xmair": 0.0
+   },
+   "readback_passed": true,
+   "cleanup_errors": [],
+   "inventory_after_sha256": "780a4bc43d717bd72c2eb66c34b7338aceb18c202575e684fdf73fcf64c0719e",
+   "context_restored": true,
+   "success": true
+  },
+  {
+   "id": "110/20 5 limbs | YNd5 | 80 MVA | 110 kV | 60 Hz | seed 4 | author table",
+   "inventory_passed": true,
+   "readback": {
+    "transformer": {
+     "outserv": 1,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0
+    },
+    "transformer_type": {
+     "nt2ph": 3,
+     "frnom": 60.0,
+     "itrmt": 3,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5.0,
+     "strn": 80.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0,
+     "r1pu": 0.0032500000670552254,
+     "x1pu": 0.14468447864055634,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "itapch": 1,
+     "nntap0": 0,
+     "gm1": 0.000562500033993274,
+     "xmlin": 289.47723388671875,
+     "r0pu": 0.0034556242171674967,
+     "x0pu": 0.14954166114330292,
+     "ur0tr": 0.3455624282360077,
+     "uk0tr": 14.958158493041992,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "itrdr0_lv": 0.5,
+     "itrdl0_lv": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0,
+     "iLimb": 5,
+     "uktr": 14.472097396850586,
+     "pcutr": 260.0,
+     "pfe": 45.0,
+     "curmg": 0.3499999940395355,
+     "satcur": [
+      0.0,
+      0.0038344987755083455,
+      0.08868685671097919,
+      0.12181548460583339,
+      0.1667719676568755,
+      0.22741879893645958,
+      0.30876384705105897,
+      0.41373560444501156,
+      0.5229413458072653,
+      0.6321470871695181,
+      0.7413528285317708,
+      0.8505585698940245,
+      0.9597643112562771,
+      1.0689700526185308,
+      1.1781757939807838
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    }
+   },
+   "labels": {
+    "satcur": [
+     "p.u.",
+     "Magnetising Reactance: Current (peak)"
+    ],
+    "satflux": [
+     "p.u.",
+     "Magnetising Reactance: Flux (peak)"
+    ],
+    "iInterPol": [
+     "",
+     "Magnetising Reactance: Interpolation:spline:piecewise linear"
+    ],
+    "smoothfac": [
+     "%",
+     "Magnetising Reactance: Smoothing Factor"
+    ]
+   },
+   "diagnostics": {
+    "psi0": 1.100000023841858,
+    "ksat": 3,
+    "xmair": 0.0
+   },
+   "readback_passed": true,
+   "cleanup_errors": [],
+   "inventory_after_sha256": "780a4bc43d717bd72c2eb66c34b7338aceb18c202575e684fdf73fcf64c0719e",
+   "context_restored": true,
+   "success": true
+  },
+  {
+   "id": "110/20 5 limbs | YNd11 | 20 MVA | 110 kV | 50 Hz | seed 5 | author table",
+   "inventory_passed": true,
+   "readback": {
+    "transformer": {
+     "outserv": 1,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0
+    },
+    "transformer_type": {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 3,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 11.0,
+     "strn": 20.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0,
+     "r1pu": 0.004935447126626968,
+     "x1pu": 0.11234967410564423,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "itapch": 1,
+     "nntap0": 0,
+     "gm1": 0.000779519381467253,
+     "xmlin": 204.8932647705078,
+     "r0pu": 0.005308290012180805,
+     "x0pu": 0.11722924560308456,
+     "ur0tr": 0.5308290123939514,
+     "uk0tr": 11.734936714172363,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "itrdr0_lv": 0.5,
+     "itrdl0_lv": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0,
+     "iLimb": 5,
+     "uktr": 11.245802879333496,
+     "pcutr": 98.70894622802734,
+     "pfe": 15.590387344360352,
+     "curmg": 0.4942449927330017,
+     "satcur": [
+      0.0,
+      0.005417455222654311,
+      0.21451475620588545,
+      0.29618888962084694,
+      0.40705553263280503,
+      0.5566477632676643,
+      0.7454717647626894,
+      0.9379946014131263,
+      1.1305174380635648,
+      1.3230402747140018,
+      1.5155631113644388,
+      1.7080859480148773,
+      1.9006087846653144,
+      2.093131621315753,
+      2.2856544579661895
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    }
+   },
+   "labels": {
+    "satcur": [
+     "p.u.",
+     "Magnetising Reactance: Current (peak)"
+    ],
+    "satflux": [
+     "p.u.",
+     "Magnetising Reactance: Flux (peak)"
+    ],
+    "iInterPol": [
+     "",
+     "Magnetising Reactance: Interpolation:spline:piecewise linear"
+    ],
+    "smoothfac": [
+     "%",
+     "Magnetising Reactance: Smoothing Factor"
+    ]
+   },
+   "diagnostics": {
+    "psi0": 1.100000023841858,
+    "ksat": 3,
+    "xmair": 0.0
+   },
+   "readback_passed": true,
+   "cleanup_errors": [],
+   "inventory_after_sha256": "780a4bc43d717bd72c2eb66c34b7338aceb18c202575e684fdf73fcf64c0719e",
+   "context_restored": true,
+   "success": true
+  },
+  {
+   "id": "380/110 3 limbs, no delta row | YNyn0 | 100 MVA | 380 kV | 60 Hz | seed 6 | author table",
+   "inventory_passed": true,
+   "readback": {
+    "transformer": {
+     "outserv": 1,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0,
+     "cgnd_l": 0,
+     "re0tr_l": 0.0,
+     "xe0tr_l": 0.0
+    },
+    "transformer_type": {
+     "nt2ph": 3,
+     "frnom": 60.0,
+     "itrmt": 3,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "YN",
+     "nt2ag": 0.0,
+     "strn": 100.0,
+     "utrn_h": 380.0,
+     "utrn_l": 110.0,
+     "r1pu": 0.004404149483889341,
+     "x1pu": 0.1558045595884323,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "itapch": 0,
+     "nntap0": 0,
+     "gm1": 0.0004970069276168942,
+     "xmlin": 266.309326171875,
+     "r0pu": 0.004343887325376272,
+     "x0pu": 0.9469336271286011,
+     "ur0tr": 0.4343887269496918,
+     "uk0tr": 94.69436645507812,
+     "itrdr0": 0.8999999761581421,
+     "itrdl0": 0.8999999761581421,
+     "itrdr0_lv": 0.10000002384185791,
+     "itrdl0_lv": 0.10000002384185791,
+     "zx0hl_n": 9.981528282165527,
+     "rtox0_n": 0.0,
+     "iLimb": 3,
+     "uktr": 15.586678504943848,
+     "pcutr": 440.4149475097656,
+     "pfe": 49.70069122314453,
+     "curmg": 0.37877801060676575,
+     "satcur": [
+      0.0,
+      0.004168084946368079,
+      0.06668006172042978,
+      0.09107409477391518,
+      0.12416664585346973,
+      0.1687982946898874,
+      0.2286519605251079,
+      0.3066309334629879,
+      0.38872404723996995,
+      0.47081716101695126,
+      0.5529102747939325,
+      0.6350033885709145,
+      0.7170965023478959,
+      0.7991896161248779,
+      0.8812827299018592
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    }
+   },
+   "labels": {
+    "satcur": [
+     "p.u.",
+     "Magnetising Reactance: Current (peak)"
+    ],
+    "satflux": [
+     "p.u.",
+     "Magnetising Reactance: Flux (peak)"
+    ],
+    "iInterPol": [
+     "",
+     "Magnetising Reactance: Interpolation:spline:piecewise linear"
+    ],
+    "smoothfac": [
+     "%",
+     "Magnetising Reactance: Smoothing Factor"
+    ]
+   },
+   "diagnostics": {
+    "psi0": 1.100000023841858,
+    "ksat": 3,
+    "xmair": 0.0
+   },
+   "readback_passed": true,
+   "cleanup_errors": [],
+   "inventory_after_sha256": "780a4bc43d717bd72c2eb66c34b7338aceb18c202575e684fdf73fcf64c0719e",
+   "context_restored": true,
+   "success": true
+  },
+  {
+   "id": "380/110 5 limbs, no delta row | YNyn0 | 500 MVA | 380 kV | 50 Hz | seed 7 | author table",
+   "inventory_passed": true,
+   "readback": {
+    "transformer": {
+     "outserv": 1,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0,
+     "cgnd_l": 0,
+     "re0tr_l": 0.0,
+     "xe0tr_l": 0.0
+    },
+    "transformer_type": {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 3,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "YN",
+     "nt2ag": 0.0,
+     "strn": 500.0,
+     "utrn_h": 380.0,
+     "utrn_l": 110.0,
+     "r1pu": 0.0021206792443990707,
+     "x1pu": 0.17294031381607056,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "itapch": 0,
+     "nntap0": 0,
+     "gm1": 0.0005301868659444153,
+     "xmlin": 502.8962097167969,
+     "r0pu": 0.0020629141945391893,
+     "x0pu": 5.019614219665527,
+     "ur0tr": 0.20629142224788666,
+     "uk0tr": 501.9614562988281,
+     "itrdr0": 0.8999999761581421,
+     "itrdl0": 0.8999999761581421,
+     "itrdr0_lv": 0.10000002384185791,
+     "itrdl0_lv": 0.10000002384185791,
+     "zx0hl_n": 67.471435546875,
+     "rtox0_n": 0.0,
+     "iLimb": 5,
+     "uktr": 17.295330047607422,
+     "pcutr": 1060.339599609375,
+     "pfe": 265.09344482421875,
+     "curmg": 0.20579500496387482,
+     "satcur": [
+      0.0,
+      0.0022072148513093454,
+      0.08321709237811162,
+      0.11485883919375886,
+      0.15780931462830006,
+      0.21576148628835712,
+      0.2933351019987476,
+      0.37996498759126873,
+      0.46659487318379067,
+      0.5532247587763117,
+      0.6398546443688329,
+      0.7264845299613548,
+      0.8131144155538759,
+      0.8997443011463979,
+      0.9863741867389191
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    }
+   },
+   "labels": {
+    "satcur": [
+     "p.u.",
+     "Magnetising Reactance: Current (peak)"
+    ],
+    "satflux": [
+     "p.u.",
+     "Magnetising Reactance: Flux (peak)"
+    ],
+    "iInterPol": [
+     "",
+     "Magnetising Reactance: Interpolation:spline:piecewise linear"
+    ],
+    "smoothfac": [
+     "%",
+     "Magnetising Reactance: Smoothing Factor"
+    ]
+   },
+   "diagnostics": {
+    "psi0": 1.100000023841858,
+    "ksat": 3,
+    "xmair": 0.0
+   },
+   "readback_passed": true,
+   "cleanup_errors": [],
+   "inventory_after_sha256": "780a4bc43d717bd72c2eb66c34b7338aceb18c202575e684fdf73fcf64c0719e",
+   "context_restored": true,
+   "success": true
+  },
+  {
+   "id": "Block above 200 MVA | YNd5 | 1200 MVA | 345 kV | 60 Hz | seed 8 | author table",
+   "inventory_passed": true,
+   "readback": {
+    "transformer": {
+     "outserv": 1,
+     "nntap": 0,
+     "neutConfig": 0,
+     "cgnd_h": 0,
+     "re0tr_h": 0.0,
+     "xe0tr_h": 0.0
+    },
+    "transformer_type": {
+     "nt2ph": 3,
+     "frnom": 60.0,
+     "itrmt": 3,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5.0,
+     "strn": 1200.0,
+     "utrn_h": 345.0,
+     "utrn_l": 27.0,
+     "r1pu": 0.0021698360797017813,
+     "x1pu": 0.169054314494133,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "itapch": 1,
+     "nntap0": 0,
+     "gm1": 0.00042526618926785886,
+     "xmlin": 521.579833984375,
+     "r0pu": 0.002251124707981944,
+     "x0pu": 0.17180684208869934,
+     "ur0tr": 0.22511246800422668,
+     "uk0tr": 17.182159423828125,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "itrdr0_lv": 0.5,
+     "itrdl0_lv": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0,
+     "iLimb": 5,
+     "uktr": 16.906824111938477,
+     "pcutr": 2603.80322265625,
+     "pfe": 510.3194274902344,
+     "curmg": 0.196384996175766,
+     "satcur": [
+      0.0,
+      0.002128149797332053,
+      0.08458104325221086,
+      0.11678750465844932,
+      0.16050547814006727,
+      0.219494152075375,
+      0.29862745662111545,
+      0.404192602630273,
+      0.5349030962609498,
+      0.6673847766961354,
+      0.799866457131321,
+      0.9323481375665077,
+      1.064829818001693,
+      1.19731149843688,
+      1.3297931788720656
+     ],
+     "satflux": [
+      0.0,
+      1.11,
+      1.2,
+      1.225,
+      1.25,
+      1.275,
+      1.3,
+      1.325,
+      1.35,
+      1.375,
+      1.4,
+      1.425,
+      1.45,
+      1.475,
+      1.5
+     ],
+     "iInterPol": 1,
+     "smoothfac": 10.0
+    }
+   },
+   "labels": {
+    "satcur": [
+     "p.u.",
+     "Magnetising Reactance: Current (peak)"
+    ],
+    "satflux": [
+     "p.u.",
+     "Magnetising Reactance: Flux (peak)"
+    ],
+    "iInterPol": [
+     "",
+     "Magnetising Reactance: Interpolation:spline:piecewise linear"
+    ],
+    "smoothfac": [
+     "%",
+     "Magnetising Reactance: Smoothing Factor"
+    ]
+   },
+   "diagnostics": {
+    "psi0": 1.100000023841858,
+    "ksat": 3,
+    "xmair": 0.0
+   },
+   "readback_passed": true,
+   "cleanup_errors": [],
+   "inventory_after_sha256": "780a4bc43d717bd72c2eb66c34b7338aceb18c202575e684fdf73fcf64c0719e",
+   "context_restored": true,
+   "success": true
+  }
+ ],
+ "ignored_tabgroup_entries_after": [
+  "\\<user>.IntUser\\test.IntPrj\\Study Cases.IntPrjfolder\\Case 1.IntCase\\Graphics Board.SetDesktop\\Tab Group.SetTabgroup"
+ ],
+ "inventory_after_sha256": "780a4bc43d717bd72c2eb66c34b7338aceb18c202575e684fdf73fcf64c0719e",
+ "context_restored": true,
+ "inventory_passed": true,
+ "warnings_after": [
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details).",
+  "warn - The operation scenario data is incomplete (see operation scenario report for details)."
+ ],
+ "errors_after": [],
+ "finished_utc": "2026-12-29T15:45:03.683571+00:00"
+}

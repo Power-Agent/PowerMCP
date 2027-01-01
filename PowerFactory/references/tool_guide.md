@@ -47,7 +47,7 @@ See [the research basis](evemtbench.md#restricted-native-polynomial-saturation-e
 | `remove_contingency_result_variables` | Removes variables from matching AC or DC result recording selections without running a calculation. |
 | `export_active_grid_pdf` | Exports one active-project single-line diagram to a new PDF file. |
 | `create_evemtbench_component` | Routes one nested parameter object to any validated EvEMTBench component creator. |
-| `list_evemtbench_components` | Lists any of six EvEMTBench catalogs, filters and required creation parameters without opening PowerFactory. |
+| `list_evemtbench_components` | Lists any of seven EvEMTBench catalogs, filters and required creation parameters without opening PowerFactory. |
 | `create_grid_with_buses` | Previews or bootstraps an `ElmNet` and initial `ElmTerm` objects in the active project. |
 | `import_project` | Imports a `.pfd` project file and activates it. |
 | `create_study_case` | Creates (or activates) a study case by name, copying from a base case when needed. Supports `request_id` for idempotency. |
@@ -125,7 +125,7 @@ Its Python Reference, section 5.6.26, documents `IntMon.RemoveVar` return codes:
 | `DIgSILENTAgent.export_results_to_csv` | Exports the RMS result object to CSV via ComRes. |
 | `DIgSILENTAgent.export_active_grid_pdf` | Exports a selected Graphics Board single-line diagram to PDF via ComWr. |
 | `DIgSILENTAgent.create_evemtbench_component` | Validates and routes a unified request to an existing specialized component creator. |
-| `DIgSILENTAgent.list_evemtbench_components` | Routes catalog requests for all six types and returns parameter metadata. |
+| `DIgSILENTAgent.list_evemtbench_components` | Routes catalog requests for all seven types and returns parameter metadata. |
 | `DIgSILENTAgent.list_evemtbench_transformer_profiles` | Internal transformer catalog implementation. |
 | `DIgSILENTAgent.create_evemtbench_transformer` | Samples, previews, creates, connects, verifies, and rolls back a new transformer type and element. |
 | `DIgSILENTAgent.list_evemtbench_line_profiles` | Validates and filters the versioned overhead-line sequence profiles. |
@@ -269,9 +269,9 @@ some graphical or cubicle cleanup failed; do not retry the component deletion.
 
 ## Unified EvEMTBench Component Creator
 
-`create_evemtbench_component` is the common write entry point for the six
-validated component families: `transformer`, `overhead_line`,
-`underground_cable`, `external_grid`, `load`, and `synchronous_machine`.
+`create_evemtbench_component` is the common write entry point for the seven
+component families: `transformer`, `overhead_line`, `underground_cable`,
+`external_grid`, `load`, `synchronous_machine`, and `grounding`.
 Use the creation inputs returned by `list_evemtbench_components` inside
 `parameters`:
 
@@ -294,7 +294,7 @@ create_evemtbench_component(
 An empty `confirmation` keeps the request in preview mode. Repeat the same
 request with the exact returned `confirmation_required` value to apply it.
 
-For all six component types, `out_of_service` and `open_digsilent` require
+For all seven component types, `out_of_service` and `open_digsilent` require
 actual JSON booleans (`true` or `false`; `True` or `False` in Python).
 Strings such as `"false"`, numbers such as `0` or `1`, and `null` are rejected
 before connecting to PowerFactory. Omit either option to use its documented
@@ -319,6 +319,7 @@ and defaults. Catalog-only data and mapping limits remain in the response.
 | `external_grid` | `voltage_kv` |
 | `load` | `voltage_kv` |
 | `synchronous_machine` | `machine_type` |
+| `grounding` | `voltage_kv` |
 
 ```python
 list_evemtbench_components(
@@ -390,11 +391,13 @@ creation fails, the new type, element, cubicles, and switches are rolled back.
 Full Table 10 core/limb and Table 12 saturation mappings remain unsupported.
 The restricted opt-ins are exceptions. They are the zero-sequence equivalents
 (`ynd11_equivalent`, `dyn5_equivalent`, `ynd11_25_equivalent`,
-`ynyn_author_equivalent`, `ynyn_physical_delta_equivalent` and `yzn_ft60`),
-the bounded `native_polynomial` saturation mode and the bounded `voltage_class="Block"`
-option. Unrestricted Block sampling remains catalog-only. Every restricted opt-in
-except the older `ynd11_equivalent` requires out-of-service creation into a grid
-at the planned frequency. See
+`ynyn_author_equivalent`, `ynyn_physical_delta_equivalent`, `yzn_ft60`,
+`table10_midpoint` and `table10_sampled`), the bounded `native_polynomial`,
+`table12_polynomial` and `table12_author_table` saturation modes and the bounded
+`voltage_class="Block"` option. Every restricted opt-in
+except the older `ynd11_equivalent` requires a grid at the planned frequency. All
+of them except the two Table 10 modes, `table10_midpoint` and `table10_sampled`,
+also require out-of-service creation. See
 [restricted block voltage selection](evemtbench.md#restricted-block-voltage-selection).
 The caller must explicitly choose a clock
 number because Table 11 specifies vector-group families rather than one clock
@@ -812,6 +815,65 @@ This closes that specific creator retest, not dynamic or full-domain validation.
 
 ---
 
+## EvEMTBench Neutral Grounding
+
+[`data/evemtbench_grounding.json`](../data/evemtbench_grounding.json) stores the
+Table 16 ranges for 20, 110 and 345 kV.
+`list_evemtbench_components(component_type="grounding")` returns them without
+opening PowerFactory.
+
+`create_evemtbench_component(component_type="grounding", parameters=...)` adds a
+solid, resistive or resonant neutral grounding to an existing 20 or 110 kV
+busbar. The first call is a read-only preview.
+
+```python
+create_evemtbench_component(
+    component_type="grounding",
+    parameters={
+        "voltage_kv": 20,
+        "grounding_type": "resonant",
+        "grounding_name": "MV Earthing",
+        "bus_name": "MV Bus",
+        "grid_name": "Research Grid",
+        "capacitive_earth_current_a": 60,
+        "seed": 42,
+        "confirmation": "",
+    },
+)
+```
+
+| Input | Used for | Meaning |
+|---|---|---|
+| `capacitive_earth_current_a` | resonant, required | Capacitive earth fault current of the galvanically connected network in A at the grid frequency |
+| `coil_tuning_a` and `resistive_share_pct` | resonant, optional | Explicit Table 16 values. Give both or neither. |
+| `grounding_resistance_ohm` | solid and resistive, optional | Explicit Table 16 value |
+| `seed` | all types | Draws the values that are not given |
+
+The tool creates a neutral terminal, an `ElmNec`, a single-phase resistor and,
+for resonant grounding, a parallel single-phase coil. All of them except the
+terminal are out of service by default. Switch them into service together,
+because the neutral is not earthed if only the `ElmNec` is in service. If one
+step fails, the tool deletes what it made and lists anything that is left.
+
+The tool never changes existing elements. The preview lists other earthed star
+points of `ElmTr2` and `ElmNec` at the same nominal voltage in
+`other_earthed_star_points`. They bypass a resistive or resonant grounding if
+they are connected to the same network. External grids, machines, static
+generators and three-winding transformers appear in `star_points_not_read`,
+because the tool does not read their earthing. Check these by hand.
+
+At 345 kV, Table 16 lists solid grounding only. Use the transformer option
+`star_point_resistance_ohm` with `table10_midpoint` or `table10_sampled`. It
+sets 0.1 to 2 ohm on the 110 or 345 kV star point. Without it the star point
+stays at 0 ohm.
+
+FT-66 passed 48 load flows and earth faults of the grounding and the star point
+resistance, and eight EMT earth faults of the grounding. EMT with a star point
+resistance has not been tested. See
+[FT-66 validation](local_transformer_validation.md#ft-66-table-16-neutral-grounding).
+
+---
+
 ## Configuration
 
 Copy `simulation_config.example.json` to `simulation_config.json` and fill in your paths and parameters:
@@ -997,23 +1059,51 @@ cleanup/rollback is claimed. Physical internal-delta and other unvalidated
 configurations remain unsupported. Updated status descriptions alter resolved
 plans: obtain fresh previews/confirmation tokens for any future creation.
 
+### Table 10 midpoint creator test
+
+Pass `zero_sequence_model="table10_midpoint"` without manual ratios. Seed 42
+and 50/60 Hz are required. Set
+`limb_count` to 3 or 5 for 110/20, 110/11 and 380/110 kV, and add
+`delta_sampling_branch` for 380/110 kV YNyn0. FT-64 passed 112 readbacks and
+224 loaded faults for this mode with Dyn5, YNd11 and YNyn0. See
+[midpoint coverage](evemtbench.md#table-10-midpoint-coverage).
+
+### Seeded sampling and saturation creator test
+
+Pass `zero_sequence_model="table10_sampled"` with any integer seed to draw the
+ratios from Table 10 and, for Block, the nameplate from Table 11. Add
+`saturation_model="table12_polynomial"` to this mode or to `table10_midpoint`
+for native EMT saturation. Omit both saturation inputs for seeded values or
+supply both. YNd5 and Yzn5 use `clock_number=5` with either Table 10 mode.
+Both modes switch the transformer on after its readback unless you pass
+`out_of_service=True`. Read the preview `warnings` before confirming.
+FT-65 validates selected ratings and seeds of these options, with saturation
+at no load. Use `saturation_model="table12_author_table"` for the table of
+the author script instead of the polynomial. FT-67 validates it for eight sampled
+types at no load. FT-68 tests both curves for four types under load and during
+one cleared earth fault. See
+[options and limits](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
+
 ### Restricted block creator test
 
 Unified `component_type="transformer"`, `voltage_class="Block"` requires explicit
-`generator_rated_power_mva` and `high_voltage_kv`. Only transformer-rating/LV
-pairs 40/6.3, 200/10.5, 800/21 and 1200/27 MVA/kV are enabled; generator MVA
-selects the inclusive LV band, while HV is explicitly 110 or 345 kV.
+`generator_rated_power_mva` and `high_voltage_kv`. All 18 Table 11 Block ratings are available with explicit HV at 110 or 345 kV.
+Generator MVA selects the inclusive LV band. The transformer rating must be
+in that same band, including when a larger transformer would cross into the
+next band. This pairing restriction is local to the creator. FT-64 passed
+readback and loaded load flow for the 14 additional ratings in both modes.
 YNd11, seed 42, 50/60 Hz, `out_of_service=True` and unchanged saturation are
-mandatory. The default leaves native zero-sequence settings in place. To request
+mandatory outside the Table 10 modes above. The default leaves native zero-sequence settings in place. To request
 `block_ynd11_equivalent`, pass both explicit
 [Block midpoint ratios](evemtbench.md#restricted-block-voltage-selection).
 The mode uses fixed Table 11 midpoint nameplates. FT-62 passed all 16 native
-readbacks and 32 loaded HV faults. Readback confirms the leakage split.
+readbacks and 32 loaded HV faults for 40, 200, 800 and 1,200 MVA. FT-64 passed 56
+readbacks and 112 loaded HV faults for the others. Readback confirms the leakage split.
 FT-46 validates native copied type retention. FT-47 adds sixteen complete
 creation offloads and final aggregate readbacks; historical preview/individual
 envelopes, exact creation arguments and complete pre-creation baselines are
-unavailable. Subsequent source reads are not before-state evidence. No selected
-active-grid flag or sizing/electrical-response validation is claimed.
+unavailable. Subsequent source reads are not before-state evidence. FT-46 and
+FT-47 claim no selected active-grid flag or sizing/electrical-response validation.
 Preview without confirmation, obtain approval, then pass the exact
 fresh token inside `parameters.confirmation`. Do not enable equipment or run
 calculations for creation/readback. Updated descriptions change resolved plans;

@@ -263,17 +263,19 @@ The paper's `Block` class uses the same rows as 110/20 and 345/25 plus the follo
 | 1000 | `[16.0; 20.0]` | `[1600; 2400]` | `[400; 600]` | `[0.16; 0.24]` | `YNd` |
 | 1200 | `[16.0; 20.0]` | `[1680; 2640]` | `[480; 720]` | `[0.14; 0.22]` | `YNd` |
 
-Only a separate bounded creator option is executable: 40/200/800/1200 MVA
-midpoint nameplates with 6.3/10.5/21/27 kV respectively, explicit generator
+Only a separate bounded creator option is executable. It covers all 18 ratings with
+midpoint nameplates and 6.3/10.5/21/27 kV by rating band, explicit generator
 rating/HV selection, HV 110/345 kV, YNd11, seed 42, 50/60 Hz and out-of-service
 creation. FT-46 is copied type retention; FT-47 adds sixteen complete creation
 offloads and final aggregate readbacks with historical preview/individual and
 pre-creation-baseline capture gaps, not sizing/electrical-response validation.
 The Block `block_ynd11_equivalent` opt-in uses explicit Table 10 midpoint ratios
-for those same configurations. It selects the row by transformer rating and HV,
-while generator MVA still selects the LV band. The below-40 MVA row and other
-ratio values remain catalog-only. FT-62 passed 16 native readbacks and 32 loaded
-HV faults for the linear impedance equivalent. See
+for the same configurations. It selects the row by transformer rating and HV,
+while generator MVA still selects the LV band. The `table10_midpoint` and
+`table10_sampled` modes add YNd5, seeded values from the ranges above and
+saturation. FT-62 and FT-64 together passed 72 native readbacks and 144 loaded
+HV faults for the linear impedance equivalent of YNd11, and FT-65 covers
+selected ratings of the additions. See
 [block mapping limits](evemtbench.md#restricted-block-voltage-selection).
 
 For block transformers the low-side generator voltage depends on generator
@@ -290,6 +292,13 @@ usage, but Table 11 itself does not select one clock number for each row.
 | Saturated/air-core reactance `XM,air` | `[1; 2] * uk/100 pu` |
 
 The paper additionally states that saturation sharpness `ksat` is set to 15.
+The `table12_polynomial` mode applies these ranges to every transformer class.
+FT-65 validates eight sampled types at no load in EMT. The native polynomial
+differs from the paper's Equation 4 below 1.11 pu flux. The
+`table12_author_table` mode uses the same ranges and writes the table of the
+author script. FT-67 validates it for the same eight types at no load. FT-68 tests
+four of them with both curves under load and during one cleared earth fault. See
+[options and limits](evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 ## Synchronous machines - Table 13
 
@@ -422,12 +431,12 @@ creator and must not be represented as a complete motor database.
 | Loads | yes | power mapped; opt-in `zip` for load flow; `zip_rms` restricted to balanced settled 20 kV / 50 Hz response with zero time constants | constant power default; FT-37 six sampled ZIP cases with both Q signs plus six controls passed; FT-38 two actual unified-creator loads passed RMS response; full sampled domain, transient dynamics, other operating modes and EMT unvalidated |
 | Underground cables | yes | sequence equivalent validated on SP1 | implemented |
 | Overhead lines/conductors | yes | sequence equivalent validated on SP1 | implemented |
-| Transformers | yes, Tables 10-12 | Table 11; restricted zero-sequence equivalents; fixed native polynomial point (FT-40/41), creator readback FT-42; restricted YNyn author-assignment midpoint mode (FT-50/51) | FT-52 eight out-of-service YNyn creations/readbacks only; physical internal delta, full core/limb and paper Table 12 unsupported; see [YNyn limits](ynyn_restricted_creation.md) |
+| Transformers | yes, Tables 10-12 | Table 11 ratings including Block, Table 10 midpoint and sampled zero-sequence equivalents, Table 12 saturation as native EMT polynomial or author table, plus the earlier restricted modes | [FT-69](local_transformer_validation.md#ft-69-creation-in-service) and [FT-70](local_transformer_validation.md#ft-70-creation-in-service-for-transformers-of-the-earlier-modes) cover creation in service for 24 transformers. The other native checks of the Table 10 and Table 12 modes created the transformers out of service. FT-64 and FT-65 cover readback, load flow and SLG and LLG faults, FT-65 covers saturation at no load in EMT and FT-68 covers it under load and during one cleared earth fault, all at selected ratings and seeds. Saturation during other faults, physical core and limb response and the complete paper saturation model remain unsupported, and native internal delta is a restricted diagnostic mode. See [FT-65 validation](local_transformer_validation.md#ft-65-table-10-to-12-extension) and [YNyn limits](ynyn_restricted_creation.md) |
 | Synchronous machines | yes | corrected round-rotor writable/derived time-constant creation/readback passed in FT-39 for 100 MVA / 10.5 kV, seed 42, grid 50 Hz | one out-of-service creation case; no dynamic/general-domain validation; salient profile catalog-only |
 | Physical-delta YNyn diagnostic | engineering controls, not author Table 10 | four explicit FT-53 controls, 50/60 Hz, OOS only | FT-54 eight fresh OOS creations/readbacks only, not electrical response; see [limits](physical_delta_restricted_creation.md) |
 | AC1A exciters | yes | pending | pending |
 | IBRs | yes | pending | pending |
-| Grounding systems | yes | pending | pending |
+| Grounding systems | yes | implemented for 20 and 110 kV, and as a transformer star point resistance for 110 and 345 kV | FT-66 covers readback, load flow and earth faults of both at the ends of the Table 16 ranges, and EMT earth faults of the 20 and 110 kV groundings. See [FT-66 validation](local_transformer_validation.md#ft-66-table-16-neutral-grounding) |
 | Shunt capacitors | yes | pending | pending |
 | Arc models | yes | pending | pending |
 | Induction motors | incomplete in paper | not mapped | blocked without another source |

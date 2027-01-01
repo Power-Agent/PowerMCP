@@ -17,6 +17,7 @@ CATALOGS = {
     "evemtbench_external_grids.json": {4},
     "evemtbench_loads.json": {5},
     "evemtbench_synchronous_machines.json": {13},
+    "evemtbench_grounding.json": {16},
 }
 
 spec = importlib.util.find_spec("powermcp")
@@ -66,7 +67,7 @@ agent_spec.loader.exec_module(agent_module)
 agent = agent_module.DIgSILENTAgent
 component_types = (
     "transformer", "overhead_line", "underground_cable",
-    "external_grid", "load", "synchronous_machine",
+    "external_grid", "load", "synchronous_machine", "grounding",
 )
 for label in component_types:
     result = agent.list_evemtbench_components(label)
@@ -127,13 +128,33 @@ for label in component_types:
         status = result["partial_table_10_mapping"].get("additional_mode_constraints", "")
         if "FT-45 compiled pasted evidence" not in status or "not supplied" not in status:
             raise SystemExit("installed-wheel transformer listing omitted bounded FT-45 status/capture gaps")
+        midpoint = result.get("table10_midpoint_creation", {})
+        if midpoint.get("model") != "table10_midpoint" or not inputs["delta_sampling_branch"].get("nullable"):
+            raise SystemExit("installed-wheel listing omitted the Table 10 midpoint opt-in")
+        extension = result.get("table10_table12_extension", {})
+        if extension.get("saturation_model") != "table12_polynomial" or "FT-65" not in extension.get("validation", ""):
+            raise SystemExit("installed-wheel listing omitted the Table 10 to 12 extension status")
+        if "FT-69 and FT-70" not in extension.get("service_state", ""):
+            raise SystemExit("installed-wheel listing omitted the status of creation in service")
+        author_table = result["saturation"].get("author_table", {})
+        if (author_table.get("saturation_model") != "table12_author_table"
+                or any(s not in author_table.get("validation", "") for s in ("FT-67", "FT-68"))):
+            raise SystemExit("installed-wheel listing omitted the saturation table of the author script")
+        star_point = result.get("star_point_resistance", {})
+        if star_point.get("option") not in inputs or "FT-66" not in star_point.get("validation", ""):
+            raise SystemExit("installed-wheel listing omitted the star point resistance option")
         block = result.get("restricted_block_creation", {})
-        if block.get("high_voltage_choices_kv") != [110, 345] or len(block.get("ratings", [])) != 4:
+        if block.get("high_voltage_choices_kv") != [110, 345] or len(block.get("ratings", [])) != 18:
             raise SystemExit("installed-wheel listing omitted restricted block voltage/nameplate scope")
         if any(s not in block.get("validation", "") for s in ("FT-46", "FT-47", "unavailable")):
             raise SystemExit("installed-wheel block status omitted FT-46/FT-47 and capture gaps")
         if not inputs["generator_rated_power_mva"].get("nullable") or not inputs["high_voltage_kv"].get("nullable"):
             raise SystemExit("installed-wheel listing omitted optional explicit block inputs")
+    if label == "grounding":
+        if result["creation_parameters"]["out_of_service"].get("default") is not True:
+            raise SystemExit("installed-wheel grounding listing changed the out-of-service default")
+        if "FT-66" not in result.get("powerfactory", {}).get("status", ""):
+            raise SystemExit("installed-wheel grounding listing omitted the validation status")
     if label == "synchronous_machine":
         status = result.get("powerfactory", {}).get("status", "")
         if "FT-39" not in status or "no dynamic simulation" not in status:

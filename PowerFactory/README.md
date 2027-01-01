@@ -48,7 +48,7 @@ creation and simulation require a PowerFactory connection.
 
 - Model inspection, parameter changes, and study-case management.
 - Load flow, short-circuit, contingency analysis, and RMS fault simulations.
-- Grid bootstrap, component management, and six EvEMTBench equipment catalogs.
+- Grid bootstrap, component management, and seven EvEMTBench equipment catalogs.
 - CSV results, PNG plots, single-line PDF export, and optional project export.
 
 ## Implemented Functions
@@ -70,7 +70,7 @@ inventories, parameter examples, and prompt examples.
 
 ## EvEMTBench Equipment
 
-Two public MCP tools cover six component families:
+Two public MCP tools cover seven component families:
 
 - `list_evemtbench_components(component_type, filters)` reads catalog data and
   returns source information, available filters, and creation parameters.
@@ -78,7 +78,12 @@ Two public MCP tools cover six component families:
   equipment using the selected catalog.
 
 Supported types: `transformer`, `overhead_line`, `underground_cable`,
-`external_grid`, `load`, and `synchronous_machine`.
+`external_grid`, `load`, `synchronous_machine`, and `grounding`.
+
+`grounding` creates the solid, resistive or resonant neutral grounding of
+Table 16 on a 20 or 110 kV busbar. FT-66 passed 32 earth faults at the ends of the
+Table 16 ranges and eight EMT runs. See the
+[grounding section](references/tool_guide.md#evemtbench-neutral-grounding).
 
 Discover a line profile without opening PowerFactory:
 
@@ -122,8 +127,11 @@ select equipment. See the [equipment examples](references/tool_guide.md#evemtben
   project or a single-line diagram.
 - Lines and cables use sequence equivalents, not geometric ULM models.
   Supply a suitable engineering current rating.
-- Transformer zero sequence has a restricted opt-in YNd11 impedance equivalent;
-  full core/limb and saturation mappings remain unsupported.
+- Transformer zero sequence and saturation are opt-in. The Table 10 modes are
+  impedance equivalents, and the Table 12 mode is the native EMT polynomial,
+  tested at no load, under load and during one cleared earth fault. Physical
+  core and limb response and the complete paper saturation model remain
+  unsupported.
   Loads default to constant power; opt-in `load_model="zip"` creates a new
   type for voltage-dependent load flow. Separate `load_model="zip_rms"` adds
   explicit zero-time-constant settings for restricted balanced 50 Hz RMS
@@ -224,15 +232,36 @@ Defaults and existing modes remain
 unchanged. See [scope and limits](references/evemtbench.md#additional-restricted-table-10-equivalents).
 
 `voltage_class="Block"` has a restricted midpoint-nameplate opt-in with explicit
-generator MVA and HV inputs, four rating/LV pairs, 50/60 Hz and out-of-service
+generator MVA and HV inputs, same-band rating pairs, 50/60 Hz and out-of-service
 creation. FT-46 covers copied type retention; FT-47 adds sixteen complete
 creation offloads and final aggregate readbacks, with historical preview,
 individual-envelope and pre-creation-baseline capture gaps. No sizing or
-electrical-response validation. The unrestricted block family remains catalog-only.
+electrical-response validation for those earlier checks. FT-64 passed readback
+and loaded load flow for the 14 additional Table 11 ratings in both modes.
 The optional `block_ynd11_equivalent` mode uses explicit Table 10 midpoint
 ratios. FT-62 passed 16 readbacks and 32 loaded HV faults for this linear
-impedance equivalent. Readback confirms the leakage split.
+impedance equivalent, and FT-64 passed 56 readbacks and 112 loaded HV faults
+for the additional ratings. Readback confirms the leakage split.
 See [block limits](references/evemtbench.md#restricted-block-voltage-selection).
+
+The `table10_midpoint` mode resolves Table 10 midpoint ratios for Dyn5, YNd11
+and YNyn0 transformers of the main classes. FT-64 passed 112 readbacks and 224
+loaded faults at 50 and 60 Hz. Physical core response is outside scope.
+See [midpoint coverage](references/evemtbench.md#table-10-midpoint-coverage).
+
+YNd5, lossy Yzn5, seeded values from Tables 10 to 12 (`table10_sampled`) and
+saturation for every class (`table12_polynomial`) are available as options.
+With both Table 10 modes the transformer is built out of service and switched on
+after its readback, unless you pass `out_of_service=True`. FT-69 and FT-70
+passed creation in service for 24 transformers. FT-65 passed 56 readbacks, load flows and
+voltage angles, 112 loaded faults and 24 no-load EMT runs at selected ratings
+and seeds. The native saturation curve gives a higher no-load current at rated
+voltage than Table 11.
+`table12_author_table` writes the author script's table instead and keeps the
+Table 11 value. FT-67 passed eight readbacks and 28 EMT runs without load.
+FT-68 passed eight EMT runs of both curves under load and during one cleared
+earth fault.
+See [options and limits](references/evemtbench.md#ynd5-yzn5-seeded-sampling-and-saturation).
 
 YNyn has a restricted diagnostic opt-in, `zero_sequence_model="ynyn_author_equivalent"`:
 100 MVA 380/110 kV YNyn0, 50/60 Hz, seed=42, R0/R1=1 and one of four explicit

@@ -1,0 +1,218 @@
+{
+  "stage": "FT-64",
+  "tested_creator_commit": "3aa5c85b71edfcb1f9b240338a8a56f6a9e4dcd3",
+  "classification": "Table 10 midpoint zero-sequence equivalents for the main classes and 14 additional Block ratings on PowerFactory 2026 SP4",
+  "native_date": "2026-12-23",
+  "launches": [
+    {
+      "launch": 1,
+      "matrix_sha256": "bbd6fe9da585d792bf5b3822c21c6792ee68e8b4728728509dd6277533d16155",
+      "fixtures": 56,
+      "frozen_verdict": true,
+      "inventory_objects": 5271,
+      "gated_inventory_unchanged": true,
+      "full_inventory_unchanged": false,
+      "context_restored": true,
+      "native_errors": 0,
+      "additional_incomplete_scenario_warnings": 56
+    },
+    {
+      "launch": 2,
+      "matrix_sha256": "6ffd2720da1cfefac5c0e51cb960e0277575cd585d155ca004cc81aedff38eeb",
+      "fixtures": 56,
+      "frozen_verdict": true,
+      "inventory_objects": 5271,
+      "gated_inventory_unchanged": true,
+      "full_inventory_unchanged": true,
+      "context_restored": true,
+      "native_errors": 0,
+      "additional_incomplete_scenario_warnings": 56
+    },
+    {
+      "launch": 3,
+      "matrix_sha256": "7a6827e71767dec4f34b68021707a5f6d6389f2c64484692e25f177a6f30ba32",
+      "fixtures": 112,
+      "frozen_verdict": true,
+      "inventory_objects": 5271,
+      "gated_inventory_unchanged": true,
+      "full_inventory_unchanged": true,
+      "context_restored": true,
+      "native_errors": 0,
+      "additional_incomplete_scenario_warnings": 112
+    }
+  ],
+  "archived_files": [
+    {
+      "path": "FT-64_table10_midpoint_coverage/launch_1_sealed.json",
+      "sha256": "bbd6fe9da585d792bf5b3822c21c6792ee68e8b4728728509dd6277533d16155",
+      "stored_at": "FT-64_table10_midpoint_coverage/launch_1_sealed.json.gz"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/native_result_launch_1.json",
+      "sha256": "4756bab21d313d1dbe62aa0331a1fddcd1a5d636f17bd12063d876a3aa0eae5e",
+      "stored_at": "FT-64_table10_midpoint_coverage/native_result_launch_1.json.gz"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/launch_2_sealed.json",
+      "sha256": "6ffd2720da1cfefac5c0e51cb960e0277575cd585d155ca004cc81aedff38eeb",
+      "stored_at": "FT-64_table10_midpoint_coverage/launch_2_sealed.json.gz"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/native_result_launch_2.json",
+      "sha256": "49fb078b02e8a6fb96171de4f40e79e12a3a9a86ea911ca608b2dabb72a91c29",
+      "stored_at": "FT-64_table10_midpoint_coverage/native_result_launch_2.json.gz"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/launch_3_sealed.json",
+      "sha256": "7a6827e71767dec4f34b68021707a5f6d6389f2c64484692e25f177a6f30ba32",
+      "stored_at": "FT-64_table10_midpoint_coverage/launch_3_sealed.json.gz"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/native_result_launch_3.json",
+      "sha256": "b5641b7b34e680681b05fd8e5c68f85a332cda4dd0ef58e622f21884635e8ca3",
+      "stored_at": "FT-64_table10_midpoint_coverage/native_result_launch_3.json.gz"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/native_runner.py",
+      "sha256": "84a81f01f5ca982c41936c298cac1069903a9014ce97fd911af7abf352eacbbb"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/draft_reference.py",
+      "sha256": "1293caa03f711703636fc326051b6c6197f5a732318a49da9934b428befa60a6"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/draft_replay.py",
+      "sha256": "85d288e174cce6780f952aa54d4db35e63ba48ce577cc8d60a393ea1765ddcfd"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/reference_report.json",
+      "sha256": "59e93bbd5bcb11993c2e6004f94adb2f4cdc5ced69421b47d86be1da4d2e426a"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/ft64_independent_rescore.py",
+      "sha256": "beeb7161aecc0b9823f96313506744e1c330b42f4bfd7a31be5639f3e9895945"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/combined_reference.py",
+      "sha256": "4f14a19431ab3cef077de49bb464a1d7f50ada159fd55b63120d6cf479bbbffb",
+      "stored_at": "FT-60_combined_local_batch/combined_reference.py"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/rf_block_reference.py",
+      "sha256": "df4b2b9d44e34853458e3f2a41df698dffc79007fba745fa87b43fab0b428c31",
+      "stored_at": "FT-60_block_rf_local_batch/rf_block_reference.py"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/ft62_post_run_analysis.py",
+      "sha256": "73affef5968fa4dc2834c6c913c65b81917a52bf2438652132df4ea4ad921411",
+      "stored_at": "FT-62_block_zero_sequence/ft62_post_run_analysis.py"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/yzn_loaded_fault_250_lossy_reference.py",
+      "sha256": "6d18692c52692773bcbf60e1ac7ed3554b3974d2ff300afaa78af41735c22726",
+      "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_reference.py"
+    },
+    {
+      "path": "FT-64_table10_midpoint_coverage/yzn_loaded_fault_250_lossy_validation.py",
+      "sha256": "50352682405faab35090f5ae836ac0783920019b20c68adbd58887e0213fd212",
+      "stored_at": "FT-60_yzn_local_batch/yzn_loaded_fault_250_lossy_validation.py"
+    }
+  ],
+  "sanitisation": {
+    "rule": "PowerFactory user segment replaced with <user>",
+    "launch_1": {
+      "raw_result_sha256": "c267b357cb895d6d953f3df4c49b91c272caabb55982daf4a72e5a8243f724af",
+      "archived_result_sha256": "4756bab21d313d1dbe62aa0331a1fddcd1a5d636f17bd12063d876a3aa0eae5e",
+      "replacements": 116
+    },
+    "launch_2": {
+      "raw_result_sha256": "fc22512e7661188e6165fabee23b5a6a3348ae0a26f9a27b5a25817b874fe4e4",
+      "archived_result_sha256": "49fb078b02e8a6fb96171de4f40e79e12a3a9a86ea911ca608b2dabb72a91c29",
+      "replacements": 116
+    },
+    "launch_3": {
+      "raw_result_sha256": "dd3b9a316f034f4f31ad31687454a428398d2b8b9e10eae0d20ccf5df29be196",
+      "archived_result_sha256": "b5641b7b34e680681b05fd8e5c68f85a332cda4dd0ef58e622f21884635e8ca3",
+      "replacements": 228
+    }
+  },
+  "private_artifact_sha256": {
+    "launch_1": {
+      "before_inventory": "8e374b729c0da74fcaec61326452dae54661d86f467c8206844d207591d188f6",
+      "after_inventory": "43b184442b77528265306ffebe1ed5f9d9ae60975c892232e773123f5f875023",
+      "journal": "78b06cfda67b5124dd1a3fc6253a20d74be1d1921bddbc945165c9c52aea6ed5",
+      "launch_marker": "d2aab0bd8d6ff607d79c7a240bf6f56ac29ebd75c5fbbb0758bac192d799d57a",
+      "approval": "5662a10741b51b45a4e778148ced603cc8f861d47764c07b863efc1d34d72e4e",
+      "launcher": "2faf944cd52f10cd5e00ada76bc5ac03dfdfef838118b3dafade42c97f6b0ad3"
+    },
+    "launch_2": {
+      "before_inventory": "43b184442b77528265306ffebe1ed5f9d9ae60975c892232e773123f5f875023",
+      "after_inventory": "43b184442b77528265306ffebe1ed5f9d9ae60975c892232e773123f5f875023",
+      "journal": "ed4ddc834fde78a9fa61c86864f10f1ae0c4c05c18b0c795f7f7a9827e3a2bab",
+      "launch_marker": "be1553685c15acf2ad61e893ee5a93d446f7642d18344b860838b23ba2152a2a",
+      "approval": "8e46df5572e12a84b3080e2ac291face9cf701c248eb474ede8203b27b8c1ab1",
+      "launcher": "2321a0ef6e69afb8358845a57fb755e9a08fcfb101bbc3e0f745123380b37efe"
+    },
+    "launch_3": {
+      "before_inventory": "43b184442b77528265306ffebe1ed5f9d9ae60975c892232e773123f5f875023",
+      "after_inventory": "43b184442b77528265306ffebe1ed5f9d9ae60975c892232e773123f5f875023",
+      "journal": "d2a77bbbf398449631264bc42c8d312175593495f29659cf2de384c10e2a36b8",
+      "launch_marker": "90392801477df4e3e1dc4e338190f9469c8525b1821f62bda85b2bb0848ef1e5",
+      "approval": "f962be237d7f81d0edd38003b14242e677da24f30f7722ab83136a874a692a73",
+      "launcher": "adffb218495be58dacab36b08ff14ed5f98cfab6630ecfbc8a9c5e6063d91d19"
+    },
+    "console_text": "110855a2d994ad5639d870160c0847370b6f6cd32356bcb20b0a5bec56abba0c",
+    "start_script": "ad67f86db1093eb86860cb9f0f0bfda89f93fd3658375206a1dd8146c4e37b5d",
+    "chain_summary": "17e39fce89cdf5ff16accdfbd71031068aeb01d8e5906da59231bfe568e850d0"
+  },
+  "console": {
+    "native_errors_during_launches": 0,
+    "duplicate_application_setup_warning": 1,
+    "start_script_error": "After launch 3 had written its result, the start script failed on its closing message because the PowerFactory application object was already released. The script object ended with an error. No launch result is affected."
+  },
+  "offline_suite": {
+    "source": "Local run on the tested creator commit",
+    "passed": 1067,
+    "skipped": 27,
+    "failed": 0
+  },
+  "independent_rescore": {
+    "launch_1": {
+      "fixtures": 56,
+      "load_flows": 56,
+      "slg_faults": 56,
+      "llg_faults": 56,
+      "faults_accepted": 112,
+      "controls_rejected": 112,
+      "r0_zero_rejected": 58,
+      "equal_ynyn_split_rejected": 0,
+      "max_relative_load_flow": 2.784321697646419e-07,
+      "max_relative_fault": 9.54191465084139e-08
+    },
+    "launch_2": {
+      "fixtures": 56,
+      "load_flows": 56,
+      "slg_faults": 56,
+      "llg_faults": 56,
+      "faults_accepted": 112,
+      "controls_rejected": 112,
+      "r0_zero_rejected": 0,
+      "equal_ynyn_split_rejected": 112,
+      "max_relative_load_flow": 3.736182074831618e-08,
+      "max_relative_fault": 1.0261677059234881e-07
+    },
+    "launch_3": {
+      "fixtures": 112,
+      "load_flows": 112,
+      "slg_faults": 56,
+      "llg_faults": 56,
+      "faults_accepted": 112,
+      "controls_rejected": 112,
+      "r0_zero_rejected": 36,
+      "equal_ynyn_split_rejected": 0,
+      "max_relative_load_flow": 8.191835609849818e-08,
+      "max_relative_fault": 5.912051516308623e-08
+    }
+  },
+  "scope": "Linear impedance equivalents at Table 10 midpoints, seed 42, 50 and 60 Hz. The unchanged Block mode was checked by readback and loaded load flow, without faults. Physical core and limb response, native internal delta, saturation, RMS and EMT are outside scope."
+}

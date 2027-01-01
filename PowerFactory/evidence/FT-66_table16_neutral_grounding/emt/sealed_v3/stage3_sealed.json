@@ -1,0 +1,1494 @@
+{
+ "status": "sealed",
+ "creator_commit": "ab1648a3ca8613dc6700a69a288185333fcc354d",
+ "step_s": 1e-05,
+ "stop_s": 0.12,
+ "acceptance": {
+  "waveform_relative_to_peak": 0.01,
+  "waveform_from_s": 0.001,
+  "fault_current_from_s": 0.02,
+  "phasor_relative": 0.005,
+  "healthy_relative_to_peak": 0.001,
+  "smallest_control_factor": 2.0,
+  "fault_instants_in_steps": [
+   0.0,
+   0.5,
+   1.0
+  ]
+ },
+ "rows": [
+  {
+   "id": "20 kV | resonant | -10 A, 2 % | 50 Hz | fault at voltage maximum",
+   "stage2_case": "A | 20 kV | resonant | -10 A, 2 % | 50 Hz",
+   "instant": "maximum",
+   "voltage_kv": 20.0,
+   "feed": "HV",
+   "receiving": "LV",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5
+    },
+    {
+     "strn": 80.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0
+    },
+    {
+     "r1pu": 0.00325,
+     "x1pu": 0.15275397034228475,
+     "pfe": 45.0,
+     "curmg": 0.35
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.0069875,
+     "x0pu": 0.1412974225666134,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    }
+   ],
+   "element_fields": {
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "grounding_elements": [
+    {
+     "role": "neutral_terminal",
+     "class_name": "ElmTerm",
+     "fields": {
+      "phtech": 8,
+      "uknom": 20.0
+     }
+    },
+    {
+     "role": "resistor",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 20.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 14430.18994754036,
+      "X1": 0.0,
+      "itype": 0
+     }
+    },
+    {
+     "role": "coil",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 20.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 0.0,
+      "X1": 288.60379895080723,
+      "itype": 0
+     }
+    },
+    {
+     "role": "neutral_earthing_element",
+     "class_name": "ElmNec",
+     "fields": {
+      "Unom": 20.0,
+      "Curn": 1.0,
+      "iintgnd": 2,
+      "cgnd": 1,
+      "R0": 0.0,
+      "X0": 0.0
+     }
+    }
+   ],
+   "resistor_ohm": 14430.18994754036,
+   "coil_ohm": 288.60379895080723,
+   "source_ratio": 5000.0,
+   "source_r_x": 0.1,
+   "load_p_pu": 0.375,
+   "bus_angle_deg": -150.0,
+   "fault_s": 0.02852,
+   "prediction": {
+    "peak": {
+     "grounding_ka": 0.05658403610672845,
+     "resistor_ka": 0.0012146647847230151,
+     "coil_ka": 0.056572757415113625,
+     "neutral_kv": 17.52784356614133,
+     "voltage_a_kv": 3.3446548282967115e-05,
+     "voltage_b_kv": 28.2380482075499,
+     "voltage_c_kv": 30.692605299278213,
+     "fault_ka": 0.01440096878635444
+    },
+    "steady_state_rms": {
+     "grounding_ka": 0.0399547169681513,
+     "resistor_ka": 0.0007989345684248376,
+     "coil_ka": 0.039946728421241876,
+     "neutral_kv": 11.528777578026588,
+     "voltage_a_kv": 1.0126754040808726e-06,
+     "voltage_b_kv": 19.965527830943792,
+     "voltage_c_kv": 19.966941341418966,
+     "fault_ka": 0.010126754040808728
+    },
+    "coil_direct_current_ka": 7.96338164454272e-05,
+    "slowest_decay_s": 0.0014969694059446582,
+    "controls": {
+     "single": {
+      "channel": "fault_ka",
+      "times_the_limit": 783.5,
+      "grounding_current": 1.9897
+     },
+     "series": {
+      "channel": "fault_ka",
+      "times_the_limit": 6.8,
+      "grounding_current": 0.0222
+     },
+     "no_resistor": {
+      "channel": "fault_ka",
+      "times_the_limit": 7.8,
+      "grounding_current": 0.0214
+     },
+     "no_coil": {
+      "channel": "fault_ka",
+      "times_the_limit": 393.7,
+      "grounding_current": 0.9998
+     }
+    }
+   }
+  },
+  {
+   "id": "110 kV | resonant | +10 A, 3 % | 60 Hz | fault at voltage maximum",
+   "stage2_case": "A | 110 kV | resonant | +10 A, 3 % | 60 Hz",
+   "instant": "maximum",
+   "voltage_kv": 110.0,
+   "feed": "LV",
+   "receiving": "HV",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 60.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5
+    },
+    {
+     "strn": 80.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0
+    },
+    {
+     "r1pu": 0.00325,
+     "x1pu": 0.15275397034228475,
+     "pfe": 45.0,
+     "curmg": 0.35
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.0069875,
+     "x0pu": 0.1412974225666134,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    }
+   ],
+   "element_fields": {
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 1,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "grounding_elements": [
+    {
+     "role": "neutral_terminal",
+     "class_name": "ElmTerm",
+     "fields": {
+      "phtech": 8,
+      "uknom": 110.0
+     }
+    },
+    {
+     "role": "resistor",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 110.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 30231.046184334904,
+      "X1": 0.0,
+      "itype": 0
+     }
+    },
+    {
+     "role": "coil",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 110.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 0.0,
+      "X1": 906.9313855300471,
+      "itype": 0
+     }
+    },
+    {
+     "role": "neutral_earthing_element",
+     "class_name": "ElmNec",
+     "fields": {
+      "Unom": 110.0,
+      "Curn": 1.0,
+      "iintgnd": 2,
+      "cgnd": 1,
+      "R0": 0.0,
+      "X0": 0.0
+     }
+    }
+   ],
+   "resistor_ohm": 30231.046184334904,
+   "coil_ohm": 906.9313855300471,
+   "source_ratio": 5000.0,
+   "source_r_x": 0.1,
+   "load_p_pu": 0.375,
+   "bus_angle_deg": 150.0,
+   "fault_s": 0.02654,
+   "prediction": {
+    "peak": {
+     "grounding_ka": 0.10029990131947183,
+     "resistor_ka": 0.00327738579511354,
+     "coil_ka": 0.10025485974884249,
+     "neutral_kv": 99.0788013359606,
+     "voltage_a_kv": 1.9345591127262196e-05,
+     "voltage_b_kv": 168.06334445815708,
+     "voltage_c_kv": 199.80039739277152,
+     "fault_ka": 0.027741915999968114
+    },
+    "steady_state_rms": {
+     "grounding_ka": 0.07084068930552327,
+     "resistor_ka": 0.0021242649749120836,
+     "coil_ka": 0.07080883249706946,
+     "neutral_kv": 64.21875256433223,
+     "voltage_a_kv": 9.622309461058708e-07,
+     "voltage_b_kv": 111.2756299417569,
+     "voltage_c_kv": 111.31324834102973,
+     "fault_ka": 0.009622309461058708
+    },
+    "coil_direct_current_ka": 0.0001178875518228214,
+    "slowest_decay_s": 0.011843087286510285,
+    "controls": {
+     "single": {
+      "channel": "fault_ka",
+      "times_the_limit": 704.2,
+      "grounding_current": 1.8984
+     },
+     "series": {
+      "channel": "fault_ka",
+      "times_the_limit": 9.0,
+      "grounding_current": 0.0378
+     },
+     "no_resistor": {
+      "channel": "fault_ka",
+      "times_the_limit": 11.3,
+      "grounding_current": 0.032
+     },
+     "no_coil": {
+      "channel": "fault_ka",
+      "times_the_limit": 371.0,
+      "grounding_current": 0.9995
+     }
+    }
+   }
+  },
+  {
+   "id": "20 kV | resistive | 9.62 ohm | 60 Hz | fault at voltage maximum",
+   "stage2_case": "A | 20 kV | resistive | 9.62 ohm | 60 Hz",
+   "instant": "maximum",
+   "voltage_kv": 20.0,
+   "feed": "HV",
+   "receiving": "LV",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 60.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5
+    },
+    {
+     "strn": 80.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0
+    },
+    {
+     "r1pu": 0.00325,
+     "x1pu": 0.15275397034228475,
+     "pfe": 45.0,
+     "curmg": 0.35
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.0069875,
+     "x0pu": 0.1412974225666134,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    }
+   ],
+   "element_fields": {
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "grounding_elements": [
+    {
+     "role": "neutral_terminal",
+     "class_name": "ElmTerm",
+     "fields": {
+      "phtech": 8,
+      "uknom": 20.0
+     }
+    },
+    {
+     "role": "resistor",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 20.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 9.62,
+      "X1": 0.0,
+      "itype": 0
+     }
+    },
+    {
+     "role": "neutral_earthing_element",
+     "class_name": "ElmNec",
+     "fields": {
+      "Unom": 20.0,
+      "Curn": 1.0,
+      "iintgnd": 2,
+      "cgnd": 1,
+      "R0": 0.0,
+      "X0": 0.0
+     }
+    }
+   ],
+   "resistor_ohm": 9.62,
+   "coil_ohm": null,
+   "source_ratio": 5000.0,
+   "source_r_x": 0.1,
+   "load_p_pu": 0.375,
+   "bus_angle_deg": -150.0,
+   "fault_s": 0.02376,
+   "prediction": {
+    "peak": {
+     "grounding_ka": 1.7190956905767278,
+     "resistor_ka": 1.7190956905767278,
+     "coil_ka": 0.0,
+     "neutral_kv": 16.537700543348123,
+     "voltage_a_kv": 0.00016921436690076064,
+     "voltage_b_kv": 27.528384328123177,
+     "voltage_c_kv": 30.01288467409416,
+     "fault_ka": 1.6921436690076064
+    },
+    "steady_state_rms": {
+     "grounding_ka": 1.1946533184433847,
+     "resistor_ka": 1.1946533184433847,
+     "coil_ka": 0.0,
+     "neutral_kv": 11.492564923425364,
+     "voltage_a_kv": 0.00011965285001468167,
+     "voltage_b_kv": 19.458657474340246,
+     "voltage_c_kv": 20.371596727498144,
+     "fault_ka": 1.1965285001468167
+    },
+    "coil_direct_current_ka": 0.0,
+    "slowest_decay_s": 0.001377493447657327,
+    "controls": {
+     "single": {
+      "channel": "fault_ka",
+      "times_the_limit": 195.3,
+      "grounding_current": 1.9177
+     }
+    }
+   }
+  },
+  {
+   "id": "110 kV | resistive | 6.35 ohm | 50 Hz | fault at voltage maximum",
+   "stage2_case": "A | 110 kV | resistive | 6.35 ohm | 50 Hz",
+   "instant": "maximum",
+   "voltage_kv": 110.0,
+   "feed": "LV",
+   "receiving": "HV",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5
+    },
+    {
+     "strn": 80.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0
+    },
+    {
+     "r1pu": 0.00325,
+     "x1pu": 0.15275397034228475,
+     "pfe": 45.0,
+     "curmg": 0.35
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.0069875,
+     "x0pu": 0.1412974225666134,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    }
+   ],
+   "element_fields": {
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 1,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "grounding_elements": [
+    {
+     "role": "neutral_terminal",
+     "class_name": "ElmTerm",
+     "fields": {
+      "phtech": 8,
+      "uknom": 110.0
+     }
+    },
+    {
+     "role": "resistor",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 110.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 6.35,
+      "X1": 0.0,
+      "itype": 0
+     }
+    },
+    {
+     "role": "neutral_earthing_element",
+     "class_name": "ElmNec",
+     "fields": {
+      "Unom": 110.0,
+      "Curn": 1.0,
+      "iintgnd": 2,
+      "cgnd": 1,
+      "R0": 0.0,
+      "X0": 0.0
+     }
+    }
+   ],
+   "resistor_ohm": 6.35,
+   "coil_ohm": null,
+   "source_ratio": 5000.0,
+   "source_r_x": 0.1,
+   "load_p_pu": 0.375,
+   "bus_angle_deg": 150.0,
+   "fault_s": 0.03185,
+   "prediction": {
+    "peak": {
+     "grounding_ka": 5.694541732280255,
+     "resistor_ka": 5.694541732280255,
+     "coil_ka": 0.0,
+     "neutral_kv": 36.16033999997961,
+     "voltage_a_kv": 0.0005699274933270715,
+     "voltage_b_kv": 49.947456007733194,
+     "voltage_c_kv": 127.93045123756886,
+     "fault_ka": 5.314662876152454
+    },
+    "steady_state_rms": {
+     "grounding_ka": 3.7166356518581902,
+     "resistor_ka": 3.7166356518581902,
+     "coil_ka": 0.0,
+     "neutral_kv": 23.60063638929951,
+     "voltage_a_kv": 0.0003716742131063642,
+     "voltage_b_kv": 28.275004529354632,
+     "voltage_c_kv": 88.80911059887511,
+     "fault_ka": 3.7167421310636417
+    },
+    "coil_direct_current_ka": 0.0,
+    "slowest_decay_s": 0.015097818752375878,
+    "controls": {
+     "single": {
+      "channel": "voltage_b_kv",
+      "times_the_limit": 70.9,
+      "grounding_current": 0.2825
+     }
+    }
+   }
+  },
+  {
+   "id": "20 kV | solid | 0.1 ohm | 50 Hz | fault at voltage maximum",
+   "stage2_case": "A | 20 kV | solid | 0.1 ohm | 50 Hz",
+   "instant": "maximum",
+   "voltage_kv": 20.0,
+   "feed": "HV",
+   "receiving": "LV",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5
+    },
+    {
+     "strn": 80.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0
+    },
+    {
+     "r1pu": 0.00325,
+     "x1pu": 0.15275397034228475,
+     "pfe": 45.0,
+     "curmg": 0.35
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.0069875,
+     "x0pu": 0.1412974225666134,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    }
+   ],
+   "element_fields": {
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "grounding_elements": [
+    {
+     "role": "neutral_terminal",
+     "class_name": "ElmTerm",
+     "fields": {
+      "phtech": 8,
+      "uknom": 20.0
+     }
+    },
+    {
+     "role": "resistor",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 20.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 0.1,
+      "X1": 0.0,
+      "itype": 0
+     }
+    },
+    {
+     "role": "neutral_earthing_element",
+     "class_name": "ElmNec",
+     "fields": {
+      "Unom": 20.0,
+      "Curn": 1.0,
+      "iintgnd": 2,
+      "cgnd": 1,
+      "R0": 0.0,
+      "X0": 0.0
+     }
+    }
+   ],
+   "resistor_ohm": 0.1,
+   "coil_ohm": null,
+   "source_ratio": 5000.0,
+   "source_r_x": 0.1,
+   "load_p_pu": 0.375,
+   "bus_angle_deg": -150.0,
+   "fault_s": 0.02852,
+   "prediction": {
+    "peak": {
+     "grounding_ka": 33.44338236545442,
+     "resistor_ka": 33.44338236545442,
+     "coil_ka": 0.0,
+     "neutral_kv": 3.3443382365454424,
+     "voltage_a_kv": 0.0033443535801400692,
+     "voltage_b_kv": 10.381678526090209,
+     "voltage_c_kv": 18.991163283306708,
+     "fault_ka": 31.603675118905272
+    },
+    "steady_state_rms": {
+     "grounding_ka": 21.89292350096633,
+     "resistor_ka": 21.89292350096633,
+     "coil_ka": 0.0,
+     "neutral_kv": 2.189292350096633,
+     "voltage_a_kv": 0.0021892975400446624,
+     "voltage_b_kv": 6.868655169331132,
+     "voltage_c_kv": 13.175670780024179,
+     "fault_ka": 21.892975400446623
+    },
+    "coil_direct_current_ka": 0.0,
+    "slowest_decay_s": 0.01476553960405493,
+    "controls": {
+     "single": {
+      "channel": "neutral_kv",
+      "times_the_limit": 67.0,
+      "grounding_current": 0.1637
+     }
+    }
+   }
+  },
+  {
+   "id": "110 kV | solid | 2 ohm | 60 Hz | fault at voltage maximum",
+   "stage2_case": "A | 110 kV | solid | 2 ohm | 60 Hz",
+   "instant": "maximum",
+   "voltage_kv": 110.0,
+   "feed": "LV",
+   "receiving": "HV",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 60.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5
+    },
+    {
+     "strn": 80.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0
+    },
+    {
+     "r1pu": 0.00325,
+     "x1pu": 0.15275397034228475,
+     "pfe": 45.0,
+     "curmg": 0.35
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.0069875,
+     "x0pu": 0.1412974225666134,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    }
+   ],
+   "element_fields": {
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 1,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "grounding_elements": [
+    {
+     "role": "neutral_terminal",
+     "class_name": "ElmTerm",
+     "fields": {
+      "phtech": 8,
+      "uknom": 110.0
+     }
+    },
+    {
+     "role": "resistor",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 110.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 2.0,
+      "X1": 0.0,
+      "itype": 0
+     }
+    },
+    {
+     "role": "neutral_earthing_element",
+     "class_name": "ElmNec",
+     "fields": {
+      "Unom": 110.0,
+      "Curn": 1.0,
+      "iintgnd": 2,
+      "cgnd": 1,
+      "R0": 0.0,
+      "X0": 0.0
+     }
+    }
+   ],
+   "resistor_ohm": 2.0,
+   "coil_ohm": null,
+   "source_ratio": 5000.0,
+   "source_r_x": 0.1,
+   "load_p_pu": 0.375,
+   "bus_angle_deg": 150.0,
+   "fault_s": 0.02654,
+   "prediction": {
+    "peak": {
+     "grounding_ka": 6.358341593811161,
+     "resistor_ka": 6.358341593811161,
+     "coil_ka": 0.0,
+     "neutral_kv": 12.716683187622323,
+     "voltage_a_kv": 0.0006359007179366216,
+     "voltage_b_kv": 64.062745833925,
+     "voltage_c_kv": 97.06119439605936,
+     "fault_ka": 5.966489412756459
+    },
+    "steady_state_rms": {
+     "grounding_ka": 4.043541577444076,
+     "resistor_ka": 4.043541577444076,
+     "coil_ka": 0.0,
+     "neutral_kv": 8.087083154888152,
+     "voltage_a_kv": 0.0004043578350142413,
+     "voltage_b_kv": 43.93192160647724,
+     "voltage_c_kv": 67.66822299026381,
+     "fault_ka": 4.043578350142413
+    },
+    "coil_direct_current_ka": 0.0,
+    "slowest_decay_s": 0.019250973264609908,
+    "controls": {
+     "single": {
+      "channel": "neutral_kv",
+      "times_the_limit": 67.1,
+      "grounding_current": 0.1173
+     }
+    }
+   }
+  },
+  {
+   "id": "20 kV | resonant | -10 A, 2 % | 50 Hz | fault at voltage zero",
+   "stage2_case": "A | 20 kV | resonant | -10 A, 2 % | 50 Hz",
+   "instant": "zero",
+   "voltage_kv": 20.0,
+   "feed": "HV",
+   "receiving": "LV",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 50.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 50.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5
+    },
+    {
+     "strn": 80.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0
+    },
+    {
+     "r1pu": 0.00325,
+     "x1pu": 0.15275397034228475,
+     "pfe": 45.0,
+     "curmg": 0.35
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.0069875,
+     "x0pu": 0.1412974225666134,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    }
+   ],
+   "element_fields": {
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 0,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "line": {
+    "length_km": 18.6,
+    "r1": 0.2125,
+    "x1": 0.1411,
+    "c1": 247.06,
+    "r0": 0.7775,
+    "x0": 0.2661,
+    "c0": 247.06
+   },
+   "grounding_elements": [
+    {
+     "role": "neutral_terminal",
+     "class_name": "ElmTerm",
+     "fields": {
+      "phtech": 8,
+      "uknom": 20.0
+     }
+    },
+    {
+     "role": "resistor",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 20.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 14430.18994754036,
+      "X1": 0.0,
+      "itype": 0
+     }
+    },
+    {
+     "role": "coil",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 20.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 0.0,
+      "X1": 288.60379895080723,
+      "itype": 0
+     }
+    },
+    {
+     "role": "neutral_earthing_element",
+     "class_name": "ElmNec",
+     "fields": {
+      "Unom": 20.0,
+      "Curn": 1.0,
+      "iintgnd": 2,
+      "cgnd": 1,
+      "R0": 0.0,
+      "X0": 0.0
+     }
+    }
+   ],
+   "resistor_ohm": 14430.18994754036,
+   "coil_ohm": 288.60379895080723,
+   "source_ratio": 5000.0,
+   "source_r_x": 0.1,
+   "load_p_pu": 0.375,
+   "bus_angle_deg": -150.0,
+   "fault_s": 0.03352,
+   "prediction": {
+    "peak": {
+     "grounding_ka": 0.11286664468003216,
+     "resistor_ka": 0.0011299055780260828,
+     "coil_ka": 0.1128553681074563,
+     "neutral_kv": 16.30475211370176,
+     "voltage_a_kv": 7.692344706100585e-06,
+     "voltage_b_kv": 28.236379832896123,
+     "voltage_c_kv": 28.23839503929209,
+     "fault_ka": 0.07067659284043515
+    },
+    "steady_state_rms": {
+     "grounding_ka": 0.0399547169681513,
+     "resistor_ka": 0.0007989345684248376,
+     "coil_ka": 0.039946728421241876,
+     "neutral_kv": 11.528777578026588,
+     "voltage_a_kv": 1.0126754040808726e-06,
+     "voltage_b_kv": 19.965527830943792,
+     "voltage_c_kv": 19.966941341418966,
+     "fault_ka": 0.010126754040808728
+    },
+    "coil_direct_current_ka": 0.056368950093570416,
+    "slowest_decay_s": 0.0009907379530525345,
+    "controls": {
+     "single": {
+      "channel": "fault_ka",
+      "times_the_limit": 317.9,
+      "grounding_current": 1.9891
+     },
+     "series": {
+      "channel": "fault_ka",
+      "times_the_limit": 33.4,
+      "grounding_current": 0.2089
+     },
+     "no_coil": {
+      "channel": "fault_ka",
+      "times_the_limit": 159.8,
+      "grounding_current": 0.9999
+     }
+    }
+   }
+  },
+  {
+   "id": "110 kV | resonant | +10 A, 3 % | 60 Hz | fault at voltage zero",
+   "stage2_case": "A | 110 kV | resonant | +10 A, 3 % | 60 Hz",
+   "instant": "zero",
+   "voltage_kv": 110.0,
+   "feed": "LV",
+   "receiving": "HV",
+   "type_fields": {
+    "nt2ph": 3,
+    "frnom": 60.0,
+    "itrmt": 0,
+    "itrdr": 0.5,
+    "itrdl": 0.5,
+    "it0mt": 0,
+    "tr2cn_h": "YN",
+    "tr2cn_l": "D",
+    "nt2ag": 5.0,
+    "strn": 80.0,
+    "utrn_h": 110.0,
+    "utrn_l": 20.0,
+    "r1pu": 0.00325,
+    "x1pu": 0.15275397034228475,
+    "itrldf": 0,
+    "iHyster": 0,
+    "iIntDelta": 0,
+    "itapch": 1,
+    "nntap0": 0,
+    "gm1": 0.0005625,
+    "xmlin": 289.477208100776,
+    "r0pu": 0.0069875,
+    "x0pu": 0.1412974225666134,
+    "ur0tr": 0.69875,
+    "uk0tr": 14.147009146889712,
+    "itrdr0": 0.5,
+    "itrdl0": 0.5,
+    "itrdr0_lv": 0.5,
+    "itrdl0_lv": 0.5,
+    "zx0hl_n": 100.0,
+    "rtox0_n": 0.0,
+    "iLimb": 3,
+    "uktr": 15.278854,
+    "pcutr": 260.0,
+    "pfe": 45.0,
+    "curmg": 0.35
+   },
+   "type_write_stages": [
+    {
+     "nt2ph": 3,
+     "frnom": 60.0,
+     "itrmt": 0,
+     "itrdr": 0.5,
+     "itrdl": 0.5,
+     "it0mt": 0,
+     "tr2cn_h": "YN",
+     "tr2cn_l": "D",
+     "nt2ag": 5
+    },
+    {
+     "strn": 80.0,
+     "utrn_h": 110.0,
+     "utrn_l": 20.0
+    },
+    {
+     "r1pu": 0.00325,
+     "x1pu": 0.15275397034228475,
+     "pfe": 45.0,
+     "curmg": 0.35
+    },
+    {
+     "itrmt": 0,
+     "itrldf": 0,
+     "iHyster": 0,
+     "iIntDelta": 0,
+     "iLimb": 3,
+     "r0pu": 0.0069875,
+     "x0pu": 0.1412974225666134,
+     "itrdr0": 0.5,
+     "itrdl0": 0.5,
+     "zx0hl_n": 100.0,
+     "rtox0_n": 0.0
+    }
+   ],
+   "element_fields": {
+    "nntap": 0,
+    "neutConfig": 0,
+    "cgnd_h": 1,
+    "re0tr_h": 0.0,
+    "xe0tr_h": 0.0
+   },
+   "line": {
+    "length_km": 149.5,
+    "r1": 0.06,
+    "x1": 0.29,
+    "c1": 12.58,
+    "r0": 0.31,
+    "x0": 1.07,
+    "c0": 5.59
+   },
+   "grounding_elements": [
+    {
+     "role": "neutral_terminal",
+     "class_name": "ElmTerm",
+     "fields": {
+      "phtech": 8,
+      "uknom": 110.0
+     }
+    },
+    {
+     "role": "resistor",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 110.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 30231.046184334904,
+      "X1": 0.0,
+      "itype": 0
+     }
+    },
+    {
+     "role": "coil",
+     "class_name": "ElmVac",
+     "fields": {
+      "Unom": 110.0,
+      "nphase": 1,
+      "usetp": 0.0,
+      "R1": 0.0,
+      "X1": 906.9313855300471,
+      "itype": 0
+     }
+    },
+    {
+     "role": "neutral_earthing_element",
+     "class_name": "ElmNec",
+     "fields": {
+      "Unom": 110.0,
+      "Curn": 1.0,
+      "iintgnd": 2,
+      "cgnd": 1,
+      "R0": 0.0,
+      "X0": 0.0
+     }
+    }
+   ],
+   "resistor_ohm": 30231.046184334904,
+   "coil_ohm": 906.9313855300471,
+   "source_ratio": 5000.0,
+   "source_r_x": 0.1,
+   "load_p_pu": 0.375,
+   "bus_angle_deg": 150.0,
+   "fault_s": 0.03071,
+   "prediction": {
+    "peak": {
+     "grounding_ka": 0.19864555555634655,
+     "resistor_ka": 0.003005178879588507,
+     "coil_ka": 0.19860093434266496,
+     "neutral_kv": 90.84970150102798,
+     "voltage_a_kv": 1.31956031594882e-05,
+     "voltage_b_kv": 164.1701664818666,
+     "voltage_c_kv": 160.1441356253614,
+     "fault_ka": 0.11261642076543232
+    },
+    "steady_state_rms": {
+     "grounding_ka": 0.07084068930552327,
+     "resistor_ka": 0.0021242649749120836,
+     "coil_ka": 0.07080883249706946,
+     "neutral_kv": 64.21875256433223,
+     "voltage_a_kv": 9.622309461058708e-07,
+     "voltage_b_kv": 111.2756299417569,
+     "voltage_c_kv": 111.31324834102973,
+     "fault_ka": 0.009622309461058708
+    },
+    "coil_direct_current_ka": 0.09869505582326028,
+    "slowest_decay_s": 0.005844658094777376,
+    "controls": {
+     "single": {
+      "channel": "fault_ka",
+      "times_the_limit": 336.5,
+      "grounding_current": 1.8982
+     },
+     "series": {
+      "channel": "fault_ka",
+      "times_the_limit": 54.5,
+      "grounding_current": 0.309
+     },
+     "no_coil": {
+      "channel": "fault_ka",
+      "times_the_limit": 177.7,
+      "grounding_current": 0.9998
+     }
+    }
+   }
+  }
+ ],
+ "draft_sha256": "e87d1068a13c887d6dab2a955698a02afbd29134dcf8f709a5077919a3202aaa",
+ "runner_sha256": "659d5d2cde984f536df47b9e0b826244b0b013e39e0d733df4af17d6a7c1dc20",
+ "scoring_sha256": {
+  "reference.py": "cfc1a7eaf359e1addd278f2bd343efe149ad71102d47557fdc0b396d6dcca1b4",
+  "stage3_matrix.py": "70f3d283bf1fe96fea5aad96aaeaad0ee999d24daee5b0f3f604c7321c2dd379",
+  "stage3_score.py": "e2139847a037e2708fafec2215aeb714edb29993d946b5b177d661448c1305ac"
+ }
+}

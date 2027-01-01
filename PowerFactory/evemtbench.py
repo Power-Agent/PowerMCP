@@ -16,6 +16,7 @@ class EvEMTBenchMixin:
         "external_grid": "create_evemtbench_external_grid",
         "load": "create_evemtbench_load",
         "synchronous_machine": "create_evemtbench_synchronous_machine",
+        "grounding": "create_evemtbench_grounding",
     }
 
     @staticmethod
@@ -51,6 +52,7 @@ class EvEMTBenchMixin:
             "external_grid": "list_evemtbench_external_grid_profiles",
             "load": "list_evemtbench_load_profiles",
             "synchronous_machine": "list_evemtbench_synchronous_machine_profiles",
+            "grounding": "list_evemtbench_grounding_profiles",
         }
         kind = str(component_type or "").strip().lower().replace("-", "_")
         if kind not in listings:
@@ -825,6 +827,321 @@ class EvEMTBenchMixin:
             return {"success": False, "message": str(exc)}
 
     @classmethod
+    def _load_evemtbench_grounding_database(cls):
+        """
+        Load and check the Table 16 grounding catalogue.
+
+        Outputs:
+            - dict: Catalogue with source data, PowerFactory mapping and voltage classes.
+
+        Raises:
+            RuntimeError: If the schema, a grounding type or a published interval is invalid.
+        """
+        with open(cls._evemtbench_grounding_database_file, "r", encoding="utf-8") as o_stream:
+            d_database = json.load(o_stream)
+        if d_database.get("schema_version") != 1:
+            raise RuntimeError("Unsupported EvEMTBench grounding database schema")
+        d_classes = d_database.get("classes")
+        if not isinstance(d_classes, dict) or not d_classes:
+            raise RuntimeError("EvEMTBench grounding database has no voltage classes")
+        d_intervals = {
+            "solid": ("solid_resistance_ohm",),
+            "resistive": ("resistive_resistance_ohm",),
+            "resonant": ("coil_tuning_a", "resistive_share_pct"),
+        }
+        for s_class, d_class in d_classes.items():
+            l_types = d_class.get("grounding_types")
+            if not l_types or not set(l_types) <= set(d_intervals):
+                raise RuntimeError(f"Invalid grounding types for class {s_class}")
+            for s_name in (s_name for s_type in l_types for s_name in d_intervals[s_type]):
+                d_range = d_class.get(s_name)
+                if not isinstance(d_range, dict):
+                    raise RuntimeError(f"Missing {s_name} for grounding class {s_class}")
+                f_min, f_max = float(d_range["min"]), float(d_range["max"])
+                if (not math.isfinite(f_min) or not math.isfinite(f_max) or f_min > f_max
+                        or (s_name != "coil_tuning_a" and f_min <= 0)):
+                    raise RuntimeError(f"Invalid {s_name} for grounding class {s_class}")
+        return d_database
+
+    @classmethod
+    def list_evemtbench_grounding_profiles(cls, voltage_kv: Optional[float] = None) -> dict[str, Any]:
+        """
+        List the Table 16 grounding ranges without opening PowerFactory.
+
+        Inputs:
+            - voltage_kv (float or None): Nominal voltage in kV. None lists all classes.
+
+        Outputs:
+            - dict: Source data, PowerFactory mapping and the selected voltage classes.
+        """
+        try:
+            d_database = cls._load_evemtbench_grounding_database()
+            d_classes = d_database["classes"]
+            if voltage_kv is not None:
+                if isinstance(voltage_kv, bool):
+                    raise ValueError
+                f_voltage_kv = float(voltage_kv)
+                d_classes = {
+                    s_class: d_class for s_class, d_class in d_classes.items()
+                    if f_voltage_kv in d_class["nominal_voltages_kv"]
+                }
+                if not d_classes:
+                    return {
+                        "success": False,
+                        "message": "voltage_kv must be one of: " + ", ".join(d_database["classes"]),
+                    }
+        except (TypeError, ValueError):
+            return {"success": False, "message": "voltage_kv must be a number"}
+        except Exception as exc:
+            return {"success": False, "message": str(exc)}
+        return {
+            "success": True,
+            "catalog_id": d_database["catalog_id"],
+            "source": d_database["source"],
+            "affiliation": d_database["affiliation"],
+            "component_type": "neutral_grounding",
+            "returned_count": len(d_classes),
+            "results": [{"voltage_class": s_class, **d_class} for s_class, d_class in d_classes.items()],
+            "powerfactory": d_database["powerfactory"],
+        }
+
+    @staticmethod
+    def _table16_value(d_range, s_label, value):
+        """
+        Check one explicit grounding value against its published interval.
+
+        Inputs:
+            - d_range (dict): Closed interval with min and max.
+            - s_label (str): Input name for the error text.
+            - value (float): Requested value in the unit of the interval.
+
+        Outputs:
+            - float: The accepted value.
+
+        Raises:
+            RuntimeError: If the value is not a number inside the interval.
+        """
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not d_range["min"] <= value <= d_range["max"]):
+            raise RuntimeError(f"{s_label} must be a number in [{d_range['min']:g}, {d_range['max']:g}]")
+        return float(value)
+
+    @classmethod
+    def _evemtbench_grounding_plan(
+        cls,
+        f_voltage_kv,
+        s_type,
+        s_name,
+        i_seed,
+        capacitive_earth_current_a=None,
+        grounding_resistance_ohm=None,
+        coil_tuning_a=None,
+        resistive_share_pct=None,
+    ):
+        """
+        Resolve one Table 16 grounding and the PowerFactory elements that represent it.
+
+        Inputs:
+            - f_voltage_kv (float): Nominal line-line voltage in kV, 20 or 110.
+            - s_type (str): solid, resistive or resonant.
+            - s_name (str): Name of the neutral earthing element. The other names are derived from it.
+            - i_seed (int): Seed for the values that are not given.
+            - capacitive_earth_current_a (float or None): I_CE of the galvanic network in A, resonant only.
+            - grounding_resistance_ohm (float or None): Explicit resistance, solid and resistive only.
+            - coil_tuning_a (float or None): Explicit tuning current in A, resonant only.
+            - resistive_share_pct (float or None): Explicit resistive share in percent, resonant only.
+
+        Outputs:
+            - tuple: Voltage class and the plan with parameters and elements in creation order.
+
+        Raises:
+            RuntimeError: If an input is missing, not applicable or outside Table 16.
+
+        Formula:
+            X_coil = 1000 * Vn / (sqrt(3) * (I_CE + I_tuning)), with Vn in kV and currents in A.
+            R_parallel = X_coil / (share / 100).
+
+        Notes:
+            - Table 16 has its own random stream, so it does not share draws with other components.
+        """
+        d_database = cls._load_evemtbench_grounding_database()
+        s_class, d_class = next(
+            ((s_key, d_item) for s_key, d_item in d_database["classes"].items()
+             if f_voltage_kv in d_item["nominal_voltages_kv"]),
+            (None, None),
+        )
+        if s_class == "345":
+            raise RuntimeError(
+                "Table 16 lists 345 kV as solid only and the author script earths the transformer star points. "
+                "Use the transformer option star_point_resistance_ohm"
+            )
+        if d_class is None:
+            raise RuntimeError("voltage_kv must be 20 or 110")
+        if s_type not in d_class["grounding_types"]:
+            raise RuntimeError("grounding_type must be one of: " + ", ".join(d_class["grounding_types"]))
+
+        o_rng = random.Random(f"evemtbench-table16-{i_seed}")
+
+        def draw(s_range):
+            return round(o_rng.uniform(d_class[s_range]["min"], d_class[s_range]["max"]), 6)
+
+        f_coil_ohm = None
+        if s_type == "resonant":
+            if grounding_resistance_ohm is not None:
+                raise RuntimeError("grounding_resistance_ohm is not valid for resonant grounding")
+            if (isinstance(capacitive_earth_current_a, bool)
+                    or not isinstance(capacitive_earth_current_a, (int, float))
+                    or not math.isfinite(capacitive_earth_current_a) or capacitive_earth_current_a < 0):
+                raise RuntimeError(
+                    "Resonant grounding requires capacitive_earth_current_a, the capacitive earth fault current of "
+                    "the galvanically connected network in A"
+                )
+            if (coil_tuning_a is None) != (resistive_share_pct is None):
+                raise RuntimeError("Give both coil_tuning_a and resistive_share_pct or neither")
+            b_drawn = coil_tuning_a is None
+            if b_drawn:
+                f_tuning_a, f_share_pct = draw("coil_tuning_a"), draw("resistive_share_pct")
+            else:
+                f_tuning_a = cls._table16_value(d_class["coil_tuning_a"], "coil_tuning_a", coil_tuning_a)
+                f_share_pct = cls._table16_value(
+                    d_class["resistive_share_pct"], "resistive_share_pct", resistive_share_pct)
+            f_coil_a = float(capacitive_earth_current_a) + f_tuning_a
+            if f_coil_a <= 0:
+                raise RuntimeError(
+                    f"capacitive_earth_current_a plus the tuning current of {f_tuning_a:g} A must be above zero"
+                )
+            f_coil_ohm = 1000.0 * f_voltage_kv / (math.sqrt(3) * f_coil_a)
+            f_resistance_ohm = f_coil_ohm / (f_share_pct / 100.0)
+            d_parameters = {
+                "capacitive_earth_current_a": float(capacitive_earth_current_a),
+                "coil_tuning_a": f_tuning_a,
+                "resistive_share_pct": f_share_pct,
+                "coil_current_a": f_coil_a,
+                "coil_reactance_ohm": f_coil_ohm,
+                "parallel_resistance_ohm": f_resistance_ohm,
+            }
+        else:
+            if any(value is not None for value in (capacitive_earth_current_a, coil_tuning_a, resistive_share_pct)):
+                raise RuntimeError(
+                    "capacitive_earth_current_a, coil_tuning_a and resistive_share_pct are only valid for "
+                    "resonant grounding"
+                )
+            s_range = f"{s_type}_resistance_ohm"
+            b_drawn = grounding_resistance_ohm is None
+            f_resistance_ohm = draw(s_range) if b_drawn else cls._table16_value(
+                d_class[s_range], "grounding_resistance_ohm", grounding_resistance_ohm)
+            d_parameters = {"grounding_resistance_ohm": f_resistance_ohm}
+
+        def single_phase_branch(s_role, f_r_ohm, f_x_ohm):
+            # A zero voltage source is a plain series impedance from the neutral terminal to earth.
+            return {
+                "role": s_role,
+                "class_name": "ElmVac",
+                "name": f"{s_name} {s_role.capitalize()}",
+                "structural_attributes": {"Unom": f_voltage_kv, "nphase": 1, "usetp": 0.0},
+                "attributes": {"R1": f_r_ohm, "X1": f_x_ohm},
+                "required_native_state": {"itype": 0},
+            }
+
+        l_elements = [
+            {
+                "role": "neutral_terminal",
+                "class_name": "ElmTerm",
+                "name": f"{s_name} Neutral",
+                "attributes": {"phtech": 8, "uknom": f_voltage_kv},
+            },
+            single_phase_branch("resistor", f_resistance_ohm, 0.0),
+        ]
+        if f_coil_ohm is not None:
+            l_elements.append(single_phase_branch("coil", 0.0, f_coil_ohm))
+        l_elements.append({
+            "role": "neutral_earthing_element",
+            "class_name": "ElmNec",
+            "name": s_name,
+            "structural_attributes": {"Unom": f_voltage_kv, "Curn": 1.0, "iintgnd": 2},
+            "attributes": {},
+            # PowerFactory opens the internal star point itself when iintgnd is 2.
+            "required_native_state": {"cgnd": 1, "R0": 0.0, "X0": 0.0},
+        })
+        return s_class, {
+            "name": s_name,
+            "catalog_id": d_database["catalog_id"],
+            "source_tables": d_database["source"]["tables"],
+            "grounding_type": s_type,
+            "parameters": {"nominal_voltage_kv": f_voltage_kv, **d_parameters},
+            "sampling": ("Seeded uniform draws from a separate Table 16 stream" if b_drawn
+                         else "Explicit values inside the Table 16 intervals"),
+            "powerfactory_elements": l_elements,
+            "limitations": [
+                "FT-66 passed 32 readbacks, load flows and earth faults at the ends of the Table 16 ranges, and "
+                "eight EMT earth faults with the values of the creator.",
+                "The coil is linear and fixed. Coil saturation and automatic coil control are outside scope.",
+                "PowerFactory may not report the area as compensated, because the coil is a separate element.",
+            ],
+        }
+
+    @classmethod
+    def _other_star_points(cls, app, f_voltage_kv):
+        """
+        Find elements at one voltage level that may earth the network besides the planned grounding.
+
+        Inputs:
+            - app (object): PowerFactory application.
+            - f_voltage_kv (float): Nominal voltage of the planned grounding in kV.
+
+        Outputs:
+            - tuple: Earthed star points of ElmTr2 and ElmNec, and elements whose earthing was not read.
+
+        Notes:
+            - The search covers all active grids at this nominal voltage. It does not trace whether an
+              element is galvanically connected, so it can list more than the network of the busbar.
+            - Elements out of service are listed too, because they can be switched on later.
+        """
+        l_earthed, l_unread = [], []
+
+        def at_voltage(o_element, s_connection):
+            o_cubicle = o_element.GetAttribute(s_connection)
+            return o_cubicle is not None and math.isclose(
+                float(o_cubicle.GetParent().GetAttribute("uknom")), f_voltage_kv, rel_tol=1e-9, abs_tol=1e-6)
+
+        def note(l_target, o_element, s_side):
+            l_target.append({
+                "element": o_element.GetFullName(),
+                "side": s_side,
+                "out_of_service": bool(o_element.GetAttribute("outserv")),
+            })
+
+        for o_transformer in app.GetCalcRelevantObjects("*.ElmTr2") or []:
+            for s_side, s_suffix, s_connection in (
+                ("high_voltage", "h", "bushv"), ("low_voltage", "l", "buslv"),
+            ):
+                if not at_voltage(o_transformer, s_connection):
+                    continue
+                o_type = o_transformer.GetAttribute("typ_id")
+                if o_type is None:
+                    note(l_unread, o_transformer, s_side)
+                elif str(o_type.GetAttribute(f"tr2cn_{s_suffix}")).upper() in ("YN", "ZN"):
+                    if o_transformer.GetAttribute(f"cgnd_{s_suffix}") == 0:
+                        note(l_earthed, o_transformer, s_side)
+                    elif o_transformer.GetAttribute("neutConfig") != 0:
+                        # The star point may be earthed outside the transformer through its neutral conductor.
+                        note(l_unread, o_transformer, s_side)
+        for o_nec in app.GetCalcRelevantObjects("*.ElmNec") or []:
+            if at_voltage(o_nec, "bus1") and (
+                    o_nec.GetAttribute("cgnd") == 0 or o_nec.GetAttribute("iintgnd") == 2):
+                note(l_earthed, o_nec, "star_point")
+        for s_class, t_connections in (
+            ("ElmXnet", ("bus1",)), ("ElmSym", ("bus1",)), ("ElmGenstat", ("bus1",)),
+            ("ElmTr3", ("bushv", "busmv", "buslv")),
+        ):
+            for o_element in app.GetCalcRelevantObjects(f"*.{s_class}") or []:
+                for s_connection in t_connections:
+                    if at_voltage(o_element, s_connection):
+                        note(l_unread, o_element, s_connection)
+        return tuple(sorted(l_items, key=lambda d_item: (d_item["element"], d_item["side"]))
+                     for l_items in (l_earthed, l_unread))
+
+    @classmethod
     def _evemtbench_external_grid_plan(
         cls,
         voltage_kv: float,
@@ -1431,6 +1748,10 @@ class EvEMTBenchMixin:
                 "results": results,
                 "vector_groups": database["vector_groups"],
                 "saturation": database["saturation"],
+                "table10_midpoint_creation": database["powerfactory"].get("table10_midpoint_creation", {}),
+                "table10_table12_extension": database["powerfactory"].get("table10_table12_extension", {}),
+                "star_point_resistance": cls._load_evemtbench_grounding_database()["powerfactory"][
+                    "transformer_star_point"],
                 "partial_table_10_mapping": database["powerfactory"].get("partial_table_10_mapping", {}),
                 "partial_table_12_mapping": database["powerfactory"].get("partial_table_12_mapping", {}),
                 "restricted_block_creation": database.get("restricted_block_creation", {}),
@@ -1453,6 +1774,172 @@ class EvEMTBenchMixin:
             raise RuntimeError("Block requires explicit finite generator_rated_power_mva in (0, 1200]")
         return next(v for upper, v in ((40, 6.3), (200, 10.5), (800, 21), (1200, 27)) if value <= upper)
 
+    @staticmethod
+    def _table10_rule(rules, voltage_class, rated_power_mva, vector_group, clock_number,
+                      limb_count, delta_sampling_branch, high_voltage_kv=None):
+        """
+        Resolve one published Table 10 row for the table10_midpoint and table10_sampled modes.
+
+        Inputs:
+            - rules (list): Numerical rules for the requested voltage class.
+            - voltage_class (str), rated_power_mva (float): Transformer class and nameplate MVA.
+            - vector_group (str), clock_number (int): Winding connection and clock.
+            - limb_count (int or None), delta_sampling_branch (bool or None): Explicit row selectors.
+            - high_voltage_kv (float or None): Block HV level, used by the Block rating bands.
+
+        Outputs:
+            - dict: The unique applicable catalogue rule.
+
+        Raises:
+            RuntimeError: If the selections are unsupported or missing.
+        """
+        t_connection = (vector_group, clock_number)
+        if voltage_class != "380/110" and delta_sampling_branch is not None:
+            raise RuntimeError("delta_sampling_branch is only valid for 380/110 kV YNyn0")
+        if voltage_class in ("20/0.4", "345/25", "Block") and limb_count is not None:
+            raise RuntimeError("Do not supply limb_count for 20/0.4, 345/25 kV or Block")
+        if voltage_class == "20/0.4" and t_connection in (("Dyn", 5), ("Yzn", 5)):
+            d_when = {"vector_group": vector_group}
+        elif voltage_class in ("345/25", "Block") and t_connection in (("YNd", 5), ("YNd", 11)):
+            # These classes take the limb count from the rating band, and Block also from the HV level.
+            l_matches = []
+            for d_rule in rules:
+                d_rating = d_rule["when"]["rated_power_mva"]
+                if (
+                    d_rule["when"].get("high_voltage_kv", high_voltage_kv) == high_voltage_kv
+                    and d_rating.get("min", 0) <= rated_power_mva <= d_rating.get("max", math.inf)
+                    and d_rating.get("gt", 0) < rated_power_mva < d_rating.get("lt", math.inf)
+                ):
+                    l_matches.append(d_rule)
+            if len(l_matches) != 1:
+                raise RuntimeError(f"Expected one {voltage_class} Table 10 rating band")
+            return l_matches[0]
+        elif voltage_class in ("110/20", "110/11") and t_connection in (("YNd", 5), ("YNd", 11)):
+            if type(limb_count) is not int or limb_count not in (3, 5):
+                raise RuntimeError("Specify limb_count=3 or 5 for 110/20 and 110/11 kV")
+            d_when = {"limb_count": limb_count}
+        elif voltage_class == "380/110" and t_connection == ("YNyn", 0):
+            if type(limb_count) is not int or limb_count not in (3, 5):
+                raise RuntimeError("Specify limb_count=3 or 5 for 380/110 kV")
+            if type(delta_sampling_branch) is not bool:
+                raise RuntimeError("Specify delta_sampling_branch as true or false for 380/110 kV")
+            d_when = {"limb_count": limb_count, "internal_delta": delta_sampling_branch}
+        else:
+            raise RuntimeError(
+                "Table 10 modes support only the advertised Dyn5, Yzn5, YNd5, YNd11 and YNyn0 classes"
+            )
+        l_matches = [d_rule for d_rule in rules if d_rule["when"] == d_when]
+        if len(l_matches) != 1:
+            raise RuntimeError("Expected one applicable Table 10 rule")
+        return l_matches[0]
+
+    @staticmethod
+    def _table12_point(source, seed, psi0_pu, xmair_factor_of_uk):
+        """
+        Resolve one Table 12 saturation point, given explicitly or drawn from the seed.
+
+        Inputs:
+            - source (dict): Table 12 intervals of the transformer catalogue.
+            - seed (int): Request seed, used only when both values are omitted.
+            - psi0_pu (float or None): Knee flux linkage in per unit.
+            - xmair_factor_of_uk (float or None): Air-core reactance as a multiple of uk.
+
+        Outputs:
+            - tuple: Knee flux in per unit, air-core factor and a bool that is true for a drawn point.
+
+        Raises:
+            RuntimeError: If one value is missing or lies outside the published interval.
+
+        Notes:
+            - random stream (random.Random): Separate from the nameplate and Table 10 streams, so
+              enabling saturation changes no other sampled value.
+        """
+        d_psi0, d_factor = source["flux_linkage_pu"], source["air_core_reactance_multiplier_of_uk"]
+        if psi0_pu is None and xmair_factor_of_uk is None:
+            o_rng = random.Random(f"evemtbench-table12-{seed}")
+            return (round(o_rng.uniform(d_psi0["min"], d_psi0["max"]), 6),
+                    round(o_rng.uniform(d_factor["min"], d_factor["max"]), 6), True)
+        for s_label, f_value, d_range in (
+            ("saturation_psi0_pu", psi0_pu, d_psi0),
+            ("saturation_xmair_factor_of_uk", xmair_factor_of_uk, d_factor),
+        ):
+            if (isinstance(f_value, bool) or not isinstance(f_value, (int, float))
+                    or not d_range["min"] <= f_value <= d_range["max"]):
+                raise RuntimeError(
+                    f"Table 12 saturation requires both saturation inputs or neither, with {s_label} "
+                    f"in [{d_range['min']}, {d_range['max']}]"
+                )
+        return float(psi0_pu), float(xmair_factor_of_uk), False
+
+    @staticmethod
+    def _author_saturation_table(source, xmlin_pu, xmair_pu, psi0_pu, ksat):
+        """
+        Build the table of peak current and peak flux that the author script writes.
+
+        Inputs:
+            - source (dict): Table recipe of the transformer catalogue.
+            - xmlin_pu (float): Linear magnetising reactance in per unit.
+            - xmair_pu (float): Air-core reactance in per unit.
+            - psi0_pu (float): Knee flux linkage in per unit.
+            - ksat (int): Saturation exponent.
+
+        Outputs:
+            - tuple: Lists of the magnetising current and the flux, both in per unit.
+
+        Formula:
+            knee = (ksat + 1) / ksat * psi0
+            i = psi / xmlin * (1 + (xmlin / xmair - 1) / (ksat + 1) * (psi / knee)^ksat) up to the knee
+            i = i(knee) + (psi - knee) / xmair above the knee
+
+        Notes:
+            - linear part (text): The first two points are zero and the linear limit of Equation 4. PowerFactory
+              connects the linear limit and the first polynomial point with a straight line.
+        """
+        d_flux = source["polynomial_flux_pu"]
+        f_knee_pu = (ksat + 1) / ksat * psi0_pu
+        f_slope = (xmlin_pu / xmair_pu - 1) / (ksat + 1)
+        l_flux_pu = [0.0, source["linear_limit_flux_pu"]]
+        l_current_pu = [f_flux_pu / xmlin_pu for f_flux_pu in l_flux_pu]
+        for i_point in range(d_flux["points"]):
+            f_flux_pu = round(
+                d_flux["min"] + i_point * (d_flux["max"] - d_flux["min"]) / (d_flux["points"] - 1), 6)
+            f_below_pu = min(f_flux_pu, f_knee_pu)
+            l_flux_pu.append(f_flux_pu)
+            l_current_pu.append(f_below_pu / xmlin_pu * (1 + f_slope * (f_below_pu / f_knee_pu) ** ksat)
+                                + (f_flux_pu - f_below_pu) / xmair_pu)
+        return l_current_pu, l_flux_pu
+
+    @classmethod
+    def _table16_star_point(cls, d_vector, f_high_kv, f_low_kv, f_resistance_ohm):
+        """
+        Resolve the transformer star point that takes a Table 16 solid grounding resistance.
+
+        Inputs:
+            - d_vector (dict): Winding connections of the vector group.
+            - f_high_kv (float): Rated high-side voltage in kV.
+            - f_low_kv (float): Rated low-side voltage in kV.
+            - f_resistance_ohm (float): Requested resistance in ohm.
+
+        Outputs:
+            - dict: Resistance, side, nominal voltage and the PowerFactory attribute.
+
+        Raises:
+            RuntimeError: If no 110 or 345 kV star point exists or the value is outside Table 16.
+        """
+        for s_side, s_suffix, f_voltage_kv in (("high_voltage", "h", f_high_kv), ("low_voltage", "l", f_low_kv)):
+            s_connection = d_vector["high_winding_connection" if s_suffix == "h" else "low_winding_connection"]
+            if f_voltage_kv in (110.0, 345.0) and s_connection == "YN":
+                d_class = cls._load_evemtbench_grounding_database()["classes"][f"{f_voltage_kv:g}"]
+                return {
+                    "source_table": 16,
+                    "resistance_ohm": cls._table16_value(
+                        d_class["solid_resistance_ohm"], "star_point_resistance_ohm", f_resistance_ohm),
+                    "side": s_side,
+                    "nominal_voltage_kv": f_voltage_kv,
+                    "powerfactory_attribute": f"re0tr_{s_suffix}",
+                }
+        raise RuntimeError("star_point_resistance_ohm requires a 110 or 345 kV YN winding")
+
     @classmethod
     def _evemtbench_transformer_plan(
         cls,
@@ -1473,7 +1960,21 @@ class EvEMTBenchMixin:
         yzn_profile: Optional[str] = None,
         saturation_psi0_pu: Optional[float] = None,
         saturation_xmair_factor_of_uk: Optional[float] = None,
+        limb_count: Optional[int] = None,
+        delta_sampling_branch: Optional[bool] = None,
+        star_point_resistance_ohm: Optional[float] = None,
     ):
+        b_table10_sampled = zero_sequence_model == "table10_sampled"
+        b_table10 = b_table10_sampled or zero_sequence_model == "table10_midpoint"
+        b_author_table = saturation_model == "table12_author_table"
+        b_table12 = b_author_table or saturation_model == "table12_polynomial"
+        if not b_table10 and (limb_count is not None or delta_sampling_branch is not None):
+            raise RuntimeError("limb_count and delta_sampling_branch require table10_midpoint or table10_sampled")
+        if not b_table10 and star_point_resistance_ohm is not None:
+            raise RuntimeError("star_point_resistance_ohm requires table10_midpoint or table10_sampled")
+        if b_table12 and not b_table10:
+            raise RuntimeError(
+                f"{saturation_model} requires zero_sequence_model=table10_midpoint or table10_sampled")
         yzn = zero_sequence_model == "yzn_ft60"
         if yzn:
             if ((voltage_class, vector_group, clock_number, seed) != ("20/0.4", "Yzn", 5, 0)
@@ -1493,22 +1994,40 @@ class EvEMTBenchMixin:
             if (isinstance(high_voltage_kv, bool) or not isinstance(high_voltage_kv, (int, float))
                     or high_voltage_kv not in (110., 345.)):
                 raise RuntimeError("Block requires explicit high_voltage_kv=110 or 345")
-            expected_lv = {40.: 6.3, 200.: 10.5, 800.: 21., 1200.: 27.}.get(rated_power_mva)
-            if (lv != expected_lv or vector_group != "YNd" or clock_number != 11
-                    or seed != 42 or nominal_frequency_hz not in (50., 60.)):
-                raise RuntimeError("Block supports only FT-46 voltage pairs: 40/6.3, 200/10.5, 800/21 or 1200/27 MVA/kV, explicit HV 110/345, YNd11, 50/60 Hz and seed=42")
-            if saturation_model != "unchanged" or (zero_sequence_model != "unchanged" and not b_block_zero):
-                raise RuntimeError("Block requires unchanged saturation and unchanged or block_ynd11_equivalent zero sequence")
+            b_legacy_block = rated_power_mva in (40., 200., 800., 1200.)
+            expected_lv = cls._block_generator_voltage(rated_power_mva)
+            if (lv != expected_lv or vector_group != "YNd" or clock_number not in ((5, 11) if b_table10 else (11,))
+                    or (seed != 42 and not b_table10_sampled) or nominal_frequency_hz not in (50., 60.)):
+                raise RuntimeError(
+                    "Block supports only FT-46 voltage pairs and additional Table 11 ratings in the same generator "
+                    "voltage band, explicit HV 110/345, YNd11, 50/60 Hz and seed=42. YNd5 requires table10_midpoint "
+                    "or table10_sampled, and other seeds require table10_sampled")
+            if not (b_table12 or saturation_model == "unchanged") or (
+                    zero_sequence_model != "unchanged" and not (b_block_zero or b_table10)):
+                raise RuntimeError("Block requires unchanged saturation with unchanged or block_ynd11_equivalent "
+                                   "zero sequence, or a Table 10 mode")
             block_selection = dict(generator_rated_power_mva=float(generator_rated_power_mva),
                 high_voltage_kv=float(high_voltage_kv), low_voltage_kv=lv,
                 basis="Generator MVA inclusive upper bounds 40/200/800/1200; explicit HV engineering choice, no project inference",
                 sampling="Fixed Table 11 midpoint nameplate controls; not a full block sampler",
                 validation="FT-46 copied type round trips; FT-47 sixteen complete creation offloads and final aggregate readbacks. Historical previews/individual envelopes and complete pre-creation baselines unavailable; no sizing or electrical response validation")
-        if saturation_model not in ("unchanged", "native_polynomial"):
-            raise RuntimeError("saturation_model must be unchanged or native_polynomial")
+            if not b_legacy_block:
+                block_selection["validation"] = "FT-64 readbacks and loaded load flows passed for this Block rating at both HV levels, 50 and 60 Hz. No sizing validation."
+            if b_table10:
+                block_selection["validation"] = (
+                    "FT-65 readbacks, loaded load flows, voltage angles and faults passed for selected ratings of the "
+                    "Table 10 Block modes. No sizing validation."
+                )
+            if b_table10_sampled:
+                block_selection["sampling"] = "Seeded uniform draws from the Table 11 Block intervals"
+        if not b_table12 and saturation_model not in ("unchanged", "native_polynomial"):
+            raise RuntimeError(
+                "saturation_model must be unchanged, native_polynomial, table12_polynomial or table12_author_table")
         b_saturation_corner = saturation_psi0_pu is not None or saturation_xmair_factor_of_uk is not None
-        if b_saturation_corner and saturation_model != "native_polynomial":
-            raise RuntimeError("Saturation corner inputs require saturation_model=native_polynomial")
+        if b_saturation_corner and saturation_model == "unchanged":
+            raise RuntimeError(
+                "Saturation inputs require saturation_model=native_polynomial, table12_polynomial or "
+                "table12_author_table")
         if saturation_model == "native_polynomial":
             if b_saturation_corner:
                 if saturation_psi0_pu is None or saturation_xmair_factor_of_uk is None:
@@ -1552,6 +2071,7 @@ class EvEMTBenchMixin:
         if zero_sequence_model not in (
             "unchanged", "ynd11_equivalent", "dyn5_equivalent", "ynd11_25_equivalent",
             "ynyn_author_equivalent", "ynyn_physical_delta_equivalent", "yzn_ft60", "block_ynd11_equivalent",
+            "table10_midpoint", "table10_sampled",
         ):
             raise RuntimeError("Unknown zero_sequence_model; see transformer discovery for restricted modes")
         if ynyn:
@@ -1585,8 +2105,33 @@ class EvEMTBenchMixin:
             if profile is None or (rated_power_mva, nominal_frequency_hz) != (profile["sn"], profile["frequency_hz"]):
                 raise RuntimeError("yzn_profile must identify an exact FT-60 row matching rating and frequency")
         source = (dict(database["restricted_block_creation"], high_voltage_kv=float(high_voltage_kv),
-                       low_voltage_kv=block_selection["low_voltage_kv"])
+                       low_voltage_kv=block_selection["low_voltage_kv"],
+                       ratings=database["restricted_block_creation"][
+                           "sampled_ratings" if b_table10_sampled else "ratings"])
                   if block_selection else database["classes"][voltage_class])
+        if b_table10:
+            if r0_r1_ratio is not None or x0_x1_ratio is not None:
+                raise RuntimeError(f"{zero_sequence_model} resolves ratios from Table 10 and rejects manual ratios")
+            if nominal_frequency_hz not in (50., 60.) or (seed != 42 and not b_table10_sampled):
+                raise RuntimeError(f"{zero_sequence_model} requires 50/60 Hz"
+                                   + ("" if b_table10_sampled else " and seed=42"))
+            d_table10_rule = cls._table10_rule(
+                source["zero_sequence_rules"], voltage_class, rated_power_mva, vector_group, clock_number,
+                limb_count, delta_sampling_branch, high_voltage_kv,
+            )
+            i_table10_limbs = d_table10_rule["when"].get("limb_count", 3)
+            # Only YNyn and Yzn have a published range for the magnetising ratio, in the author script.
+            d_shunt = {"min": 100., "max": 100.}
+            if vector_group in ("YNyn", "Yzn"):
+                d_shunts = database["powerfactory"]["table10_table12_extension"]["zero_sequence_shunt_ratio"]
+                d_shunt = d_shunts["internal_delta" if delta_sampling_branch else f"{i_table10_limbs}_limb"]
+            # The Table 10 stream is separate, so the seeded nameplate draws below stay unchanged.
+            o_table10_rng = random.Random(f"evemtbench-table10-{seed}")
+            r0_r1_ratio, x0_x1_ratio, f_shunt_ratio = (
+                round(o_table10_rng.uniform(d["min"], d["max"]), 6) if b_table10_sampled
+                else round((d["min"] + d["max"]) / 2, 12)
+                for d in (d_table10_rule["r0_r1_ratio"], d_table10_rule["x0_x1_ratio"], d_shunt)
+            )
         rng = random.Random(seed)
 
         def sampled(value):
@@ -1702,6 +2247,8 @@ class EvEMTBenchMixin:
                         and d_rating.get("gt", 0) < rated_power_mva < d_rating.get("lt", math.inf)
                     ):
                         rules.append(rule)
+            elif b_table10:
+                rules = [d_table10_rule]
             else:
                 rules = [rule for rule in source["zero_sequence_rules"]
                          if rule["when"] == (dict(limb_count=ynyn_point[0], internal_delta=ynyn_point[1]) if ynyn
@@ -1764,6 +2311,67 @@ class EvEMTBenchMixin:
                     "FT-45 compiled pasted evidence records four creator creations/readbacks; full creation responses and three independent type fields were not supplied. Original lossy-type absolute currents remain unvalidated.",
                     "Solid star grounding, out-of-service creation only; no saturation combination, other ratios/seeds/configurations, YNyn, Yzn or internal delta.",
                 ]
+            if b_table10:
+                d_zero = item["zero_sequence"]
+                b_ynyn = vector_group == "YNyn"
+                b_yzn = vector_group == "Yzn"
+                f_hv_share, f_lv_share = (0.9, 0.1) if b_ynyn or b_yzn else (0.5, 0.5)
+                if b_ynyn:
+                    d_zero.update(delta_sampling_branch=delta_sampling_branch, physical_internal_delta=False)
+                    d_zero["element_attributes"].update(cgnd_l=0, re0tr_l=0., xe0tr_l=0.)
+                elif vector_group == "Dyn":
+                    d_zero["element_attributes"] = dict(neutConfig=0, cgnd_l=0, re0tr_l=0., xe0tr_l=0.)
+                elif b_yzn:
+                    # The FT-60 grounding is an isolated HV star point and a solidly grounded LV zigzag.
+                    d_zero["element_attributes"] = dict(neutConfig=0, cgnd_h=1, cgnd_l=0, re0tr_h=0., xe0tr_h=0.,
+                                                        re0tr_l=0., xe0tr_l=0., nntap=0)
+                d_zero["type_attributes"] = dict(
+                    itrmt=0, itrldf=0, iHyster=0, iIntDelta=0, iLimb=i_table10_limbs, r0pu=r0, x0pu=x0,
+                    itrdr0=f_hv_share, itrdl0=f_hv_share, zx0hl_n=f_shunt_ratio, rtox0_n=0.,
+                )
+                if b_ynyn or b_yzn:
+                    d_zero["type_attributes"]["itapch"] = 0
+                d_zero["derived_type_attributes"].update(itrdr0_lv=f_lv_share, itrdl0_lv=f_lv_share)
+                d_zero["limitations"] = [
+                    "Table 10 midpoint impedance equivalent with sampled Table 11 nameplate and no-load losses.",
+                    "Leakage and magnetising settings are engineering choices. Native internal delta is disabled.",
+                    "FT-64 passed all 112 main-class readbacks and 224 loaded faults.",
+                    "Current response supports the impedance equivalent. Physical core and limb response are outside scope.",
+                ]
+                if b_table10_sampled or b_table12 or b_yzn or clock_number == 5 and vector_group == "YNd":
+                    # FT-64 covers the midpoint mode without saturation for Dyn5, YNd11 and YNyn0, FT-65 these additions.
+                    d_zero["limitations"][0] = (
+                        "Seeded Table 10 impedance equivalent with a sampled Table 11 nameplate."
+                        if b_table10_sampled else "Table 10 midpoint impedance equivalent with a Table 11 nameplate."
+                    )
+                    d_zero["limitations"][2:] = [
+                        "FT-65 passed 56 readbacks, load flows and voltage angles and 112 "
+                        "loaded faults at selected ratings and seeds of the Table 10 modes, all without saturation.",
+                        "Physical core and limb response are outside scope.",
+                    ]
+                elif voltage_class == "Block":
+                    d_zero["limitations"][0] = "Table 10 midpoint impedance equivalent with a fixed Table 11 nameplate."
+                    d_zero["limitations"][2] = (
+                        "FT-62 and FT-64 passed 72 readbacks and 144 loaded faults of the same values, created with "
+                        "block_ynd11_equivalent."
+                    )
+                elif (voltage_class, rated_power_mva, i_table10_limbs) in (
+                        ("20/0.4", .4, 3), ("110/20", 20., 3), ("110/20", 25., 3)):
+                    d_zero["limitations"][2] = (
+                        "FT-60 passed a loaded load flow and fault of the same impedances at 50 and 60 Hz, created "
+                        "with an earlier mode."
+                    )
+                if b_table10_sampled:
+                    d_zero["sampling"] = "Seeded uniform draws from a separate Table 10 stream"
+                if star_point_resistance_ohm is not None:
+                    d_star = cls._table16_star_point(
+                        vector, attributes["utrn_h"], attributes["utrn_l"], star_point_resistance_ohm)
+                    d_zero["star_point_resistance"] = d_star
+                    d_zero["element_attributes"][d_star["powerfactory_attribute"]] = d_star["resistance_ohm"]
+                    d_zero["limitations"].append(
+                        "FT-66 passed 16 readbacks, load flows and earth faults of the star point resistance from "
+                        "Table 16. EMT with this option is outside scope."
+                    )
             if b_block_zero:
                 item["zero_sequence"]["limitations"] = [
                     "Table 10 midpoint impedance equivalent with fixed Table 11 nameplates.",
@@ -1772,6 +2380,11 @@ class EvEMTBenchMixin:
                     "Out-of-service creation only. FT-62 passed all 16 readbacks and 32 loaded HV faults.",
                     "Current response supports the terminal impedance equivalent. Readback confirms the leakage split.",
                 ]
+                if not b_legacy_block:
+                    item["zero_sequence"]["limitations"][-2:] = [
+                        "Out-of-service creation only. FT-64 passed 56 readbacks and 112 loaded HV faults for the 14 additional ratings.",
+                        "Current response supports the terminal impedance equivalent. Readback confirms the leakage split.",
+                    ]
             if ynyn:
                 zero = item["zero_sequence"]
                 zero.update(limb_selector=ynyn_point[0], source_delta_sampling_branch=ynyn_point[1],
@@ -1822,11 +2435,63 @@ class EvEMTBenchMixin:
                     "FT-54 fresh-type creation/readback passed for eight out-of-service objects; no integrated calculation certification.",
                     "FT-53 combined console retains nine scenario warnings and earlier launcher failure; exact configured scripts not supplied, launcher hash unreconciled.",
                     "No other branches/ratings/seeds, tertiary thermal/current rating, Yzn, saturation combinations or RMS/EMT response."])
-        if saturation_model == "native_polynomial":
+        if saturation_model != "unchanged":
             g = attributes["pfe"] / (1000 * attributes["strn"])
             y = attributes["curmg"] / 100
             if not (0 < g < y):
                 raise RuntimeError("Sampled no-load data cannot define a positive lossy magnetizing branch")
+        if b_table12:
+            f_psi0_pu, f_xmair_factor, b_drawn = cls._table12_point(
+                database["saturation"], seed, saturation_psi0_pu, saturation_xmair_factor_of_uk)
+            # Limb, zero-sequence and grounding data stay in the Table 10 item. Only itrmt is replaced here.
+            item["saturation"] = {
+                "model": saturation_model, "source_table": 12,
+                "sampling": ("Seeded uniform draws from a separate Table 12 stream" if b_drawn
+                             else "Explicit values inside the Table 12 intervals"),
+                "xmair_factor_of_uk": f_xmair_factor,
+                "type_attributes": {
+                    "itrmt": 2, "itrldf": 0, "iHyster": 0, "iIntDelta": 0, "psi0": f_psi0_pu,
+                    "ksat": int(database["saturation"]["saturation_sharpness"]["value"]),
+                    "xmair": f_xmair_factor * attributes["uktr"] / 100.0,
+                },
+                "derived_type_attributes": {"xmlin": 1 / math.sqrt(y*y - g*g), "gm1": g},
+                "element_attributes": {},
+                "limitations": [
+                    "Native PowerFactory polynomial for EMT. RMS saturation stays disabled.",
+                    "FT-65 passed eight saturation readbacks and 24 no-load EMT runs of "
+                    "eight types with the creator's field values.",
+                    "FT-68 passed EMT runs of four of these types under load and during one cleared earth fault. "
+                    "Other faults have not been tested.",
+                    "Sampled iron losses and no-load current are retained as type data.",
+                    "The native curve already bends below 1.11 pu flux, where Equation 4 of the paper is linear. The "
+                    "EMT no-load current at rated voltage is therefore higher than the Table 11 value.",
+                    "Remanence and hysteresis are outside scope.",
+                ],
+            }
+        if b_author_table:
+            d_saturation, d_recipe = item["saturation"], database["saturation"]["author_table"]
+            d_polynomial, f_xmlin_pu = d_saturation["type_attributes"], d_saturation["derived_type_attributes"]["xmlin"]
+            l_current_pu, l_flux_pu = cls._author_saturation_table(
+                d_recipe, f_xmlin_pu, d_polynomial["xmair"], d_polynomial["psi0"], d_polynomial["ksat"])
+            d_saturation["curve_parameters"] = {s_name: d_polynomial[s_name] for s_name in ("psi0", "ksat", "xmair")}
+            d_saturation["type_attributes"] = {
+                "itrmt": 3, "itrldf": 0, "iHyster": 0, "iIntDelta": 0,
+                "satcur": l_current_pu, "satflux": l_flux_pu,
+                "iInterPol": d_recipe["interpolation_code"], "smoothfac": d_recipe["smoothing_factor_pct"],
+            }
+            d_saturation["limitations"] = [
+                "Table of peak current and peak flux from the author script for EMT. RMS saturation stays disabled.",
+                "FT-67 passed readback and EMT runs without load for eight sampled "
+                "types. FT-68 passed EMT runs of four of them under load and during one cleared earth fault. Other "
+                "faults have not been tested.",
+                "The table is linear up to 1.11 pu flux, as in Equation 4 of the paper. A straight line connects "
+                "1.11 and 1.2 pu, where Equation 4 uses the polynomial.",
+                "The smoothing factor rounds the corners of the table slightly. FT-67 measured the effect, which the "
+                "PowerFactory technical reference does not describe for this table.",
+                "Sampled iron losses and no-load current are retained as type data.",
+                "Remanence and hysteresis are outside scope.",
+            ]
+        if saturation_model == "native_polynomial":
             item["saturation"] = {
                 "model": saturation_model, "source_table": 12,
                 "sampling": "Fixed FT-41 diagnostic point; no new random draws or full Table 12 sampler",
@@ -1944,6 +2609,9 @@ class EvEMTBenchMixin:
         yzn_profile: Optional[str] = None,
         saturation_psi0_pu: Optional[float] = None,
         saturation_xmair_factor_of_uk: Optional[float] = None,
+        limb_count: Optional[int] = None,
+        delta_sampling_branch: Optional[bool] = None,
+        star_point_resistance_ohm: Optional[float] = None,
     ) -> dict[str, Any]:
         """Preview or create a new database-backed TypTr2 and ElmTr2."""
         voltage_class = str(voltage_class or "").strip()
@@ -2051,24 +2719,31 @@ class EvEMTBenchMixin:
                 yzn_profile,
                 saturation_psi0_pu=saturation_psi0_pu,
                 saturation_xmair_factor_of_uk=saturation_xmair_factor_of_uk,
+                limb_count=limb_count,
+                delta_sampling_branch=delta_sampling_branch,
+                star_point_resistance_ohm=star_point_resistance_ohm,
             )
         except Exception as exc:
             return failure(str(exc))
 
-        if saturation_model == "native_polynomial" and not out_of_service:
-            return failure("native_polynomial integrated testing requires out_of_service=True")
-        if voltage_class == "Block" and not out_of_service:
-            return failure("Block integrated testing requires out_of_service=True")
-        if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent", "ynyn_physical_delta_equivalent", "yzn_ft60") and not out_of_service:
-            return failure("New zero-sequence integrated testing requires out_of_service=True")
+        # The Table 10 modes, also with Table 12 saturation or for Block, may be created in service.
+        b_switch_on = zero_sequence_model in ("table10_midpoint", "table10_sampled") and not out_of_service
+        if not b_switch_on and not out_of_service:
+            if saturation_model != "unchanged":
+                return failure(f"{saturation_model} integrated testing requires out_of_service=True")
+            if voltage_class == "Block":
+                return failure("Block integrated testing requires out_of_service=True")
+            if zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent",
+                                       "ynyn_physical_delta_equivalent", "yzn_ft60"):
+                return failure("New zero-sequence integrated testing requires out_of_service=True")
 
         yzn = zero_sequence_model == "yzn_ft60"
-        # Opt-in restricted modes promise out-of-service creation into a grid at the planned frequency.
+        # Opt-in restricted modes are built out of service in a grid at the planned frequency.
         restricted_opt_in = (
-            saturation_model == "native_polynomial"
+            saturation_model != "unchanged"
             or voltage_class == "Block"
             or zero_sequence_model in ("dyn5_equivalent", "ynd11_25_equivalent", "ynyn_author_equivalent",
-                                       "ynyn_physical_delta_equivalent", "yzn_ft60")
+                                       "ynyn_physical_delta_equivalent", "yzn_ft60", "table10_midpoint", "table10_sampled")
         )
         confirmation_prefix = (
             f"CREATE {transformer_name} WITH {type_name} {voltage_class} "
@@ -2216,11 +2891,22 @@ class EvEMTBenchMixin:
                 "message": (
                     "Preview only; no transformer type, grid element, cubicle, "
                     "or switch was created. "
-                    + ("Restricted native polynomial equivalent selected; RMS saturation remains disabled. "
-                       if "saturation" in item else "Saturation settings remain unchanged. ")
+                    + ("Saturation settings remain unchanged. " if "saturation" not in item
+                       else "Saturation table of the author script selected; RMS saturation remains disabled. "
+                       if saturation_model == "table12_author_table"
+                       else "Restricted native polynomial equivalent selected; RMS saturation remains disabled. ")
                     + "Complete paper saturation and full Table 10 core/limb mapping remain unsupported."
                 ),
             }
+            if b_switch_on:
+                result["warnings"] = [
+                    "The transformer is switched into service after its readback. This changes the load flow and the "
+                    "fault currents of the network.",
+                    "The creator does not check the phase shift, the loading or the star point earthing against the "
+                    "existing network.",
+                    "FT-69 and FT-70 tested this for 24 transformers as the only connection between a supply and a "
+                    "load. Switching on in parallel to another transformer has not been tested.",
+                ]
             if not confirmation:
                 return result
             if confirmation != required_confirmation:
@@ -2371,11 +3057,35 @@ class EvEMTBenchMixin:
             retained_saturation = retained_saturation_derived = None
             if "saturation" in item:
                 saturation = item["saturation"]
-                commit_type_attributes(saturation["type_attributes"], "native saturation", direct=True)
+                if "satcur" in saturation["type_attributes"]:
+                    # FT-58 got conversion errors when the mode came first. The complete table is therefore
+                    # committed while the type is still linear, and only then is the mode changed.
+                    d_table = {s_name: value for s_name, value in saturation["type_attributes"].items()
+                               if s_name != "itrmt"}
+                    cls._verify_attributes(created_type, {"itrmt": 0}, "Transformer type", "before the saturation table")
+                    for s_name, value in d_table.items():
+                        created_type.SetAttribute(s_name, value)
+                    i_code = created_type.WriteChangesToDb()
+                    if i_code not in (0, None):
+                        raise RuntimeError(f"Saturation table commit failed: {i_code}")
+                    cls._verify_attributes(created_type, dict(d_table, itrmt=0), "Transformer saturation",
+                                           "after committing the saturation table")
+                    commit_type_attributes({"itrmt": saturation["type_attributes"]["itrmt"]}, "saturation mode",
+                                           direct=True)
+                else:
+                    commit_type_attributes(saturation["type_attributes"], "native saturation", direct=True)
                 retained_saturation = cls._verify_attributes(created_type, saturation["type_attributes"], "Transformer saturation")
                 retained_saturation_derived = cls._verify_attributes(created_type, saturation["derived_type_attributes"], "Transformer saturation derived")
                 cls._verify_attributes(created_type, {n: v for n, v in attributes.items() if n != "itrmt"},
                                        "Transformer type", "after saturation assignment; sampled losses retained")
+                if "zero_sequence" in item:
+                    # Saturation replaces itrmt, so the reported Table 10 data are read again without it.
+                    retained_zero_sequence = cls._verify_attributes(
+                        created_type, {n: v for n, v in zero["type_attributes"].items() if n != "itrmt"},
+                        "Transformer zero sequence", "after saturation assignment")
+                    retained_zero_derived = cls._verify_attributes(
+                        created_type, zero["derived_type_attributes"], "Transformer zero sequence",
+                        "after saturation assignment")
             if str(created_type.GetAttribute("loc_name")) != type_name:
                 raise RuntimeError(
                     f"PowerFactory did not retain type name: {type_name}"
@@ -2384,7 +3094,7 @@ class EvEMTBenchMixin:
 
             element_attributes = {
                 "typ_id": created_type,
-                "outserv": int(bool(out_of_service)),
+                "outserv": int(out_of_service or b_switch_on),
             }
             if "zero_sequence" in item:
                 element_attributes.update(item["zero_sequence"]["element_attributes"])
@@ -2400,6 +3110,7 @@ class EvEMTBenchMixin:
                 attributes=element_attributes,
                 connection_attributes=("bushv", "buslv"),
                 start_out_of_service=restricted_opt_in,
+                switch_on=b_switch_on,
             )
 
             result.update({
@@ -3018,6 +3729,265 @@ class EvEMTBenchMixin:
             if creating:
                 extra["rolled_back"] = "rolled_back=True" in message
             return failure(message, **extra)
+
+    @classmethod
+    def _rollback_evemtbench_grounding(cls, grid, bus, l_created, o_neutral, l_planned):
+        """
+        Remove the objects of one failed grounding request and list what is left.
+
+        Inputs:
+            - grid (object): Selected grid.
+            - bus (object): Existing busbar, which stays.
+            - l_created (list): Completed elements as (plan entry, element, terminals, connections).
+            - o_neutral (object or None): Neutral terminal made by this request.
+            - l_planned (list): Plan entries of all elements.
+
+        Outputs:
+            - list: Names of planned objects that still exist, or a note that the check failed.
+        """
+        l_remaining = []
+        for d_element, o_element, t_buses, t_connections in reversed(l_created):
+            try:
+                t_cubicles = tuple(o_element.GetAttribute(s_name) for s_name in t_connections)
+            except Exception:
+                t_cubicles = ()
+            cls._rollback_connected_element(
+                grid, t_buses, o_element, t_cubicles, d_element["class_name"], d_element["name"])
+        if o_neutral is not None:
+            try:
+                o_neutral.Delete()
+            except Exception:
+                pass
+        try:
+            for d_element in l_planned:
+                if cls._find_named_contents(grid, d_element["name"], d_element["class_name"]):
+                    l_remaining.append(f"{d_element['name']}.{d_element['class_name']}")
+            s_cubicle = cls._generated_cubicle_names(l_planned[-1]["name"], 2)[0]
+            if cls._find_named_contents(bus, s_cubicle, "StaCubic"):
+                l_remaining.append(f"{s_cubicle}.StaCubic")
+        except Exception:
+            l_remaining.append("rollback verification failed")
+        return l_remaining
+
+    @classmethod
+    def create_evemtbench_grounding(
+        cls,
+        voltage_kv: float,
+        grounding_type: str,
+        grounding_name: str,
+        bus_name: str,
+        grid_name: str = "",
+        seed: int = 0,
+        capacitive_earth_current_a: Optional[float] = None,
+        grounding_resistance_ohm: Optional[float] = None,
+        coil_tuning_a: Optional[float] = None,
+        resistive_share_pct: Optional[float] = None,
+        out_of_service: bool = True,
+        confirmation: str = "",
+        open_digsilent: bool = True,
+    ) -> dict[str, Any]:
+        """
+        Preview or create a Table 16 neutral grounding on an existing 20 or 110 kV busbar.
+
+        Inputs:
+            - voltage_kv (float): Nominal voltage of the busbar in kV, 20 or 110.
+            - grounding_type (str): solid, resistive or resonant.
+            - grounding_name (str): Name of the ElmNec, at most 31 characters.
+            - bus_name (str): Existing busbar in the selected grid.
+            - grid_name (str): Grid name. Empty selects the only active grid.
+            - seed (int): Seed for values that are not given.
+            - capacitive_earth_current_a (float or None): I_CE in A, required for resonant.
+            - grounding_resistance_ohm (float or None): Explicit value for solid or resistive.
+            - coil_tuning_a (float or None): Explicit tuning current in A for resonant.
+            - resistive_share_pct (float or None): Explicit resistive share in percent for resonant.
+            - out_of_service (bool): Create the elements out of service, the default.
+            - confirmation (str): Empty for the preview, then the exact returned text.
+            - open_digsilent (bool): Show the PowerFactory window.
+
+        Outputs:
+            - dict: Preview, creation result or failure with the rollback state.
+
+        Notes:
+            - Existing elements are never changed. Other earthed star points are listed in the preview.
+        """
+        s_name = str(grounding_name or "").strip()
+        s_bus = str(bus_name or "").strip()
+        s_type = str(grounding_type or "").strip().lower()
+
+        def failure(message, **extra):
+            return {"success": False, "applied": False, "grounding_created": False, "message": message, **extra}
+
+        for s_field, value in (("out_of_service", out_of_service), ("open_digsilent", open_digsilent)):
+            if not isinstance(value, bool):
+                return failure(f"{s_field} must be a boolean")
+        for s_field, value in (("grounding_name", s_name), ("bus_name", s_bus)):
+            if not value:
+                return failure(f"{s_field} must not be empty")
+        i_max_length = cls._max_loc_name_length - len(" Resistor")
+        if len(s_name) > i_max_length:
+            return failure(f"grounding_name must be at most {i_max_length} characters")
+        if isinstance(voltage_kv, bool) or not isinstance(voltage_kv, (int, float)):
+            return failure("voltage_kv must be a number")
+        if isinstance(seed, bool) or not isinstance(seed, int):
+            return failure("seed must be an integer")
+        f_voltage_kv = float(voltage_kv)
+        try:
+            d_database = cls._load_evemtbench_grounding_database()
+            s_class, d_item = cls._evemtbench_grounding_plan(
+                f_voltage_kv, s_type, s_name, seed, capacitive_earth_current_a, grounding_resistance_ohm,
+                coil_tuning_a, resistive_share_pct,
+            )
+        except Exception as exc:
+            return failure(str(exc))
+
+        l_planned = d_item["powerfactory_elements"]
+        l_created = []
+        o_neutral = None
+        b_creating = False
+        grid = bus = None
+        try:
+            app = cls._get_application(open_digsilent)
+            if app.GetActiveProject() is None:
+                raise RuntimeError("No PowerFactory project is active")
+            grid = cls._select_grid(app, grid_name)
+            bus = cls._select_bus(grid, s_bus)
+            f_bus_kv = float(bus.GetAttribute("uknom"))
+            if not math.isclose(f_bus_kv, f_voltage_kv, rel_tol=1e-9, abs_tol=1e-6):
+                raise RuntimeError(f"Bus nominal voltage is {f_bus_kv:g} kV; expected {f_voltage_kv:g} kV")
+            i_technology = bus.GetAttribute("phtech")
+            if i_technology not in (0, 1):
+                raise RuntimeError(f"Bus must have three phases, but its phase technology phtech is {i_technology}")
+            f_frequency_hz = float(grid.GetAttribute("frnom"))
+            if f_frequency_hz not in (50.0, 60.0):
+                raise RuntimeError(f"Grid frequency must be 50 or 60 Hz, but it is {f_frequency_hz:g} Hz")
+            for d_element in l_planned:
+                if cls._find_named_contents(grid, d_element["name"], d_element["class_name"]):
+                    raise RuntimeError(
+                        f"{d_element['class_name']} already exists in the selected grid: {d_element['name']}")
+            s_cubicle = cls._generated_cubicle_names(s_name, 2)[0]
+            if cls._find_named_contents(bus, s_cubicle, "StaCubic"):
+                raise RuntimeError(f"Cubicle already exists on bus: {s_cubicle}")
+            l_earthed, l_unread = cls._other_star_points(app, f_voltage_kv)
+            l_warnings = []
+            if s_type != "solid" and l_earthed:
+                l_warnings.append(
+                    f"{len(l_earthed)} other star points at {f_voltage_kv:g} kV are earthed. If they are connected to "
+                    f"this network, they bypass the {s_type} grounding. This tool does not change them."
+                )
+            if s_type != "solid" and l_unread:
+                l_warnings.append(
+                    f"The earthing of {len(l_unread)} other elements at {f_voltage_kv:g} kV was not read. "
+                    "Check them by hand."
+                )
+
+            s_required = cls._creation_confirmation_token(
+                f"CREATE {s_type} GROUNDING {s_name} AT {s_bus} {f_voltage_kv:g}kV seed={seed} "
+                f"grid={grid_name or '<active>'} out_of_service={int(out_of_service)}",
+                {
+                    "component": "grounding",
+                    "catalog_id": d_database["catalog_id"],
+                    "resolved_item": d_item,
+                    "seed": seed,
+                    "nominal_frequency_hz": f_frequency_hz,
+                    "requested_bus_name": s_bus,
+                    "requested_grid_name": str(grid_name or "").strip(),
+                    "resolved_grid": grid.GetFullName(),
+                    "resolved_bus": bus.GetFullName(),
+                    "other_earthed_star_points": l_earthed,
+                    "star_points_not_read": l_unread,
+                    "out_of_service": out_of_service,
+                },
+            )
+            d_result = {
+                "success": True,
+                "applied": False,
+                "grounding_created": False,
+                "voltage_class": s_class,
+                "seed": seed,
+                "catalog_id": d_database["catalog_id"],
+                "source": d_database["source"],
+                "affiliation": d_database["affiliation"],
+                "target": {
+                    "grid": grid.GetFullName(),
+                    "grounding_name": s_name,
+                    "bus": bus.GetFullName(),
+                    "nominal_frequency_hz": f_frequency_hz,
+                    "out_of_service": out_of_service,
+                },
+                "item": d_item,
+                "other_earthed_star_points": l_earthed,
+                "star_points_not_read": l_unread,
+                "warnings": l_warnings,
+                "confirmation_required": s_required,
+                "message": "Preview only; no grounding element, terminal, cubicle or switch was created.",
+            }
+            if not confirmation:
+                return d_result
+            if confirmation != s_required:
+                return failure(f"confirmation must exactly match: {s_required}", item=d_item, warnings=l_warnings)
+
+            b_creating = True
+            d_terminal = l_planned[0]
+            s_neutral = d_terminal["name"]
+            o_neutral = grid.CreateObject("ElmTerm", s_neutral)
+            if o_neutral is None:
+                raise RuntimeError(f"Could not create neutral terminal: {s_neutral}")
+            d_retained = {
+                "neutral_terminal": cls._set_and_verify_attributes(
+                    o_neutral, d_terminal["attributes"], "Neutral terminal"),
+            }
+            if str(o_neutral.GetAttribute("loc_name")) != s_neutral:
+                raise RuntimeError("PowerFactory did not retain the neutral terminal name")
+            # The earthing element comes last, so the busbar is only touched once the neutral side is complete.
+            for d_element in l_planned[1:]:
+                b_nec = d_element["class_name"] == "ElmNec"
+                t_connections = ("bus1", "bus1n") if b_nec else ("bus1",)
+                s_label = d_element["role"].replace("_", " ").capitalize()
+                _, t_buses, o_element, _ = cls._create_connected_element(
+                    app,
+                    d_element["class_name"],
+                    s_label,
+                    d_element["name"],
+                    (s_bus, s_neutral) if b_nec else (s_neutral,),
+                    grid_name,
+                    attributes={**d_element["attributes"], "outserv": int(out_of_service)},
+                    connection_attributes=t_connections,
+                    start_out_of_service=True,
+                    structural_attributes=d_element["structural_attributes"],
+                )
+                l_created.append((d_element, o_element, t_buses, t_connections))
+                d_retained[d_element["role"]] = cls._verify_attributes(
+                    o_element,
+                    {**d_element["structural_attributes"], **d_element["attributes"],
+                     **d_element["required_native_state"], "outserv": int(out_of_service)},
+                    s_label,
+                    "after completing the element",
+                )
+            d_result.update({
+                "applied": True,
+                "grounding_created": True,
+                "created_elements": {
+                    "neutral_terminal": o_neutral.GetFullName(),
+                    **{d_element["role"]: o_element.GetFullName() for d_element, o_element, _, _ in l_created},
+                },
+                "retained_powerfactory_attributes": d_retained,
+                "message": f"Created {s_type} grounding '{s_name}' on '{s_bus}'",
+            })
+            if out_of_service:
+                d_result["message"] += (
+                    ". Switch the ElmNec and every ElmVac into service together, otherwise the neutral is not earthed"
+                )
+            return d_result
+        except Exception as exc:
+            if not b_creating:
+                return failure(str(exc), item=d_item)
+            l_remaining = cls._rollback_evemtbench_grounding(grid, bus, l_created, o_neutral, l_planned)
+            return failure(
+                str(exc),
+                item=d_item,
+                rolled_back=not l_remaining and getattr(exc, "connection_rolled_back", None) is not False,
+                remaining_objects=l_remaining,
+            )
 
     @classmethod
     def create_evemtbench_load(

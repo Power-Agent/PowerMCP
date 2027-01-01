@@ -1,0 +1,236 @@
+{
+ "success": true,
+ "checks": {
+  "launch": true,
+  "matrix": true,
+  "runner": true,
+  "rows": true,
+  "complete": true,
+  "channels": true,
+  "project_unchanged": true
+ },
+ "runs": [
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | 1.15 pu | smoothing 0 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "rounded": 0.0003655393280452195,
+    "table": 0.0003655393280452195,
+    "double_range": 0.0003655393280452195,
+    "polynomial": 50.49039636784005,
+    "equation4": 49.51035854328158,
+    "flux_rms_base": 97.61200325188354,
+    "current_rms_base": 29.158650264563775,
+    "held": 0.0003655393280452195,
+    "wrong_limb_rule": 89.97389470680115
+   },
+   "flux_peak_pu": [
+    1.148112967,
+    1.147923998,
+    1.14813686
+   ],
+   "current_peak_pu": [
+    0.1562601082,
+    0.1555862607,
+    0.1563887612
+   ],
+   "samples_above_1_11": [
+    204,
+    199,
+    204
+   ],
+   "samples_above_last_point": [
+    0,
+    0,
+    0
+   ],
+   "time_domain_relative": 0.004073353337431771
+  },
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | 1.15 pu | smoothing 10 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "rounded": 0.0002730205611217483,
+    "table": 0.9449887427781241,
+    "double_range": 1.404126191106382,
+    "polynomial": 49.86280655169469,
+    "equation4": 48.69896734956997,
+    "flux_rms_base": 97.61200529456748,
+    "current_rms_base": 29.158650840144446,
+    "held": 0.0002730205611217483,
+    "wrong_limb_rule": 89.97474770432443
+   },
+   "flux_peak_pu": [
+    1.148113244,
+    1.147923884,
+    1.148137349
+   ],
+   "current_peak_pu": [
+    0.1562679431,
+    0.1555916785,
+    0.1563908526
+   ],
+   "samples_above_1_11": [
+    204,
+    199,
+    203
+   ],
+   "samples_above_last_point": [
+    0,
+    0,
+    0
+   ],
+   "time_domain_relative": 0.004073278434292557
+  },
+  {
+   "id": "Dyn5 | Dyn5 | 0.16 MVA | 20 kV | 50 Hz | seed 1 | 1.6 pu | smoothing 10 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "rounded": 4.212243868935107e-05,
+    "table": 0.01769516585883335,
+    "double_range": 0.027743385943234725,
+    "polynomial": 1.5778897921566675,
+    "equation4": 1.4088014376949152,
+    "flux_rms_base": 67.40221900630218,
+    "current_rms_base": 29.285400221763027,
+    "held": 15.826385493174971,
+    "wrong_limb_rule": 99.70157195682829
+   },
+   "flux_peak_pu": [
+    1.543009285,
+    1.536191288,
+    1.542847897
+   ],
+   "current_peak_pu": [
+    5.216357107,
+    5.103200459,
+    5.213658281
+   ],
+   "samples_above_1_11": [
+    597,
+    595,
+    594
+   ],
+   "samples_above_last_point": [
+    177,
+    175,
+    176
+   ],
+   "time_domain_relative": 0.0037094118410043848
+  },
+  {
+   "id": "110/20 5 limbs | YNd5 | 80 MVA | 110 kV | 60 Hz | seed 4 | 1.15 pu | smoothing 0 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "rounded": 0.0004724869217931003,
+    "table": 0.0004724869217931003,
+    "double_range": 0.0004724869217931003,
+    "polynomial": 50.27146777852165,
+    "equation4": 49.16191048479996,
+    "flux_rms_base": 97.65679536221994,
+    "current_rms_base": 28.770712842974838,
+    "held": 0.0004724869217931003,
+    "wrong_limb_rule": 1.0248190051068273
+   },
+   "flux_peak_pu": [
+    1.147645182,
+    1.147561496,
+    1.147616226
+   ],
+   "current_peak_pu": [
+    0.03933287076,
+    0.03925365787,
+    0.03930309201
+   ],
+   "samples_above_1_11": [
+    195,
+    196,
+    216
+   ],
+   "samples_above_last_point": [
+    0,
+    0,
+    0
+   ],
+   "time_domain_relative": 0.003057032506193515
+  },
+  {
+   "id": "110/20 5 limbs | YNd5 | 80 MVA | 110 kV | 60 Hz | seed 4 | 1.15 pu | smoothing 10 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "rounded": 0.0003160206216433238,
+    "table": 0.9405945037345594,
+    "double_range": 1.2480357696017765,
+    "polynomial": 49.702448499641605,
+    "equation4": 48.11740820839491,
+    "flux_rms_base": 97.65679481029603,
+    "current_rms_base": 28.77069763212926,
+    "held": 0.0003160206216433238,
+    "wrong_limb_rule": 1.0248609606089742
+   },
+   "flux_peak_pu": [
+    1.14764541,
+    1.147561657,
+    1.147616408
+   ],
+   "current_peak_pu": [
+    0.03932936055,
+    0.03925144204,
+    0.03930063041
+   ],
+   "samples_above_1_11": [
+    194,
+    196,
+    216
+   ],
+   "samples_above_last_point": [
+    0,
+    0,
+    0
+   ],
+   "time_domain_relative": 0.0029709768005189924
+  },
+  {
+   "id": "110/20 5 limbs | YNd5 | 80 MVA | 110 kV | 60 Hz | seed 4 | 1.6 pu | smoothing 10 %",
+   "success": true,
+   "problems": [],
+   "error_over_limit": {
+    "rounded": 3.268777102767868e-05,
+    "table": 0.023023144040802277,
+    "double_range": 0.029752061759435712,
+    "polynomial": 1.6113713667113325,
+    "equation4": 1.4291675577881044,
+    "flux_rms_base": 68.30048350054541,
+    "current_rms_base": 29.273148896045768,
+    "held": 8.574426247955754,
+    "wrong_limb_rule": 5.186613218495328
+   },
+   "flux_peak_pu": [
+    1.523190924,
+    1.52287439,
+    1.522919399
+   ],
+   "current_peak_pu": [
+    1.279485326,
+    1.278102856,
+    1.278296974
+   ],
+   "samples_above_1_11": [
+    589,
+    605,
+    622
+   ],
+   "samples_above_last_point": [
+    140,
+    141,
+    154
+   ],
+   "time_domain_relative": 0.001305272400810723
+  }
+ ]
+}
