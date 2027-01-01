@@ -40,7 +40,7 @@ def _require_circuit_loaded() -> Optional[Dict[str, Any]]:
 
 
 def _require_solution() -> Optional[Dict[str, Any]]:
-    """Return an error response if no snapshot solve has completed since compile/clear."""
+    """Return an error response if no snapshot solve has converged since compile/clear."""
     if not state.solution_available:
-        return _err("No snapshot solution; call solve_opendss_snapshot first.")
+        return _err("No converged snapshot solution; call solve_snapshot first.")
     return None

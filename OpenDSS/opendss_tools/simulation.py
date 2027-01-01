@@ -25,8 +25,8 @@ def solve_snapshot(
             max_control_iter=max_control_iter,
         )
         status = dss_tools.simulation.snapshot_solve_status()
-        state.solution_available = True
-        return _ok({**status, "solution_available": True})
+        state.solution_available = status.get("converged") is True
+        return _ok({**status, "solution_available": state.solution_available})
     except Exception as e:
         state.solution_available = False
         return _err(str(e))

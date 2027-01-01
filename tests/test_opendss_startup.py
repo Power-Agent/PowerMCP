@@ -372,3 +372,26 @@ def test_compile_cleanup_failure_preserves_validation_error(monkeypatch, tmp_pat
     assert configuration.state.solution_available is False
     assert configuration.state.last_compiled_dss_file is None
 
+
+def test_nonconverged_snapshot_invalidates_previous_results(monkeypatch, tmp_path):
+    config, _, _, master = _load_configuration(
+        monkeypatch, tmp_path, num_buses=2, num_elements=3
+    )
+    simulation = importlib.import_module("opendss_tools.simulation")
+    results = importlib.import_module("opendss_tools.results")
+    tools = config.dss_tools
+    tools.simulation.solve_snapshot = lambda **kwargs: None
+    tools.results._voltage_mag_ln_nodes_records = [{"bus": "sink"}]
+    assert config.compile_opendss_file(str(master))["success"]
+
+    for converged in (True, False, True):
+        status = {"converged": converged, "control_iterations": 1}
+        tools.simulation.snapshot_solve_status = lambda: status
+        response = simulation.solve_snapshot()
+        assert response["success"]
+        assert response["payload"] == {**status, "solution_available": converged}
+        assert config.state.circuit_loaded
+        voltage = results.get_voltage_mag_ln_nodes_records()
+        assert voltage["success"] is converged
+        if not converged:
+            assert "solve_snapshot" in voltage["error"]
