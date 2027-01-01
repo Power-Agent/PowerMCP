@@ -104,9 +104,9 @@ after a disk edit.
 
 | Tool | Purpose |
 |------|---------|
-| **solve_snapshot** | Snapshot power-flow solve (requires compiled circuit); optional `control_mode`, `max_iterations`, `max_control_iter`; sets `solution_available`; `payload` includes solve status. |
+| **solve_snapshot** | Snapshot power-flow solve (requires compiled circuit); optional `control_mode`, `max_iterations`, `max_control_iter`; returns the solve status even on non-convergence. Only a converged snapshot sets `solution_available` to true. |
 
-### Results (after **solve_snapshot**)
+### Results (after a converged **solve_snapshot**)
 
 | Tool | Purpose |
 |------|---------|
