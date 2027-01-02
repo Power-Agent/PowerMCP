@@ -49,6 +49,12 @@ def test_closed_source_path_tools_declare_config_keys():
     assert TOOLS["pscad"].config_keys == ()
 
 
+def test_pslf_extra_includes_pythonnet_on_windows():
+    project = tomllib.loads((registry.REPO_ROOT / "pyproject.toml").read_text())
+    pslf_extra = project["project"]["optional-dependencies"]["pslf"]
+    assert "pythonnet; sys_platform == 'win32'" in pslf_extra
+
+
 def test_windows_only_flags():
     for name in ("psse", "pslf", "powerfactory", "pscad", "powerworld"):
         assert TOOLS[name].windows_only is True

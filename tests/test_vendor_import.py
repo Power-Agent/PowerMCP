@@ -106,25 +106,65 @@ def test_plexosdb_import_side_effect_free(monkeypatch):
 
 def test_pslf_import_side_effect_free_then_inits_once(monkeypatch):
     init_calls = []
-    fake = types.ModuleType("PSLF_PYTHON")
+    fake = types.ModuleType("PslfPython")
     fake.init_pslf = lambda **kw: init_calls.append(kw)
-    fake.Pslf = object()
-    fake.CaseParameters = object()
-    fake.Bus = []
-    fake.Flox = []
-    monkeypatch.setitem(sys.modules, "PSLF_PYTHON", fake)
 
     path = get_tool("pslf").resolve_entry_script()
     mod = _load("pslf_mcp_under_test", path)
 
-    # Importing must NOT call init_pslf and must NOT require PSLF_PYTHON names yet.
+    # Importing must not initialize the engine or require PslfPython.
     assert init_calls == []
+
+    import builtins
+
+    original_import = builtins.__import__
+
+    def fake_import(name, globals=None, locals=None, fromlist=(), level=0):
+        if name == "PslfPython":
+            return fake
+        if name.startswith("PslfPython."):
+            module = types.ModuleType(name)
+            module.__getattr__ = lambda attr: object()
+            return module
+        return original_import(name, globals, locals, fromlist, level)
+
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+    monkeypatch.setitem(sys.modules, "PslfPython", fake)
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    configured_path = r"D:\Custom PSLF\python"
+    monkeypatch.setattr(mod, "_resolve_pslf_lib", lambda: configured_path)
 
     mod._ensure_pslf()
     mod._ensure_pslf()
     assert len(init_calls) == 1
-    # The wildcard names are published into the module globals on first use.
-    assert getattr(mod, "Pslf", None) is fake.Pslf
+    assert sys.path.index(configured_path) < sys.path.index(
+        r"C:\Program Files\GE PSLF"
+    )
+    # Vendor API names are published into the module globals on first use.
+    assert mod.Pslf is fake
     assert hasattr(mod, "CaseParameters")
 
     monkeypatch.delitem(sys.modules, "pslf_mcp_under_test", raising=False)
+
+
+def test_pslf_library_resolution_prefers_configured_path_then_default(
+    monkeypatch, isolated_config
+):
+    import powermcp.config as config
+
+    path = get_tool("pslf").resolve_entry_script()
+    mod = _load("pslf_config_under_test", path)
+    configured_path = r"D:\Custom PSLF\python"
+    monkeypatch.setattr(
+        config, "get_path", lambda *args, **kwargs: configured_path
+    )
+    assert mod._resolve_pslf_lib() == configured_path
+
+    monkeypatch.setattr(config, "get_path", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        mod.os.path,
+        "isdir",
+        lambda candidate: candidate == mod._DEFAULT_PSLF_PYTHON,
+    )
+    assert mod._resolve_pslf_lib() == mod._DEFAULT_PSLF_PYTHON
+    monkeypatch.delitem(sys.modules, "pslf_config_under_test", raising=False)

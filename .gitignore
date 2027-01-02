@@ -38,6 +38,7 @@ MANIFEST
 
 # Personal Configuration
 myconfig.json
+config.json
 
 # IDEs and Editors
 .vscode/
@@ -77,6 +78,8 @@ summer.sav
 hs_err*
 basecase.sav
 temp.sav
+PSLF_Python_API_Manual.pdf
+PSLFEngine.dll
 
 # PyLTSpice
 simulation_output/
