@@ -179,9 +179,9 @@ TOOLS: dict[str, "Tool"] = {
         Tool(
             "pslf", "PSLF", "closed-source", windows_only=_W, extra="pslf",
             server_dir="PSLF", run_kind="script", entry_rel="pslf_mcp.py",
-            probe=None,  # PSLF_PYTHON is vendor-supplied, not importable until path injected
+            probe=None,  # PslfPython is vendor-supplied, not importable until path injected
             config_keys=(
-                ConfigKey("python_lib", "Directory containing the PSLF_PYTHON module", "dir"),
+                ConfigKey("python_lib", "Directory containing the PslfPython package", "dir"),
             ),
         ),
         Tool(

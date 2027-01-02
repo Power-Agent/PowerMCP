@@ -85,7 +85,7 @@ powerworld = ["esa", "numba"]                   # esa auto-discovers a running S
 pscad      = ["psutil"]                         # mhi-pscad pulled by the `pscad-windows` extra
 pscad-windows = ["psutil", "mhi-pscad; sys_platform == 'win32'", "mhi-psout; sys_platform == 'win32'"]
 psse       = []                                 # vendor `psspy` not on PyPI — path captured in config.toml
-pslf       = ["pandas"]                         # vendor `PSLF_PYTHON` not on PyPI — path captured in config.toml
+pslf       = ["pandas", "pythonnet; sys_platform == 'win32'"]  # vendor `PslfPython` API not on PyPI — path captured in config.toml
 powerfactory = ["numpy>=1.26", "matplotlib>=3.8", "pandas>=1.5"]  # vendor `powerfactory` not on PyPI
 # plexosdb: covers only what's actually on PyPI. `plexosdb-mcp` (the MCP tool
 # layer PLEXOSDB/plexosdb_mcp/main.py re-exports) is NOT on PyPI, and its own
